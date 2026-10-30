@@ -1,0 +1,29 @@
+name: probe subtitle hosts
+
+# Week 1 check: do Google Drive and Cloud Storage serve NPTEL subtitles to GitHub's runner IPs?
+
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: Subtitle files to try per language
+        default: "20"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run pytest -q
+      - run: uv run seek discover
+      - run: uv run seek probe --where actions --n ${{ inputs.n }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe-actions
+          path: reports/probe-actions.json

@@ -1,0 +1,152 @@
+"""``seek`` command line: each pipeline stage on its own, or ``seek run`` for all of week 1."""
+
+import json
+import logging
+import tempfile
+from collections import Counter
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Annotated
+
+import typer
+
+from seek import pipeline
+from seek.client import PoliteClient
+from seek.nptel import course_url, parse_course
+
+app = typer.Typer(no_args_is_help=True, add_completion=False)
+
+DataDir = Annotated[Path, typer.Option(help="Cache and intermediate files.")]
+ReportsDir = Annotated[Path, typer.Option(help="Published reports.")]
+Interval = Annotated[float, typer.Option(help="Seconds between requests to one host.")]
+Budget = Annotated[int | None, typer.Option(help="Stop after this many network requests.")]
+
+
+@app.callback()
+def main(verbose: bool = False) -> None:
+    logging.basicConfig(
+        level=logging.DEBUG if verbose else logging.INFO,
+        format="%(asctime)s %(message)s",
+        datefmt="%H:%M:%S",
+    )
+    logging.getLogger("httpx").setLevel(logging.DEBUG if verbose else logging.WARNING)
+
+
+def _setup(data: Path, reports: Path, interval: float, budget: int | None):
+    paths = pipeline.Paths(data, reports)
+    return paths, PoliteClient(paths.raw, min_interval=interval, max_requests=budget)
+
+
+def _slice_ids(paths: pipeline.Paths) -> list[str]:
+    rows = pipeline.read_jsonl(paths.processed / "slice.jsonl")
+    if not rows:
+        raise typer.BadParameter("no slice yet; run `seek discover` first")
+    return [row["course_id"] for row in rows]
+
+
+@app.command()
+def discover(
+    n: int = 50,
+    seed: int = 20261031,
+    data: DataDir = Path("data"),
+    reports: ReportsDir = Path("reports"),
+    interval: Interval = 3.0,
+) -> None:
+    """Fetch the catalogue and pick a seeded random slice of CS video courses."""
+    paths, client = _setup(data, reports, interval, None)
+    with client:
+        pipeline.discover(client, paths, n=n, seed=seed)
+
+
+@app.command()
+def fetch(
+    langs: str = "English,Hindi",
+    data: DataDir = Path("data"),
+    reports: ReportsDir = Path("reports"),
+    interval: Interval = 3.0,
+    max_requests: Budget = None,
+) -> None:
+    """Download course JSON and subtitles for the slice. Cached files are skipped."""
+    paths, client = _setup(data, reports, interval, max_requests)
+    with client:
+        pipeline.fetch(client, paths, _slice_ids(paths), langs=tuple(langs.split(",")))
+
+
+@app.command()
+def chunk(
+    lang: str = "English", data: DataDir = Path("data"), reports: ReportsDir = Path("reports")
+) -> None:
+    """Cut downloaded subtitles into 30–60 s windows."""
+    paths, client = _setup(data, reports, 0, 0)
+    with client:
+        pipeline.chunk(client, paths, lang=lang)
+
+
+@app.command()
+def coverage(data: DataDir = Path("data"), reports: ReportsDir = Path("reports")) -> None:
+    """Write reports/coverage.md and coverage.json."""
+    totals = pipeline.coverage(pipeline.Paths(data, reports))["totals"]
+    typer.echo(json.dumps(totals, indent=1))
+
+
+@app.command()
+def run(
+    n: int = 50,
+    seed: int = 20261031,
+    data: DataDir = Path("data"),
+    reports: ReportsDir = Path("reports"),
+    interval: Interval = 3.0,
+    max_requests: Budget = None,
+) -> None:
+    """Week 1 end to end: discover, fetch, chunk English and Hindi, coverage."""
+    paths, client = _setup(data, reports, interval, max_requests)
+    with client:
+        pipeline.discover(client, paths, n=n, seed=seed)
+        pipeline.fetch(client, paths, _slice_ids(paths))
+        pipeline.chunk(client, paths, lang="English")
+        pipeline.chunk(client, paths, lang="Hindi")
+    coverage(data, reports)
+
+
+@app.command()
+def probe(
+    n: int = 20,
+    where: str = "local",
+    data: DataDir = Path("data"),
+    reports: ReportsDir = Path("reports"),
+    interval: Interval = 3.0,
+) -> None:
+    """Download N English and N Hindi subtitles into a throwaway cache; report status counts.
+
+    Answers whether Drive and Cloud Storage serve the files to this machine's IP (e.g. CI).
+    """
+    paths, client = _setup(data, reports, interval, None)
+    wanted: dict[str, list[str]] = {"English": [], "Hindi": []}
+    with client:
+        for course_id in _slice_ids(paths):
+            result = client.get(course_url(course_id))
+            if result.status != 200:
+                continue
+            for lesson in parse_course(course_id, json.loads(result.body))[1]:
+                for lang, urls in wanted.items():
+                    if lang in lesson["subs"] and len(urls) < n:
+                        urls.append(lesson["subs"][lang])
+            if all(len(urls) >= n for urls in wanted.values()):
+                break
+
+    counts: dict[str, Counter] = {lang: Counter() for lang in wanted}
+    with tempfile.TemporaryDirectory() as scratch:
+        fresh = PoliteClient(Path(scratch), min_interval=interval)
+        with fresh:
+            for lang, urls in wanted.items():
+                for url in urls:
+                    counts[lang][pipeline.subtitle_status(fresh, url)] += 1
+
+    report = {
+        "generated": datetime.now(UTC).isoformat(timespec="seconds"),
+        "where": where,
+        **{lang: dict(counter) for lang, counter in counts.items()},
+    }
+    reports.mkdir(parents=True, exist_ok=True)
+    (reports / f"probe-{where}.json").write_text(json.dumps(report, indent=1))
+    typer.echo(json.dumps(report, indent=1))
