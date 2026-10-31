@@ -36,6 +36,15 @@ def test_empty_text_cues_are_dropped():
     assert parse_vtt(text) == []
 
 
+def test_zero_duration_and_negative_start_cues_are_dropped():
+    text = (
+        "WEBVTT\n\n00:01.000 --> 00:01.000\ninstant\n\n"
+        "-1:00.000 --> 00:02.000\nnegative\n\n"
+        "00:02.000 --> 00:03.000\nvalid\n"
+    )
+    assert parse_vtt(text) == [Cue(2000, 3000, "valid")]
+
+
 def test_english_fixture():
     cues = parse_vtt((FIXTURES / "en_lec01.vtt").read_text())
     assert cues[0] == Cue(

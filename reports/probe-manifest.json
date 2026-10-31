@@ -1,0 +1,208 @@
+{
+ "seed": 20261031,
+ "selection": "20 distinct, successfully downloaded subtitle files per language from the 120-course sample",
+ "English": [
+  {
+   "course_id": "106101182",
+   "lesson_id": 14,
+   "url": "https://drive.google.com/uc?export=download&id=1jfaonBiYyUJgFmljBy78ZwWq-wKVomUM"
+  },
+  {
+   "course_id": "106106141",
+   "lesson_id": 39,
+   "url": "https://drive.google.com/uc?export=download&id=1Z4amLTVm7PDomt5jNxOSGw8Yg70NOubj"
+  },
+  {
+   "course_id": "106106211",
+   "lesson_id": 74,
+   "url": "https://drive.google.com/uc?export=download&id=1wb62YzJpr27wzSO9_clzQ5OWRbUaKyad"
+  },
+  {
+   "course_id": "106105192",
+   "lesson_id": 43,
+   "url": "https://drive.google.com/uc?export=download&id=18uOniVQocDxsFPu53gv0vQiktu2OZzFm"
+  },
+  {
+   "course_id": "106106169",
+   "lesson_id": 20,
+   "url": "https://storage.googleapis.com/swayam-node1-production.appspot.com/assets/vtt/noc25_cs102/106106169/Lec-20.vtt"
+  },
+  {
+   "course_id": "106104128",
+   "lesson_id": 8,
+   "url": "https://drive.google.com/uc?export=download&id=14boHf6GS6i5EVeXdBsb7Gjc9544upUqi"
+  },
+  {
+   "course_id": "106105193",
+   "lesson_id": 38,
+   "url": "https://drive.google.com/uc?export=download&id=1Ufob0UhZl7GQSOy-mGS9Xcvc6JxCv5Vy"
+  },
+  {
+   "course_id": "106106134",
+   "lesson_id": 9,
+   "url": "https://drive.google.com/uc?export=download&id=1_jBA_wABfByCjpFro7f8VUm9vM0uRQF8"
+  },
+  {
+   "course_id": "106105235",
+   "lesson_id": 55,
+   "url": "https://storage.googleapis.com/swayam-node1-production.appspot.com/assets/vtt/noc25_cs08/lec55.vtt"
+  },
+  {
+   "course_id": "106106211",
+   "lesson_id": 83,
+   "url": "https://drive.google.com/uc?export=download&id=1WH2arBNAFrG5x5QobUw5vYSCe5NR7-PO"
+  },
+  {
+   "course_id": "106106575",
+   "lesson_id": 18,
+   "url": "https://storage.googleapis.com/swayam-node1-production.appspot.com/assets/vtt/noc26_cs70/Lec18.vtt"
+  },
+  {
+   "course_id": "106106134",
+   "lesson_id": 25,
+   "url": "https://drive.google.com/uc?export=download&id=1Ns1LIA-FFcRodGQpb9oaLlkx9CLYPiow"
+  },
+  {
+   "course_id": "106104170",
+   "lesson_id": 3,
+   "url": "https://drive.google.com/uc?export=download&id=1EeAeXDPfy74MCvAZ5gqIlXk8POZYQiIP"
+  },
+  {
+   "course_id": "106105215",
+   "lesson_id": 49,
+   "url": "https://storage.googleapis.com/swayam-node1-production.appspot.com/assets/vtt/noc25_ee16/Lec49.vtt"
+  },
+  {
+   "course_id": "106101578",
+   "lesson_id": 17,
+   "url": "https://storage.googleapis.com/swayam-node1-production.appspot.com/assets/vtt/noc26_cs20/Lec17.vtt"
+  },
+  {
+   "course_id": "106104467",
+   "lesson_id": 27,
+   "url": "https://drive.google.com/uc?export=download&id=13r8wY8H_kCaoL78aZy6Ca71YipExl5f7"
+  },
+  {
+   "course_id": "106104182",
+   "lesson_id": 11,
+   "url": "https://drive.google.com/uc?export=download&id=1dopnfWbp_MaFaRp2OnBFUREYZPOlR8wa"
+  },
+  {
+   "course_id": "106105161",
+   "lesson_id": 55,
+   "url": "https://drive.google.com/uc?export=download&id=1XWfqYhdP5rbLr1FZ4EPpsNtuiG5yZHtq"
+  },
+  {
+   "course_id": "106106210",
+   "lesson_id": 1,
+   "url": "https://drive.google.com/uc?export=download&id=19hNjpgQivAeLX5GNSmh4Ofzu7C9Rxetg"
+  },
+  {
+   "course_id": "106105215",
+   "lesson_id": 26,
+   "url": "https://storage.googleapis.com/swayam-node1-production.appspot.com/assets/vtt/noc25_ee16/Lec26.vtt"
+  }
+ ],
+ "Hindi": [
+  {
+   "course_id": "106104128",
+   "lesson_id": 7,
+   "url": "https://storage.googleapis.com/swayam-node1-production.appspot.com/assets/vtt/noc25_cs119/hindi/Lec-07.vtt"
+  },
+  {
+   "course_id": "106106127",
+   "lesson_id": 4,
+   "url": "https://drive.google.com/uc?export=download&id=1R8Zcb4eKnCe5wCfVKbqSr_cQdMwxV7nz"
+  },
+  {
+   "course_id": "106105161",
+   "lesson_id": 55,
+   "url": "https://drive.google.com/uc?export=download&id=1tt1qRUGLrHfMLzZ4hg47VoBoj1beMEdX"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 14,
+   "url": "https://storage.googleapis.com/swayam-node1-production.appspot.com/assets/vtt/noc26_cs57/Hindi/Lec-14.vtt"
+  },
+  {
+   "course_id": "106104149",
+   "lesson_id": 6,
+   "url": "https://drive.google.com/uc?export=download&id=1rEE2Q9pKdwvtSlh0nRGEf6rStlGzd__P"
+  },
+  {
+   "course_id": "106106131",
+   "lesson_id": 9,
+   "url": "https://storage.googleapis.com/swayam-node1-production.appspot.com/assets/vtt/noc25_cs90/Hindi/Lec-09.vtt"
+  },
+  {
+   "course_id": "106105161",
+   "lesson_id": 37,
+   "url": "https://drive.google.com/uc?export=download&id=1bjmILx77RUCxnwVBsw9iCCJQiPgtNVuq"
+  },
+  {
+   "course_id": "106105161",
+   "lesson_id": 14,
+   "url": "https://drive.google.com/uc?export=download&id=1EWXnWxknN50uXTuq89mqsXfuO5TNDDrm"
+  },
+  {
+   "course_id": "106105193",
+   "lesson_id": 29,
+   "url": "https://drive.google.com/uc?export=download&id=14zl323_V11UjKAEw-EsJXvQnuqwE2ZNV"
+  },
+  {
+   "course_id": "106104182",
+   "lesson_id": 11,
+   "url": "https://drive.google.com/uc?export=download&id=1yvd28auqhdXjQG7YqHrJDiYVzVFgIz_z"
+  },
+  {
+   "course_id": "106104182",
+   "lesson_id": 8,
+   "url": "https://drive.google.com/uc?export=download&id=1MEMZx8H2HdY7JzPrp-zjpTStonJf1uH1"
+  },
+  {
+   "course_id": "106106131",
+   "lesson_id": 18,
+   "url": "https://storage.googleapis.com/swayam-node1-production.appspot.com/assets/vtt/noc25_cs90/Hindi/Lec-18.vtt"
+  },
+  {
+   "course_id": "106104182",
+   "lesson_id": 10,
+   "url": "https://drive.google.com/uc?export=download&id=1y62RCDhXTEOKCrHyH0f_C7eSlyIzTPCe"
+  },
+  {
+   "course_id": "106104128",
+   "lesson_id": 14,
+   "url": "https://storage.googleapis.com/swayam-node1-production.appspot.com/assets/vtt/noc25_cs119/hindi/Lec-14.vtt"
+  },
+  {
+   "course_id": "106105175",
+   "lesson_id": 10,
+   "url": "https://storage.googleapis.com/swayam-node1-production.appspot.com/assets/vtt/noc25_cs145/Hindi/Lec-10.vtt"
+  },
+  {
+   "course_id": "106106127",
+   "lesson_id": 38,
+   "url": "https://drive.google.com/uc?export=download&id=1nDgDSvnMB5jsuL66NnOG19sBybjb5c4F"
+  },
+  {
+   "course_id": "106105166",
+   "lesson_id": 10,
+   "url": "https://storage.googleapis.com/swayam-node1-production.appspot.com/assets/vtt/noc23_cs83/Hindi/Lec-10.vtt"
+  },
+  {
+   "course_id": "106105161",
+   "lesson_id": 53,
+   "url": "https://drive.google.com/uc?export=download&id=1rnyJics3aUqjoXZkyNodbmZqzPAh7DeE"
+  },
+  {
+   "course_id": "106104182",
+   "lesson_id": 5,
+   "url": "https://drive.google.com/uc?export=download&id=1vBY0e-CaglfP3UqL4D_tO_he2RCKEgWv"
+  },
+  {
+   "course_id": "106104149",
+   "lesson_id": 1,
+   "url": "https://drive.google.com/uc?export=download&id=1tjJJn6mTa21ikc0dJnj-cC3-d1awaJVa"
+  }
+ ]
+}

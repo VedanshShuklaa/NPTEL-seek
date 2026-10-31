@@ -1,0 +1,698 @@
+{
+ "generated": "2026-10-31T21:21:57+00:00",
+ "lang": "hi",
+ "chunks": 19769,
+ "excluded_subtitles": [
+  {
+   "course_id": "106104182",
+   "lesson_id": 19,
+   "reason": "non_monotonic_timestamps"
+  },
+  {
+   "course_id": "106106134",
+   "lesson_id": 23,
+   "reason": "non_monotonic_timestamps"
+  }
+ ],
+ "excluded_windows": [
+  {
+   "course_id": "106104149",
+   "lesson_id": 2,
+   "start_s": 1024.4,
+   "end_s": 1092.029,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 12,
+   "start_s": 1344.87,
+   "end_s": 1432.14,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 13,
+   "start_s": 843.87,
+   "end_s": 935.58,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 14,
+   "start_s": 781.0,
+   "end_s": 943.45,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 14,
+   "start_s": 1135.169,
+   "end_s": 1459.32,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 14,
+   "start_s": 1459.32,
+   "end_s": 1775.13,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 15,
+   "start_s": 367.45,
+   "end_s": 434.21,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 15,
+   "start_s": 805.19,
+   "end_s": 883.589,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 15,
+   "start_s": 972.62,
+   "end_s": 1354.2,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 15,
+   "start_s": 1354.2,
+   "end_s": 1725.139,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 16,
+   "start_s": 761.35,
+   "end_s": 823.76,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 16,
+   "start_s": 1029.16,
+   "end_s": 1193.799,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 16,
+   "start_s": 1193.799,
+   "end_s": 1623.7,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 16,
+   "start_s": 1623.7,
+   "end_s": 1910.309,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 17,
+   "start_s": 690.15,
+   "end_s": 764.73,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 17,
+   "start_s": 764.73,
+   "end_s": 1010.759,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 17,
+   "start_s": 1098.97,
+   "end_s": 1214.12,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 17,
+   "start_s": 1214.12,
+   "end_s": 1367.66,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 17,
+   "start_s": 1379.55,
+   "end_s": 1471.87,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 17,
+   "start_s": 1529.57,
+   "end_s": 1621.9,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 17,
+   "start_s": 1621.9,
+   "end_s": 1714.22,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 17,
+   "start_s": 1714.22,
+   "end_s": 1806.54,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 18,
+   "start_s": 1071.42,
+   "end_s": 1133.84,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 18,
+   "start_s": 1187.35,
+   "end_s": 1270.419,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 18,
+   "start_s": 1295.11,
+   "end_s": 2004.89,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 19,
+   "start_s": 450.199,
+   "end_s": 526.519,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 19,
+   "start_s": 812.86,
+   "end_s": 1286.26,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 19,
+   "start_s": 1286.26,
+   "end_s": 1825.53,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 19,
+   "start_s": 1825.53,
+   "end_s": 1892.929,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 24,
+   "start_s": 721.29,
+   "end_s": 991.07,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 24,
+   "start_s": 1258.0,
+   "end_s": 1360.01,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 24,
+   "start_s": 1360.01,
+   "end_s": 1515.1,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 24,
+   "start_s": 1515.1,
+   "end_s": 1599.29,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 24,
+   "start_s": 1599.29,
+   "end_s": 1711.559,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 24,
+   "start_s": 1711.559,
+   "end_s": 1809.79,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 24,
+   "start_s": 1809.79,
+   "end_s": 1879.95,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 25,
+   "start_s": 1379.039,
+   "end_s": 1693.13,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 25,
+   "start_s": 1693.13,
+   "end_s": 1903.519,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 26,
+   "start_s": 997.199,
+   "end_s": 1124.669,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 26,
+   "start_s": 1124.669,
+   "end_s": 1300.4,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 26,
+   "start_s": 1300.4,
+   "end_s": 1476.13,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 26,
+   "start_s": 1476.13,
+   "end_s": 1702.08,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 26,
+   "start_s": 1702.08,
+   "end_s": 1777.39,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 27,
+   "start_s": 809.32,
+   "end_s": 1072.09,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 27,
+   "start_s": 1072.09,
+   "end_s": 1218.79,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 27,
+   "start_s": 1218.79,
+   "end_s": 1346.88,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 41,
+   "start_s": 1638.75,
+   "end_s": 1745.9,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 43,
+   "start_s": 757.76,
+   "end_s": 846.0,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 43,
+   "start_s": 1196.72,
+   "end_s": 1875.269,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 47,
+   "start_s": 1160.44,
+   "end_s": 1295.48,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 47,
+   "start_s": 1295.48,
+   "end_s": 1375.52,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 48,
+   "start_s": 1304.549,
+   "end_s": 1381.41,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 49,
+   "start_s": 1513.16,
+   "end_s": 1634.95,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 50,
+   "start_s": 1481.04,
+   "end_s": 1573.39,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105162",
+   "lesson_id": 57,
+   "start_s": 1560.11,
+   "end_s": 1622.29,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105167",
+   "lesson_id": 5,
+   "start_s": 61.559,
+   "end_s": 125.169,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105167",
+   "lesson_id": 5,
+   "start_s": 346.11,
+   "end_s": 406.369,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105167",
+   "lesson_id": 5,
+   "start_s": 722.79,
+   "end_s": 794.849,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105167",
+   "lesson_id": 6,
+   "start_s": 62.26,
+   "end_s": 343.919,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105167",
+   "lesson_id": 6,
+   "start_s": 343.92,
+   "end_s": 438.54,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105167",
+   "lesson_id": 6,
+   "start_s": 438.54,
+   "end_s": 555.64,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105175",
+   "lesson_id": 12,
+   "start_s": 794.819,
+   "end_s": 877.61,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105175",
+   "lesson_id": 12,
+   "start_s": 877.61,
+   "end_s": 941.999,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105175",
+   "lesson_id": 12,
+   "start_s": 941.999,
+   "end_s": 1033.99,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105175",
+   "lesson_id": 12,
+   "start_s": 1033.99,
+   "end_s": 1116.769,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105175",
+   "lesson_id": 12,
+   "start_s": 1162.769,
+   "end_s": 1227.159,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105175",
+   "lesson_id": 12,
+   "start_s": 1273.149,
+   "end_s": 1355.94,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105175",
+   "lesson_id": 12,
+   "start_s": 1411.129,
+   "end_s": 1484.72,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105175",
+   "lesson_id": 12,
+   "start_s": 1576.71,
+   "end_s": 1641.1,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105175",
+   "lesson_id": 12,
+   "start_s": 1641.1,
+   "end_s": 1714.69,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105175",
+   "lesson_id": 12,
+   "start_s": 1714.69,
+   "end_s": 1788.279,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105175",
+   "lesson_id": 12,
+   "start_s": 1788.279,
+   "end_s": 1861.869,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105175",
+   "lesson_id": 12,
+   "start_s": 1861.869,
+   "end_s": 1926.259,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105175",
+   "lesson_id": 12,
+   "start_s": 1926.259,
+   "end_s": 1990.649,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105175",
+   "lesson_id": 15,
+   "start_s": 1133.95,
+   "end_s": 1649.14,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105175",
+   "lesson_id": 15,
+   "start_s": 1649.14,
+   "end_s": 2158.74,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 1,
+   "start_s": 935.98,
+   "end_s": 1041.88,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 1,
+   "start_s": 1066.36,
+   "end_s": 1566.85,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 1,
+   "start_s": 1566.85,
+   "end_s": 2067.07,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 2,
+   "start_s": 899.86,
+   "end_s": 1151.45,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 2,
+   "start_s": 1252.1,
+   "end_s": 1343.059,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 2,
+   "start_s": 1343.059,
+   "end_s": 1411.279,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 2,
+   "start_s": 1411.279,
+   "end_s": 1479.5,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 2,
+   "start_s": 1479.5,
+   "end_s": 1559.1,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 2,
+   "start_s": 1559.1,
+   "end_s": 1638.69,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 2,
+   "start_s": 1672.799,
+   "end_s": 1775.13,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 2,
+   "start_s": 1775.13,
+   "end_s": 1877.47,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 2,
+   "start_s": 1877.47,
+   "end_s": 1957.059,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 3,
+   "start_s": 20.91,
+   "end_s": 122.67,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 3,
+   "start_s": 505.06,
+   "end_s": 581.32,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 3,
+   "start_s": 751.959,
+   "end_s": 851.649,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 3,
+   "start_s": 851.649,
+   "end_s": 946.04,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 3,
+   "start_s": 946.04,
+   "end_s": 1097.08,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 3,
+   "start_s": 1097.08,
+   "end_s": 1172.6,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 3,
+   "start_s": 1172.6,
+   "end_s": 1323.64,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 4,
+   "start_s": 712.62,
+   "end_s": 795.279,
+   "reason": "over_60_seconds"
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": 5,
+   "start_s": 1257.35,
+   "end_s": 1324.72,
+   "reason": "over_60_seconds"
+  }
+ ]
+}

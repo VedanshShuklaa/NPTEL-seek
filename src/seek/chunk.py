@@ -12,7 +12,7 @@ class Window(NamedTuple):
 
 
 def _window(cues: list[Cue]) -> Window:
-    return Window(cues[0].start_ms, cues[-1].end_ms, " ".join(c.text for c in cues))
+    return Window(cues[0].start_ms, max(c.end_ms for c in cues), " ".join(c.text for c in cues))
 
 
 def windows(
@@ -20,26 +20,29 @@ def windows(
 ) -> list[Window]:
     """Greedy cut at cue boundaries.
 
-    A window closes once it spans ``min_ms``, or before a cue that would push it past ``max_ms``.
+    Close at the first non-overlapping cue boundary after ``min_ms``, or before ``max_ms``.
+    Overlapping source cues stay together; the pipeline excludes groups exceeding the cap.
     A final window shorter than ``tail_ms`` joins the previous one if the result fits ``max_ms``.
     A single cue longer than ``max_ms`` becomes its own window.
     """
     groups: list[list[Cue]] = []
     current: list[Cue] = []
     for cue in cues:
-        if current and cue.end_ms - current[0].start_ms > max_ms:
-            groups.append(current)
-            current = []
+        if current:
+            end = max(c.end_ms for c in current)
+            ready = end - current[0].start_ms >= min_ms
+            would_exceed = cue.end_ms - current[0].start_ms > max_ms
+            if cue.start_ms >= end and (ready or would_exceed):
+                groups.append(current)
+                current = []
         current.append(cue)
-        if current[-1].end_ms - current[0].start_ms >= min_ms:
-            groups.append(current)
-            current = []
     if current:
         groups.append(current)
 
     if len(groups) > 1:
         tail, previous = groups[-1], groups[-2]
-        short = tail[-1].end_ms - tail[0].start_ms < tail_ms
-        if short and tail[-1].end_ms - previous[0].start_ms <= max_ms:
+        tail_end = max(c.end_ms for c in tail)
+        short = tail_end - tail[0].start_ms < tail_ms
+        if short and tail_end - previous[0].start_ms <= max_ms:
             groups[-2:] = [previous + tail]
     return [_window(group) for group in groups]

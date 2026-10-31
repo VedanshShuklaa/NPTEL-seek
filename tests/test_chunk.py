@@ -47,6 +47,23 @@ def test_empty_input():
     assert windows([]) == []
 
 
+def test_overlapping_source_cues_stay_together_at_a_window_boundary():
+    cues = [
+        Cue(0, 30_000, "first"),
+        Cue(25_000, 45_000, "overlapping"),
+        Cue(45_000, 75_000, "last"),
+    ]
+    assert windows(cues) == [
+        Window(0, 45_000, "first overlapping"),
+        Window(45_000, 75_000, "last"),
+    ]
+
+
+def test_nested_cue_preserves_the_outer_cues_end_time():
+    cues = [Cue(0, 40_000, "outer"), Cue(10_000, 20_000, "inner")]
+    assert windows(cues) == [Window(0, 40_000, "outer inner")]
+
+
 def test_fixture_keeps_every_cue_in_order():
     cues = parse_vtt((FIXTURES / "en_lec01.vtt").read_text())
     out = windows(cues)

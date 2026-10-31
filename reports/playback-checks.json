@@ -1,0 +1,39 @@
+{
+ "generated": "2026-10-31T21:26:54+00:00",
+ "seed": 20261101,
+ "sample_size": 3,
+ "method": "Extract 25 seconds of actual YouTube audio starting at the stored chunk timestamp; transcribe independently with faster-whisper tiny.en on CPU, without subtitle prompts; compare meaning and phrasing.",
+ "limitations": "Automated audio comparison, not human listening. Confirms correspondence at passage scale, not word-level timing or retrieval accuracy. Audio and model files remain temporary and are not published.",
+ "samples": [
+  {
+   "chunk_id": "en-106103180-38-2663340",
+   "course": "Computer Organization and Architecture: A Pedagogical Aspect",
+   "lecture": "DMA Transfer",
+   "start_s": 2663.34,
+   "clip_duration_s": 25.0,
+   "url": "https://www.youtube.com/watch?v=CSkN0wj0zZU&t=2663s",
+   "result": "matches",
+   "comparison": "Speech at the timestamp discusses bus access, processor execution and DMA transfer; the independent transcript agrees with the stored passage."
+  },
+  {
+   "chunk_id": "en-106104149-7-605140",
+   "course": "Modern Algebra",
+   "lecture": "Lecture 7 - Rings: Introduction",
+   "start_s": 605.14,
+   "clip_duration_s": 25.0,
+   "url": "https://www.youtube.com/watch?v=i3nJLK9JImY&t=605s",
+   "result": "matches",
+   "comparison": "Speech at the timestamp defines the default meaning of a commutative ring and introduces examples; the independent transcript agrees with the stored passage."
+  },
+  {
+   "chunk_id": "en-106106134-16-1800539",
+   "course": "Computer Architecture",
+   "lecture": "Fundamentals of Pipelining - Part 4",
+   "start_s": 1800.539,
+   "clip_duration_s": 25.0,
+   "url": "https://www.youtube.com/watch?v=hb7AtQzPdrw&t=1800s",
+   "result": "matches",
+   "comparison": "Speech at the timestamp explains repeated branch mispredictions and a one-bit predictor; the independent transcript agrees with the stored passage."
+  }
+ ]
+}

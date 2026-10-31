@@ -49,6 +49,6 @@ def parse_vtt(text: str) -> list[Cue]:
         except ValueError:
             continue
         body = _clean(lines[timing_at + 1 :])
-        if body and end >= start:
+        if body and 0 <= start < end:
             cues.append(Cue(start, end, body))
     return cues

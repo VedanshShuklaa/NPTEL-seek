@@ -2,6 +2,7 @@
 
 import json
 import logging
+import os
 import tempfile
 from collections import Counter
 from datetime import UTC, datetime
@@ -110,11 +111,17 @@ def run(
 
 @app.command()
 def probe(
-    n: int = 20,
+    n: Annotated[int, typer.Option(min=1)] = 20,
     where: str = "local",
     data: DataDir = Path("data"),
     reports: ReportsDir = Path("reports"),
     interval: Interval = 3.0,
+    manifest: Annotated[
+        Path | None,
+        typer.Option(
+            exists=True, dir_okay=False, readable=True, help="Fixed subtitle sample JSON."
+        ),
+    ] = None,
 ) -> None:
     """Download N English and N Hindi subtitles into a throwaway cache; report status counts.
 
@@ -123,30 +130,51 @@ def probe(
     paths, client = _setup(data, reports, interval, None)
     wanted: dict[str, list[str]] = {"English": [], "Hindi": []}
     with client:
-        for course_id in _slice_ids(paths):
-            result = client.get(course_url(course_id))
-            if result.status != 200:
-                continue
-            for lesson in parse_course(course_id, json.loads(result.body))[1]:
-                for lang, urls in wanted.items():
-                    if lang in lesson["subs"] and len(urls) < n:
-                        urls.append(lesson["subs"][lang])
-            if all(len(urls) >= n for urls in wanted.values()):
-                break
+        if manifest is not None:
+            sample = json.loads(manifest.read_text())
+            wanted = {
+                lang: list(dict.fromkeys(row["url"] for row in sample.get(lang, [])))[:n]
+                for lang in wanted
+            }
+        else:
+            for course_id in _slice_ids(paths):
+                result = client.get(course_url(course_id))
+                if result.status != 200:
+                    continue
+                for lesson in parse_course(course_id, json.loads(result.body))[1]:
+                    for lang, urls in wanted.items():
+                        url = lesson["subs"].get(lang)
+                        if url and url not in urls and len(urls) < n:
+                            urls.append(url)
+                if all(len(urls) >= n for urls in wanted.values()):
+                    break
+
+    if any(len(urls) < n for urls in wanted.values()):
+        raise typer.BadParameter(f"not enough distinct subtitle URLs for {n} files per language")
 
     counts: dict[str, Counter] = {lang: Counter() for lang in wanted}
+    files = []
     with tempfile.TemporaryDirectory() as scratch:
         fresh = PoliteClient(Path(scratch), min_interval=interval)
         with fresh:
             for lang, urls in wanted.items():
                 for url in urls:
-                    counts[lang][pipeline.subtitle_status(fresh, url)] += 1
+                    status = pipeline.subtitle_status(fresh, url)
+                    counts[lang][status] += 1
+                    files.append({"lang": lang, "url": url, "status": status})
 
     report = {
         "generated": datetime.now(UTC).isoformat(timespec="seconds"),
         "where": where,
+        "requested_per_language": n,
+        "files": files,
         **{lang: dict(counter) for lang, counter in counts.items()},
     }
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        report["run_url"] = (
+            f"https://github.com/{os.environ['GITHUB_REPOSITORY']}"
+            f"/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+        )
     reports.mkdir(parents=True, exist_ok=True)
     (reports / f"probe-{where}.json").write_text(json.dumps(report, indent=1))
     typer.echo(json.dumps(report, indent=1))

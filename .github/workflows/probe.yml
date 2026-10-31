@@ -7,7 +7,8 @@ on:
     inputs:
       n:
         description: Subtitle files to try per language
-        default: "20"
+        type: number
+        default: 20
 
 permissions:
   contents: read
@@ -21,9 +22,12 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
       - run: uv run pytest -q
-      - run: uv run seek discover
-      - run: uv run seek probe --where actions --n ${{ inputs.n }}
+      - run: uv run seek probe --where actions --manifest reports/probe-manifest.json --n "$PROBE_COUNT"
+        env:
+          PROBE_COUNT: ${{ inputs.n }}
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: probe-actions
           path: reports/probe-actions.json
+          if-no-files-found: error

@@ -1,0 +1,35 @@
+{
+ "generated": "2026-10-31T21:27:22+00:00",
+ "sample": {
+  "courses": 120,
+  "seed": 20261031,
+  "discipline": "CS",
+  "type": "Video"
+ },
+ "checks": [
+  "seeded sample reproduces exactly",
+  "unique chunk IDs and correct lecture/video metadata",
+  "nonempty text and positive intervals no longer than 60 seconds",
+  "chronological, non-overlapping windows within each lecture",
+  "each window's text and endpoints match its original subtitle cues",
+  "at least 1000 distinct English lectures remain after quality exclusions",
+  "coverage totals match the English corpus"
+ ],
+ "languages": {
+  "en": {
+   "lectures": 1328,
+   "chunks": 69890,
+   "excluded_subtitle_tracks": 1,
+   "excluded_windows": 118,
+   "passed": true
+  },
+  "hi": {
+   "lectures": 388,
+   "chunks": 19769,
+   "excluded_subtitle_tracks": 2,
+   "excluded_windows": 97,
+   "passed": true
+  }
+ },
+ "passed": true
+}

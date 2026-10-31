@@ -75,6 +75,9 @@ def subtitle_status(client: PoliteClient, url: str) -> str:
     if not looks_like_vtt(result.body):
         client.forget(url)
         return "not_vtt"
+    if not parse_vtt(result.body.decode("utf-8", errors="replace")):
+        client.forget(url)
+        return "empty_vtt"
     return "ok"
 
 
@@ -137,6 +140,8 @@ def _fetch_courses(
 def chunk(client: PoliteClient, paths: Paths, *, lang: str = "English") -> int:
     code = LANG_CODES[lang]
     titles = {c["course_id"]: c.get("title") for c in read_jsonl(paths.processed / "courses.jsonl")}
+    excluded_subtitles: list[dict[str, Any]] = []
+    excluded_windows: list[dict[str, Any]] = []
 
     def rows() -> Iterable[dict[str, Any]]:
         for lesson in read_jsonl(paths.processed / "lessons.jsonl"):
@@ -146,7 +151,21 @@ def chunk(client: PoliteClient, paths: Paths, *, lang: str = "English") -> int:
             if cached is None:
                 continue
             cues = parse_vtt(cached.body.decode("utf-8", errors="replace"))
+            key = {"course_id": lesson["course_id"], "lesson_id": lesson["lesson_id"]}
+            if any(b.start_ms < a.start_ms for a, b in zip(cues, cues[1:], strict=False)):
+                excluded_subtitles.append({**key, "reason": "non_monotonic_timestamps"})
+                continue
             for window in windows(cues):
+                if window.end_ms - window.start_ms > 60_000:
+                    excluded_windows.append(
+                        {
+                            **key,
+                            "start_s": window.start_ms / 1000,
+                            "end_s": window.end_ms / 1000,
+                            "reason": "over_60_seconds",
+                        }
+                    )
+                    continue
                 yield {
                     "id": f"{code}-{lesson['course_id']}-{lesson['lesson_id']}-{window.start_ms}",
                     "lang": code,
@@ -162,6 +181,19 @@ def chunk(client: PoliteClient, paths: Paths, *, lang: str = "English") -> int:
                 }
 
     count = _write_jsonl(paths.processed / f"chunks_{code}.jsonl", rows())
+    paths.reports.mkdir(parents=True, exist_ok=True)
+    (paths.reports / f"chunk-quality-{code}.json").write_text(
+        json.dumps(
+            {
+                "generated": datetime.now(UTC).isoformat(timespec="seconds"),
+                "lang": code,
+                "chunks": count,
+                "excluded_subtitles": excluded_subtitles,
+                "excluded_windows": excluded_windows,
+            },
+            indent=1,
+        )
+    )
     log.info("%s: %d chunks", lang, count)
     return count
 
