@@ -4,9 +4,11 @@ Moment search for NPTEL lectures: type a concept in English or Hindi and jump to
 the lecture that teaches it. It is a search tool with a benchmark, not a chatbot. For every
 benchmark query, the returned timestamp is either right or wrong.
 
-Status: week-one data target met: 1,328 English lectures, about 671.7 hours, and 69,890
-timestamped passages. Cloud-runner validation is pending. Search and benchmarks come next;
-measured retrieval results will lead this README once they exist.
+Status: local English keyword and hybrid search work over 1,328 lectures and 69,890
+timestamped passages. The full BGE embedding index is generated; a browser worker handles
+retrieval and query embedding. Public deployment, a physical-phone check and Week 3's
+labelled relevance benchmark remain pending. Week 1's collection and local/cloud validation
+are complete; the GitHub runner subtitle probe passed 40/40 files.
 
 ## Stack
 
@@ -14,8 +16,20 @@ measured retrieval results will lead this README once they exist.
 - **Data pipeline:** Python, httpx and Typer in `src/seek/`.
 - **Hosting:** static export; query embedding and search will run in the browser.
 
-The Next.js foundation is in place. Search indexes, ranking and the search interface are still
-to be built. See [the build plan](docs/build-plan.md) for the remaining milestones.
+The Next.js interface shows transcript snippets and timestamped YouTube links, with keyword
+search by default and optional hybrid search. See [the Week 2 record](reports/week2.md)
+and [the build plan](docs/build-plan.md) for measurements and remaining milestones.
+
+Agents continuing this project, including Claude, must start with
+[PROGRESS.md](PROGRESS.md). It tracks completed work, current ownership, verification,
+remaining issues and the next concrete actions.
+
+Common CS acronyms are expanded visibly: `BST` searches binary search tree(s), while
+`BST clock synthesis` selects bounded skew tree(s). Choose the alternate meaning or
+“Use original wording only” in the UI. The CLI uses the same policy:
+`npm run search -- --literal BST` or `npm run search -- --meaning "bounded skew tree" BST`.
+Lectures without indexed transcripts appear separately as title matches, without invented
+timestamps. The current collection has searchable passages from 47 of 120 sampled courses.
 
 ## Data
 
@@ -66,6 +80,7 @@ For the frontend, use Node.js 24 LTS and npm:
 cd web
 npm ci
 npm run dev             # http://localhost:3000
+npm test                # offline retrieval, artifact, cache and browser-runtime unit tests
 npm run typecheck
 npm run build           # static site in web/out/
 npm run preview         # serve the export at http://localhost:3000
@@ -73,4 +88,37 @@ npm run preview         # serve the export at http://localhost:3000
 
 For GitHub Pages project hosting, build with `NEXT_PUBLIC_BASE_PATH=/NPTEL-seek npm run build`.
 Omit the variable for a domain root or custom domain. The path is fixed at build time; serve
-the exported directory at that same path. Deployment is not configured yet.
+the exported directory at that same path. A scheduled/manual GitHub Actions build and Pages
+deployment workflow is prepared, but has not been run or published.
+
+## Build search data
+
+Collect the validated English corpus first, then run these from `web/`:
+
+```sh
+npm ci
+npm run index:build             # BM25 postings + metadata and <=280-character snippets
+npm run index:discovery         # separate lecture-title suggestions + collection coverage
+npm run index:embed             # full English embeddings; downloads pinned model on first use
+npm run index:publish-current   # verifies corpus/order/checksums and selects int8 for the site
+npm run index:check             # audits public data against source; writes reports/week2-search.json
+npm run build
+npm run preview
+npm run search -- "cache coherence"  # offline BM25 command-line check
+npm run search:check            # actual-corpus reported-query regressions; cached model required
+```
+
+`index:embed` resumes verified batches and binds its cache to the exact corpus, order,
+model configuration and batch size. After downloading the model, add `-- --offline`
+to avoid Hub access. For a quick representative sample, use
+`npm run index:embed -- --limit 64 --batch-size 8`; sampled embeddings cannot be published
+over the complete corpus. Actual-model regression check after the weights are cached:
+`SEEK_MODEL_TEST=1 npm test`. Default tests do not need the model or network.
+
+Generated indexes and model caches are ignored by git. A fresh clone can build the UI,
+but needs the collection/index commands above before search will work. Only derived search
+files enter `web/public/search/`; raw subtitle caches stay under `data/`.
+
+The optional hybrid path downloads roughly 26 MiB of vectors, a 34 MiB encoder and its
+WebAssembly runtime on first use. Keyword search needs no model. Model/runtime files are
+cached by Transformers.js; index files use normal HTTP caching. Queries run on the device.

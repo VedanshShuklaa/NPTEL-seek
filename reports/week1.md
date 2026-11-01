@@ -1,7 +1,7 @@
 # Week-one validation
 
-Updated 1 November 2026 (India time). The collection and offline quality gates pass. The
-GitHub Actions probe still requires a repository to be created and the source pushed.
+Updated 1 November 2026 (India time). Collection, offline quality gates and the fixed
+GitHub Actions subtitle-host probe pass. The cloud probe succeeded for all 40 files.
 
 ## Reproducible collection
 
@@ -71,8 +71,10 @@ locations supplied by NPTEL. The probe uses a throwaway cache so existing downlo
 make a host appear reachable.
 
 - Local result: **20/20 English and 20/20 Hindi succeeded**. [Per-file results](probe-local.json).
-- GitHub Actions: **pending**. The workflow repeats exactly this manifest and includes its
-  run URL in the output. A local success is not evidence about GitHub runner IPs.
+- GitHub Actions: **20/20 English and 20/20 Hindi succeeded** on the fixed manifest.
+  [Per-file results](probe-actions.json) and
+  [workflow run](https://github.com/VedanshShuklaa/NPTEL-seek/actions/runs/41295786133).
+  This establishes reachability for this runner/run, not universal future host availability.
 
 ## Playback spot checks
 

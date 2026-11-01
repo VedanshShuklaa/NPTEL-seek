@@ -2,16 +2,27 @@
   "name": "nptel-seek-web",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "typecheck": "next typegen && tsc --noEmit",
-    "preview": "python3 -m http.server 3000 --directory out"
+    "preview": "python3 -m http.server 3000 --directory out",
+    "test": "node --test --test-isolation=none tests/*.test.ts",
+    "index:build": "node scripts/build-search.ts",
+    "index:discovery": "node scripts/build-discovery.ts",
+    "index:embed": "node scripts/embed-search.ts",
+    "index:publish": "node scripts/publish-search.ts",
+    "index:publish-current": "node scripts/publish-current.ts",
+    "index:check": "node scripts/report-search.ts",
+    "search:check": "node scripts/check-search-quality.ts",
+    "search": "node scripts/query-search.ts"
   },
   "engines": {
     "node": ">=24 <25"
   },
   "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
     "next": "16.4.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

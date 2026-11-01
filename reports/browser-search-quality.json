@@ -1,0 +1,19 @@
+{
+  "generated": "2026-11-01T10:39:37.133Z",
+  "passed": true,
+  "url": "http://127.0.0.1:3036/NPTEL-seek/",
+  "checks": [
+    "BST expansion",
+    "alternate meaning",
+    "manual-edit reset",
+    "contextual BST",
+    "literal-only",
+    "untimed Undecidability fallback",
+    "coverage",
+    "mobile overflow",
+    "hybrid BST",
+    "hybrid missing-topic guard"
+  ],
+  "runner": "Playwright MCP Chromium; phone viewport emulation, not physical phone verification",
+  "replay": "web/qa/search-quality.browser.js"
+}

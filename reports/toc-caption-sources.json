@@ -1,0 +1,85 @@
+{
+  "generated": "2026-11-01T01:40:04.631409+00:00",
+  "scope": "Alternate course metadata only; no transcript ingestion or primary sample changes",
+  "courses": [
+    {
+      "course_id": "106104028",
+      "status": 200,
+      "from_cache": false,
+      "title": "Theory of Computation",
+      "lectures": 42,
+      "english_tracks": 0,
+      "relevant_lectures": [
+        {
+          "title": "Lecture-41-Existence of non-r.e. languages, recursive languages, notion of decidability.",
+          "youtube_id": "tdBL2EEKgB8",
+          "english_subtitle": null
+        },
+        {
+          "title": "Lecture-42-Separation of recursive and r.e. classes, halting problem and its undecidability.",
+          "youtube_id": "q_DngTMHtV0",
+          "english_subtitle": null
+        }
+      ]
+    },
+    {
+      "course_id": "106105196",
+      "status": 200,
+      "from_cache": false,
+      "title": "Introduction to Automata, Languages and Computation",
+      "lectures": 62,
+      "english_tracks": 0,
+      "relevant_lectures": []
+    },
+    {
+      "course_id": "106106049",
+      "status": 200,
+      "from_cache": false,
+      "title": "Theory of Automata, Formal Languages and Computation",
+      "lectures": 42,
+      "english_tracks": 0,
+      "relevant_lectures": [
+        {
+          "title": "RECURSIVE SETS , RECURSIVELY INNUMERABLE SETS , ENCODING OF TM , HALTING PROBLEM",
+          "youtube_id": "KJD_F-QGLmo",
+          "english_subtitle": null
+        },
+        {
+          "title": "PROBLEMS AND INSTANCES , UNIVERSAL TM , DECIDABILITY ",
+          "youtube_id": "3upnsi1kFl0",
+          "english_subtitle": null
+        }
+      ]
+    },
+    {
+      "course_id": "111103016",
+      "status": 200,
+      "from_cache": false,
+      "title": "Formal Languages and Automata Theory",
+      "lectures": 41,
+      "english_tracks": 0,
+      "relevant_lectures": [
+        {
+          "title": "Decidability",
+          "youtube_id": "4U-dN5zaTaA",
+          "english_subtitle": null
+        },
+        {
+          "title": "Undecidability1",
+          "youtube_id": "ttzj5wq_pEw",
+          "english_subtitle": null
+        },
+        {
+          "title": "Undecidability2",
+          "youtube_id": "45itKYT82H4",
+          "english_subtitle": null
+        },
+        {
+          "title": "Undecidability3",
+          "youtube_id": "ujCP4TAtFKo",
+          "english_subtitle": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+name: build search and publish Pages
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * 0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: search-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_BASE_PATH: /NPTEL-seek
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: web/.nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: astral-sh/setup-uv@v7
+      - name: Restore collection and embedding caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            data
+            web/.cache/models
+          key: search-v1-${{ runner.os }}-${{ hashFiles('src/seek/**', 'web/lib/embedding.ts', 'web/scripts/embed-search.ts', 'uv.lock', 'web/package-lock.json') }}-${{ github.run_id }}
+          restore-keys: |
+            search-v1-${{ runner.os }}-
+      - run: uv sync --locked
+      - run: uv run pytest
+      - name: Collect and validate the fixed English corpus
+        run: |
+          uv run seek run --n 120
+          uv run python scripts/validate_week1.py
+      - run: npm ci
+        working-directory: web
+      - run: npm test
+        working-directory: web
+      - run: npm run index:build
+        working-directory: web
+      - run: npm run index:discovery
+        working-directory: web
+      - run: npm run index:embed
+        working-directory: web
+      - name: Select and publish the complete dense index
+        working-directory: web
+        run: node scripts/publish-current.ts
+      - run: npm run typecheck
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: index-reports
+          path: |
+            reports/week1-validation.json
+            reports/coverage.json
+            data/search-embeddings/*/export/dense-manifest.json
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

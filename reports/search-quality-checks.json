@@ -1,0 +1,1118 @@
+{
+  "generated": "2026-11-01T10:38:17.947Z",
+  "passed": true,
+  "coverage": {
+    "sampledCourses": 120,
+    "searchableCourses": 47,
+    "metadataOnlyLectures": 4353
+  },
+  "cases": [
+    {
+      "query": "BST",
+      "requestedMode": "keyword",
+      "actualMode": "keyword",
+      "interpretations": [
+        {
+          "acronym": "BST",
+          "meaning": "binary search tree",
+          "alternatives": [
+            "bounded skew tree"
+          ]
+        }
+      ],
+      "top": [
+        {
+          "id": "en-106106127-50-874149",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 874.149
+        },
+        {
+          "id": "en-106106127-50-907829",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 907.829
+        },
+        {
+          "id": "en-106106127-50-1563210",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 1563.21
+        },
+        {
+          "id": "en-106106127-50-828550",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 828.55
+        },
+        {
+          "id": "en-106106127-50-647779",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 647.779
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "106106130/17",
+          "courseId": "106106130",
+          "course": "Programming and Data Structures",
+          "title": "Binary Search Trees",
+          "youtube": "Cr92TnoQYHg",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106131/39",
+          "courseId": "106106131",
+          "course": "Design and analysis of algorithms",
+          "title": "Binary Search Trees",
+          "youtube": "esvCwpyPh90",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106105157/10",
+          "courseId": "106105157",
+          "course": "Fundamental Algorithms: Design and Analysis",
+          "title": "Lecture 10: Universal Hashing, BST Sort",
+          "youtube": "7xmA6ZvXm1U",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/39",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 1",
+          "youtube": "wB6coGYmuHc",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/40",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 2",
+          "youtube": "aLiK3DIVGaQ",
+          "reason": "no_indexed_transcript"
+        }
+      ]
+    },
+    {
+      "query": "bst",
+      "requestedMode": "keyword",
+      "actualMode": "keyword",
+      "interpretations": [
+        {
+          "acronym": "BST",
+          "meaning": "binary search tree",
+          "alternatives": [
+            "bounded skew tree"
+          ]
+        }
+      ],
+      "top": [
+        {
+          "id": "en-106106127-50-874149",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 874.149
+        },
+        {
+          "id": "en-106106127-50-907829",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 907.829
+        },
+        {
+          "id": "en-106106127-50-1563210",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 1563.21
+        },
+        {
+          "id": "en-106106127-50-828550",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 828.55
+        },
+        {
+          "id": "en-106106127-50-647779",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 647.779
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "106106130/17",
+          "courseId": "106106130",
+          "course": "Programming and Data Structures",
+          "title": "Binary Search Trees",
+          "youtube": "Cr92TnoQYHg",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106131/39",
+          "courseId": "106106131",
+          "course": "Design and analysis of algorithms",
+          "title": "Binary Search Trees",
+          "youtube": "esvCwpyPh90",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106105157/10",
+          "courseId": "106105157",
+          "course": "Fundamental Algorithms: Design and Analysis",
+          "title": "Lecture 10: Universal Hashing, BST Sort",
+          "youtube": "7xmA6ZvXm1U",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/39",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 1",
+          "youtube": "wB6coGYmuHc",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/40",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 2",
+          "youtube": "aLiK3DIVGaQ",
+          "reason": "no_indexed_transcript"
+        }
+      ]
+    },
+    {
+      "query": "Bst",
+      "requestedMode": "keyword",
+      "actualMode": "keyword",
+      "interpretations": [
+        {
+          "acronym": "BST",
+          "meaning": "binary search tree",
+          "alternatives": [
+            "bounded skew tree"
+          ]
+        }
+      ],
+      "top": [
+        {
+          "id": "en-106106127-50-874149",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 874.149
+        },
+        {
+          "id": "en-106106127-50-907829",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 907.829
+        },
+        {
+          "id": "en-106106127-50-1563210",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 1563.21
+        },
+        {
+          "id": "en-106106127-50-828550",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 828.55
+        },
+        {
+          "id": "en-106106127-50-647779",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 647.779
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "106106130/17",
+          "courseId": "106106130",
+          "course": "Programming and Data Structures",
+          "title": "Binary Search Trees",
+          "youtube": "Cr92TnoQYHg",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106131/39",
+          "courseId": "106106131",
+          "course": "Design and analysis of algorithms",
+          "title": "Binary Search Trees",
+          "youtube": "esvCwpyPh90",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106105157/10",
+          "courseId": "106105157",
+          "course": "Fundamental Algorithms: Design and Analysis",
+          "title": "Lecture 10: Universal Hashing, BST Sort",
+          "youtube": "7xmA6ZvXm1U",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/39",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 1",
+          "youtube": "wB6coGYmuHc",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/40",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 2",
+          "youtube": "aLiK3DIVGaQ",
+          "reason": "no_indexed_transcript"
+        }
+      ]
+    },
+    {
+      "query": "binary search tree",
+      "requestedMode": "keyword",
+      "actualMode": "keyword",
+      "interpretations": [],
+      "top": [
+        {
+          "id": "en-106106127-50-874149",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 874.149
+        },
+        {
+          "id": "en-106106127-50-907829",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 907.829
+        },
+        {
+          "id": "en-106106127-50-828550",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 828.55
+        },
+        {
+          "id": "en-106106931-23-319880",
+          "course": "Introduction To Haskell Programming",
+          "title": "Recursive data types: 2",
+          "start": 319.88
+        },
+        {
+          "id": "en-106105175-1-1170029",
+          "course": "Data Base Management System",
+          "title": "Lecture 1 : Course Overview",
+          "start": 1170.029
+        }
+      ],
+      "suggestions": []
+    },
+    {
+      "query": "binary search trees",
+      "requestedMode": "keyword",
+      "actualMode": "keyword",
+      "interpretations": [],
+      "top": [
+        {
+          "id": "en-106106127-50-907829",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 907.829
+        },
+        {
+          "id": "en-106106127-50-1563210",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 1563.21
+        },
+        {
+          "id": "en-106106127-50-828550",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 828.55
+        },
+        {
+          "id": "en-106106127-50-647779",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 647.779
+        },
+        {
+          "id": "en-106106127-50-716709",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 716.709
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "106106130/17",
+          "courseId": "106106130",
+          "course": "Programming and Data Structures",
+          "title": "Binary Search Trees",
+          "youtube": "Cr92TnoQYHg",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106131/39",
+          "courseId": "106106131",
+          "course": "Design and analysis of algorithms",
+          "title": "Binary Search Trees",
+          "youtube": "esvCwpyPh90",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/39",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 1",
+          "youtube": "wB6coGYmuHc",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/40",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 2",
+          "youtube": "aLiK3DIVGaQ",
+          "reason": "no_indexed_transcript"
+        }
+      ]
+    },
+    {
+      "query": "BST clock synthesis",
+      "requestedMode": "keyword",
+      "actualMode": "keyword",
+      "interpretations": [
+        {
+          "acronym": "BST",
+          "meaning": "bounded skew tree",
+          "alternatives": [
+            "binary search tree"
+          ]
+        }
+      ],
+      "top": [
+        {
+          "id": "en-106105161-29-1179379",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 1179.379
+        },
+        {
+          "id": "en-106105161-29-901680",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 901.68
+        },
+        {
+          "id": "en-106105161-29-1074059",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 1074.059
+        },
+        {
+          "id": "en-106105161-29-1141880",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 1141.88
+        },
+        {
+          "id": "en-106105161-26-1674289",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 26 : Clock Design (Part 3)",
+          "start": 1674.289
+        }
+      ],
+      "suggestions": []
+    },
+    {
+      "query": "BST",
+      "requestedMode": "keyword",
+      "options": {
+        "literal": true
+      },
+      "actualMode": "keyword",
+      "interpretations": [],
+      "top": [
+        {
+          "id": "en-106105161-29-1074059",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 1074.059
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "106105157/10",
+          "courseId": "106105157",
+          "course": "Fundamental Algorithms: Design and Analysis",
+          "title": "Lecture 10: Universal Hashing, BST Sort",
+          "youtube": "7xmA6ZvXm1U",
+          "reason": "no_indexed_transcript"
+        }
+      ]
+    },
+    {
+      "query": "BST",
+      "requestedMode": "keyword",
+      "options": {
+        "meaning": "bounded skew tree"
+      },
+      "actualMode": "keyword",
+      "interpretations": [
+        {
+          "acronym": "BST",
+          "meaning": "bounded skew tree",
+          "alternatives": [
+            "binary search tree"
+          ]
+        }
+      ],
+      "top": [
+        {
+          "id": "en-106105161-29-901680",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 901.68
+        },
+        {
+          "id": "en-106105161-29-1074059",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 1074.059
+        },
+        {
+          "id": "en-106105161-29-1179379",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 1179.379
+        },
+        {
+          "id": "en-106104182-10-1712399",
+          "course": "Cloud Computing and Distributed Systems",
+          "title": "Time and Clock Synchronization in Cloud Data Centers ",
+          "start": 1712.399
+        },
+        {
+          "id": "en-106105161-29-1141880",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 1141.88
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "106105157/10",
+          "courseId": "106105157",
+          "course": "Fundamental Algorithms: Design and Analysis",
+          "title": "Lecture 10: Universal Hashing, BST Sort",
+          "youtube": "7xmA6ZvXm1U",
+          "reason": "no_indexed_transcript"
+        }
+      ]
+    },
+    {
+      "query": "Undecidability",
+      "requestedMode": "keyword",
+      "actualMode": "keyword",
+      "interpretations": [],
+      "top": [],
+      "suggestions": [
+        {
+          "id": "106104148/31",
+          "courseId": "106104148",
+          "course": "Theory of Computation",
+          "title": "Undecidability",
+          "youtube": "4EsJDKLt7yg",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106104148/32",
+          "courseId": "106104148",
+          "course": "Theory of Computation",
+          "title": "More on Undecidability",
+          "youtube": "XxVB32lKmSo",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106242/45",
+          "courseId": "106106242",
+          "course": "Theory of Computation",
+          "title": "Examples of Proving Undecidability Using Reductions",
+          "youtube": "0niOxXMi4ME",
+          "reason": "no_indexed_transcript"
+        }
+      ]
+    },
+    {
+      "query": "BST",
+      "requestedMode": "hybrid",
+      "actualMode": "hybrid",
+      "interpretations": [
+        {
+          "acronym": "BST",
+          "meaning": "binary search tree",
+          "alternatives": [
+            "bounded skew tree"
+          ]
+        }
+      ],
+      "top": [
+        {
+          "id": "en-106106127-50-828550",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 828.55
+        },
+        {
+          "id": "en-106106127-50-647779",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 647.779
+        },
+        {
+          "id": "en-106106931-23-319880",
+          "course": "Introduction To Haskell Programming",
+          "title": "Recursive data types: 2",
+          "start": 319.88
+        },
+        {
+          "id": "en-106106127-50-874149",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 874.149
+        },
+        {
+          "id": "en-106106127-50-679820",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 679.82
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "106106130/17",
+          "courseId": "106106130",
+          "course": "Programming and Data Structures",
+          "title": "Binary Search Trees",
+          "youtube": "Cr92TnoQYHg",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106131/39",
+          "courseId": "106106131",
+          "course": "Design and analysis of algorithms",
+          "title": "Binary Search Trees",
+          "youtube": "esvCwpyPh90",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106105157/10",
+          "courseId": "106105157",
+          "course": "Fundamental Algorithms: Design and Analysis",
+          "title": "Lecture 10: Universal Hashing, BST Sort",
+          "youtube": "7xmA6ZvXm1U",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/39",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 1",
+          "youtube": "wB6coGYmuHc",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/40",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 2",
+          "youtube": "aLiK3DIVGaQ",
+          "reason": "no_indexed_transcript"
+        }
+      ]
+    },
+    {
+      "query": "bst",
+      "requestedMode": "hybrid",
+      "actualMode": "hybrid",
+      "interpretations": [
+        {
+          "acronym": "BST",
+          "meaning": "binary search tree",
+          "alternatives": [
+            "bounded skew tree"
+          ]
+        }
+      ],
+      "top": [
+        {
+          "id": "en-106106127-50-828550",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 828.55
+        },
+        {
+          "id": "en-106106127-50-647779",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 647.779
+        },
+        {
+          "id": "en-106106931-23-319880",
+          "course": "Introduction To Haskell Programming",
+          "title": "Recursive data types: 2",
+          "start": 319.88
+        },
+        {
+          "id": "en-106106127-50-874149",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 874.149
+        },
+        {
+          "id": "en-106106127-50-679820",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 679.82
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "106106130/17",
+          "courseId": "106106130",
+          "course": "Programming and Data Structures",
+          "title": "Binary Search Trees",
+          "youtube": "Cr92TnoQYHg",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106131/39",
+          "courseId": "106106131",
+          "course": "Design and analysis of algorithms",
+          "title": "Binary Search Trees",
+          "youtube": "esvCwpyPh90",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106105157/10",
+          "courseId": "106105157",
+          "course": "Fundamental Algorithms: Design and Analysis",
+          "title": "Lecture 10: Universal Hashing, BST Sort",
+          "youtube": "7xmA6ZvXm1U",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/39",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 1",
+          "youtube": "wB6coGYmuHc",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/40",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 2",
+          "youtube": "aLiK3DIVGaQ",
+          "reason": "no_indexed_transcript"
+        }
+      ]
+    },
+    {
+      "query": "Bst",
+      "requestedMode": "hybrid",
+      "actualMode": "hybrid",
+      "interpretations": [
+        {
+          "acronym": "BST",
+          "meaning": "binary search tree",
+          "alternatives": [
+            "bounded skew tree"
+          ]
+        }
+      ],
+      "top": [
+        {
+          "id": "en-106106127-50-828550",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 828.55
+        },
+        {
+          "id": "en-106106127-50-647779",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 647.779
+        },
+        {
+          "id": "en-106106931-23-319880",
+          "course": "Introduction To Haskell Programming",
+          "title": "Recursive data types: 2",
+          "start": 319.88
+        },
+        {
+          "id": "en-106106127-50-874149",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 874.149
+        },
+        {
+          "id": "en-106106127-50-679820",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 679.82
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "106106130/17",
+          "courseId": "106106130",
+          "course": "Programming and Data Structures",
+          "title": "Binary Search Trees",
+          "youtube": "Cr92TnoQYHg",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106131/39",
+          "courseId": "106106131",
+          "course": "Design and analysis of algorithms",
+          "title": "Binary Search Trees",
+          "youtube": "esvCwpyPh90",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106105157/10",
+          "courseId": "106105157",
+          "course": "Fundamental Algorithms: Design and Analysis",
+          "title": "Lecture 10: Universal Hashing, BST Sort",
+          "youtube": "7xmA6ZvXm1U",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/39",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 1",
+          "youtube": "wB6coGYmuHc",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/40",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 2",
+          "youtube": "aLiK3DIVGaQ",
+          "reason": "no_indexed_transcript"
+        }
+      ]
+    },
+    {
+      "query": "binary search tree",
+      "requestedMode": "hybrid",
+      "actualMode": "hybrid",
+      "interpretations": [],
+      "top": [
+        {
+          "id": "en-106106127-50-679820",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 679.82
+        },
+        {
+          "id": "en-106106931-23-319880",
+          "course": "Introduction To Haskell Programming",
+          "title": "Recursive data types: 2",
+          "start": 319.88
+        },
+        {
+          "id": "en-106105175-3-698519",
+          "course": "Data Base Management System",
+          "title": "Lecture 3 : Introduction to DBMS/2",
+          "start": 698.519
+        },
+        {
+          "id": "en-106106127-50-828550",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 828.55
+        },
+        {
+          "id": "en-106106127-50-874149",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 874.149
+        }
+      ],
+      "suggestions": []
+    },
+    {
+      "query": "binary search trees",
+      "requestedMode": "hybrid",
+      "actualMode": "hybrid",
+      "interpretations": [],
+      "top": [
+        {
+          "id": "en-106106127-50-828550",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 828.55
+        },
+        {
+          "id": "en-106106127-50-647779",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 647.779
+        },
+        {
+          "id": "en-106106127-50-679820",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 679.82
+        },
+        {
+          "id": "en-106106127-51-11010",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Heaps",
+          "start": 11.01
+        },
+        {
+          "id": "en-106106127-50-874149",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Binary Search Trees",
+          "start": 874.149
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "106106130/17",
+          "courseId": "106106130",
+          "course": "Programming and Data Structures",
+          "title": "Binary Search Trees",
+          "youtube": "Cr92TnoQYHg",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106131/39",
+          "courseId": "106106131",
+          "course": "Design and analysis of algorithms",
+          "title": "Binary Search Trees",
+          "youtube": "esvCwpyPh90",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/39",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 1",
+          "youtube": "wB6coGYmuHc",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/40",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 2",
+          "youtube": "aLiK3DIVGaQ",
+          "reason": "no_indexed_transcript"
+        }
+      ]
+    },
+    {
+      "query": "BST clock synthesis",
+      "requestedMode": "hybrid",
+      "actualMode": "hybrid",
+      "interpretations": [
+        {
+          "acronym": "BST",
+          "meaning": "bounded skew tree",
+          "alternatives": [
+            "binary search tree"
+          ]
+        }
+      ],
+      "top": [
+        {
+          "id": "en-106105161-29-1179379",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 1179.379
+        },
+        {
+          "id": "en-106105161-29-901680",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 901.68
+        },
+        {
+          "id": "en-106105161-29-1141880",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 1141.88
+        },
+        {
+          "id": "en-106105161-29-1109710",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 1109.71
+        },
+        {
+          "id": "en-106105161-26-1674289",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 26 : Clock Design (Part 3)",
+          "start": 1674.289
+        }
+      ],
+      "suggestions": []
+    },
+    {
+      "query": "BST",
+      "requestedMode": "hybrid",
+      "options": {
+        "literal": true
+      },
+      "actualMode": "hybrid",
+      "interpretations": [],
+      "top": [
+        {
+          "id": "en-106101578-24-335644",
+          "course": "Time Series Modelling and Forecasting with Applications in R",
+          "title": "Week 05: Lecture 24: Double and Triple Exponential Smoothing",
+          "start": 335.644
+        },
+        {
+          "id": "en-106105161-29-1074059",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 1074.059
+        },
+        {
+          "id": "en-106103224-9-752120",
+          "course": "Computer Graphics",
+          "title": "Lec 9: Space representation methods",
+          "start": 752.12
+        },
+        {
+          "id": "en-106105235-42-1877360",
+          "course": "Blockchain and its Applications",
+          "title": "Lecture 42: Algorandâ€‹",
+          "start": 1877.36
+        },
+        {
+          "id": "en-106106248-8-207730",
+          "course": "Cyber Security and Privacy",
+          "title": "Security management, GRC - Part 02",
+          "start": 207.73
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "106105157/10",
+          "courseId": "106105157",
+          "course": "Fundamental Algorithms: Design and Analysis",
+          "title": "Lecture 10: Universal Hashing, BST Sort",
+          "youtube": "7xmA6ZvXm1U",
+          "reason": "no_indexed_transcript"
+        }
+      ]
+    },
+    {
+      "query": "BST",
+      "requestedMode": "hybrid",
+      "options": {
+        "meaning": "bounded skew tree"
+      },
+      "actualMode": "hybrid",
+      "interpretations": [
+        {
+          "acronym": "BST",
+          "meaning": "bounded skew tree",
+          "alternatives": [
+            "binary search tree"
+          ]
+        }
+      ],
+      "top": [
+        {
+          "id": "en-106105161-29-901680",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 901.68
+        },
+        {
+          "id": "en-106105161-29-1074059",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 1074.059
+        },
+        {
+          "id": "en-106105161-29-1179379",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 1179.379
+        },
+        {
+          "id": "en-106105161-29-803280",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 803.28
+        },
+        {
+          "id": "en-106105161-29-1141880",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
+          "start": 1141.88
+        }
+      ],
+      "suggestions": [
+        {
+          "id": "106105157/10",
+          "courseId": "106105157",
+          "course": "Fundamental Algorithms: Design and Analysis",
+          "title": "Lecture 10: Universal Hashing, BST Sort",
+          "youtube": "7xmA6ZvXm1U",
+          "reason": "no_indexed_transcript"
+        }
+      ]
+    },
+    {
+      "query": "Undecidability",
+      "requestedMode": "hybrid",
+      "actualMode": "keyword",
+      "interpretations": [],
+      "top": [],
+      "suggestions": [
+        {
+          "id": "106104148/31",
+          "courseId": "106104148",
+          "course": "Theory of Computation",
+          "title": "Undecidability",
+          "youtube": "4EsJDKLt7yg",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106104148/32",
+          "courseId": "106104148",
+          "course": "Theory of Computation",
+          "title": "More on Undecidability",
+          "youtube": "XxVB32lKmSo",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106242/45",
+          "courseId": "106106242",
+          "course": "Theory of Computation",
+          "title": "Examples of Proving Undecidability Using Reductions",
+          "youtube": "0niOxXMi4ME",
+          "reason": "no_indexed_transcript"
+        }
+      ]
+    }
+  ],
+  "note": "Targeted engineering regression cases from reported failures, not an independent relevance benchmark."
+}
