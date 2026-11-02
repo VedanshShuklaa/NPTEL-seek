@@ -84,7 +84,13 @@ export function quantize(values: Float32Array, dimensions: number, format: Vecto
   if (!Number.isInteger(dimensions) || dimensions <= 0 || values.length % dimensions) throw new Error("Invalid vector dimensions");
   if (values.some(value => !Number.isFinite(value))) throw new Error("Non-finite embedding");
   if (format === "fp32") return values.slice();
-  if (format === "int8") return Int8Array.from(values, value => Math.max(-127, Math.min(127, Math.round(value * 127))));
+  if (format === "int8") {
+    // A loop, not Int8Array.from(values, fn): that builds a JS array of every value first,
+    // which exceeds V8's array length limit at all-CS scale (64.5M values).
+    const output = new Int8Array(values.length);
+    for (let i = 0; i < values.length; i++) output[i] = Math.max(-127, Math.min(127, Math.round(values[i] * 127)));
+    return output;
+  }
   const stride = Math.ceil(dimensions / 8);
   const output = new Uint8Array(values.length / dimensions * stride);
   for (let row = 0; row < values.length / dimensions; row++) {
