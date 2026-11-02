@@ -1,0 +1,57 @@
+{
+  "generated": "2026-11-01T20:35:27.123Z",
+  "passed": true,
+  "mode": "Operate; scoped refinement of existing paper/ink/green interface",
+  "uiBrowserChecks": [
+    "clear input",
+    "clear results",
+    "restore focus",
+    "first-search mode switch",
+    "duplicate submission guard",
+    "mode rerun",
+    "stable loading width",
+    "keyword escape",
+    "late reply ignored",
+    "retry preserves query",
+    "320px layout",
+    "reduced motion",
+    "long query/title layout"
+  ],
+  "realCorpusBrowserChecks": [
+    "BST expansion",
+    "alternate meaning",
+    "manual-edit reset",
+    "contextual BST",
+    "literal-only",
+    "untimed Undecidability fallback",
+    "coverage",
+    "mobile overflow",
+    "hybrid BST",
+    "hybrid missing-topic guard"
+  ],
+  "uiFixtureNote": "Clear/focus checks use the real index; concurrency/error/loading cases use a test-only Worker stub on a separate page. Production code contains no fixture hooks.",
+  "viewports": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "overflow": false,
+  "contrast": {
+    "body": 13.75,
+    "secondary": 5.09,
+    "primaryButton": 14.66,
+    "disabledButton": 4.72,
+    "timestamp": 7.02
+  },
+  "mechanicalChecks": {
+    "impeccableFindings": 0,
+    "tasteLintFailures": 0,
+    "tasteInspectorFailures": 0
+  },
+  "replay": [
+    "web/qa/ux-refinement.browser.js",
+    "web/qa/search-quality.browser.js"
+  ],
+  "limitations": "Viewport emulation does not replace physical-phone or assistive-technology testing."
+}

@@ -1,0 +1,10 @@
+{
+  "generated": "2026-11-02",
+  "passed": true,
+  "system": "ranker v2 (arctic-embed-xs, lecture rows, weak-match flag)",
+  "preview": "http://127.0.0.1:3047/NPTEL-seek/ (local static export, project prefix)",
+  "browser": "Playwright Chromium, desktop 1280x900 then 390x844 phone viewport; not a physical phone",
+  "searchQuality": ["BST expansion", "alternate meaning", "manual-edit reset", "contextual BST", "literal-only", "weak Undecidability layout with untimed suggestions first", "typo correction shown", "more-moments disclosure", "coverage", "mobile overflow", "hybrid BST (WASM, real model)", "hybrid weak Undecidability"],
+  "uxRefinement": ["clear input", "clear results", "restore focus", "first-search mode switch", "duplicate submission guard", "mode rerun", "stable loading width", "keyword escape", "late reply ignored", "retry preserves query", "320px layout", "reduced motion", "long query/title layout"],
+  "scripts": ["web/qa/search-quality.browser.js", "web/qa/ux-refinement.browser.js"]
+}

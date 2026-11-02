@@ -9,3 +9,6 @@ dist/
 .next/
 out/
 *.tsbuildinfo
+web/public/search/
+web/.cache/
+.playwright-mcp/

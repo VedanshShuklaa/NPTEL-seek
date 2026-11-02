@@ -1,0 +1,69 @@
+{
+  "generated": "2026-11-02T00:20:58.679Z",
+  "passed": true,
+  "version": 2,
+  "fingerprint": "e49e46e2d79fe43f25947fbee05ed46d037d6e7cf1d37757a78a08f122f52493",
+  "documents": 69327,
+  "lectures": 1321,
+  "droppedAtBuild": {
+    "short": 111,
+    "slow": 48,
+    "duplicate": 404
+  },
+  "checks": [
+    "All snippets and endpoints match the prepared source corpus",
+    "Every lecture maps to its source video",
+    "All public files verify SHA-256 and stay within 25 MiB",
+    "Dense corpus fingerprint agrees with the keyword index",
+    "Full 384-dimensional normalized contextual embeddings generated"
+  ],
+  "keywordBytes": 5072616,
+  "snippetBytes": 23910906,
+  "largestSnippetShardBytes": 1327242,
+  "denseBytes": 26621568,
+  "titleVectorBytes": 507264,
+  "largestShardBytes": 26214144,
+  "embedding": {
+    "config": {
+      "model": "Snowflake/snowflake-arctic-embed-xs",
+      "revision": "d8c86521100d3556476a063fc2342036d45c106f",
+      "dtype": "q8",
+      "pooling": "cls",
+      "normalize": true,
+      "dimensions": 384,
+      "queryPrefix": "Represent this sentence for searching relevant passages: ",
+      "passageText": "course. lecture title. text"
+    },
+    "elapsedSeconds": 415.303155132,
+    "resumed": 0,
+    "minimumNorm": 0.9999993016399046,
+    "maximumNorm": 1.000000648147908,
+    "sameBatchReloadCosine": 1,
+    "singletonBatchCosine": 0.9982783478037448,
+    "comparison": {
+      "fp32": {
+        "bytes": 106486272,
+        "topKOverlapWithFp32": 1,
+        "rankingMs": 78.25987960000057
+      },
+      "int8": {
+        "bytes": 26621568,
+        "topKOverlapWithFp32": 0.96,
+        "rankingMs": 81.37025320000248
+      },
+      "binary": {
+        "bytes": 3327696,
+        "topKOverlapWithFp32": 0.38,
+        "rankingMs": 214.34682780000148
+      }
+    },
+    "comparisonQueries": [
+      "cache coherence",
+      "binary search trees",
+      "deadlock prevention",
+      "normal subgroups",
+      "gradient descent"
+    ]
+  },
+  "note": "Artifact audit, not relevance. Lecture-level relevance is in reports/search-eval.json."
+}

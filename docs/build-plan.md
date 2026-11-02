@@ -26,8 +26,9 @@ short snippets and source links, subject to the content-use review before scalin
   reports are implemented. The saved sample contains 120 courses and 5,741 lectures.
 - After quality filtering: English has 1,328 lectures and 69,890 passages; Hindi has 388
   lectures and 19,769 passages. See [the validation record](../reports/week1.md).
-- Next.js App Router shell, React, strict TypeScript, static-export configuration and frontend
-  build checks are present in `web/`. The home page is a placeholder, not working search.
+- Next.js search interface, browser worker, BM25 and BGE dense retrieval with reciprocal rank
+  fusion are implemented. All 69,890 English passages have embeddings. Public artifacts
+  contain short snippets and derived indexes; source transcripts remain local.
 
 ## Week 1: finish data validation
 
@@ -36,22 +37,31 @@ short snippets and source links, subject to the content-use review before scalin
 - [x] Validate the entire saved corpus against source cues; quarantine backwards tracks and
   exclude passages whose source timing cannot meet the 60-second cap.
 - [x] Download the fixed 20-English/20-Hindi sample afresh locally: all 40 files succeeded.
-- [ ] Run the prepared GitHub Actions subtitle-host probe and save its results.
+- [x] Run the prepared GitHub Actions subtitle-host probe and save its results: 40/40
+  succeeded; see `reports/probe-actions.json` and `reports/week1.md`.
 - [x] Independently spot-check three sampled timestamps against actual lecture audio.
 
 ## Week 2: search and first public URL
 
-- Generate English embeddings with `bge-small-en-v1.5`; verify build-time and browser query
-  embeddings agree, or use the same ONNX model for both.
-- Build BM25 keyword search and dense retrieval, combining their rankings with reciprocal
-  rank fusion. Compare fp32, int8 and binary representations; keep shards at most 25 MiB.
-- Implement the React search interface in `web/app/`, with accessible loading, empty and error
-  states. Results show course, lecture, timestamp, a short snippet and a YouTube deep link.
-- Load the embedding model in a browser worker with a WebAssembly fallback. Attribute NPTEL
-  on results and avoid exposing pipeline caches.
-- Add scheduled index builds and deploy the Next.js static export to GitHub Pages. The new
-  frontend check workflow only validates builds; it does not deploy.
-- Verify useful timestamped results on a phone and a Linux laptop.
+- [x] Generate English embeddings with `bge-small-en-v1.5`, using the same pinned q8 ONNX
+  encoder, CLS pooling and normalization for build-time and browser queries.
+- [x] Build BM25 and dense retrieval with reciprocal rank fusion. Compare fp32, int8 and
+  binary; select int8 and keep every shard at most 25 MiB.
+- [x] Implement the React search interface with accessible loading, empty, error and retry
+  states; course, lecture, timestamp, short snippet and YouTube deep link on each result.
+- [x] Load the query encoder in a browser worker, probe a usable WebGPU adapter and use
+  WebAssembly otherwise. Attribute NPTEL and keep raw caches out of the public site.
+- [x] Prepare scheduled/manual reproducible index builds and a GitHub Pages deployment job.
+- [x] Verify root and `/NPTEL-seek` exports, keyword/hybrid search, empty results, failed
+  downloads, retry and mobile viewport layout in Linux Chromium.
+- [x] Add shared acronym expansion, visible meaning/literal controls, collection coverage
+  and separate untimed lecture-title suggestions for missing transcripts. Continuation
+  status and remaining search-quality work live in [PROGRESS.md](../PROGRESS.md).
+- [ ] Run the workflow and publish the first public GitHub Pages URL.
+- [ ] Verify on a physical phone and record hardware/browser details.
+
+See [Week 2 measurements and caveats](../reports/week2.md). Browser viewport emulation is
+not a claim of physical-device verification; quantization agreement is not relevance accuracy.
 
 ## Week 3: benchmark
 
