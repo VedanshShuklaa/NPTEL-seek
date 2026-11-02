@@ -104,7 +104,8 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
   would ship without the index. All 12 checks in `web/qa/search-quality.browser.js` passed
   against production (Linux Chromium, including WASM hybrid with the real model). GitHub
   Pages (`search.yml` deploy job) is not used; its weekly schedule is now active on `main`.
-- [ ] Week 2: test a physical phone and record device/browser/network details.
+- [x] Week 2: physical phone check: the user reported on 2 November 2026 that the live site
+  "works perfectly on phone". Device, browser and network were not recorded.
 - [ ] Week 2: verify optional WebGPU inference on real compatible hardware.
 - [ ] Week 3: ~100 independent syllabus queries, gold lecture intervals, BM25/dense/hybrid
   Recall@10/MRR, latency/size evaluation and published measured results.
@@ -166,6 +167,36 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
   proposal and acceptance cases; its historical status may be superseded by this file.
 
 ## Latest session log
+
+- 2026-11-02 — Claude: diagnosed the user's "AVL" and "self balancing trees" reports. Not a
+  model fault: across all 274 CS courses, "AVL" appears in 9 passages (one real AVL lecture),
+  "self-balancing" in none, and about 20 balanced-tree lectures (AVL, red-black, 2-3, splay,
+  B+) have no English captions. The one captioned AVL lecture ranks first but shows as
+  "Computation as rewriting": in Haskell course 106106931 the subtitles sit on the wrong
+  videos (lessons 19, 20, 23 and 24 shifted; YouTube's own title agrees with the wrong
+  title). Wrote the v3 build plan as a Claude Docs doc:
+  https://claude.ai/artifact/Q5Ftiu2dQCHb6KPup3btYk. At the user's request it is $0-only:
+  open models on Kaggle's free GPUs, a concept graph from Wikidata/Wikipedia/syllabi, the
+  site moved to Cloudflare Pages' free plan (Vercel Hobby has a 100 MB static upload limit;
+  today's deploy is 82 MB). No code changed. Next action: the user answers the plan's
+  decisions (audio source, Hindi query form, hosting move, local GPU), then Phase 0.
+- 2026-11-02 — Claude: user decisions recorded in the plan. Hindi search is deferred to a
+  later version entirely (the `feat/hindi-search` worktree stays untouched). Local GPU is an
+  NVIDIA RTX 4050 Laptop, 6 GB, driver 595.99.02, CUDA 13.2. Move to Cloudflare Pages is
+  approved: fresh root build passed after clearing a corrupt `web/.next` cache (Turbopack
+  panic); staged upload is `web/out` minus the 25.6 MiB bundled
+  `ort-wasm-simd-threaded.asyncify` wasm, which exceeds Pages' 25 MiB file limit and is
+  unused at runtime (Playwright on the live site showed transformers.js caching the jsDelivr
+  copy). Wrangler 4.156.1 is not logged in yet. Open: audio source for transcription
+  (NPTEL course pages show no download links; archive pages return 404).
+- 2026-11-02 — Claude: user decided no YouTube and no speech-to-text in v3; the plan doc now
+  uses official NPTEL captions only, with untimed lectures found by title,
+  `concepts_covered` and the concept graph. Started the full-catalogue caption scrape (all
+  3,050 video courses, English and Hindi captions) into `data/all/` (raw cache symlinked to
+  `data/raw`, slice = every Video course in the catalogue, log `data/all/fetch.log`), at the
+  default 3 s per host; NPTEL robots.txt allows all crawling. The scrape is resumable from
+  cache; chunking and the coverage report run after it. Next: user logs in to Wrangler, then
+  deploy the staged build to Cloudflare Pages and rerun the browser checks there.
 
 - 2026-11-02 — Claude: merged PR #1 (`feat/week2-search` into `main`, merge 90b07da) after
   CI passed; local checks before the PR: pytest 45 passed, ruff clean, `npm test` 40 passed +
