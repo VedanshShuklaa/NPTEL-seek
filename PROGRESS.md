@@ -30,7 +30,8 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
 | --- | --- | --- | --- |
 | Claude | CS-wide collection: all 274 CS video courses into a separate data root | `data/cs-all/` (raw cache symlinked to `data/raw`); no source files | Fetch done 2026-11-02 09:05 (2 h 45 min). 14,410 lectures; English 3,446 lectures in 117 courses, 169,135 passages (1,638 h); Hindi 1,207 lectures in 37 courses, 60,270 passages. 419 English failures: 396 HTTP 404, 19 not VTT, 4 HTTP 500. Index not rebuilt yet; deployed site still uses the 120-course sample |
 | Claude | Week 2 release: merge `feat/week2-search` to `main`, deploy on Vercel | `vercel.json`, `PROGRESS.md` | Done: PR #1 merged, live at https://nptel-seek.vercel.app/; phone and WebGPU checks need the user's devices |
-| Claude | Week 4 Hindi search, branch `feat/hindi-search` in a separate worktree | `web/lib/` Hindi additions, `web/scripts/` Hindi build/eval, `docs/` Hindi plan | Starting after the merge |
+| Claude | Week 4 Hindi search, branch `feat/hindi-search` in a separate worktree | `web/lib/` Hindi additions, `web/scripts/` Hindi build/eval, `docs/` Hindi plan | Deferred to a later version (v3 plan, 2 Nov); worktree untouched |
+| Claude | v3 Phase 0, branch `feat/v3-phase0`: Cloudflare Pages deploy first, then a Phase 0 implementation plan | `PROGRESS.md`; staged upload in the session scratchpad (not in the repo) | Live on Workers static assets (Wrangler 4.156 redirects `pages project create` to Workers): https://nptel-seek.shuklavedansh139.workers.dev, version 37c3c5d4, deployed by the user from `scratchpad/deploy/wrangler.jsonc` (assets dir outside the config dir, so `.wrangler/` is not uploaded; `not_found_handling: 404-page`). Hybrid search fails there: Hugging Face returns 404 without CORS for any `*.workers.dev` Referer (verified with curl; vercel.app, pages.dev and example.com get 307). Added `web/public/_headers` with `Referrer-Policy: no-referrer` (browser fetch with no referrer returned 200). Next: user redeploys with the `_headers` file, then rerun both browser checks |
 
 ## Done before this continuation
 
@@ -167,6 +168,38 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
   proposal and acceptance cases; its historical status may be superseded by this file.
 
 ## Latest session log
+
+- 2026-11-02 — Claude: v3 P0.1, deploy size for Vercel (user: stay on Vercel, shrink it).
+  Static export 82 MB to 22.8 MB (89 files); `vercel build --prod` output 22 MB, no wasm.
+  (1) `postbuild` runs `scripts/prune-export.ts`: deletes the bundled 25.6 MB
+  `ort-wasm-simd-threaded*.wasm` (transformers.js always loads ORT wasm from jsDelivr,
+  `onnx.js` `wasmPaths`) and fails the build over 95 MB total or 25 MiB per file.
+  (2) Keyword meta/index, snippets and discovery are gzip shards (`.bin`, `encoding`,
+  decoded `size`), decoded with `DecompressionStream` after the SHA-256 check:
+  keyword 5.1 to 2.4 MB, snippets 23.9 to 6.5 MB. (3) Passage vectors are int4
+  (per-dimension 0.5–99.5 percentile range, renormalized to int8 at load), dense manifest
+  v3: 26.6 to 12.0 MB. Chosen on the dev split from int4, PQ96, PQ48 and binary,
+  each measured with the unchanged runtime: PQ lost paraphrase MRR (dev 0.726 int8,
+  0.688 PQ96, 0.676 PQ48); binary broke the weak flag (test kept 0.737). Shipped int4,
+  `--split all`: hybrid MRR dev 0.932 / test 0.882 (int8 0.933 / 0.875), paraphrase
+  0.724 / 0.628 (0.726 / 0.611), weak flag unchanged; keyword identical. Saved to
+  `reports/search-eval.json`. Checks: `npm test` 45 (44 pass, 1 model test skipped),
+  typecheck, `index:check` passed, both browser scripts passed on a local root build
+  (12 + 13 checks, hybrid with the real model). Estimate at all-CS scale (2.44x
+  passages): about 55 MB, under the 95 MB budget; the full 3,050-course catalogue would
+  not fit Vercel Hobby and needs a plan before Phase 3. Not deployed yet.
+
+- 2026-11-02 — Claude: v2 checkpoint committed (`30f692f` on `docs/v3-plan`, annotated tag
+  `v2-checkpoint`, local only, not pushed). Started v3 on `feat/v3-phase0`. Wrangler is now
+  logged in. Staged upload = copy of `web/out` (15:04 root build, 120-course sample index)
+  minus the asyncify wasm: 90 files, 56 MB, none over 25 MiB (largest is the 26,214,144-byte
+  dense shard, just under 25 MiB). Two bundled JS files still mention "asyncify"; check the
+  live site loads the model from jsDelivr. No Pages project exists. Next action: on the
+  user's approval, run `npx wrangler@4 pages project create nptel-seek --production-branch
+  main`, then `npx wrangler@4 pages deploy <staged dir> --project-name nptel-seek --branch
+  main`, then the two Playwright browser checks against `https://nptel-seek.pages.dev/`.
+  After that: write the Phase 0 implementation plan (all-CS index, integrity check v1,
+  Indian short forms, `concepts_covered` and looser title matching for untimed lectures).
 
 - 2026-11-02 — Claude: diagnosed the user's "AVL" and "self balancing trees" reports. Not a
   model fault: across all 274 CS courses, "AVL" appears in 9 passages (one real AVL lecture),

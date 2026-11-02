@@ -15,15 +15,19 @@ test("publishing validates corpus, lecture order and binary integrity; browser e
     const source = ["cache coherence protocol", "memory consistency"].map((text, i) => ({id: `doc-${i}`, lang:"en", course_id:"1", lesson_id:i, course_title:"Architecture", title:"Lecture", youtube_id:"CSkN0wj0zZU", start_s:i*60, end_s:i*60+30, text}));
     const index = await buildArtifacts(source, publicDir);
     await mkdir(denseDir);
-    const vectors = new Int8Array(2*384); vectors[0] = 127; vectors[384+1] = 127;
-    await writeFile(join(denseDir,"int8.bin"), vectors);
-    await writeFile(join(denseDir,"titles.bin"), vectors);
-    const digest = sha256(new Uint8Array(vectors.buffer));
+    const vectors = new Float32Array(2*384); vectors[0] = 1; vectors[384+1] = 1;
+    const titleVectors = new Int8Array(2*384); titleVectors[0] = 127; titleVectors[384+1] = 127;
+    await writeFile(join(denseDir,"fp32.bin"), new Uint8Array(vectors.buffer));
+    await writeFile(join(denseDir,"titles.bin"), titleVectors);
     const build = {fingerprint:index.fingerprint, documents:2, sample:false, config:EMBEDDING_CONFIG, passageIds:source.map(row=>row.id), lectureKeys:["1/0","1/1"],
-      formats:[{format:"int8",shards:[{file:"int8.bin",start:0,count:2,bytes:768,sha256:digest}]}], titles:{file:"titles.bin",start:0,count:2,bytes:768,sha256:digest}};
+      formats:[{format:"fp32",shards:[{file:"fp32.bin",start:0,count:2,bytes:3072,sha256:sha256(new Uint8Array(vectors.buffer))}]}],
+      titles:{file:"titles.bin",start:0,count:2,bytes:768,sha256:sha256(new Uint8Array(titleVectors.buffer))}};
     await writeFile(join(denseDir,"dense-manifest.json"), JSON.stringify(build));
     const manifest = await publishDense(denseDir, publicDir);
-    assert.equal(manifest.version, 2);
+    assert.equal(manifest.version, 3);
+    assert.equal(manifest.format, "int4");
+    assert.equal(manifest.shards[0].size, 2*192);
+    assert.equal(manifest.shards[0].encoding, "gzip");
     assert.equal(manifest.titles.count, 2);
     const serve = async (url: string | URL | Request) => {
       try { return new Response(await readFile(join(publicDir,String(url).split("/").at(-1)!))); }
@@ -49,7 +53,7 @@ test("publishing validates corpus, lecture order and binary integrity; browser e
     await writeFile(join(denseDir,"dense-manifest.json"),JSON.stringify({...build,fingerprint:"stale"}));
     await assert.rejects(publishDense(denseDir,publicDir),/corpus|fingerprint/i);
     await writeFile(join(denseDir,"dense-manifest.json"),JSON.stringify(build));
-    await writeFile(join(denseDir,"int8.bin"),new Uint8Array(768));
+    await writeFile(join(denseDir,"fp32.bin"),new Uint8Array(3072));
     await assert.rejects(publishDense(denseDir,publicDir),/checksum|integrity/i);
   } finally { await rm(folder,{recursive:true,force:true}); }
 });

@@ -20,7 +20,8 @@ export type DiscoveryData = {
 export type DiscoveryManifest = {
   version: 1;
   fingerprint: string;
-  data: { file: string; bytes: number; sha256: string; start: number; count: number };
+  /** Same shape as a search `Shard`; gzip shards also record the decoded `size`. */
+  data: { file: string; bytes: number; sha256: string; start: number; count: number; encoding?: "gzip"; size?: number };
 };
 
 export type DiscoveryCourse = { course_id: string; title?: string | null };

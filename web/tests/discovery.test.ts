@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
+import { gunzipSync } from "node:zlib";
 import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -112,11 +113,14 @@ test("discovery publishes checksummed content-addressed metadata without changin
     assert.equal(manifest.fingerprint, fixture.index.fingerprint);
     assert.equal(manifest.data.start, 0);
     assert.equal(manifest.data.count, 2);
-    assert.match(manifest.data.file, /^discovery-[a-f0-9]+\.json$/);
-    const bytes = await readFile(join(fixture.output, manifest.data.file));
-    assert.equal(manifest.data.bytes, bytes.length);
-    assert.equal(manifest.data.sha256, createHash("sha256").update(bytes).digest("hex"));
-    assert.ok(bytes.length <= 25 * 1024 * 1024);
+    assert.match(manifest.data.file, /^discovery-[a-f0-9]+\.bin$/);
+    assert.equal(manifest.data.encoding, "gzip");
+    const stored = await readFile(join(fixture.output, manifest.data.file));
+    assert.equal(manifest.data.bytes, stored.length);
+    assert.equal(manifest.data.sha256, createHash("sha256").update(stored).digest("hex"));
+    assert.ok(stored.length <= 25 * 1024 * 1024);
+    const bytes = gunzipSync(stored);
+    assert.equal(manifest.data.size, bytes.length);
     const data: DiscoveryData = JSON.parse(bytes.toString("utf8"));
     assert.equal(data.corpusFingerprint, fixture.index.fingerprint);
     assert.equal(findLectures(data, ["Undecidability"])[0].youtube, "4EsJDKLt7yg");
@@ -144,7 +148,8 @@ test("discovery enforces the 25 MiB public artifact cap before publishing a new 
   try {
     await buildDiscoveryArtifacts(fixture.processed, fixture.output);
     const before = await readFile(join(fixture.output, "discovery-manifest.json"), "utf8");
-    await writeFile(join(fixture.processed, "lessons.jsonl"), JSON.stringify({ ...lessons[0], title: "x".repeat(25 * 1024 * 1024) }) + "\n");
+    // The cap applies to the stored gzip file, so the oversized title must not compress.
+    await writeFile(join(fixture.processed, "lessons.jsonl"), JSON.stringify({ ...lessons[0], title: randomBytes(27 * 1024 * 1024).toString("base64") }) + "\n");
     await assert.rejects(buildDiscoveryArtifacts(fixture.processed, fixture.output), /limit|25 MiB/i);
     assert.equal(await readFile(join(fixture.output, "discovery-manifest.json"), "utf8"), before);
   } finally { await rm(fixture.folder, { recursive: true, force: true }); }
