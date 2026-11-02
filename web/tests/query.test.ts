@@ -21,6 +21,20 @@ test("BST case variants expand to binary search tree; context, meaning and liter
   assert.deepEqual(literal.interpretations, []);
 });
 
+test("Indian syllabus short forms expand to subject names, plural forms included", () => {
+  const meaning = (query: string) => planQuery(query).interpretations.map(item => item.meaning);
+  assert.deepEqual(meaning("DAA greedy"), ["design and analysis of algorithms"]);
+  assert.deepEqual(meaning("COA pipelining"), ["computer organization and architecture"]);
+  assert.deepEqual(meaning("TOC"), ["theory of computation"]);
+  assert.deepEqual(meaning("CN"), ["computer networks"]);
+  assert.deepEqual(meaning("OOPs"), ["object oriented programming"]);
+  assert.deepEqual(meaning("DSA"), ["data structures and algorithms"]);
+  assert.equal(planQuery("DAA greedy").denseQuery, "design and analysis of algorithms greedy");
+  // Ambiguous short forms keep their second meaning selectable.
+  assert.ok(planQuery("DS").interpretations[0].alternatives.includes("data science"));
+  assert.ok(planQuery("DIP").interpretations[0].alternatives.includes("dependency inversion principle"));
+});
+
 test("question wording is stripped around the topic but never to nothing", () => {
   assert.equal(stripQuestion("what is a binary search tree?"), "binary search tree");
   assert.equal(stripQuestion("how does quicksort work"), "quicksort");
