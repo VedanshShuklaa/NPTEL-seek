@@ -211,8 +211,11 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
   https://nptel-seek-qk42oxgv9-vedanshshuklaas-projects.vercel.app. Production
   (https://nptel-seek.vercel.app/) is unchanged. Full-catalogue fetch still running:
   664/3,050 courses, 372 with zero English captions, 8,929 of 31,779 lessons captioned.
-  **Next action:** user reviews the preview; promote with `vercel build --prod` and
-  `vercel deploy --prebuilt --prod` after committing.
+  Then, at the user's request, committed (`f546889` dead-code removal, `dcaed5c` redesign +
+  theme toggle; typecheck passed, `npm test` 54: 53 pass, 1 skipped) and deployed to
+  production with `vercel build --prod` + `vercel deploy --prebuilt --prod`; aliased to
+  https://nptel-seek.vercel.app (200, new theme toggle served). Index is still the
+  120-course sample. Not pushed.
 
 - 2026-11-02 — Claude: research only, no source changed. Plan for paraphrase ("wording
   mismatch") MRR without paid APIs: `docs/research/2026-11-02-wording-mismatch.md`. Found a
