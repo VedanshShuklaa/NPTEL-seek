@@ -169,6 +169,22 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
 
 ## Latest session log
 
+- 2026-11-02 — Claude: v3 P0.2 and P0.3 (part). P0.2 done (`9751ad5`): 19 Indian syllabus
+  subject short forms (DAA, COA, TOC, CN, DSA, …); DIP now defaults to digital image
+  processing; dev benchmark unchanged (keyword 0.915, hybrid 0.932). P0.3 integrity check
+  v1 is lexical (`web/lib/integrity.ts`, `npm run integrity:check -- --seeded 200`,
+  `reports/integrity.json`): over 3,210 checkable all-CS lectures it flags 172; seeded
+  swaps (200 pairs) are caught at recall 0.585, with no flags outside the seeds. A review
+  of 20 random real flags found 4–7 true mismatches (precision about 0.2–0.35): titles
+  whose words are not spoken (Wireshark, SMT, project names, numbered titles) look like
+  mismatches. So the report is candidates only and nothing is quarantined. The Haskell
+  course 106106931 is shifted far more than noted before: lessons 14–20 and 24 carry other
+  lessons' transcripts (e.g. "Folds" is sorting, "Computation as rewriting" is AVL trees);
+  v1 flags 14, 16 and 24. Next: an embedding-based v2 (transcript centroid against
+  title+concepts embeddings, same rank rules), which needs all-CS embeddings; that build
+  started in the background (`data/cs-all/embed.log`, resumable cache in
+  `data/search-embeddings/`).
+
 - 2026-11-02 — Claude: v3 P0.1, deploy size for Vercel (user: stay on Vercel, shrink it).
   Static export 82 MB to 22.8 MB (89 files); `vercel build --prod` output 22 MB, no wasm.
   (1) `postbuild` runs `scripts/prune-export.ts`: deletes the bundled 25.6 MB

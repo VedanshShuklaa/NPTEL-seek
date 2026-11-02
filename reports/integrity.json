@@ -1,0 +1,2565 @@
+{
+  "generated": "2026-11-02T12:19:49.185Z",
+  "data": "../data/cs-all/processed",
+  "defaults": {
+    "ratio": 2,
+    "ownTop": 2
+  },
+  "captionedLectures": 3444,
+  "checked": 3210,
+  "unchecked": 234,
+  "flaggedCount": 172,
+  "seeded": {
+    "pairs": 200,
+    "seed": 7,
+    "thresholds": [
+      {
+        "ratio": 1,
+        "ownTop": 2,
+        "swappedLectures": 400,
+        "caught": 242,
+        "recall": 0.605,
+        "flaggedOutsideSeeds": 4,
+        "realFlags": 176
+      },
+      {
+        "ratio": 1.25,
+        "ownTop": 2,
+        "swappedLectures": 400,
+        "caught": 239,
+        "recall": 0.598,
+        "flaggedOutsideSeeds": 2,
+        "realFlags": 174
+      },
+      {
+        "ratio": 1.5,
+        "ownTop": 2,
+        "swappedLectures": 400,
+        "caught": 239,
+        "recall": 0.598,
+        "flaggedOutsideSeeds": 1,
+        "realFlags": 173
+      },
+      {
+        "ratio": 2,
+        "ownTop": 2,
+        "swappedLectures": 400,
+        "caught": 234,
+        "recall": 0.585,
+        "flaggedOutsideSeeds": 0,
+        "realFlags": 172
+      }
+    ]
+  },
+  "note": "A flag means another lesson's title and concepts fit this transcript at least `ratio` times better than its own. Flags are candidates for quarantine; review before trusting precision.",
+  "flagged": [
+    {
+      "lecture": "106101182/22",
+      "title": "Lecture 22 : Summing up",
+      "ownScore": 0.022,
+      "ownRank": 21,
+      "bestMatch": "106101182/21",
+      "bestTitle": "Lecture 21 : In class questions, Assignments, Examinations.1: Examinations",
+      "bestScore": 1.817,
+      "evidence": [
+        "examin",
+        "question",
+        "class"
+      ]
+    },
+    {
+      "lecture": "106101208/15",
+      "title": "Lecture 4 Part 2 : Program Design",
+      "ownScore": 0.173,
+      "ownRank": 36,
+      "bestMatch": "106101208/26",
+      "bestTitle": "Lecture 7 Part 4 : The for statement",
+      "bestScore": 2.181,
+      "evidence": [
+        "statement"
+      ]
+    },
+    {
+      "lecture": "106101208/102",
+      "title": "Lecture 23 : The Standard Library: Part 4 : Iterators",
+      "ownScore": 0.413,
+      "ownRank": 22,
+      "bestMatch": "106101208/101",
+      "bestTitle": "Lecture 23 : The Standard Library: Part 3 : Classes map and unordered_map",
+      "bestScore": 2.11,
+      "evidence": [
+        "unord",
+        "map",
+        "class"
+      ]
+    },
+    {
+      "lecture": "106101209/4",
+      "title": "#5 Layers in Detail | Demystifying Networking",
+      "ownScore": 0,
+      "ownRank": 33,
+      "bestMatch": "106101209/22",
+      "bestTitle": "#23 IP Addresses | Demystifying Networking",
+      "bestScore": 3.13,
+      "evidence": [
+        "ip",
+        "address"
+      ]
+    },
+    {
+      "lecture": "106101209/6",
+      "title": "#7 Introduction to Internet Data Capturing using Wireshark | Demystifying Networking",
+      "ownScore": 0,
+      "ownRank": 33,
+      "bestMatch": "106101209/22",
+      "bestTitle": "#23 IP Addresses | Demystifying Networking",
+      "bestScore": 3.753,
+      "evidence": [
+        "ip",
+        "address"
+      ]
+    },
+    {
+      "lecture": "106101209/7",
+      "title": "#8 Network Data Captured while Requesting a Website | Demystifying Networking",
+      "ownScore": 0,
+      "ownRank": 33,
+      "bestMatch": "106101209/22",
+      "bestTitle": "#23 IP Addresses | Demystifying Networking",
+      "bestScore": 1.466,
+      "evidence": [
+        "address"
+      ]
+    },
+    {
+      "lecture": "106101209/9",
+      "title": "#10 Modes of Cisco Packet Tracer | Demystifying Networking",
+      "ownScore": 0,
+      "ownRank": 33,
+      "bestMatch": "106101209/22",
+      "bestTitle": "#23 IP Addresses | Demystifying Networking",
+      "bestScore": 0.947,
+      "evidence": [
+        "address"
+      ]
+    },
+    {
+      "lecture": "106101209/10",
+      "title": "#11 Getting Cisco Packet Tracer | Demystifying Networking",
+      "ownScore": 0,
+      "ownRank": 33,
+      "bestMatch": "106101209/36",
+      "bestTitle": "#37 Analogy for the Week 2 | Demystifying Networking",
+      "bestScore": 2.241,
+      "evidence": [
+        "analog"
+      ]
+    },
+    {
+      "lecture": "106101209/11",
+      "title": "#12 Logical & Physical Typologies in Cisco Packet Tracer | Demystifying Networking",
+      "ownScore": 0.037,
+      "ownRank": 24,
+      "bestMatch": "106101209/4",
+      "bestTitle": "#5 Layers in Detail | Demystifying Networking",
+      "bestScore": 1.052,
+      "evidence": [
+        "detail"
+      ]
+    },
+    {
+      "lecture": "106101209/18",
+      "title": "#19 Summary of the Cisco Packet Tracer Activity | Demystifying Networking",
+      "ownScore": 0,
+      "ownRank": 32,
+      "bestMatch": "106101209/3",
+      "bestTitle": "#4 From the CEO's Company to Layers in a Network | Demystifying Networking",
+      "bestScore": 1.804,
+      "evidence": [
+        "ceo",
+        "compani"
+      ]
+    },
+    {
+      "lecture": "106101209/19",
+      "title": "#20 Introduction to Anupam's Adventure | Demystifying Networking",
+      "ownScore": 0,
+      "ownRank": 33,
+      "bestMatch": "106101209/4",
+      "bestTitle": "#5 Layers in Detail | Demystifying Networking",
+      "bestScore": 3.064,
+      "evidence": [
+        "detail",
+        "layer"
+      ]
+    },
+    {
+      "lecture": "106101209/23",
+      "title": "#24 Address Translation | Demystifying Networking",
+      "ownScore": 0,
+      "ownRank": 33,
+      "bestMatch": "106101209/5",
+      "bestTitle": "#6 Layered Nature of a Network | Demystifying Networking",
+      "bestScore": 1.459,
+      "evidence": [
+        "natur",
+        "layer",
+        "network"
+      ]
+    },
+    {
+      "lecture": "106101209/24",
+      "title": "#25 Introduction to IP Addressing | Demystifying Networking",
+      "ownScore": 0,
+      "ownRank": 32,
+      "bestMatch": "106101209/4",
+      "bestTitle": "#5 Layers in Detail | Demystifying Networking",
+      "bestScore": 2.233,
+      "evidence": [
+        "detail",
+        "layer"
+      ]
+    },
+    {
+      "lecture": "106101209/25",
+      "title": "#26 Creating a network with Sub Net Mask | Demystifying Networking",
+      "ownScore": 0,
+      "ownRank": 33,
+      "bestMatch": "106101209/22",
+      "bestTitle": "#23 IP Addresses | Demystifying Networking",
+      "bestScore": 1.939,
+      "evidence": [
+        "ip",
+        "address"
+      ]
+    },
+    {
+      "lecture": "106101209/26",
+      "title": "#27 Nomenclature of a Sub Net Mask | Demystifying Networking",
+      "ownScore": 0,
+      "ownRank": 33,
+      "bestMatch": "106101209/64",
+      "bestTitle": "Course Closing",
+      "bestScore": 3.474,
+      "evidence": [
+        "close"
+      ]
+    },
+    {
+      "lecture": "106101209/27",
+      "title": "#28 Network Addresses & Private Networks | Demystifying Networking",
+      "ownScore": 0,
+      "ownRank": 33,
+      "bestMatch": "106101209/6",
+      "bestTitle": "#7 Introduction to Internet Data Capturing using Wireshark | Demystifying Networking",
+      "bestScore": 0.717,
+      "evidence": [
+        "data",
+        "use"
+      ]
+    },
+    {
+      "lecture": "106101209/28",
+      "title": "#29 Introduction to the Addressing Topology | Demystifying Networking",
+      "ownScore": 0,
+      "ownRank": 33,
+      "bestMatch": "106101209/4",
+      "bestTitle": "#5 Layers in Detail | Demystifying Networking",
+      "bestScore": 1.493,
+      "evidence": [
+        "layer"
+      ]
+    },
+    {
+      "lecture": "106101209/34",
+      "title": "#35 Using Sub Nets & Summary of Addressing | Demystifying Networking",
+      "ownScore": 0,
+      "ownRank": 33,
+      "bestMatch": "106101209/43",
+      "bestTitle": "Week 4 Lesson 2.5 Introduction to Network Security",
+      "bestScore": 1.639,
+      "evidence": [
+        "secur",
+        "network"
+      ]
+    },
+    {
+      "lecture": "106101235/3",
+      "title": "Lecture 3 : Requirement specification",
+      "ownScore": 0,
+      "ownRank": 7,
+      "bestMatch": "106101235/22",
+      "bestTitle": "Lecture 22 : Software development process recap",
+      "bestScore": 1.815,
+      "evidence": [
+        "develop",
+        "process",
+        "softwar"
+      ]
+    },
+    {
+      "lecture": "106101578/21",
+      "title": "Week 05: Lecture 21: Forecasting Basics",
+      "ownScore": 0.548,
+      "ownRank": 39,
+      "bestMatch": "106101578/17",
+      "bestTitle": "Week 04: Lecture 17: Model Estimation",
+      "bestScore": 2.481,
+      "evidence": [
+        "estim",
+        "model"
+      ]
+    },
+    {
+      "lecture": "106101578/44",
+      "title": "Week 09: Lecture 44: Numerical Examples and Further",
+      "ownScore": 0.092,
+      "ownRank": 31,
+      "bestMatch": "106101578/17",
+      "bestTitle": "Week 04: Lecture 17: Model Estimation",
+      "bestScore": 2.243,
+      "evidence": [
+        "estim",
+        "model"
+      ]
+    },
+    {
+      "lecture": "106102157/3",
+      "title": "The Language of Bits Part-II",
+      "ownScore": 0,
+      "ownRank": 8,
+      "bestMatch": "106102157/21",
+      "bestTitle": "Computer Arithmetic Part-V",
+      "bestScore": 2.652,
+      "evidence": [
+        "v",
+        "arithmet",
+        "comput"
+      ]
+    },
+    {
+      "lecture": "106102157/4",
+      "title": "The Language of Bits Part-III",
+      "ownScore": 0.07,
+      "ownRank": 5,
+      "bestMatch": "106102157/2",
+      "bestTitle": "The Language of Bits Part-I",
+      "bestScore": 1.38,
+      "evidence": []
+    },
+    {
+      "lecture": "106102157/7",
+      "title": "Assembly Language Part-III",
+      "ownScore": 0.166,
+      "ownRank": 5,
+      "bestMatch": "106102157/30",
+      "bestTitle": "The Memory Systems Part-I",
+      "bestScore": 1.684,
+      "evidence": [
+        "memori"
+      ]
+    },
+    {
+      "lecture": "106102229/15",
+      "title": "Alternative Approaches to Issue and Commit (Part - IV)",
+      "ownScore": 0.006,
+      "ownRank": 27,
+      "bestMatch": "106102229/2",
+      "bestTitle": "Out-of-Order Pipelines (Part - I)",
+      "bestScore": 1.401,
+      "evidence": [
+        "pipelin",
+        "order",
+        "out"
+      ]
+    },
+    {
+      "lecture": "106102229/21",
+      "title": "Caches (Part -III)",
+      "ownScore": 0.054,
+      "ownRank": 17,
+      "bestMatch": "106102229/19",
+      "bestTitle": "Caches (Part -I)",
+      "bestScore": 1.275,
+      "evidence": []
+    },
+    {
+      "lecture": "106102229/28",
+      "title": "Multicore Systems (Part - IV)",
+      "ownScore": 0.021,
+      "ownRank": 12,
+      "bestMatch": "106102229/2",
+      "bestTitle": "Out-of-Order Pipelines (Part - I)",
+      "bestScore": 1.365,
+      "evidence": [
+        "pipelin",
+        "order",
+        "out"
+      ]
+    },
+    {
+      "lecture": "106102229/29",
+      "title": "Multicore Systems (Part - V)",
+      "ownScore": 0.031,
+      "ownRank": 18,
+      "bestMatch": "106102229/19",
+      "bestTitle": "Caches (Part -I)",
+      "bestScore": 3.455,
+      "evidence": [
+        "cach"
+      ]
+    },
+    {
+      "lecture": "106102229/31",
+      "title": "Multicore Systems (Part - VII)",
+      "ownScore": 0.011,
+      "ownRank": 21,
+      "bestMatch": "106102229/2",
+      "bestTitle": "Out-of-Order Pipelines (Part - I)",
+      "bestScore": 1.664,
+      "evidence": [
+        "pipelin",
+        "order",
+        "out"
+      ]
+    },
+    {
+      "lecture": "106103180/35",
+      "title": "Summary of Memory Sub-system Organization",
+      "ownScore": 0.255,
+      "ownRank": 29,
+      "bestMatch": "106103180/8",
+      "bestTitle": "Main Memory",
+      "bestScore": 4.123,
+      "evidence": [
+        "main"
+      ]
+    },
+    {
+      "lecture": "106103205/12",
+      "title": "Lec 12: Trees, Cycles , Graph coloring",
+      "ownScore": 0,
+      "ownRank": 43,
+      "bestMatch": "106103205/4",
+      "bestTitle": "Lec 4: First Order Logic: Introduction (Cont'd)",
+      "bestScore": 0.36,
+      "evidence": [
+        "d"
+      ]
+    },
+    {
+      "lecture": "106103206/2",
+      "title": "Perfomance Evaluation Methods ",
+      "ownScore": 0,
+      "ownRank": 17,
+      "bestMatch": "106103206/4",
+      "bestTitle": "Instruction Pipeline & Performance",
+      "bestScore": 1.576,
+      "evidence": [
+        "perform",
+        "instruct"
+      ]
+    },
+    {
+      "lecture": "106103229/3",
+      "title": "Lec 3: C-based VLSI Design: Problem Formulation",
+      "ownScore": 0.736,
+      "ownRank": 4,
+      "bestMatch": "106103229/22",
+      "bestTitle": "Lec 3: Data-path and Controller Synthesis",
+      "bestScore": 2.169,
+      "evidence": [
+        "control",
+        "synthesi",
+        "path",
+        "data"
+      ]
+    },
+    {
+      "lecture": "106103359/30",
+      "title": "Lec 30: Correctness Requirements",
+      "ownScore": 0.025,
+      "ownRank": 32,
+      "bestMatch": "106103359/33",
+      "bestTitle": "Lec 33: Multi-Level caches with an Atomic Bus (1)",
+      "bestScore": 0.086,
+      "evidence": [
+        "multilevel",
+        "atom",
+        "multi",
+        "bus",
+        "level",
+        "cach"
+      ]
+    },
+    {
+      "lecture": "106103359/48",
+      "title": "Lec 48: Working of protocol",
+      "ownScore": 0.027,
+      "ownRank": 32,
+      "bestMatch": "106103359/44",
+      "bestTitle": "Lec 44: Directory Protocol optimisations",
+      "bestScore": 0.086,
+      "evidence": [
+        "directori",
+        "optim"
+      ]
+    },
+    {
+      "lecture": "106103359/49",
+      "title": "Lec 49: Correctness Issues",
+      "ownScore": 0.025,
+      "ownRank": 35,
+      "bestMatch": "106103359/44",
+      "bestTitle": "Lec 44: Directory Protocol optimisations",
+      "bestScore": 0.065,
+      "evidence": [
+        "directori",
+        "protocol"
+      ]
+    },
+    {
+      "lecture": "106104469/14",
+      "title": "Lecture 14 : Riemann-Roch Spaces",
+      "ownScore": 0.127,
+      "ownRank": 23,
+      "bestMatch": "106104469/13",
+      "bestTitle": "Lecture 13 : Divisor on Curves",
+      "bestScore": 2.892,
+      "evidence": [
+        "divisor",
+        "curv"
+      ]
+    },
+    {
+      "lecture": "106104469/15",
+      "title": "Lecture 15 : Riemann-Roch Spaces II",
+      "ownScore": 0.062,
+      "ownRank": 18,
+      "bestMatch": "106104469/13",
+      "bestTitle": "Lecture 13 : Divisor on Curves",
+      "bestScore": 2.197,
+      "evidence": [
+        "divisor",
+        "curv"
+      ]
+    },
+    {
+      "lecture": "106104469/26",
+      "title": "Lecture 26 : Proof of RH for curves II: Multilinear algebra",
+      "ownScore": 0.024,
+      "ownRank": 11,
+      "bestMatch": "106104469/24",
+      "bestTitle": "Lecture 24 : Riemann hypothesis for curves",
+      "bestScore": 2.087,
+      "evidence": [
+        "hypothesi",
+        "riemann"
+      ]
+    },
+    {
+      "lecture": "106105151/3",
+      "title": "Module 01: Recap of C (Lecture -03)",
+      "ownScore": 0.154,
+      "ownRank": 36,
+      "bestMatch": "106105151/21",
+      "bestTitle": "Module 12: Access Specifiers (Lecture 21)",
+      "bestScore": 1.454,
+      "evidence": [
+        "access",
+        "specifi"
+      ]
+    },
+    {
+      "lecture": "106105151/36",
+      "title": "Module 21: Inheirtnace : Part I (Lecture 36)",
+      "ownScore": 0,
+      "ownRank": 56,
+      "bestMatch": "106105151/19",
+      "bestTitle": "Module 11: Classes and Objects (Lecture 19)",
+      "bestScore": 3.659,
+      "evidence": [
+        "class",
+        "object"
+      ]
+    },
+    {
+      "lecture": "106105153/7",
+      "title": "Lecture 07 : Bringing Order to Chaos",
+      "ownScore": 0,
+      "ownRank": 51,
+      "bestMatch": "106105153/6",
+      "bestTitle": "Lecture 06: Object-Oriented Analysis and Design",
+      "bestScore": 2.388,
+      "evidence": [
+        "orient",
+        "analysi",
+        "design",
+        "object"
+      ]
+    },
+    {
+      "lecture": "106105153/12",
+      "title": "Module 08: Elements of Object Model (Major) : Abstraction and Encapsulation (Lecture 12)",
+      "ownScore": 0.209,
+      "ownRank": 19,
+      "bestMatch": "106105153/39",
+      "bestTitle": "Module 27 : Class Diagrams : Part 2 (Association, Weak and Strong Aggregation) (Lecture 39)",
+      "bestScore": 2.191,
+      "evidence": [
+        "aggreg",
+        "weak",
+        "strong",
+        "associ",
+        "diagram"
+      ]
+    },
+    {
+      "lecture": "106105153/27",
+      "title": "Lecture 27: Tutorial : LMS",
+      "ownScore": 0,
+      "ownRank": 52,
+      "bestMatch": "106105153/6",
+      "bestTitle": "Lecture 06: Object-Oriented Analysis and Design",
+      "bestScore": 1.24,
+      "evidence": [
+        "orient",
+        "analysi",
+        "design",
+        "object"
+      ]
+    },
+    {
+      "lecture": "106105154/3",
+      "title": "Lecture 3: Network Analysis - II",
+      "ownScore": 0.139,
+      "ownRank": 8,
+      "bestMatch": "106105154/2",
+      "bestTitle": "Lecture 2: Network Analysis - I",
+      "bestScore": 1.23,
+      "evidence": []
+    },
+    {
+      "lecture": "106105154/4",
+      "title": "Lecture 4: Network Analysis - III",
+      "ownScore": 0.038,
+      "ownRank": 16,
+      "bestMatch": "106105154/6",
+      "bestTitle": "Lecture 6: Network Analysis - V",
+      "bestScore": 2.603,
+      "evidence": [
+        "v"
+      ]
+    },
+    {
+      "lecture": "106105154/5",
+      "title": "Lecture 5: Network Analysis - IV",
+      "ownScore": 0.071,
+      "ownRank": 14,
+      "bestMatch": "106105154/6",
+      "bestTitle": "Lecture 6: Network Analysis - V",
+      "bestScore": 2.055,
+      "evidence": [
+        "v"
+      ]
+    },
+    {
+      "lecture": "106105154/6",
+      "title": "Lecture 6: Network Analysis - V",
+      "ownScore": 0.082,
+      "ownRank": 20,
+      "bestMatch": "106105154/18",
+      "bestTitle": "Lecture 18: Citation Analysis - I",
+      "bestScore": 1.193,
+      "evidence": [
+        "citat"
+      ]
+    },
+    {
+      "lecture": "106105154/7",
+      "title": "Lecture 7: Network Analysis - VI",
+      "ownScore": 0.112,
+      "ownRank": 6,
+      "bestMatch": "106105154/18",
+      "bestTitle": "Lecture 18: Citation Analysis - I",
+      "bestScore": 2.27,
+      "evidence": [
+        "citat"
+      ]
+    },
+    {
+      "lecture": "106105154/10",
+      "title": "Lecture 10: Social Network Principles - III",
+      "ownScore": 0.118,
+      "ownRank": 13,
+      "bestMatch": "106105154/6",
+      "bestTitle": "Lecture 6: Network Analysis - V",
+      "bestScore": 1.022,
+      "evidence": [
+        "v",
+        "analysi"
+      ]
+    },
+    {
+      "lecture": "106105158/2",
+      "title": "Lecture 2 : What Do We Do in NLP",
+      "ownScore": 0,
+      "ownRank": 14,
+      "bestMatch": "106105158/61",
+      "bestTitle": "Lecture 56 : Sentiment Analysis - Introduction",
+      "bestScore": 1.5,
+      "evidence": [
+        "sentiment",
+        "analysi"
+      ]
+    },
+    {
+      "lecture": "106105164/9",
+      "title": "Lecture 9: Straseen's Algorithms",
+      "ownScore": 0,
+      "ownRank": 15,
+      "bestMatch": "106105164/7",
+      "bestTitle": "Lecture 7: Divide-and-Conquer",
+      "bestScore": 2.648,
+      "evidence": [
+        "conquer",
+        "divid"
+      ]
+    },
+    {
+      "lecture": "106105166/2",
+      "title": "Lecture 2: Introduction to IoT- Part-II",
+      "ownScore": 0,
+      "ownRank": 12,
+      "bestMatch": "106105166/9",
+      "bestTitle": "Lecture 9: Connectivity Technologies- Part-I",
+      "bestScore": 0.915,
+      "evidence": [
+        "technolog",
+        "connect"
+      ]
+    },
+    {
+      "lecture": "106105166/6",
+      "title": "Lecture 6: Basics of IoT Networking-Part II",
+      "ownScore": 0,
+      "ownRank": 12,
+      "bestMatch": "106105166/14",
+      "bestTitle": "Lecture 14: Sensor Networks- Part- I",
+      "bestScore": 2.172,
+      "evidence": [
+        "sensor"
+      ]
+    },
+    {
+      "lecture": "106105166/7",
+      "title": "Lecture 7: Basics of IoT Networking-Part- III",
+      "ownScore": 0,
+      "ownRank": 12,
+      "bestMatch": "106105166/9",
+      "bestTitle": "Lecture 9: Connectivity Technologies- Part-I",
+      "bestScore": 1.555,
+      "evidence": [
+        "technolog",
+        "connect"
+      ]
+    },
+    {
+      "lecture": "106105166/8",
+      "title": "Lecture 8: Basics of IoT Networking- Part-IV",
+      "ownScore": 0,
+      "ownRank": 12,
+      "bestMatch": "106105166/9",
+      "bestTitle": "Lecture 9: Connectivity Technologies- Part-I",
+      "bestScore": 1.885,
+      "evidence": [
+        "technolog",
+        "connect"
+      ]
+    },
+    {
+      "lecture": "106105166/10",
+      "title": "Lecture 10: Connectivity Technologies- Part-II",
+      "ownScore": 0.076,
+      "ownRank": 6,
+      "bestMatch": "106105166/14",
+      "bestTitle": "Lecture 14: Sensor Networks- Part- I",
+      "bestScore": 0.975,
+      "evidence": [
+        "sensor",
+        "network"
+      ]
+    },
+    {
+      "lecture": "106105182/2",
+      "title": "Lecture 2 : Introduction-II",
+      "ownScore": 0,
+      "ownRank": 14,
+      "bestMatch": "106105182/31",
+      "bestTitle": "Lecture 31 : Use Case Modelling",
+      "bestScore": 1.117,
+      "evidence": [
+        "case",
+        "model",
+        "use"
+      ]
+    },
+    {
+      "lecture": "106105182/3",
+      "title": "Lecture 3 : Introduction-III",
+      "ownScore": 0,
+      "ownRank": 14,
+      "bestMatch": "106105182/31",
+      "bestTitle": "Lecture 31 : Use Case Modelling",
+      "bestScore": 2.094,
+      "evidence": [
+        "case",
+        "model",
+        "use"
+      ]
+    },
+    {
+      "lecture": "106105182/4",
+      "title": "Lecture 4 : Introduction-IV",
+      "ownScore": 0,
+      "ownRank": 14,
+      "bestMatch": "106105182/30",
+      "bestTitle": "Lecture 30 : Structured Design Examples",
+      "bestScore": 2.496,
+      "evidence": [
+        "structur",
+        "exampl",
+        "design"
+      ]
+    },
+    {
+      "lecture": "106105182/5",
+      "title": "Lecture 5 : Introduction-V",
+      "ownScore": 0,
+      "ownRank": 14,
+      "bestMatch": "106105182/30",
+      "bestTitle": "Lecture 30 : Structured Design Examples",
+      "bestScore": 2.872,
+      "evidence": [
+        "structur",
+        "exampl",
+        "design"
+      ]
+    },
+    {
+      "lecture": "106105183/53",
+      "title": "Lecture 53\t",
+      "ownScore": 0,
+      "ownRank": 34,
+      "bestMatch": "106105183/27",
+      "bestTitle": "Lecture 27: IP Addressing (IPv4) I - Classful addressing",
+      "bestScore": 0.921,
+      "evidence": [
+        "subnet",
+        "address",
+        "host",
+        "class",
+        "ip",
+        "network"
+      ]
+    },
+    {
+      "lecture": "106105183/57",
+      "title": "Lecture 57 : Layer 1: Physical Layer-III",
+      "ownScore": 0.098,
+      "ownRank": 13,
+      "bestMatch": "106105183/5",
+      "bestTitle": "Lecture 5 : Application Layer I - Different Protocols at the Application Layer",
+      "bestScore": 0.85,
+      "evidence": [
+        "sampl",
+        "requir",
+        "differ",
+        "network"
+      ]
+    },
+    {
+      "lecture": "106105186/1",
+      "title": "Lecture 1 : Background: Introduction",
+      "ownScore": 0,
+      "ownRank": 15,
+      "bestMatch": "106105186/33",
+      "bestTitle": "Lecture 33 : Distributed Machine Learning and Optimization: Introduction",
+      "bestScore": 1.383,
+      "evidence": [
+        "learn",
+        "optim",
+        "machin",
+        "distribut"
+      ]
+    },
+    {
+      "lecture": "106105190/28",
+      "title": "Lecture 28 : Parser (Contd.)",
+      "ownScore": 0,
+      "ownRank": 27,
+      "bestMatch": "106105190/43",
+      "bestTitle": "Lecture 43: Symbol Table",
+      "bestScore": 2.245,
+      "evidence": [
+        "tabl",
+        "symbol"
+      ]
+    },
+    {
+      "lecture": "106105190/33",
+      "title": "Lecture 32: Edge-Triggered Flip-Flop",
+      "ownScore": 0,
+      "ownRank": 39,
+      "bestMatch": "106105190/43",
+      "bestTitle": "Lecture 43: Symbol Table",
+      "bestScore": 2.587,
+      "evidence": [
+        "tabl",
+        "symbol"
+      ]
+    },
+    {
+      "lecture": "106105190/34",
+      "title": "Lecture 33: Representations of Flip-Flops",
+      "ownScore": 0,
+      "ownRank": 39,
+      "bestMatch": "106105190/43",
+      "bestTitle": "Lecture 43: Symbol Table",
+      "bestScore": 1.823,
+      "evidence": [
+        "tabl",
+        "symbol"
+      ]
+    },
+    {
+      "lecture": "106105190/36",
+      "title": "Lecture 35: Conversion of Flip-Flops and Flip-Flop Timing Parameters",
+      "ownScore": 0,
+      "ownRank": 39,
+      "bestMatch": "106105190/43",
+      "bestTitle": "Lecture 43: Symbol Table",
+      "bestScore": 1.947,
+      "evidence": [
+        "tabl",
+        "symbol"
+      ]
+    },
+    {
+      "lecture": "106105190/39",
+      "title": "Lecture 38: Application of Shift Register",
+      "ownScore": 0.141,
+      "ownRank": 17,
+      "bestMatch": "106105190/42",
+      "bestTitle": "Lecture 42: Type Checking(Contd.)",
+      "bestScore": 3.878,
+      "evidence": [
+        "check",
+        "type"
+      ]
+    },
+    {
+      "lecture": "106105190/40",
+      "title": "Lecture 39: Linear Feedback Shift Register",
+      "ownScore": 0,
+      "ownRank": 39,
+      "bestMatch": "106105190/42",
+      "bestTitle": "Lecture 42: Type Checking(Contd.)",
+      "bestScore": 2.854,
+      "evidence": [
+        "check",
+        "type"
+      ]
+    },
+    {
+      "lecture": "106105190/41",
+      "title": "Lecture 40: Serial Addition, Multiplication and Division",
+      "ownScore": 0.085,
+      "ownRank": 14,
+      "bestMatch": "106105190/42",
+      "bestTitle": "Lecture 42: Type Checking(Contd.)",
+      "bestScore": 2.906,
+      "evidence": [
+        "check",
+        "type"
+      ]
+    },
+    {
+      "lecture": "106105191/9",
+      "title": "Lecture 09 : Java Programming Insights",
+      "ownScore": 0,
+      "ownRank": 14,
+      "bestMatch": "106105191/17",
+      "bestTitle": "Lecture 17 : Packages-I",
+      "bestScore": 1.975,
+      "evidence": [
+        "packag"
+      ]
+    },
+    {
+      "lecture": "106105191/10",
+      "title": "Lecture 10 : Demonstration-IV",
+      "ownScore": 0.118,
+      "ownRank": 5,
+      "bestMatch": "106105191/26",
+      "bestTitle": "Lecture 26 : Demonstration-X",
+      "bestScore": 1.523,
+      "evidence": [
+        "x"
+      ]
+    },
+    {
+      "lecture": "106105192/42",
+      "title": "Lecture 42 : Combinatorics (Contd.)",
+      "ownScore": 0,
+      "ownRank": 33,
+      "bestMatch": "106105192/21",
+      "bestTitle": "Lecture 21 : Relations and their Properties",
+      "bestScore": 0.84,
+      "evidence": [
+        "relat",
+        "properti"
+      ]
+    },
+    {
+      "lecture": "106105192/44",
+      "title": "Lecture 44 : Combinatorics (Contd.)",
+      "ownScore": 0,
+      "ownRank": 33,
+      "bestMatch": "106105192/21",
+      "bestTitle": "Lecture 21 : Relations and their Properties",
+      "bestScore": 0.836,
+      "evidence": [
+        "properti"
+      ]
+    },
+    {
+      "lecture": "106105193/42",
+      "title": "Lecture 42: Summarization Of The Course",
+      "ownScore": 0,
+      "ownRank": 42,
+      "bestMatch": "106105193/1",
+      "bestTitle": "Lecture 1 : INTRODUCTION TO EMBEDDED SYSTEMS",
+      "bestScore": 2.874,
+      "evidence": [
+        "embed",
+        "system"
+      ]
+    },
+    {
+      "lecture": "106105215/5",
+      "title": "Lecture 05: Bayesian Learning - II",
+      "ownScore": 0,
+      "ownRank": 59,
+      "bestMatch": "106105215/24",
+      "bestTitle": "Lecture 24: Loss Function",
+      "bestScore": 2.555,
+      "evidence": [
+        "loss",
+        "function"
+      ]
+    },
+    {
+      "lecture": "106105216/9",
+      "title": "Lecture 09 : Homography: Properties \u2013 Part II",
+      "ownScore": 0.134,
+      "ownRank": 10,
+      "bestMatch": "106105216/7",
+      "bestTitle": "Lecture 07 : Projective Transformation",
+      "bestScore": 3.607,
+      "evidence": [
+        "transform",
+        "project"
+      ]
+    },
+    {
+      "lecture": "106105218/2",
+      "title": "Lecture 02 : Introduction - II",
+      "ownScore": 0,
+      "ownRank": 14,
+      "bestMatch": "106105218/60",
+      "bestTitle": "Lecture 60 : Software Testing",
+      "bestScore": 1.943,
+      "evidence": [
+        "test",
+        "softwar"
+      ]
+    },
+    {
+      "lecture": "106105218/3",
+      "title": "Lecture 03 : Introduction - III",
+      "ownScore": 0,
+      "ownRank": 14,
+      "bestMatch": "106105218/60",
+      "bestTitle": "Lecture 60 : Software Testing",
+      "bestScore": 2.528,
+      "evidence": [
+        "test",
+        "softwar"
+      ]
+    },
+    {
+      "lecture": "106105218/10",
+      "title": "Lecture 10 : Life Cycle Models - VI",
+      "ownScore": 0.406,
+      "ownRank": 7,
+      "bestMatch": "106105218/32",
+      "bestTitle": "Lecture 32 : Team Management",
+      "bestScore": 3.355,
+      "evidence": [
+        "team",
+        "manag"
+      ]
+    },
+    {
+      "lecture": "106105219/27",
+      "title": "Lecture 27: Spatial Analysis - II",
+      "ownScore": 0.073,
+      "ownRank": 16,
+      "bestMatch": "106105219/2",
+      "bestTitle": "Lecture 02: Spatial Data Models ( I )",
+      "bestScore": 1.272,
+      "evidence": [
+        "model",
+        "spatialdata",
+        "data"
+      ]
+    },
+    {
+      "lecture": "106105219/38",
+      "title": "Lecture 38: SDS / Spatial Cloud / GeoViz (III)",
+      "ownScore": 0,
+      "ownRank": 38,
+      "bestMatch": "106105219/26",
+      "bestTitle": "Lecture 26: Spatial Analysis - I",
+      "bestScore": 2.265,
+      "evidence": [
+        "analysi"
+      ]
+    },
+    {
+      "lecture": "106105220/1",
+      "title": "Lecture 01: Review of basic COA w.r.t. performance",
+      "ownScore": 0.051,
+      "ownRank": 15,
+      "bestMatch": "106105220/19",
+      "bestTitle": "Lecture- 19 : Memory Access Coalescing",
+      "bestScore": 0.234,
+      "evidence": [
+        "access",
+        "memori"
+      ]
+    },
+    {
+      "lecture": "106105220/61",
+      "title": "Lecture 61: Efficient Neural Network Training/Inferencing (Contd.)",
+      "ownScore": 0.041,
+      "ownRank": 16,
+      "bestMatch": "106105220/19",
+      "bestTitle": "Lecture- 19 : Memory Access Coalescing",
+      "bestScore": 1.73,
+      "evidence": [
+        "coalesc",
+        "access",
+        "memori"
+      ]
+    },
+    {
+      "lecture": "106105234/18",
+      "title": "Tutorial 03 : How to build a C/C++ program?: Part 3: make Utility",
+      "ownScore": 0.145,
+      "ownRank": 11,
+      "bestMatch": "106105234/19",
+      "bestTitle": "Lecture 16 : Static Members",
+      "bestScore": 3.802,
+      "evidence": [
+        "member",
+        "static"
+      ]
+    },
+    {
+      "lecture": "106105237/14",
+      "title": "Lecture 14 : Yao's Lemma and its applications",
+      "ownScore": 0,
+      "ownRank": 14,
+      "bestMatch": "106105237/15",
+      "bestTitle": "Lecture 15 : Support Enumeration Algorithm",
+      "bestScore": 1.653,
+      "evidence": [
+        "enumer",
+        "support",
+        "algorithm"
+      ]
+    },
+    {
+      "lecture": "106105239/4",
+      "title": "Lecture 04 : Tutorial on Introduction to RE, SL and Probability Theory (Part-I)",
+      "ownScore": 0.054,
+      "ownRank": 5,
+      "bestMatch": "106105239/1",
+      "bestTitle": "Lecture 01 : Introduction to Reliability Engineering",
+      "bestScore": 1.449,
+      "evidence": [
+        "engin",
+        "reliabl"
+      ]
+    },
+    {
+      "lecture": "106105239/7",
+      "title": "Lecture 07 : Introduction to Probability Distributions",
+      "ownScore": 0,
+      "ownRank": 12,
+      "bestMatch": "106105239/6",
+      "bestTitle": "Lecture 06 : Tutorial on Conditional Probability and Total Probability",
+      "bestScore": 1.318,
+      "evidence": [
+        "condit",
+        "total"
+      ]
+    },
+    {
+      "lecture": "106105471/9",
+      "title": "Lecture 09 : Scheduling Jobs with Deadlines and Release Dates on a Single Machine",
+      "ownScore": 0,
+      "ownRank": 15,
+      "bestMatch": "106105471/8",
+      "bestTitle": "Lecture 08 :  Randomized Rounding Algorithm for Weighted Set Cover",
+      "bestScore": 2.314,
+      "evidence": [
+        "random",
+        "round",
+        "cover",
+        "weight",
+        "set",
+        "algorithm"
+      ]
+    },
+    {
+      "lecture": "106106126/5",
+      "title": "5. Introduction: Philosophy",
+      "ownScore": 0,
+      "ownRank": 48,
+      "bestMatch": "106106126/2",
+      "bestTitle": "2. Introduction to AI",
+      "bestScore": 1.331,
+      "evidence": [
+        "ai"
+      ]
+    },
+    {
+      "lecture": "106106126/38",
+      "title": "38. GraphPlan",
+      "ownScore": 0,
+      "ownRank": 48,
+      "bestMatch": "106106126/33",
+      "bestTitle": "33. Planning",
+      "bestScore": 3.175,
+      "evidence": [
+        "plan"
+      ]
+    },
+    {
+      "lecture": "106106126/40",
+      "title": "40. CSP continued",
+      "ownScore": 0,
+      "ownRank": 48,
+      "bestMatch": "106106126/19",
+      "bestTitle": "19. A* Algorithm",
+      "bestScore": 2.077,
+      "evidence": [
+        "algorithm"
+      ]
+    },
+    {
+      "lecture": "106106127/16",
+      "title": "Arrays and pointer arithmetic",
+      "ownScore": 0.1,
+      "ownRank": 51,
+      "bestMatch": "106106127/25",
+      "bestTitle": "Running time of a program",
+      "bestScore": 1.686,
+      "evidence": [
+        "run",
+        "program",
+        "time"
+      ]
+    },
+    {
+      "lecture": "106106129/19",
+      "title": "part 02 - Protecting your Personal Computer - II",
+      "ownScore": 0.12,
+      "ownRank": 24,
+      "bestMatch": "106106129/9",
+      "bestTitle": "Part 8 - Passwords - Are they secure? - I",
+      "bestScore": 1.201,
+      "evidence": [
+        "password",
+        "secur"
+      ]
+    },
+    {
+      "lecture": "106106129/31",
+      "title": "Part 14 - Standard III",
+      "ownScore": 0,
+      "ownRank": 30,
+      "bestMatch": "106106129/18",
+      "bestTitle": "Part 01 - Protecting your Personal Computer - I",
+      "bestScore": 2.031,
+      "evidence": [
+        "person",
+        "comput",
+        "protect"
+      ]
+    },
+    {
+      "lecture": "106106131/1",
+      "title": "Course Outline",
+      "ownScore": 0,
+      "ownRank": 24,
+      "bestMatch": "106106131/18",
+      "bestTitle": "Introduction to graphs",
+      "bestScore": 2.87,
+      "evidence": [
+        "graph"
+      ]
+    },
+    {
+      "lecture": "106106131/5",
+      "title": "Introduction and motivation",
+      "ownScore": 0,
+      "ownRank": 24,
+      "bestMatch": "106106131/9",
+      "bestTitle": "Arrays and lists",
+      "bestScore": 1.277,
+      "evidence": [
+        "array",
+        "list"
+      ]
+    },
+    {
+      "lecture": "106106136/18",
+      "title": "Module 1: Road map",
+      "ownScore": 0,
+      "ownRank": 28,
+      "bestMatch": "106106136/54",
+      "bestTitle": "Timed transition systems",
+      "bestScore": 3.118,
+      "evidence": [
+        "time",
+        "system",
+        "transit"
+      ]
+    },
+    {
+      "lecture": "106106141/9",
+      "title": "X86 ISA Part1",
+      "ownScore": 0,
+      "ownRank": 31,
+      "bestMatch": "106106141/20",
+      "bestTitle": "Segmentation Recap - Week 4",
+      "bestScore": 3.591,
+      "evidence": [
+        "segment"
+      ]
+    },
+    {
+      "lecture": "106106141/10",
+      "title": "X86 ISA Part 2 ",
+      "ownScore": 0,
+      "ownRank": 31,
+      "bestMatch": "106106141/12",
+      "bestTitle": "X86 Memory Segmentation",
+      "bestScore": 1.872,
+      "evidence": [
+        "segment",
+        "memori"
+      ]
+    },
+    {
+      "lecture": "106106141/18",
+      "title": "Memory Segmentation Deep dive P3 - Week 4",
+      "ownScore": 0.382,
+      "ownRank": 12,
+      "bestMatch": "106106141/20",
+      "bestTitle": "Segmentation Recap - Week 4",
+      "bestScore": 3.293,
+      "evidence": []
+    },
+    {
+      "lecture": "106106141/19",
+      "title": "Memory Segmentation Deep dive P4 - Week 4",
+      "ownScore": 0.502,
+      "ownRank": 9,
+      "bestMatch": "106106141/20",
+      "bestTitle": "Segmentation Recap - Week 4",
+      "bestScore": 3.506,
+      "evidence": []
+    },
+    {
+      "lecture": "106106141/23",
+      "title": "Lab 1 Part 3 - Week4",
+      "ownScore": 0,
+      "ownRank": 32,
+      "bestMatch": "106106141/20",
+      "bestTitle": "Segmentation Recap - Week 4",
+      "bestScore": 3.007,
+      "evidence": [
+        "segment"
+      ]
+    },
+    {
+      "lecture": "106106142/23",
+      "title": "Lesson 1 : Overview",
+      "ownScore": 0,
+      "ownRank": 48,
+      "bestMatch": "106106142/24",
+      "bestTitle": "Lesson 2 : Balls, bins, hashing",
+      "bestScore": 1.544,
+      "evidence": [
+        "ball",
+        "bin",
+        "hash"
+      ]
+    },
+    {
+      "lecture": "106106146/1",
+      "title": "Week 1.1 Intro to Course",
+      "ownScore": 0,
+      "ownRank": 9,
+      "bestMatch": "106106146/11",
+      "bestTitle": "Week 3.2  Privacy and Social Media",
+      "bestScore": 2.578,
+      "evidence": [
+        "privaci",
+        "media",
+        "social"
+      ]
+    },
+    {
+      "lecture": "106106146/2",
+      "title": "Week 1.2 IntroToCourse",
+      "ownScore": 0,
+      "ownRank": 9,
+      "bestMatch": "106106146/29",
+      "bestTitle": "Week 8.2: Anonymous Networks",
+      "bestScore": 2.198,
+      "evidence": [
+        "anonym",
+        "network"
+      ]
+    },
+    {
+      "lecture": "106106156/4",
+      "title": " Networks",
+      "ownScore": 0,
+      "ownRank": 35,
+      "bestMatch": "106106156/28",
+      "bestTitle": "Module 16 - Introduction to Mobile Application Development Part 2",
+      "bestScore": 1.646,
+      "evidence": [
+        "mobil",
+        "develop",
+        "applic"
+      ]
+    },
+    {
+      "lecture": "106106156/6",
+      "title": " Protocols",
+      "ownScore": 0,
+      "ownRank": 35,
+      "bestMatch": "106106156/2",
+      "bestTitle": " Introduction to a web-app",
+      "bestScore": 2.904,
+      "evidence": [
+        "web",
+        "app"
+      ]
+    },
+    {
+      "lecture": "106106156/7",
+      "title": "Module P2: Practical: SSH + Network experiments",
+      "ownScore": 0.281,
+      "ownRank": 13,
+      "bestMatch": "106106156/6",
+      "bestTitle": " Protocols",
+      "bestScore": 3.946,
+      "evidence": [
+        "protocol"
+      ]
+    },
+    {
+      "lecture": "106106156/8",
+      "title": " Module P3: Practical: Building a webapp with nodejs and using git. Introduction to reverse proxies.",
+      "ownScore": 0.097,
+      "ownRank": 22,
+      "bestMatch": "106106156/4",
+      "bestTitle": " Networks",
+      "bestScore": 2.726,
+      "evidence": [
+        "network"
+      ]
+    },
+    {
+      "lecture": "106106156/12",
+      "title": "Module 6: Introduction to databases",
+      "ownScore": 0,
+      "ownRank": 35,
+      "bestMatch": "106106156/29",
+      "bestTitle": " Module 17 - Introduction to Android",
+      "bestScore": 3.377,
+      "evidence": [
+        "android"
+      ]
+    },
+    {
+      "lecture": "106106156/14",
+      "title": " Module P7: Interacting with a DBMS",
+      "ownScore": 0,
+      "ownRank": 35,
+      "bestMatch": "106106156/29",
+      "bestTitle": " Module 17 - Introduction to Android",
+      "bestScore": 2.119,
+      "evidence": [
+        "android"
+      ]
+    },
+    {
+      "lecture": "106106156/16",
+      "title": " Module P9: Introduction to SQL",
+      "ownScore": 0,
+      "ownRank": 35,
+      "bestMatch": "106106156/27",
+      "bestTitle": "Module 15: Introduction to mobile apps",
+      "bestScore": 3.426,
+      "evidence": [
+        "mobil",
+        "app"
+      ]
+    },
+    {
+      "lecture": "106106156/17",
+      "title": " Module 8: Understanding database performance",
+      "ownScore": 0.058,
+      "ownRank": 34,
+      "bestMatch": "106106156/29",
+      "bestTitle": " Module 17 - Introduction to Android",
+      "bestScore": 3.908,
+      "evidence": [
+        "android"
+      ]
+    },
+    {
+      "lecture": "106106156/19",
+      "title": " Module 10: Database security, backup & recovery",
+      "ownScore": 0.342,
+      "ownRank": 11,
+      "bestMatch": "106106156/20",
+      "bestTitle": "Module 11: Analytics & Views",
+      "bestScore": 3.195,
+      "evidence": [
+        "analyt",
+        "view"
+      ]
+    },
+    {
+      "lecture": "106106156/20",
+      "title": "Module 11: Analytics & Views",
+      "ownScore": 0,
+      "ownRank": 35,
+      "bestMatch": "106106156/12",
+      "bestTitle": "Module 6: Introduction to databases",
+      "bestScore": 4.149,
+      "evidence": [
+        "databas"
+      ]
+    },
+    {
+      "lecture": "106106156/21",
+      "title": " Module 12: Scaling a database",
+      "ownScore": 0.084,
+      "ownRank": 17,
+      "bestMatch": "106106156/10",
+      "bestTitle": " Module P5: Introduction to client-side Javascript",
+      "bestScore": 1.396,
+      "evidence": [
+        "javascript",
+        "side",
+        "client"
+      ]
+    },
+    {
+      "lecture": "106106156/35",
+      "title": "Version Control using Git",
+      "ownScore": 0.025,
+      "ownRank": 21,
+      "bestMatch": "106106156/3",
+      "bestTitle": " Building a web-app",
+      "bestScore": 3.055,
+      "evidence": [
+        "build",
+        "web",
+        "app"
+      ]
+    },
+    {
+      "lecture": "106106157/57",
+      "title": "Wireshark",
+      "ownScore": 0,
+      "ownRank": 58,
+      "bestMatch": "106106157/50",
+      "bestTitle": "Network Protocol Layers",
+      "bestScore": 2.556,
+      "evidence": [
+        "protocol",
+        "layer",
+        "network"
+      ]
+    },
+    {
+      "lecture": "106106157/60",
+      "title": "Review II",
+      "ownScore": 0,
+      "ownRank": 58,
+      "bestMatch": "106106157/52",
+      "bestTitle": "Network Security- An Introduction",
+      "bestScore": 3.021,
+      "evidence": [
+        "secur",
+        "network"
+      ]
+    },
+    {
+      "lecture": "106106169/5",
+      "title": "Lecture 05 - Introduction to Networkx-1 (10 min)",
+      "ownScore": 0,
+      "ownRank": 37,
+      "bestMatch": "106106169/87",
+      "bestTitle": "Lecture 87 - We Follow",
+      "bestScore": 1.205,
+      "evidence": [
+        "follow"
+      ]
+    },
+    {
+      "lecture": "106106169/6",
+      "title": "Lecture 06 - Introduction to Networkx-2 (45 min)",
+      "ownScore": 0,
+      "ownRank": 37,
+      "bestMatch": "106106169/3",
+      "bestTitle": "Lecture 03 - Introduction to Python-1 (21 min)",
+      "bestScore": 1.332,
+      "evidence": [
+        "python"
+      ]
+    },
+    {
+      "lecture": "106106169/11",
+      "title": "Lecture 11 - The Contagions (2 min)",
+      "ownScore": 0,
+      "ownRank": 38,
+      "bestMatch": "106106169/2",
+      "bestTitle": "Lecture 02 - Answer to the puzzle (6 min)",
+      "bestScore": 0.747,
+      "evidence": [
+        "answer"
+      ]
+    },
+    {
+      "lecture": "106106169/23",
+      "title": "Lecture 23 - Introduction : Emergence of Connectedness",
+      "ownScore": 0,
+      "ownRank": 38,
+      "bestMatch": "106106169/14",
+      "bestTitle": "Lecture 14 - Introduction to Datasets",
+      "bestScore": 2.087,
+      "evidence": [
+        "dataset"
+      ]
+    },
+    {
+      "lecture": "106106169/25",
+      "title": "Lecture 25 -Programming Illustration : Emergence of Connectedness",
+      "ownScore": 0.099,
+      "ownRank": 11,
+      "bestMatch": "106106169/154",
+      "bestTitle": "Lecture 154 : Plotting change in diameter",
+      "bestScore": 1.219,
+      "evidence": [
+        "plot",
+        "chang"
+      ]
+    },
+    {
+      "lecture": "106106169/32",
+      "title": "Lecture  32 - Emeddedness",
+      "ownScore": 0,
+      "ownRank": 38,
+      "bestMatch": "106106169/145",
+      "bestTitle": "Lecture 145 : The Reason",
+      "bestScore": 1.788,
+      "evidence": [
+        "reason"
+      ]
+    },
+    {
+      "lecture": "106106169/35",
+      "title": "Lecture 35 - Tie Strength, Social Media and Passive Engagement",
+      "ownScore": 0,
+      "ownRank": 38,
+      "bestMatch": "106106169/37",
+      "bestTitle": "Lecture  37 - Finding Communities in a graph (Brute Force Method) - 1",
+      "bestScore": 1.32,
+      "evidence": [
+        "brute",
+        "forc",
+        "communiti",
+        "find",
+        "graph"
+      ]
+    },
+    {
+      "lecture": "106106169/36",
+      "title": "Lecture 36 - Betweenness Measures and Graph Partitioning",
+      "ownScore": 0.259,
+      "ownRank": 14,
+      "bestMatch": "106106169/161",
+      "bestTitle": "Lecture 161 : Who are the right key nodes?",
+      "bestScore": 1.802,
+      "evidence": [
+        "key",
+        "node",
+        "right"
+      ]
+    },
+    {
+      "lecture": "106106169/38",
+      "title": "Lecture  38 - Community Detection Using Girvan Newman Algorithm",
+      "ownScore": 0.019,
+      "ownRank": 31,
+      "bestMatch": "106106169/87",
+      "bestTitle": "Lecture 87 - We Follow",
+      "bestScore": 2.906,
+      "evidence": [
+        "follow"
+      ]
+    },
+    {
+      "lecture": "106106177/27",
+      "title": "MayMayMe",
+      "ownScore": 0,
+      "ownRank": 28,
+      "bestMatch": "106106177/13",
+      "bestTitle": "Prototyping: Low fidelity and High fidelity",
+      "bestScore": 1.934,
+      "evidence": [
+        "fidel",
+        "low",
+        "prototyp",
+        "high"
+      ]
+    },
+    {
+      "lecture": "106106177/28",
+      "title": "noWhinge",
+      "ownScore": 0,
+      "ownRank": 28,
+      "bestMatch": "106106177/13",
+      "bestTitle": "Prototyping: Low fidelity and High fidelity",
+      "bestScore": 1.9,
+      "evidence": [
+        "fidel",
+        "low",
+        "prototyp",
+        "high"
+      ]
+    },
+    {
+      "lecture": "106106198/53",
+      "title": "CNN Architecture Part 3 (GoogleNet)",
+      "ownScore": 0,
+      "ownRank": 103,
+      "bestMatch": "106106198/50",
+      "bestTitle": "Types of convolution",
+      "bestScore": 2.108,
+      "evidence": [
+        "convolut",
+        "type"
+      ]
+    },
+    {
+      "lecture": "106106198/73",
+      "title": "Summary of RNNs",
+      "ownScore": 0,
+      "ownRank": 102,
+      "bestMatch": "106106198/69",
+      "bestTitle": "RNN Architectures",
+      "bestScore": 2.94,
+      "evidence": [
+        "rnn",
+        "architectur"
+      ]
+    },
+    {
+      "lecture": "106106198/75",
+      "title": "Knn",
+      "ownScore": 0,
+      "ownRank": 103,
+      "bestMatch": "106106198/63",
+      "bestTitle": "Data Normalization        ",
+      "bestScore": 2.247,
+      "evidence": [
+        "normal",
+        "data"
+      ]
+    },
+    {
+      "lecture": "106106198/88",
+      "title": "MLE Intro",
+      "ownScore": 0,
+      "ownRank": 103,
+      "bestMatch": "106106198/84",
+      "bestTitle": "Probability Distributions- Gaussian, Bernoulli",
+      "bestScore": 1.989,
+      "evidence": [
+        "bernoulli",
+        "gaussian",
+        "distribut",
+        "probabl"
+      ]
+    },
+    {
+      "lecture": "106106198/100",
+      "title": "Application 1 solution",
+      "ownScore": 0,
+      "ownRank": 101,
+      "bestMatch": "106106198/28",
+      "bestTitle": "Goodness of Fit",
+      "bestScore": 1.992,
+      "evidence": [
+        "fit",
+        "good"
+      ]
+    },
+    {
+      "lecture": "106106198/106",
+      "title": "Summary and road ahead",
+      "ownScore": 0,
+      "ownRank": 103,
+      "bestMatch": "106106198/100",
+      "bestTitle": "Application 1 solution",
+      "bestScore": 2.566,
+      "evidence": [
+        "applic"
+      ]
+    },
+    {
+      "lecture": "106106199/46",
+      "title": "rowhammer",
+      "ownScore": 0,
+      "ownRank": 38,
+      "bestMatch": "106106199/28",
+      "bestTitle": "Access Control",
+      "bestScore": 1.431,
+      "evidence": [
+        "access"
+      ]
+    },
+    {
+      "lecture": "106106199/50",
+      "title": "PowerAnalysisAttacks",
+      "ownScore": 0,
+      "ownRank": 38,
+      "bestMatch": "106106199/55",
+      "bestTitle": "Side Channel Analysis",
+      "bestScore": 1.407,
+      "evidence": [
+        "analysi",
+        "side"
+      ]
+    },
+    {
+      "lecture": "106106200/14",
+      "title": "Depth Perception",
+      "ownScore": 0,
+      "ownRank": 43,
+      "bestMatch": "106106200/11",
+      "bestTitle": "The Human Eye",
+      "bestScore": 2.259,
+      "evidence": [
+        "eye",
+        "human"
+      ]
+    },
+    {
+      "lecture": "106106200/15",
+      "title": "Reading",
+      "ownScore": 0,
+      "ownRank": 43,
+      "bestMatch": "106106200/11",
+      "bestTitle": "The Human Eye",
+      "bestScore": 2.66,
+      "evidence": [
+        "eye",
+        "human"
+      ]
+    },
+    {
+      "lecture": "106106200/21",
+      "title": "Motorsystem",
+      "ownScore": 0,
+      "ownRank": 43,
+      "bestMatch": "106106200/30",
+      "bestTitle": "Turn Taking",
+      "bestScore": 1.406,
+      "evidence": [
+        "turn"
+      ]
+    },
+    {
+      "lecture": "106106200/26",
+      "title": "Relevance",
+      "ownScore": 0,
+      "ownRank": 43,
+      "bestMatch": "106106200/3",
+      "bestTitle": "Multimedia and Multimodality",
+      "bestScore": 3.222,
+      "evidence": [
+        "multimedia",
+        "multimod"
+      ]
+    },
+    {
+      "lecture": "106106200/31",
+      "title": "Conclusion",
+      "ownScore": 0,
+      "ownRank": 43,
+      "bestMatch": "106106200/29",
+      "bestTitle": "Gesture to Space",
+      "bestScore": 1.639,
+      "evidence": [
+        "gestur",
+        "space"
+      ]
+    },
+    {
+      "lecture": "106106200/47",
+      "title": "Spatial Hearing",
+      "ownScore": 0,
+      "ownRank": 43,
+      "bestMatch": "106106200/8",
+      "bestTitle": "Hearing - Ear",
+      "bestScore": 1.901,
+      "evidence": [
+        "ear"
+      ]
+    },
+    {
+      "lecture": "106106200/50",
+      "title": "Sterophony",
+      "ownScore": 0,
+      "ownRank": 43,
+      "bestMatch": "106106200/45",
+      "bestTitle": "Virtual Reality",
+      "bestScore": 1.828,
+      "evidence": [
+        "realiti",
+        "virtual"
+      ]
+    },
+    {
+      "lecture": "106106202/13",
+      "title": "Genetic algorithm",
+      "ownScore": 0.09,
+      "ownRank": 21,
+      "bestMatch": "106106202/25",
+      "bestTitle": "Inductive Logic Programming",
+      "bestScore": 2.76,
+      "evidence": [
+        "induct",
+        "logic",
+        "program"
+      ]
+    },
+    {
+      "lecture": "106106211/42",
+      "title": "Forward pass for Word2Vec",
+      "ownScore": 0.286,
+      "ownRank": 29,
+      "bestMatch": "106106211/20",
+      "bestTitle": "Examples for word prediction",
+      "bestScore": 2.124,
+      "evidence": [
+        "predict",
+        "exampl",
+        "word"
+      ]
+    },
+    {
+      "lecture": "106106211/50",
+      "title": "Discussion on the results obtained from word2vec",
+      "ownScore": 0,
+      "ownRank": 90,
+      "bestMatch": "106106211/19",
+      "bestTitle": "Topic Modeling",
+      "bestScore": 2.206,
+      "evidence": [
+        "model"
+      ]
+    },
+    {
+      "lecture": "106106211/64",
+      "title": "What is SMT?",
+      "ownScore": 0,
+      "ownRank": 90,
+      "bestMatch": "106106211/6",
+      "bestTitle": "Machine Translation",
+      "bestScore": 2.372,
+      "evidence": [
+        "machin",
+        "translat"
+      ]
+    },
+    {
+      "lecture": "106106211/73",
+      "title": "Learning/estimating the phrase probabilities using another Symmetrization example",
+      "ownScore": 0.129,
+      "ownRank": 78,
+      "bestMatch": "106106211/6",
+      "bestTitle": "Machine Translation",
+      "bestScore": 2.567,
+      "evidence": [
+        "machin",
+        "translat"
+      ]
+    },
+    {
+      "lecture": "106106211/75",
+      "title": "BLEU - \"A short Discussion of the seminal paper\"",
+      "ownScore": 0.062,
+      "ownRank": 43,
+      "bestMatch": "106106211/19",
+      "bestTitle": "Topic Modeling",
+      "bestScore": 3.305,
+      "evidence": [
+        "model"
+      ]
+    },
+    {
+      "lecture": "106106211/76",
+      "title": "BLEU Demo using NLTK and other metrics",
+      "ownScore": 0.04,
+      "ownRank": 39,
+      "bestMatch": "106106211/19",
+      "bestTitle": "Topic Modeling",
+      "bestScore": 2.433,
+      "evidence": [
+        "model"
+      ]
+    },
+    {
+      "lecture": "106106211/79",
+      "title": "Recap and Connecting Bloom Taxonomy with Machine Learning",
+      "ownScore": 0.224,
+      "ownRank": 24,
+      "bestMatch": "106106211/67",
+      "bestTitle": "Alignments again!",
+      "bestScore": 2.475,
+      "evidence": [
+        "align",
+        "again"
+      ]
+    },
+    {
+      "lecture": "106106211/82",
+      "title": "Typical NMT architecture architecture and models for multi-language translation",
+      "ownScore": 0.119,
+      "ownRank": 42,
+      "bestMatch": "106106211/19",
+      "bestTitle": "Topic Modeling",
+      "bestScore": 3.49,
+      "evidence": []
+    },
+    {
+      "lecture": "106106211/83",
+      "title": "Beam Search",
+      "ownScore": 0,
+      "ownRank": 90,
+      "bestMatch": "106106211/85",
+      "bestTitle": "Introduction to Conversation Modeling",
+      "bestScore": 3.663,
+      "evidence": [
+        "convers",
+        "model"
+      ]
+    },
+    {
+      "lecture": "106106211/84",
+      "title": "Variants of Gradient Descend",
+      "ownScore": 0,
+      "ownRank": 90,
+      "bestMatch": "106106211/85",
+      "bestTitle": "Introduction to Conversation Modeling",
+      "bestScore": 2.33,
+      "evidence": [
+        "convers",
+        "model"
+      ]
+    },
+    {
+      "lecture": "106106212/7",
+      "title": "Jupyter setup",
+      "ownScore": 0,
+      "ownRank": 21,
+      "bestMatch": "106106212/2",
+      "bestTitle": "Introduction to Python",
+      "bestScore": 1.597,
+      "evidence": [
+        "python"
+      ]
+    },
+    {
+      "lecture": "106106212/14",
+      "title": "Pandas Dataframes I",
+      "ownScore": 0,
+      "ownRank": 21,
+      "bestMatch": "106106212/12",
+      "bestTitle": "Numpy",
+      "bestScore": 2.789,
+      "evidence": [
+        "numpi"
+      ]
+    },
+    {
+      "lecture": "106106212/15",
+      "title": "Pandas Dataframes II",
+      "ownScore": 0,
+      "ownRank": 21,
+      "bestMatch": "106106212/12",
+      "bestTitle": "Numpy",
+      "bestScore": 2.843,
+      "evidence": [
+        "numpi"
+      ]
+    },
+    {
+      "lecture": "106106212/16",
+      "title": "Pandas Dataframes III",
+      "ownScore": 0,
+      "ownRank": 21,
+      "bestMatch": "106106212/12",
+      "bestTitle": "Numpy",
+      "bestScore": 1.765,
+      "evidence": [
+        "numpi"
+      ]
+    },
+    {
+      "lecture": "106106212/17",
+      "title": "Control structures & Functions",
+      "ownScore": 0.173,
+      "ownRank": 14,
+      "bestMatch": "106106212/13",
+      "bestTitle": "Reading data",
+      "bestScore": 3.398,
+      "evidence": [
+        "read",
+        "data"
+      ]
+    },
+    {
+      "lecture": "106106212/21",
+      "title": "Dealing with missing data",
+      "ownScore": 0.149,
+      "ownRank": 13,
+      "bestMatch": "106106212/17",
+      "bestTitle": "Control structures & Functions",
+      "bestScore": 1.604,
+      "evidence": [
+        "control",
+        "structur",
+        "function"
+      ]
+    },
+    {
+      "lecture": "106106243/58",
+      "title": "SmartNICs and In-band Network Telemetry, Future of Network Softwarization, SDN 3.0",
+      "ownScore": 0.032,
+      "ownRank": 42,
+      "bestMatch": "106106243/56",
+      "bestTitle": "Serverless Computing - Part 1",
+      "bestScore": 1.82,
+      "evidence": [
+        "serverless",
+        "cloud",
+        "principl",
+        "architectur",
+        "comput",
+        "case",
+        "use"
+      ]
+    },
+    {
+      "lecture": "106106248/5",
+      "title": "Foundation - Part 2",
+      "ownScore": 0,
+      "ownRank": 4,
+      "bestMatch": "106106248/19",
+      "bestTitle": "Cyber security: Industry perspective - Part 01",
+      "bestScore": 0.525,
+      "evidence": [
+        "industri",
+        "perspect",
+        "cyber",
+        "cybersecur",
+        "secur"
+      ]
+    },
+    {
+      "lecture": "106106248/6",
+      "title": "Foundation - Part 3",
+      "ownScore": 0,
+      "ownRank": 4,
+      "bestMatch": "106106248/13",
+      "bestTitle": "Cyber security policy.  -  Part 01",
+      "bestScore": 1.651,
+      "evidence": [
+        "polici",
+        "cyber",
+        "cybersecur",
+        "secur"
+      ]
+    },
+    {
+      "lecture": "106106248/9",
+      "title": "Security management, GRC - Part 03",
+      "ownScore": 0,
+      "ownRank": 4,
+      "bestMatch": "106106248/19",
+      "bestTitle": "Cyber security: Industry perspective - Part 01",
+      "bestScore": 0.789,
+      "evidence": [
+        "perspect",
+        "cyber",
+        "cybersecur"
+      ]
+    },
+    {
+      "lecture": "106106931/14",
+      "title": "Higher-order functions",
+      "ownScore": 0.017,
+      "ownRank": 8,
+      "bestMatch": "106106931/29",
+      "bestTitle": "Measuring efficiency",
+      "bestScore": 1.506,
+      "evidence": [
+        "asymptot",
+        "complex",
+        "measur",
+        "notat",
+        "o",
+        "worst",
+        "effici",
+        "step"
+      ]
+    },
+    {
+      "lecture": "106106931/16",
+      "title": "More folds",
+      "ownScore": 0,
+      "ownRank": 10,
+      "bestMatch": "106106931/34",
+      "bestTitle": "Exploring graphs -- eight queens problem",
+      "bestScore": 1.595,
+      "evidence": [
+        "backtrack",
+        "eight",
+        "explor",
+        "graph",
+        "queen",
+        "problem"
+      ]
+    },
+    {
+      "lecture": "106106931/24",
+      "title": "Computation as rewriting",
+      "ownScore": 0.049,
+      "ownRank": 7,
+      "bestMatch": "106106931/42",
+      "bestTitle": "AVL trees: 2",
+      "bestScore": 2.311,
+      "evidence": [
+        "avl",
+        "delet",
+        "tree",
+        "search",
+        "insert"
+      ]
+    },
+    {
+      "lecture": "106107574/6",
+      "title": "Lecture 6: Classes and Objects in C++",
+      "ownScore": 0.033,
+      "ownRank": 32,
+      "bestMatch": "106107574/2",
+      "bestTitle": "Lecture 2: Introduction to Classes and Objects in C++",
+      "bestScore": 2.339,
+      "evidence": []
+    }
+  ],
+  "uncheckedLectures": [
+    "106101209/35",
+    "106101234/7",
+    "106101234/13",
+    "106101234/21",
+    "106101234/29",
+    "106101234/30",
+    "106101234/36",
+    "106101234/37",
+    "106101234/43",
+    "106101234/50",
+    "106101466/1",
+    "106101466/5",
+    "106101578/1",
+    "106102229/1",
+    "106102229/25",
+    "106102237/1",
+    "106102237/2",
+    "106102237/3",
+    "106102237/4",
+    "106102237/5",
+    "106102237/6",
+    "106102237/7",
+    "106103180/28",
+    "106103183/1",
+    "106103224/1",
+    "106103224/3",
+    "106103229/5",
+    "106103237/1",
+    "106103237/12",
+    "106104189/1",
+    "106104220/1",
+    "106104220/2",
+    "106104220/3",
+    "106104220/4",
+    "106104220/5",
+    "106104220/6",
+    "106104220/7",
+    "106104220/8",
+    "106104220/9",
+    "106104220/10",
+    "106104220/11",
+    "106104220/12",
+    "106104220/13",
+    "106104220/14",
+    "106104220/15",
+    "106104220/16",
+    "106104220/17",
+    "106104220/18",
+    "106104220/19",
+    "106104220/20",
+    "106104220/21",
+    "106104220/22",
+    "106104220/23",
+    "106104220/24",
+    "106104220/25",
+    "106104220/26",
+    "106104220/27",
+    "106104220/28",
+    "106104220/29",
+    "106104221/1",
+    "106104221/2",
+    "106104356/1",
+    "106104356/2",
+    "106104467/1",
+    "106104467/2",
+    "106104467/3",
+    "106104467/4",
+    "106104467/5",
+    "106104467/6",
+    "106104467/7",
+    "106104467/8",
+    "106104467/9",
+    "106104467/10",
+    "106104467/11",
+    "106104467/12",
+    "106104467/13",
+    "106104467/14",
+    "106104467/15",
+    "106104467/16",
+    "106104467/17",
+    "106104467/18",
+    "106104467/19",
+    "106104467/20",
+    "106104467/21",
+    "106104467/22",
+    "106104467/23",
+    "106104467/24",
+    "106104467/25",
+    "106104467/26",
+    "106104467/27",
+    "106104467/28",
+    "106104467/29",
+    "106104467/30",
+    "106104467/31",
+    "106104469/1",
+    "106104469/2",
+    "106105154/1",
+    "106105158/1",
+    "106105158/11",
+    "106105166/1",
+    "106105166/5",
+    "106105167/1",
+    "106105167/2",
+    "106105167/3",
+    "106105167/4",
+    "106105167/5",
+    "106105171/1",
+    "106105175/1",
+    "106105182/1",
+    "106105190/3",
+    "106105190/4",
+    "106105190/5",
+    "106105190/6",
+    "106105191/1",
+    "106105214/1",
+    "106105214/2",
+    "106105214/3",
+    "106105214/4",
+    "106105214/5",
+    "106105214/6",
+    "106105214/12",
+    "106105214/13",
+    "106105214/14",
+    "106105214/15",
+    "106105215/1",
+    "106105218/1",
+    "106105219/1",
+    "106105219/11",
+    "106105224/1",
+    "106105229/1",
+    "106105229/2",
+    "106105234/1",
+    "106105237/1",
+    "106105238/1",
+    "106106129/1",
+    "106106129/32",
+    "106106129/33",
+    "106106129/34",
+    "106106129/35",
+    "106106129/36",
+    "106106129/37",
+    "106106129/38",
+    "106106129/39",
+    "106106129/40",
+    "106106129/41",
+    "106106129/42",
+    "106106129/43",
+    "106106129/44",
+    "106106129/45",
+    "106106129/46",
+    "106106129/47",
+    "106106129/48",
+    "106106129/49",
+    "106106129/50",
+    "106106129/51",
+    "106106129/52",
+    "106106129/53",
+    "106106129/54",
+    "106106129/55",
+    "106106129/56",
+    "106106129/57",
+    "106106129/58",
+    "106106129/59",
+    "106106129/60",
+    "106106129/61",
+    "106106129/62",
+    "106106129/63",
+    "106106129/64",
+    "106106129/65",
+    "106106136/11",
+    "106106136/17",
+    "106106136/22",
+    "106106136/36",
+    "106106136/44",
+    "106106136/49",
+    "106106136/53",
+    "106106139/20",
+    "106106141/21",
+    "106106141/22",
+    "106106141/25",
+    "106106141/26",
+    "106106141/28",
+    "106106141/29",
+    "106106141/31",
+    "106106141/32",
+    "106106141/33",
+    "106106141/34",
+    "106106144/1",
+    "106106144/6",
+    "106106144/12",
+    "106106145/9",
+    "106106156/1",
+    "106106157/45",
+    "106106157/59",
+    "106106168/1",
+    "106106169/1",
+    "106106169/27",
+    "106106198/48",
+    "106106198/74",
+    "106106198/98",
+    "106106200/1",
+    "106106200/6",
+    "106106200/16",
+    "106106200/22",
+    "106106200/27",
+    "106106200/28",
+    "106106200/32",
+    "106106200/33",
+    "106106200/37",
+    "106106200/42",
+    "106106202/14",
+    "106106202/22",
+    "106106202/29",
+    "106106210/1",
+    "106106210/2",
+    "106106210/3",
+    "106106210/4",
+    "106106210/5",
+    "106106210/6",
+    "106106210/7",
+    "106106210/8",
+    "106106210/9",
+    "106106210/10",
+    "106106210/11",
+    "106106210/12",
+    "106106210/13",
+    "106106210/14",
+    "106106210/15",
+    "106106210/16",
+    "106106211/1",
+    "106106211/51",
+    "106106224/1",
+    "106106248/2",
+    "106106248/3"
+  ],
+  "status": "candidates only: not used for quarantine",
+  "review": {
+    "date": "2026-11-02",
+    "reviewer": "Claude (transcript openings read against titles)",
+    "sample": 20,
+    "seed": 11,
+    "mismatches": [
+      "106106156/19",
+      "106106211/84",
+      "106106156/17",
+      "106106212/17"
+    ],
+    "uncertain": [
+      "106106200/26",
+      "106106212/16",
+      "106106211/75"
+    ],
+    "precisionEstimate": "4-7 of 20 (0.20-0.35)",
+    "commonFalsePositives": "title words not spoken: product or project names (Wireshark, MayMayMe), acronyms (SMT, MLE), numbered titles (Network Analysis - V)"
+  }
+}

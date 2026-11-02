@@ -18,7 +18,8 @@
     "index:check": "node scripts/report-search.ts",
     "search:check": "node scripts/check-search-quality.ts",
     "search:eval": "node scripts/eval-search.ts",
-    "search": "node scripts/query-search.ts"
+    "search": "node scripts/query-search.ts",
+    "integrity:check": "node scripts/check-integrity.ts"
   },
   "engines": {
     "node": ">=24 <25"
