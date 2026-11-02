@@ -106,7 +106,8 @@ export class SearchRuntime {
         }
       }
     } catch { /* Optional title discovery must not break passage search. */ }
-    return {documents: manifest.documents, lectures: manifest.lectures, denseAvailable: this.denseManifest !== null, coverage: this.discovery?.coverage};
+    return {documents: manifest.documents, lectures: manifest.lectures, denseAvailable: this.denseManifest !== null, coverage: this.discovery?.coverage,
+      courses: meta.courses.map(course => ({id: course.id, title: course.title}))};
   }
 
   private async moment(id: number, course: number): Promise<Moment> {

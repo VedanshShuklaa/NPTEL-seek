@@ -1,5 +1,9 @@
 # Search UX refinement — 2 November 2026
 
+> Superseded later on 2 November 2026 by the Textbook Index redesign:
+> [design-textbook-index.md](design-textbook-index.md). The behaviour fixes below still apply;
+> the paper/ink/green look does not.
+
 User brief: use Impeccable, Taste and Emil; improve design and UX without unnecessary
 information. Mode: **Operate**. The screen answers one question: which lecture moment
 teaches the concept I searched for?

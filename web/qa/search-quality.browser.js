@@ -11,20 +11,20 @@ async (page) => {
   };
   await search("BST");
   check((await page.locator(".result-row").first().innerText()).includes("Binary Search Trees"),"BST missed intended lecture");
-  check((await page.locator(".query-interpretation").innerText()).includes("as binary search tree."),"Expansion not visible");
+  check((await page.locator(".headword").innerText()).includes("binary search tree (BST)"),"Expansion not visible");
   await page.getByRole("button",{name:"Use “bounded skew tree” instead"}).click();
   await page.locator(".results-section[aria-busy=false]").waitFor();
   check((await page.locator(".result-row").first().innerText()).includes("VLSI"),"Alternate meaning lost");
   // Regression: an explicit meaning from the old query must not survive manual editing.
   await search("BST insertion");
-  check((await page.locator(".query-interpretation").innerText()).includes("as binary search tree."),"Stale meaning after editing query");
+  check((await page.locator(".headword").innerText()).includes("binary search tree"),"Stale meaning after editing query");
   await search("BST clock synthesis");
-  check((await page.locator(".query-interpretation").innerText()).includes("as bounded skew tree."),"Context ignored");
+  check((await page.locator(".headword").innerText()).includes("bounded skew tree"),"Context ignored");
   await search("BST");
-  await page.getByRole("checkbox",{name:"Use original wording only"}).check();
+  await page.getByRole("checkbox",{name:"Exact wording"}).check();
   await page.locator(".results-section[aria-busy=false]").waitFor();
   check((await page.locator(".result-row").first().innerText()).includes("bounded skew"),"Literal meaning lost");
-  await page.getByRole("checkbox",{name:"Use original wording only"}).uncheck();
+  await page.getByRole("checkbox",{name:"Exact wording"}).uncheck();
   await page.locator(".results-section[aria-busy=false]").waitFor();
   const weakLayout = async () => {
     check(await page.locator(".weak-notice").count()===1,"Passing mentions are not labelled as closest matches");
@@ -36,7 +36,7 @@ async (page) => {
   await search("Undecidability");
   await weakLayout();
   await search("djkstra algorithm");
-  check((await page.locator(".query-interpretation").first().innerText()).includes("Showing results for dijkstra algorithm"),"Typo correction not shown");
+  check((await page.locator(".headword").innerText()).includes("dijkstra algorithm") && (await page.locator(".cross-refs").innerText()).replace(/\s+/g," ").includes("Corrected from djkstra algorithm"),"Typo correction not shown");
   check((await page.locator(".result-row").first().innerText()).includes("Dijkstra"),"Typo did not reach the Dijkstra lecture");
   await search("binary search trees");
   await page.locator(".more-moments summary").first().click();

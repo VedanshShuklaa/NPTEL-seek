@@ -37,6 +37,7 @@ test("runtime loads a project-prefixed index, fetches snippets lazily and return
     const ready = await runtime.initialize("/NPTEL-seek");
     assert.equal(ready.documents, 1);
     assert.equal(ready.denseAvailable, false);
+    assert.deepEqual(ready.courses, [{ id: "1", title: "Algorithms" }], "the landing screen lists searchable courses");
     assert.ok(!paths.some(path => path.includes("snippets-")));
     const result = await runtime.search("cache coherence", "keyword");
     assert.equal(result.results[0].best.start, 44.5);

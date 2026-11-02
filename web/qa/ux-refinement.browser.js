@@ -17,7 +17,7 @@ async (page) => {
       window.Worker=class {
         closed=false;
         postMessage(message) {
-          if(message.type==="init") {setTimeout(()=>{if(!this.closed)this.onmessage?.({data:{type:"ready",documents:10,lectures:2,denseAvailable:true}})},0);return;}
+          if(message.type==="init") {setTimeout(()=>{if(!this.closed)this.onmessage?.({data:{type:"ready",documents:10,lectures:2,denseAvailable:true,courses:[{id:"1",title:"Algorithms"},{id:"2",title:"Compilers"}]}})},0);return;}
           window.__uxRequests.push(message);
           setTimeout(()=> {
             if(this.closed)return;
@@ -29,14 +29,39 @@ async (page) => {
         terminate(){this.closed=true;}
       };
     });
-    await scratch.goto(page.url());
-    await scratch.getByRole("status").filter({hasText:"index is ready"}).waitFor();
-    await scratch.getByRole("radio",{name:"Hybrid (adds meaning)"}).check();
-    await scratch.getByRole("searchbox").fill("First hybrid request");
-    await scratch.getByRole("button",{name:"Search",exact:true}).click();
+    const base=page.url().split("?")[0];
+    // A shared link runs its search; switching mode while that first search is pending must win.
+    await scratch.goto(`${base}?q=First+hybrid+request&mode=hybrid`);
+    if(await scratch.getByRole("searchbox").inputValue()!=="First hybrid request")throw new Error("Shared link did not restore the query");
     await scratch.getByRole("radio",{name:"Keyword",exact:true}).check();
     if(await scratch.evaluate(()=>window.__uxRequests.at(-1).mode)!=="keyword")throw new Error("First-search mode switch leaves unwanted hybrid job active");
     await scratch.locator(".results-section[aria-busy=false]").waitFor();
+    if(new URL(scratch.url()).search!=="?q=First+hybrid+request")throw new Error("Mode change did not update the address bar");
+    await scratch.getByRole("button",{name:"Clear search",exact:true}).click();
+    if(new URL(scratch.url()).search!=="")throw new Error("Clear left the search in the address bar");
+    await scratch.goBack();
+    await scratch.locator(".result-row").first().waitFor();
+    if(await scratch.getByRole("searchbox").inputValue()!=="First hybrid request")throw new Error("Back did not restore the previous search");
+    await scratch.goForward();
+    await scratch.locator(".result-row").waitFor({state:"detached"});
+    await scratch.getByRole("searchbox").fill("typed but not sent");
+    await scratch.getByRole("navigation",{name:"Jump to courses by letter"}).getByRole("link",{name:"C",exact:true}).click();
+    if(await scratch.getByRole("searchbox").inputValue()!=="typed but not sent")throw new Error("A letter jump cleared the unsent query");
+    await scratch.getByRole("searchbox").fill("Keyboard request");
+    await scratch.getByRole("button",{name:"Search",exact:true}).click();
+    await scratch.locator(".results-section[aria-busy=false]").waitFor();
+    if(await scratch.locator(".search-band").evaluate(bar=>getComputedStyle(bar).position)!=="sticky")throw new Error("Search bar does not stay with the results");
+    await scratch.locator("main").click({position:{x:2,y:2}});
+    await scratch.keyboard.press("/");
+    if(!await scratch.getByRole("searchbox").evaluate(input=>input===document.activeElement))throw new Error("/ does not focus search");
+    await scratch.keyboard.press("ArrowDown");
+    if(!await scratch.locator(".lecture-link").first().evaluate(link=>link===document.activeElement))throw new Error("Down from search does not reach the first lecture");
+    await scratch.keyboard.press("ArrowUp");
+    if(!await scratch.getByRole("searchbox").evaluate(input=>input===document.activeElement))throw new Error("Up from the first lecture does not return to search");
+    await scratch.emulateMedia({colorScheme:"dark"});
+    const dark=await scratch.evaluate(()=>getComputedStyle(document.body).backgroundColor);
+    await scratch.emulateMedia({colorScheme:"light"});
+    if(dark==="rgb(255, 255, 255)")throw new Error("Dark mode does not follow the device setting");
     await scratch.getByRole("button",{name:"Clear search",exact:true}).click();
     await scratch.evaluate(()=>{window.__uxRequests=[];window.__uxReplies=0;});
     await scratch.getByRole("searchbox").fill("First request");
@@ -83,5 +108,5 @@ async (page) => {
     await scratch.locator(".results-section[aria-busy=false]").waitFor();
     if(await scratch.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw new Error("Long query or title breaks narrow layout");
   } finally {await scratch.close();}
-  return {passed:true,checks:["clear input","clear results","restore focus","first-search mode switch","duplicate submission guard","mode rerun","stable loading width","keyword escape","late reply ignored","retry preserves query","320px layout","reduced motion","long query/title layout"]};
+  return {passed:true,checks:["clear input","clear results","restore focus","shared link restores search","first-search mode switch","mode change updates URL","clear resets URL","Back restores search","Forward returns home","letter jump keeps unsent query","sticky search bar","/ focuses search","arrow keys through results","dark mode follows device","duplicate submission guard","mode rerun","stable loading width","keyword escape","late reply ignored","retry preserves query","320px layout","reduced motion","long query/title layout"]};
 }
