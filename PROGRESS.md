@@ -28,7 +28,9 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
 
 | Owner | Task | Owned files | State |
 | --- | --- | --- | --- |
-| — | No active file claims | — | Claim the next bounded task here before editing |
+| Claude | CS-wide collection: all 274 CS video courses into a separate data root | `data/cs-all/` (raw cache symlinked to `data/raw`); no source files | Fetch running since 2026-11-02 06:20; current `data/processed` corpus untouched |
+| Claude | Week 2 release: merge `feat/week2-search` to `main`, deploy on Vercel | `vercel.json`, deploy notes in `reports/week2.md` | In progress |
+| Claude | Week 4 Hindi search, branch `feat/hindi-search` in a separate worktree | `web/lib/` Hindi additions, `web/scripts/` Hindi build/eval, `docs/` Hindi plan | Starting after the merge |
 
 ## Done before this continuation
 
