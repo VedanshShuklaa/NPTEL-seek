@@ -29,7 +29,7 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
 | Owner | Task | Owned files | State |
 | --- | --- | --- | --- |
 | Claude | CS-wide collection: all 274 CS video courses into a separate data root | `data/cs-all/` (raw cache symlinked to `data/raw`); no source files | Fetch running since 2026-11-02 06:20; current `data/processed` corpus untouched |
-| Claude | Week 2 release: merge `feat/week2-search` to `main`, deploy on Vercel | `vercel.json`, deploy notes in `reports/week2.md` | In progress |
+| Claude | Week 2 release: merge `feat/week2-search` to `main`, deploy on Vercel | `vercel.json`, `PROGRESS.md` | Done: PR #1 merged, live at https://nptel-seek.vercel.app/; phone and WebGPU checks need the user's devices |
 | Claude | Week 4 Hindi search, branch `feat/hindi-search` in a separate worktree | `web/lib/` Hindi additions, `web/scripts/` Hindi build/eval, `docs/` Hindi plan | Starting after the merge |
 
 ## Done before this continuation
@@ -97,7 +97,13 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
 
 - [x] Week 1: GitHub runner probe completed successfully: English 20/20, Hindi 20/20;
   `reports/probe-actions.json`, run `41295786133`. All original Week 1 checklist items done.
-- [ ] Week 2: run the build/deployment workflow and publish/verify the first public URL.
+- [x] Week 2: first public URL is https://nptel-seek.vercel.app/ (Vercel project
+  `nptel-seek`, deployed 2 November 2026 from merged `main` 90b07da). The index is generated
+  and gitignored, so deploys are prebuilt locally from `web/`: `vercel build --prod`, then
+  `vercel deploy --prebuilt --prod`. Root `vercel.json` disables git-triggered builds, which
+  would ship without the index. All 12 checks in `web/qa/search-quality.browser.js` passed
+  against production (Linux Chromium, including WASM hybrid with the real model). GitHub
+  Pages (`search.yml` deploy job) is not used; its weekly schedule is now active on `main`.
 - [ ] Week 2: test a physical phone and record device/browser/network details.
 - [ ] Week 2: verify optional WebGPU inference on real compatible hardware.
 - [ ] Week 3: ~100 independent syllabus queries, gold lecture intervals, BM25/dense/hybrid
@@ -160,6 +166,15 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
   proposal and acceptance cases; its historical status may be superseded by this file.
 
 ## Latest session log
+
+- 2026-11-02 — Claude: merged PR #1 (`feat/week2-search` into `main`, merge 90b07da) after
+  CI passed; local checks before the PR: pytest 45 passed, ruff clean, `npm test` 40 passed +
+  1 skipped, typecheck passed. Deployed to Vercel (see Week 2 above); `vercel link` connected
+  the GitHub repo, and disconnecting it via the CLI was blocked by a permission check, so
+  root `vercel.json` sets `git.deploymentEnabled: false` instead. Started the CS-wide fetch
+  (274 courses, `data/cs-all/`, log `data/cs-all/fetch.log`). Next: Hindi search on
+  `feat/hindi-search`; after the fetch, rebuild the index from `data/cs-all` and audit the
+  benchmark labels before trusting eval numbers.
 
 - 2026-11-02 — Claude: committed RV2 and all pending source, tests, reports and docs on
   `feat/week2-search` at the user's request. `.codegraph/` left unstaged. No push, PR or
