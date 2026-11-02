@@ -169,6 +169,25 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
 
 ## Latest session log
 
+- 2026-11-02 — Claude: v3 P0.4 done (`7d7bd05`): untimed title suggestions also match NPTEL
+  `concepts_covered`; queries of 3+ words may miss one word (ranked after full matches);
+  exact titles still beat concept matches (a first version let a concept match outrank the
+  exact "Undecidability" title; `search:check` caught it). 50 tests (49 pass, 1 skipped),
+  `search:check` 24 cases pass. Finding: some `concepts_covered` hold official chapter
+  timestamps ("00:00 - Recap 01:32 - AMBIG-CFG is undecidable"), a possible honest
+  timed link for uncaptioned lectures; not used yet.
+  **Remaining Phase 0, in order:** (1) wait for the all-CS embedding
+  (`data/cs-all/embed.log`, about 168k passages on CPU; resumable); (2) integrity v2 with
+  embeddings, then quarantine only flags that pass a reviewed precision of 0.95;
+  (3) build the all-CS index (`index:build`/`index:discovery` take the cs-all source and
+  `public/search`; `publish-current.ts`, `report-search.ts` and `eval-search.ts` hardcode
+  `../data/processed` and need a `--data` option), check the 95 MB budget, rerun eval
+  and both browser checks; (4) user deploys to Vercel (`vercel build --prod` then
+  `vercel deploy --prebuilt --prod` from `web/`; the agent's permission classifier blocks
+  production deploys). Also update the v3 plan doc's hosting section: Vercel only, no
+  Cloudflare. The full 3,050-course catalogue will not fit Vercel Hobby's 100 MB at this
+  density; Phase 3 needs a decision.
+
 - 2026-11-02 — Claude: v3 P0.2 and P0.3 (part). P0.2 done (`9751ad5`): 19 Indian syllabus
   subject short forms (DAA, COA, TOC, CN, DSA, …); DIP now defaults to digital image
   processing; dev benchmark unchanged (keyword 0.915, hybrid 0.932). P0.3 integrity check
