@@ -55,7 +55,7 @@ const report = {
   denseBytes: dense.shards.reduce((total: number, shard: { bytes: number }) => total + shard.bytes, 0),
   titleVectorBytes: dense.titles.bytes,
   largestShardBytes: Math.max(...shards.map(shard => shard.bytes)),
-  embedding: { config: dense.config, elapsedSeconds: embeddingReport.elapsedSeconds, resumed: embeddingReport.resumed, minimumNorm, maximumNorm, sameBatchReloadCosine: embeddingReport.reloadCosine, singletonBatchCosine: embeddingReport.singletonBatchCosine, comparison: embeddingReport.comparison, comparisonQueries: embeddingReport.queryTexts },
+  embedding: { config: dense.config, elapsedSeconds: embeddingReport.elapsedSeconds, resumed: embeddingReport.resumed, minimumNorm, maximumNorm, sameBatchReloadCosine: embeddingReport.reloadCosine, singletonBatchCosine: embeddingReport.singletonBatchCosine },
   note: "Artifact audit, not relevance. Lecture-level relevance is in reports/search-eval.json.",
 };
 await writeAtomic(join(root, "reports/week2-search.json"), JSON.stringify(report, null, 2) + "\n");

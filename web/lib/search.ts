@@ -1,8 +1,4 @@
 /** Retrieval primitives shared by offline commands and the browser worker. No Node APIs. */
-export type Hit = { id: number; score: number };
-export type VectorFormat = "fp32" | "int8" | "binary";
-export type Vectors = Float32Array | Int8Array | Uint8Array;
-
 /** Lecture table, term dictionary and typo vocabulary, published as one JSON file. */
 export type SearchMeta = {
   courses: { id: string; title: string }[];
@@ -80,24 +76,14 @@ export function keywordIndex(meta: SearchMeta, bytes: Uint8Array, count: number,
   return new KeywordIndex({ count, averageLength, lengths, lectureOf, terms: meta.terms, df: meta.df, offsets: meta.offsets, postings: bytes.subarray(count * 4) });
 }
 
-export function quantize(values: Float32Array, dimensions: number, format: VectorFormat): Vectors {
+/** int8 copy of unit vectors (title vectors). */
+export function toInt8(values: Float32Array, dimensions: number): Int8Array {
   if (!Number.isInteger(dimensions) || dimensions <= 0 || values.length % dimensions) throw new Error("Invalid vector dimensions");
   if (values.some(value => !Number.isFinite(value))) throw new Error("Non-finite embedding");
-  if (format === "fp32") return values.slice();
-  if (format === "int8") {
-    // A loop, not Int8Array.from(values, fn): that builds a JS array of every value first,
-    // which exceeds V8's array length limit at all-CS scale (64.5M values).
-    const output = new Int8Array(values.length);
-    for (let i = 0; i < values.length; i++) output[i] = Math.max(-127, Math.min(127, Math.round(values[i] * 127)));
-    return output;
-  }
-  const stride = Math.ceil(dimensions / 8);
-  const output = new Uint8Array(values.length / dimensions * stride);
-  for (let row = 0; row < values.length / dimensions; row++) {
-    for (let d = 0; d < dimensions; d++) {
-      if (values[row * dimensions + d] > 0) output[row * stride + (d >> 3)] |= 1 << (d & 7);
-    }
-  }
+  // A loop, not Int8Array.from(values, fn): that builds a JS array of every value first,
+  // which exceeds V8's array length limit at all-CS scale (64.5M values).
+  const output = new Int8Array(values.length);
+  for (let i = 0; i < values.length; i++) output[i] = Math.max(-127, Math.min(127, Math.round(values[i] * 127)));
   return output;
 }
 
@@ -163,37 +149,6 @@ export function cosines(query: Float32Array, values: Int8Array, dimensions: numb
     output[row] = norm ? dot / (queryNorm * Math.sqrt(norm)) : 0;
   }
   return output;
-}
-
-function top(scores: Map<number, number>, limit: number): Hit[] {
-  return Array.from(scores, ([id, score]) => ({ id, score }))
-    .sort((a, b) => b.score - a.score || a.id - b.id).slice(0, limit);
-}
-
-/** Cosine for fp32/int8; signed-bit agreement for binary. Used to compare stored formats. */
-export function rankDense(query: Float32Array, values: Vectors, dimensions: number, format: VectorFormat, limit = 100): Hit[] {
-  const stride = format === "binary" ? Math.ceil(dimensions / 8) : dimensions;
-  if (!Number.isInteger(dimensions) || dimensions <= 0 || query.length !== dimensions || values.length % stride) throw new Error("Invalid vector dimensions");
-  if (query.some(value => !Number.isFinite(value))) throw new Error("Non-finite query embedding");
-  const queryNorm = Math.sqrt(query.reduce((sum, value) => sum + value * value, 0));
-  if (!queryNorm) return [];
-  const scores = new Map<number, number>();
-  for (let id = 0; id < values.length / stride; id++) {
-    let dot = 0, norm = 0;
-    for (let d = 0; d < dimensions; d++) {
-      if (format === "binary") {
-        const bit = (values[id * stride + (d >> 3)] >> (d & 7)) & 1;
-        dot += bit === Number(query[d] > 0) ? 1 : -1;
-      } else {
-        const value = values[id * stride + d];
-        dot += value * query[d];
-        norm += value * value;
-      }
-    }
-    if (format === "binary") scores.set(id, dot / dimensions);
-    else if (norm) scores.set(id, dot / (queryNorm * Math.sqrt(norm)));
-  }
-  return top(scores, limit);
 }
 
 export function snippet(text: string): string {
