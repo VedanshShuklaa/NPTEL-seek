@@ -159,6 +159,12 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
 
 ## Latest session log
 
+- 2026-11-02 — Claude: committed RV2 and all pending source, tests, reports and docs on
+  `feat/week2-search` at the user's request. `.codegraph/` left unstaged. No push, PR or
+  deployment; the user wants to keep refining before deploying. Tests were not rerun for
+  the commit (last verification is the RV2 entry below). Next action: continue refinement
+  (SQ4/SQ5, paraphrase recall, weak-match), then a PR so `search.yml` lands on `main`.
+
 - 2026-11-02 — Claude: implemented ranker v2 (RV2 above) at the user's request; no commit, push or
   deployment. Fresh verification: `npm test` from `web/` 40 passed, 1 model test skipped by default;
   `SEEK_MODEL_TEST=1 node --test tests/model.integration.test.ts` passed with arctic-xs; `npm run
