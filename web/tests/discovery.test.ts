@@ -21,7 +21,7 @@ const lessons = [
   { course_id: "partly-covered", lesson_id: 2, title: "Memory consistency", youtube_id: "9RGNfWWViaw" },
   { course_id: "outside-sample", lesson_id: 1, title: "Not sampled", youtube_id: "CSkN0wj0zZU" },
 ];
-const passage = { id: "en-partly-covered-1", lang: "en", course_id: "partly-covered", lesson_id: 1, course_title: "Computer Architecture", title: "Cache coherence", youtube_id: "CSkN0wj0zZU", start_s: 0, end_s: 30, text: "private full transcript text" };
+const passage = { id: "en-partly-covered-1", lang: "en", course_id: "partly-covered", lesson_id: 1, course_title: "Computer Architecture", title: "Cache coherence", youtube_id: "CSkN0wj0zZU", start_s: 0, end_s: 30, text: "private full transcript text about cache coherence protocols here" };
 
 test("discovery includes zero-passage courses and only uncovered lectures in partly covered courses", () => {
   const data = buildDiscovery(sample, courses, lessons, [passage], "saved-corpus");
@@ -79,7 +79,8 @@ const queryData: DiscoveryData = {
 test("lecture search requires every meaningful query token across title and course", () => {
   assert.deepEqual(findLectures(queryData, ["Undecidability databases"]), []);
   assert.deepEqual(findLectures(queryData, ["Undecidability computation"]).map(row => row.id), ["106104148/31", "b/1"]);
-  assert.deepEqual(findLectures(queryData, ["undecidable"]), []);
+  // The shared analyzer stems both words to the same term.
+  assert.deepEqual(findLectures(queryData, ["undecidable"]).map(row => row.id), ["106104148/31", "b/1", "a/1"]);
   assert.deepEqual(findLectures(queryData, ["the and of", "!!!", ""]), []);
 });
 

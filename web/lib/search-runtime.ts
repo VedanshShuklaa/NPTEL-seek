@@ -1,18 +1,32 @@
-import { buildBM25, rankDense, fuseRanks } from "./search.ts";
+import { analyze } from "./analyzer.ts";
 import { EMBEDDING_CONFIG } from "./embedding.ts";
-import { planQuery, rankQuery } from "./query.ts";
-import type { QueryOptions } from "./query.ts";
+import { planQuery, Speller } from "./query.ts";
+import type { Correction, Interpretation, QueryOptions } from "./query.ts";
+import { catalog, rankLectures, WEAK_SUPPORT } from "./rank.ts";
+import type { Catalog } from "./rank.ts";
+import { cosines, keywordIndex } from "./search.ts";
+import type { SearchMeta, SnippetRecord } from "./search.ts";
 import { findLectures } from "./discovery.ts";
-import type { DiscoveryData, DiscoveryManifest } from "./discovery.ts";
-import type { BM25Index } from "./search.ts";
-import type { Manifest, SearchDocument, Shard } from "../scripts/search-artifacts.ts";
+import type { DiscoveryData, DiscoveryManifest, LectureSuggestion } from "./discovery.ts";
+import type { DenseManifest, Manifest, Shard } from "../scripts/search-artifacts.ts";
 
-export type DenseManifest = {
-  version: 1; fingerprint: string; documents: number; dimensions: number;
-  format: "int8"; config: typeof EMBEDDING_CONFIG; shards: Shard[];
-};
 type Fetcher = (url: string | URL | Request) => Promise<Response>;
 type Embedder = { embed(texts: string[], query?: boolean): Promise<Float32Array>; dispose(): Promise<void> };
+export type SearchMode = "keyword" | "hybrid";
+export type Moment = SnippetRecord;
+/** One lecture, opened at its best moment, with up to two more moments in time order. */
+export type LectureResult = { lecture: string; course: string; title: string; youtube: string; score: number; best: Moment; more: Moment[] };
+export type SearchResponse = {
+  query: string; mode: SearchMode; results: LectureResult[]; suggestions: LectureSuggestion[];
+  interpretations: Interpretation[]; corrections: Correction[];
+  /** Canonical query tokens, for highlighting words that matched after stemming. */
+  terms: string[];
+  /** True when no lecture has enough support: results are closest matches, not answers. */
+  weak: boolean;
+  /** Internal weak-match signal; not a probability and not for display. */
+  support: number;
+  elapsedMs: number; notice?: string;
+};
 
 async function browserEmbedder(): Promise<Embedder> {
   const { createEmbedder, browserDevice } = await import("./embedding.ts");
@@ -21,23 +35,25 @@ async function browserEmbedder(): Promise<Embedder> {
   return createEmbedder({device: await browserDevice(gpu)});
 }
 
-/** Browser and Node use this same loading/scoring path. Document snippets load lazily. */
+/** Browser and Node use this same loading/scoring path. Snippets load lazily per course shown. */
 export class SearchRuntime {
   private fetcher: Fetcher;
   private status: (message: string) => void;
   private embeddingFactory: () => Promise<Embedder>;
   private basePath = "";
   private manifest: Manifest | null = null;
+  private meta: SearchMeta | null = null;
+  private catalog: Catalog | null = null;
+  private speller: Speller | null = null;
   private denseManifest: DenseManifest | null = null;
   private discovery: DiscoveryData | null = null;
-  private index: BM25Index = buildBM25([]);
-  private documentCache = new Map<string, Promise<SearchDocument[]>>();
-  private densePromise: Promise<{values: Int8Array; embedder: Embedder}> | null = null;
+  private snippetCache = new Map<string, Promise<SnippetRecord[]>>();
+  private densePromise: Promise<{passages: Int8Array; titles: Int8Array; embedder: Embedder}> | null = null;
   private modelTimeoutMs: number;
 
-  constructor(fetcher: Fetcher = fetch, status: (message: string) => void = () => {}, embeddingFactory = browserEmbedder, modelTimeoutMs=60_000) {
+  constructor(fetcher: Fetcher = fetch, status: (message: string) => void = () => {}, embeddingFactory = browserEmbedder, modelTimeoutMs = 60_000) {
     this.fetcher = fetcher.bind(globalThis); this.status = status; this.embeddingFactory = embeddingFactory;
-    this.modelTimeoutMs=modelTimeoutMs;
+    this.modelTimeoutMs = modelTimeoutMs;
   }
 
   private async download(file: string): Promise<Response> {
@@ -61,99 +77,106 @@ export class SearchRuntime {
     this.basePath = basePath.replace(/\/$/, "");
     this.status("Downloading the keyword index for this device…");
     const manifest = await (await this.download("manifest.json")).json() as Manifest;
-    if (manifest.version !== 1 || !manifest.documents) throw new Error("Unsupported or empty search index. Please reload.");
-    const postings: Record<string, number[]> = Object.create(null);
-    for (const shard of manifest.postingShards) {
-      for (const [term, posting] of await this.json<[string, number[]][]>(shard)) {
-        const target = postings[term] ??= [];
-        for (const value of posting) target.push(value);
-      }
-    }
-    const lengths = await this.json<number[]>(manifest.lengths);
-    if (lengths.length !== manifest.documents) throw new Error("Search index count integrity failed");
-    this.index = {count: manifest.documents, averageLength: manifest.averageLength, lengths, postings};
+    if (manifest.version !== 2 || !manifest.documents || manifest.snippets?.length === undefined) throw new Error("Unsupported or empty search index. Please reload.");
+    const [meta, bytes] = await Promise.all([this.json<SearchMeta>(manifest.meta), this.bytes(manifest.index)]);
+    if (meta.lectures.length !== manifest.lectures || meta.courses.length !== manifest.snippets.length) throw new Error("Search index count integrity failed");
+    const index = keywordIndex(meta, new Uint8Array(bytes), manifest.documents, manifest.averageLength);
+    this.catalog = catalog(index, meta);
+    this.speller = new Speller(meta.vocabulary, term => index.df(term));
+    this.meta = meta;
     this.manifest = manifest;
     try {
-      const denseResponse = await this.fetcher(`${this.basePath}/search/dense-manifest.json`);
-      if (denseResponse.ok) {
-        const dense = await denseResponse.json() as DenseManifest;
-        if (dense.version === 1 && dense.fingerprint === manifest.fingerprint && dense.documents === manifest.documents && dense.dimensions === 384 && dense.format === "int8" && JSON.stringify(dense.config) === JSON.stringify(EMBEDDING_CONFIG)) this.denseManifest = dense;
+      const response = await this.fetcher(`${this.basePath}/search/dense-manifest.json`);
+      if (response.ok) {
+        const dense = await response.json() as DenseManifest;
+        if (dense.version === 2 && dense.fingerprint === manifest.fingerprint && dense.documents === manifest.documents && dense.lectures === manifest.lectures && dense.dimensions === EMBEDDING_CONFIG.dimensions && dense.format === "int8" && JSON.stringify(dense.config) === JSON.stringify(EMBEDDING_CONFIG)) this.denseManifest = dense;
       }
     } catch { /* Keyword search remains usable when optional semantic metadata fails. */ }
     try {
-      const response=await this.fetcher(`${this.basePath}/search/discovery-manifest.json`);
-      if(response.ok) {
-        const descriptor=await response.json() as DiscoveryManifest;
-        if(descriptor.version===1 && descriptor.fingerprint===manifest.fingerprint) {
-          const data=await this.json<DiscoveryData>(descriptor.data);
-          if(data.version===1 && data.corpusFingerprint===manifest.fingerprint && data.lectures.length===descriptor.data.count) this.discovery=data;
+      const response = await this.fetcher(`${this.basePath}/search/discovery-manifest.json`);
+      if (response.ok) {
+        const descriptor = await response.json() as DiscoveryManifest;
+        if (descriptor.version === 1 && descriptor.fingerprint === manifest.fingerprint) {
+          const data = await this.json<DiscoveryData>(descriptor.data);
+          if (data.version === 1 && data.corpusFingerprint === manifest.fingerprint && data.lectures.length === descriptor.data.count) this.discovery = data;
         }
       }
     } catch { /* Optional title discovery must not break passage search. */ }
-    return {documents: manifest.documents, lectures: manifest.lectures, denseAvailable: this.denseManifest !== null,coverage:this.discovery?.coverage};
+    return {documents: manifest.documents, lectures: manifest.lectures, denseAvailable: this.denseManifest !== null, coverage: this.discovery?.coverage};
   }
 
-  private async document(id: number): Promise<SearchDocument> {
-    const shard = this.manifest!.documentShards.find(shard => id >= shard.start && id < shard.start + shard.count);
-    if (!shard) throw new Error("Search document ID integrity failed");
-    let promise = this.documentCache.get(shard.file);
+  private async moment(id: number, course: number): Promise<Moment> {
+    const shard = this.manifest!.snippets[course];
+    if (!shard || id < shard.start || id >= shard.start + shard.count) throw new Error("Search document ID integrity failed");
+    let promise = this.snippetCache.get(shard.file);
     if (!promise) {
-      promise = this.json<SearchDocument[]>(shard).catch(error => { this.documentCache.delete(shard.file); throw error; });
-      this.documentCache.set(shard.file, promise);
+      promise = this.json<SnippetRecord[]>(shard).then(rows => {
+        if (rows.length !== shard.count) throw new Error("Search document count integrity failed");
+        return rows;
+      }).catch(error => { this.snippetCache.delete(shard.file); throw error; });
+      this.snippetCache.set(shard.file, promise);
     }
-    const document = (await promise)[id - shard.start];
-    if (!document) throw new Error("Search document count integrity failed");
-    return document;
+    return (await promise)[id - shard.start];
   }
 
   private async dense() {
     if (!this.denseManifest) throw new Error("Semantic index unavailable");
     if (!this.densePromise) {
       this.densePromise = (async () => {
-        const manifest = this.denseManifest!;
+        const manifest = this.denseManifest!, dimensions = manifest.dimensions;
         this.status("Downloading semantic search data and the language model. This may take a moment…");
-        const values = new Int8Array(manifest.documents * manifest.dimensions);
+        const passages = new Int8Array(manifest.documents * dimensions);
         let expectedStart = 0;
         for (const shard of manifest.shards) {
-          if (shard.start !== expectedStart || shard.bytes !== shard.count * manifest.dimensions) throw new Error("Semantic shard count integrity failed");
-          values.set(new Int8Array(await this.bytes(shard)), shard.start * manifest.dimensions);
+          if (shard.start !== expectedStart || shard.bytes !== shard.count * dimensions) throw new Error("Semantic shard count integrity failed");
+          passages.set(new Int8Array(await this.bytes(shard)), shard.start * dimensions);
           expectedStart += shard.count;
         }
-        if (expectedStart !== manifest.documents) throw new Error("Semantic document count integrity failed");
-        return {values, embedder: await this.embeddingFactory()};
+        if (expectedStart !== manifest.documents || manifest.titles.bytes !== manifest.lectures * dimensions) throw new Error("Semantic document count integrity failed");
+        const titles = new Int8Array(await this.bytes(manifest.titles));
+        return {passages, titles, embedder: await this.embeddingFactory()};
       })().catch(error => { this.densePromise = null; throw error; });
     }
     return this.densePromise;
   }
 
-  async search(query: string, requestedMode: "keyword" | "hybrid", options: QueryOptions = {}) {
-    if (!this.manifest) throw new Error("Search index is still loading");
+  async search(query: string, requestedMode: SearchMode, options: QueryOptions = {}): Promise<SearchResponse> {
+    if (!this.manifest || !this.catalog || !this.meta) throw new Error("Search index is still loading");
     const started = performance.now();
     let mode = requestedMode;
     let notice: string | undefined;
-    const plan=planQuery(query,options);
-    let ranking = rankQuery(this.index, plan);
-    const suggestions=this.discovery ? findLectures(this.discovery,plan.variants) : [];
-    if(requestedMode==="hybrid" && !ranking.length && suggestions.length) {
-      mode="keyword";
-      notice="Lecture titles match, but no transcript words match in this collection. Showing full-lecture suggestions instead of unrelated semantic neighbors.";
-    } else if (requestedMode === "hybrid" && query.trim()) {
+    const plan = planQuery(query, options, this.speller ?? undefined);
+    const terms = [...new Set(plan.variants.flatMap(variant => [variant.text, ...variant.expansion ?? []]).flatMap(text => analyze(text)))];
+    let ranked = rankLectures(this.catalog, plan.variants);
+    const suggestions = this.discovery ? findLectures(this.discovery, plan.variants.map(variant => variant.text)) : [];
+    if (requestedMode === "hybrid" && !ranked.lectures.length && suggestions.length) {
+      mode = "keyword";
+      notice = "Lecture titles match, but no transcript words match in this collection. Showing full-lecture suggestions instead of unrelated semantic neighbors.";
+    } else if (requestedMode === "hybrid" && terms.length) {
       try {
         let timer: ReturnType<typeof setTimeout> | undefined;
-        const loaded=await Promise.race([
+        const loaded = await Promise.race([
           this.dense(),
-          new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(new Error("Semantic search load deadline exceeded")),this.modelTimeoutMs);}),
-        ]).finally(()=>clearTimeout(timer));
-        const {values, embedder} = loaded;
-        const embedded = await embedder.embed([plan.denseQuery], true);
-        ranking = fuseRanks([ranking, rankDense(embedded, values, 384, "int8")]);
+          new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error("Semantic search load deadline exceeded")), this.modelTimeoutMs); }),
+        ]).finally(() => clearTimeout(timer));
+        const embedded = await loaded.embedder.embed([plan.denseQuery], true);
+        const dimensions = this.denseManifest!.dimensions;
+        ranked = rankLectures(this.catalog, plan.variants, {passages: cosines(embedded, loaded.passages, dimensions), titles: cosines(embedded, loaded.titles, dimensions)});
       } catch (error) {
         if (this.denseManifest) console.warn("Semantic search unavailable:", error);
         mode = "keyword";
         notice = "Semantic search could not load. Showing keyword results; you can try semantic search again.";
       }
-    }
-    const results = await Promise.all(ranking.slice(0, 20).map(async hit => ({...await this.document(hit.id), score: hit.score})));
-    return {query, mode, results, suggestions, interpretations:plan.interpretations, elapsedMs: performance.now() - started, notice};
+    } else if (requestedMode === "hybrid") mode = "keyword";
+    const meta = this.meta;
+    const results = await Promise.all(ranked.lectures.map(async (row): Promise<LectureResult> => {
+      const lecture = meta.lectures[row.lecture], course = meta.courses[lecture.course];
+      const [best, ...more] = await Promise.all([row.best, ...row.more].map(id => this.moment(id, lecture.course)));
+      return {lecture: `${course.id}/${lecture.lesson}`, course: course.title, title: lecture.title, youtube: lecture.youtube, score: row.score, best, more};
+    }));
+    return {
+      query, mode, results, suggestions, interpretations: plan.interpretations, corrections: plan.corrections, terms,
+      weak: ranked.support < WEAK_SUPPORT[mode], support: ranked.support, elapsedMs: performance.now() - started, notice,
+    };
   }
 }

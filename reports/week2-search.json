@@ -1,50 +1,60 @@
 {
-  "generated": "2026-11-01T00:05:35.835Z",
+  "generated": "2026-11-02T00:20:58.679Z",
   "passed": true,
-  "fingerprint": "53f8275a1a0db6394c20d2f0464ba49d449eb2f0a399482ee188b83c374b50a5",
-  "documents": 69890,
-  "lectures": 1328,
+  "version": 2,
+  "fingerprint": "e49e46e2d79fe43f25947fbee05ed46d037d6e7cf1d37757a78a08f122f52493",
+  "documents": 69327,
+  "lectures": 1321,
+  "droppedAtBuild": {
+    "short": 111,
+    "slow": 48,
+    "duplicate": 404
+  },
   "checks": [
-    "All derived snippets and endpoints match the validated source corpus",
-    "All public shards verify SHA-256 and stay within 25 MiB",
-    "Dense corpus fingerprint agrees with keyword corpus",
-    "Full 384-dimensional normalized English embeddings generated"
+    "All snippets and endpoints match the prepared source corpus",
+    "Every lecture maps to its source video",
+    "All public files verify SHA-256 and stay within 25 MiB",
+    "Dense corpus fingerprint agrees with the keyword index",
+    "Full 384-dimensional normalized contextual embeddings generated"
   ],
-  "keywordBytes": 19970544,
-  "snippetBytes": 32235850,
-  "denseBytes": 26837760,
-  "largestShardBytes": 26214248,
+  "keywordBytes": 5072616,
+  "snippetBytes": 23910906,
+  "largestSnippetShardBytes": 1327242,
+  "denseBytes": 26621568,
+  "titleVectorBytes": 507264,
+  "largestShardBytes": 26214144,
   "embedding": {
     "config": {
-      "model": "Xenova/bge-small-en-v1.5",
-      "revision": "ea104dacec62c0de699686887e3f920caeb4f3e3",
+      "model": "Snowflake/snowflake-arctic-embed-xs",
+      "revision": "d8c86521100d3556476a063fc2342036d45c106f",
       "dtype": "q8",
       "pooling": "cls",
       "normalize": true,
       "dimensions": 384,
-      "queryPrefix": "Represent this sentence for searching relevant passages: "
+      "queryPrefix": "Represent this sentence for searching relevant passages: ",
+      "passageText": "course. lecture title. text"
     },
-    "elapsedSeconds": 790.618848982,
+    "elapsedSeconds": 415.303155132,
     "resumed": 0,
-    "minimumNorm": 0.999999316385837,
-    "maximumNorm": 1.0000007295792288,
+    "minimumNorm": 0.9999993016399046,
+    "maximumNorm": 1.000000648147908,
     "sameBatchReloadCosine": 1,
-    "singletonBatchCosine": 0.9976985196311727,
+    "singletonBatchCosine": 0.9982783478037448,
     "comparison": {
       "fp32": {
-        "bytes": 107351040,
+        "bytes": 106486272,
         "topKOverlapWithFp32": 1,
-        "rankingMs": 91.76695500002242
+        "rankingMs": 78.25987960000057
       },
       "int8": {
-        "bytes": 26837760,
-        "topKOverlapWithFp32": 0.9800000000000001,
-        "rankingMs": 89.98723560001235
+        "bytes": 26621568,
+        "topKOverlapWithFp32": 0.96,
+        "rankingMs": 81.37025320000248
       },
       "binary": {
-        "bytes": 3354720,
-        "topKOverlapWithFp32": 0.5399999999999999,
-        "rankingMs": 240.18004440001678
+        "bytes": 3327696,
+        "topKOverlapWithFp32": 0.38,
+        "rankingMs": 214.34682780000148
       }
     },
     "comparisonQueries": [
@@ -55,5 +65,5 @@
       "gradient descent"
     ]
   },
-  "note": "Five-query quantization agreement is not a relevance benchmark. Browser/device checks are recorded separately in reports/week2.md."
+  "note": "Artifact audit, not relevance. Lecture-level relevance is in reports/search-eval.json."
 }

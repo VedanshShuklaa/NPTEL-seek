@@ -5,42 +5,47 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { buildArtifacts, loadArtifacts, readPassages } from "../scripts/search-artifacts.ts";
-import { rankBM25 } from "../lib/search.ts";
+import { canon } from "../lib/analyzer.ts";
 
-const source = (id: number, text: string) => ({ id: `en-course-${id}`, lang: "en", course_id: "123", lesson_id: id, course_title: "Computer Architecture", title: `Lecture ${id}`, youtube_id: "CSkN0wj0zZU", start_s: id * 60 + .5, end_s: id * 60 + 35, text });
+const source = (id: number, text: string, course = "123") => ({ id: `en-${course}-${id}`, lang: "en", course_id: course, lesson_id: id, course_title: "Computer Architecture", title: `Lecture ${id}`, youtube_id: "CSkN0wj0zZU", start_s: id * 60 + .5, end_s: id * 60 + 35, text });
 
-test("shards round-trip global IDs and metadata within byte limits; snippets stay short", async () => {
+test("v2 index round-trips postings, lecture table, lengths and per-course snippets within byte limits", async () => {
   const folder = await mkdtemp(join(tmpdir(), "seek-index-test-"));
   try {
-    const rows = [source(0, "algebra rings " + "fields ".repeat(100)), source(1, "cache coherence protocol"), source(2, "cache memory")];
-    const manifest = await buildArtifacts(rows, folder, 650);
+    const rows = [source(0, "algebra rings " + "fields ".repeat(100)), source(1, "cache coherence protocol caches"), source(2, "cache memory", "456")];
+    const manifest = await buildArtifacts(rows, folder, 2000);
+    assert.equal(manifest.version, 2);
     assert.equal(manifest.documents, 3);
     assert.equal(manifest.lectures, 3);
-    assert.ok(manifest.documentShards.length > 1);
-    for (const shard of [...manifest.documentShards, ...manifest.postingShards, manifest.lengths]) {
+    assert.equal(manifest.snippets.length, 2);
+    for (const shard of [manifest.meta, manifest.index, ...manifest.snippets]) {
       const bytes = await readFile(join(folder, shard.file));
-      assert.ok(bytes.length <= 650);
+      assert.ok(bytes.length <= 2000);
       assert.equal(bytes.length, shard.bytes);
       assert.equal(createHash("sha256").update(bytes).digest("hex"), shard.sha256);
     }
     const loaded = await loadArtifacts(folder);
-    assert.equal(rankBM25(loaded.index, "cache coherence")[0].id, 1);
-    assert.equal(loaded.documents[1].youtube, "CSkN0wj0zZU");
-    assert.equal(loaded.documents[1].start, 60.5);
-    assert.ok(loaded.documents[0].snippet.length <= 280);
-    assert.ok(!JSON.stringify(loaded.documents).includes(rows[0].text));
-    await writeFile(join(folder, manifest.documentShards[0].file), "[]");
+    assert.deepEqual([...loaded.index.postings(canon("cache"))], [1, 2, 2, 1]);
+    assert.deepEqual([...loaded.index.lectureOf], [0, 1, 2]);
+    assert.equal(loaded.index.lengths[1], 4);
+    assert.deepEqual(loaded.meta.lectures.map(lecture => lecture.lesson), ["0", "1", "2"]);
+    assert.deepEqual(loaded.meta.courses.map(course => course.id), ["123", "456"]);
+    assert.equal(loaded.snippets[1].start, 60.5);
+    assert.ok(loaded.snippets[0].snippet.length <= 280);
+    assert.ok(!JSON.stringify(loaded.snippets).includes(rows[0].text));
+    await writeFile(join(folder, manifest.snippets[1].file), "[]");
     await assert.rejects(loadArtifacts(folder), /checksum|integrity/i);
   } finally { await rm(folder, { recursive: true, force: true }); }
 });
 
-test("build rejects empty data, duplicate source IDs, invalid timing and oversized single records", async () => {
+test("build rejects empty data, duplicate IDs, invalid timing, ungrouped courses and oversized files", async () => {
   const folder = await mkdtemp(join(tmpdir(), "seek-index-test-"));
   try {
     await assert.rejects(buildArtifacts([], folder), /empty/i);
     await assert.rejects(buildArtifacts([source(1, "cache"), source(1, "memory")], folder), /duplicate/i);
     await assert.rejects(buildArtifacts([{...source(1, "cache"), end_s: -1}], folder), /invalid/i);
-    await assert.rejects(buildArtifacts([source(1, "cache")], folder, 20), /limit|large/i);
+    await assert.rejects(buildArtifacts([source(1, "cache"), source(2, "memory", "456"), source(3, "disk")], folder), /grouped/i);
+    await assert.rejects(buildArtifacts([source(1, "cache")], folder, 20), /limit/i);
     await assert.rejects(readPassages(join(folder, "missing.jsonl")), /ENOENT/);
     const input = join(folder, "input.jsonl");
     await writeFile(input, "\n");
@@ -67,7 +72,7 @@ test("a failed rebuild with a smaller cap leaves the previous index readable", a
     const original = await buildArtifacts(rows, folder);
     await assert.rejects(buildArtifacts(rows, folder, 350), /limit/i);
     const loaded = await loadArtifacts(folder);
-    assert.equal(loaded.documents.length, 300);
+    assert.equal(loaded.snippets.length, 300);
     assert.equal(loaded.manifest.fingerprint, original.fingerprint);
   } finally { await rm(folder, { recursive: true, force: true }); }
 });

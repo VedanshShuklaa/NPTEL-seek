@@ -22,7 +22,7 @@ async (page) => {
           setTimeout(()=> {
             if(this.closed)return;
             window.__uxReplies++;
-            const data=window.__uxFail ? {type:"error",id:message.id,message:"Fixture download failure"} : {type:"results",id:message.id,query:message.query,mode:message.mode,elapsedMs:3,interpretations:[],suggestions:[],results:[{id:"fixture",course:"Fixture course",title:message.query,youtube:"CSkN0wj0zZU",start:30,end:60,snippet:"A passage used only for UI interaction tests.",score:1}]};
+            const data=window.__uxFail ? {type:"error",id:message.id,message:"Fixture download failure"} : {type:"results",id:message.id,query:message.query,mode:message.mode,elapsedMs:3,interpretations:[],corrections:[],terms:[],weak:false,support:1,suggestions:[],results:[{lecture:"fixture/1",course:"Fixture course",title:message.query,youtube:"CSkN0wj0zZU",score:1,best:{id:"fixture",start:30,end:60,snippet:"A passage used only for UI interaction tests."},more:[]}]};
             this.onmessage?.({data});
           },window.__uxDelay);
         }

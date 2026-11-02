@@ -1,25 +1,32 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { tokenize, buildBM25, rankBM25, fuseRanks, quantize, rankDense, snippet } from "../lib/search.ts";
+import { cosines, encodePostings, KeywordIndex, quantize, rankDense, snippet } from "../lib/search.ts";
 
-test("tokenization handles technical punctuation and ignores common words", () => {
-  assert.deepEqual(tokenize("The C++ cache-coherence in L1, and C#."), ["c++", "cache", "coherence", "l1", "c#"]);
+function index(pairs: Record<string, number[]>, count: number) {
+  const terms = Object.keys(pairs).sort(), offsets = [0], parts: Uint8Array[] = [];
+  for (const term of terms) { const bytes = encodePostings(pairs[term]); parts.push(bytes); offsets.push(offsets.at(-1)! + bytes.length); }
+  const postings = new Uint8Array(offsets.at(-1)!);
+  let at = 0; for (const part of parts) { postings.set(part, at); at += part.length; }
+  return new KeywordIndex({ count, averageLength: 3, lengths: new Uint16Array(count).fill(3), lectureOf: new Uint16Array(count), terms, df: terms.map(term => pairs[term].length / 2), offsets, postings });
+}
+
+test("varint postings round-trip large gaps and frequencies and decode per term", () => {
+  const pairs = [0, 1, 127, 2, 128, 300, 16_512, 1, 70_000, 65_535];
+  const keyword = index({ cach: pairs, coher: [5, 1] }, 70_001);
+  assert.deepEqual([...keyword.postings("cach")], pairs);
+  assert.deepEqual([...keyword.postings("coher")], [5, 1]);
+  assert.equal(keyword.df("cach"), 5);
+  assert.equal(keyword.df("missing"), 0);
+  assert.deepEqual([...keyword.postings("missing")], []);
+  assert.throws(() => encodePostings([3, 1, 3, 1]), /ascending/);
+  assert.throws(() => index({ cach: [9, 1] }, 5).postings("cach"), /integrity/);
 });
 
-test("BM25 ranks a focused passage above a verbose match and excludes unrelated passages", () => {
-  const index = buildBM25(["cache coherence protocol", "cache " + "memory ".repeat(100), "algebra rings fields"]);
-  assert.deepEqual(rankBM25(index, "cache coherence").map(x => x.id), [0, 1]);
-  assert.deepEqual(rankBM25(index, "coherence coherence"), rankBM25(index, "coherence"));
-  for (const query of ["", "the and", "nonexistent"]) assert.deepEqual(rankBM25(index, query), []);
-  assert.deepEqual(rankBM25(buildBM25([]), "cache"), []);
-});
-
-test("reciprocal rank fusion rewards agreement and breaks ties deterministically", () => {
-  const ranking = fuseRanks([[{id: 2, score: 10}, {id: 1, score: 9}], [{id: 1, score: 1}, {id: 3, score: .9}]]);
-  assert.equal(ranking[0].id, 1);
-  assert.equal(ranking[0].score, 1/61 + 1/62);
-  assert.deepEqual(fuseRanks([[{id: 2, score: 1}], [{id: 0, score: 1}]]).map(x => x.id), [0, 2]);
-  assert.deepEqual(fuseRanks([]), []);
+test("cosines score every int8 row and keep zero rows at zero", () => {
+  const values = Int8Array.from([127, 0, 0, 127, 0, 0]);
+  const scores = cosines(new Float32Array([1, 0]), values, 2);
+  assert.deepEqual([...scores].map(value => Math.round(value * 100) / 100), [1, 0, 0]);
+  assert.throws(() => cosines(new Float32Array(3), values, 2), /dimension/);
 });
 
 test("dense representations preserve the nearest vector and defined zero-vector behavior", () => {

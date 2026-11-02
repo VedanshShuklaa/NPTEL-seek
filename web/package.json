@@ -16,6 +16,7 @@
     "index:publish-current": "node scripts/publish-current.ts",
     "index:check": "node scripts/report-search.ts",
     "search:check": "node scripts/check-search-quality.ts",
+    "search:eval": "node scripts/eval-search.ts",
     "search": "node scripts/query-search.ts"
   },
   "engines": {

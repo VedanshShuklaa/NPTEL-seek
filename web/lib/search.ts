@@ -1,64 +1,83 @@
-/** Retrieval shared by offline commands and the future browser worker. No Node APIs. */
+/** Retrieval primitives shared by offline commands and the browser worker. No Node APIs. */
 export type Hit = { id: number; score: number };
 export type VectorFormat = "fp32" | "int8" | "binary";
 export type Vectors = Float32Array | Int8Array | Uint8Array;
-export type BM25Index = {
-  count: number;
-  averageLength: number;
-  lengths: number[];
-  /** Alternating global document ID and term frequency. */
-  postings: Record<string, number[]>;
+
+/** Lecture table, term dictionary and typo vocabulary, published as one JSON file. */
+export type SearchMeta = {
+  courses: { id: string; title: string }[];
+  lectures: { course: number; lesson: string; title: string; youtube: string }[];
+  terms: string[];
+  df: number[];
+  /** Byte offsets into the postings, one more than the number of terms. */
+  offsets: number[];
+  /** Alphabetic surface words (length ≥ 3, document frequency ≥ 10) for typo correction. */
+  vocabulary: [string, number][];
 };
+export type SnippetRecord = { id: string; start: number; end: number; snippet: string };
 
-const stopwords = new Set(("a an and are as at be been being but by can could did do does for from had has have he her here him his how i if in into is it its let me more my no not of on or our s she so some than that the their them then there these they this those to us was we were what when where which who will with would you your").split(" "));
-
-export function tokenize(text: string): string[] {
-  return (text.toLowerCase().match(/[a-z0-9]+(?:\+\+|#)?/g) ?? []).filter(term => !stopwords.has(term));
+/** Postings `[id, tf, id, tf, ...]` with ascending IDs as LEB128 varints of ID gaps and frequencies. */
+export function encodePostings(pairs: readonly number[]): Uint8Array {
+  const bytes: number[] = [];
+  const push = (value: number) => {
+    while (value >= 0x80) { bytes.push((value & 0x7f) | 0x80); value = Math.floor(value / 128); }
+    bytes.push(value);
+  };
+  let previous = 0;
+  for (let i = 0; i < pairs.length; i += 2) {
+    if (i && pairs[i] <= previous) throw new Error("Postings must have ascending document IDs");
+    push(pairs[i] - previous); push(pairs[i + 1]);
+    previous = pairs[i];
+  }
+  return Uint8Array.from(bytes);
 }
 
-export function buildBM25(texts: string[]): BM25Index {
-  const postings: Record<string, number[]> = Object.create(null);
-  const lengths = texts.map((text, id) => {
-    const terms = tokenize(text);
-    const counts = new Map<string, number>();
-    for (const term of terms) counts.set(term, (counts.get(term) ?? 0) + 1);
-    for (const [term, tf] of counts) (postings[term] ??= []).push(id, tf);
-    return terms.length;
-  });
-  return { count: texts.length, averageLength: lengths.reduce((a, b) => a + b, 0) / (texts.length || 1), lengths, postings };
-}
+/** Keyword index over passages. Postings stay compressed and decode per query term. */
+export class KeywordIndex {
+  readonly count: number;
+  readonly averageLength: number;
+  readonly lengths: Uint16Array;
+  readonly lectureOf: Uint16Array;
+  private slots = new Map<string, number>();
+  private frequencies: number[];
+  private offsets: number[];
+  private bytes: Uint8Array;
 
-function top(scores: Map<number, number>, limit: number): Hit[] {
-  return Array.from(scores, ([id, score]) => ({ id, score }))
-    .sort((a, b) => b.score - a.score || a.id - b.id).slice(0, limit);
-}
+  constructor(data: { count: number; averageLength: number; lengths: Uint16Array; lectureOf: Uint16Array; terms: string[]; df: number[]; offsets: number[]; postings: Uint8Array }) {
+    if (data.lengths.length !== data.count || data.lectureOf.length !== data.count || data.df.length !== data.terms.length
+      || data.offsets.length !== data.terms.length + 1 || data.offsets.at(-1) !== data.postings.length) throw new Error("Search index count integrity failed");
+    this.count = data.count; this.averageLength = data.averageLength; this.lengths = data.lengths; this.lectureOf = data.lectureOf;
+    data.terms.forEach((term, slot) => this.slots.set(term, slot));
+    this.frequencies = data.df; this.offsets = data.offsets; this.bytes = data.postings;
+  }
 
-export function rankBM25(index: BM25Index, query: string, limit = 100): Hit[] {
-  const scores = new Map<number, number>();
-  const k1 = 1.2, b = 0.75;
-  for (const term of new Set(tokenize(query))) {
-    const posting = Object.hasOwn(index.postings, term) ? index.postings[term] : [];
-    const df = posting.length / 2;
-    const idf = Math.log(1 + (index.count - df + 0.5) / (df + 0.5));
-    for (let i = 0; i < posting.length; i += 2) {
-      const id = posting[i], tf = posting[i + 1];
-      const norm = k1 * (1 - b + b * index.lengths[id] / (index.averageLength || 1));
-      scores.set(id, (scores.get(id) ?? 0) + idf * tf * (k1 + 1) / (tf + norm));
+  df(term: string): number {
+    const slot = this.slots.get(term);
+    return slot === undefined ? 0 : this.frequencies[slot];
+  }
+
+  postings(term: string): Int32Array {
+    const slot = this.slots.get(term);
+    if (slot === undefined) return new Int32Array(0);
+    const output = new Int32Array(this.frequencies[slot] * 2);
+    let at = this.offsets[slot], previous = 0;
+    for (let i = 0; i < output.length; i++) {
+      let value = 0, scale = 1, byte: number;
+      do { byte = this.bytes[at++]; value += (byte & 0x7f) * scale; scale *= 128; } while (byte & 0x80);
+      if (i % 2 === 0) { previous += value; output[i] = previous; } else output[i] = value;
     }
+    if (at !== this.offsets[slot + 1] || output.some((value, i) => i % 2 === 0 && value >= this.count)) throw new Error("Search index postings integrity failed");
+    return output;
   }
-  return top(scores, limit);
 }
 
-export function fuseRanks(rankings: Hit[][], limit = 20): Hit[] {
-  const scores = new Map<number, number>();
-  for (const ranking of rankings) {
-    const seen = new Set<number>();
-    ranking.forEach(({ id }, i) => {
-      if (!seen.has(id)) scores.set(id, (scores.get(id) ?? 0) + 1 / (60 + i + 1));
-      seen.add(id);
-    });
-  }
-  return top(scores, limit);
+/** Binary index layout: Uint16 lecture per passage, Uint16 length per passage, then postings. */
+export function keywordIndex(meta: SearchMeta, bytes: Uint8Array, count: number, averageLength: number): KeywordIndex {
+  if (bytes.length < count * 4) throw new Error("Search index count integrity failed");
+  const lectureOf = new Uint16Array(bytes.slice(0, count * 2).buffer);
+  const lengths = new Uint16Array(bytes.slice(count * 2, count * 4).buffer);
+  if (lectureOf.some(lecture => lecture >= meta.lectures.length)) throw new Error("Search index lecture integrity failed");
+  return new KeywordIndex({ count, averageLength, lengths, lectureOf, terms: meta.terms, df: meta.df, offsets: meta.offsets, postings: bytes.subarray(count * 4) });
 }
 
 export function quantize(values: Float32Array, dimensions: number, format: VectorFormat): Vectors {
@@ -76,7 +95,27 @@ export function quantize(values: Float32Array, dimensions: number, format: Vecto
   return output;
 }
 
-/** Cosine for fp32/int8; signed-bit agreement for binary. */
+/** Cosine similarity of one query against every int8 row; zero rows score 0. */
+export function cosines(query: Float32Array, values: Int8Array, dimensions: number): Float32Array {
+  if (query.length !== dimensions || values.length % dimensions) throw new Error("Invalid vector dimensions");
+  if (query.some(value => !Number.isFinite(value))) throw new Error("Non-finite query embedding");
+  const queryNorm = Math.sqrt(query.reduce((sum, value) => sum + value * value, 0));
+  const output = new Float32Array(values.length / dimensions);
+  if (!queryNorm) return output;
+  for (let row = 0, at = 0; row < output.length; row++, at += dimensions) {
+    let dot = 0, norm = 0;
+    for (let d = 0; d < dimensions; d++) { const value = values[at + d]; dot += value * query[d]; norm += value * value; }
+    output[row] = norm ? dot / (queryNorm * Math.sqrt(norm)) : 0;
+  }
+  return output;
+}
+
+function top(scores: Map<number, number>, limit: number): Hit[] {
+  return Array.from(scores, ([id, score]) => ({ id, score }))
+    .sort((a, b) => b.score - a.score || a.id - b.id).slice(0, limit);
+}
+
+/** Cosine for fp32/int8; signed-bit agreement for binary. Used to compare stored formats. */
 export function rankDense(query: Float32Array, values: Vectors, dimensions: number, format: VectorFormat, limit = 100): Hit[] {
   const stride = format === "binary" ? Math.ceil(dimensions / 8) : dimensions;
   if (!Number.isInteger(dimensions) || dimensions <= 0 || query.length !== dimensions || values.length % stride) throw new Error("Invalid vector dimensions");

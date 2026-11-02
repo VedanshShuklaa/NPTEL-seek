@@ -1,12 +1,14 @@
 /** Keep this configuration identical for offline indexing and browser queries. */
 export const EMBEDDING_CONFIG = {
-  model: "Xenova/bge-small-en-v1.5",
-  revision: "ea104dacec62c0de699686887e3f920caeb4f3e3",
+  model: "Snowflake/snowflake-arctic-embed-xs",
+  revision: "d8c86521100d3556476a063fc2342036d45c106f",
   dtype: "q8",
   pooling: "cls",
   normalize: true,
   dimensions: 384,
   queryPrefix: "Represent this sentence for searching relevant passages: ",
+  /** Documents are embedded with context; changing this template requires a full re-embed. */
+  passageText: "course. lecture title. text",
 } as const;
 
 export function embeddingText(text: string, query: boolean): string {

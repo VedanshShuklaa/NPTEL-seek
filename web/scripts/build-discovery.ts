@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { buildDiscovery } from "../lib/discovery.ts";
 import type { DiscoveryCourse, DiscoveryLesson, DiscoveryManifest } from "../lib/discovery.ts";
 import { fingerprint, MAX_SHARD_BYTES, readPassages, sha256, writeAtomic } from "./search-artifacts.ts";
+import { prepareCorpus } from "./corpus.ts";
 
 async function readJSONL<T>(file: string): Promise<T[]> {
   return (await readFile(file, "utf8")).split(/\r?\n/).filter(line => line.trim()).map(line => JSON.parse(line) as T);
@@ -18,8 +19,8 @@ export async function buildDiscoveryArtifacts(processedFolder: string, outputFol
     readPassages(join(processedFolder, "chunks_en.jsonl")),
     readFile(join(outputFolder, "manifest.json"), "utf8").then(bytes => JSON.parse(bytes) as { version: number; fingerprint: string }),
   ]);
-  const corpusFingerprint = fingerprint(passages);
-  if (searchManifest.version !== 1 || searchManifest.fingerprint !== corpusFingerprint) throw new Error("Discovery corpus fingerprint does not match the published passage corpus");
+  const corpusFingerprint = fingerprint(prepareCorpus(passages).rows);
+  if (searchManifest.version !== 2 || searchManifest.fingerprint !== corpusFingerprint) throw new Error("Discovery corpus fingerprint does not match the published passage corpus");
   const data = buildDiscovery(sample, courses, lessons, passages, corpusFingerprint);
   const bytes = JSON.stringify(data), size = Buffer.byteLength(bytes);
   if (size > MAX_SHARD_BYTES) throw new Error("Discovery data exceeds the 25 MiB artifact limit");

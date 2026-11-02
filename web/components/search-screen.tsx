@@ -2,32 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import type { Interpretation, QueryOptions } from "../lib/query.ts";
-import type { LectureSuggestion } from "../lib/discovery.ts";
+import { canon, isStopword } from "../lib/analyzer.ts";
+import type { QueryOptions } from "../lib/query.ts";
+import type { Moment, SearchMode, SearchResponse as RuntimeResponse } from "../lib/search-runtime.ts";
 
-type SearchMode = "keyword" | "hybrid";
 type SearchRequest = { type: "search"; id: number; query: string; mode: SearchMode; options: QueryOptions };
-type SearchResult = {
-  id: string;
-  course: string;
-  title: string;
-  youtube: string;
-  start: number;
-  end: number;
-  snippet: string;
-  score: number;
-};
-type SearchResponse = {
-  type: "results";
-  id: number;
-  query: string;
-  mode: SearchMode;
-  elapsedMs: number;
-  results: SearchResult[];
-  notice?: string;
-  interpretations: Interpretation[];
-  suggestions?: LectureSuggestion[];
-};
+type SearchResponse = RuntimeResponse & { type: "results"; id: number };
 type Corpus = { documents: number; lectures: number; denseAvailable: boolean; coverage?: {sampledCourses:number;searchableCourses:number;metadataOnlyLectures:number} };
 type WorkerResponse =
   | { type: "status"; message: string }
@@ -47,18 +27,19 @@ function timestamp(seconds: number): string {
     : `${minutes}:${remainder}`;
 }
 
-function playbackUrl(result: SearchResult): string {
+function playbackUrl(youtube: string, moment: Moment): string {
   // The index stores the YouTube video ID, rather than a user-provided destination.
-  return `https://www.youtube.com/watch?v=${encodeURIComponent(result.youtube)}&t=${Math.max(0, Math.floor(result.start))}s`;
+  return `https://www.youtube.com/watch?v=${encodeURIComponent(youtube)}&t=${Math.max(0, Math.floor(moment.start))}s`;
 }
 
-function Snippet({ text, query }: { text: string; query: string }) {
-  const terms = [...new Set(query.toLowerCase().match(/[a-z0-9]{3,}/g) ?? [])].slice(0, 12);
-  if (!terms.length) return <>{text}</>;
-  const parts = text.split(new RegExp(`\\b(${terms.join("|")})\\b`, "gi"));
-  return <>{parts.map((part, index) => terms.includes(part.toLowerCase())
-    ? <mark key={index}>{part}</mark>
-    : part)}</>;
+/** Highlights words whose analyzed form matched, so "sorting" lights up for a "sort" query. */
+function Snippet({ text, terms }: { text: string; terms: string[] }) {
+  const matched = new Set(terms);
+  if (!matched.size) return <>{text}</>;
+  return <>{text.split(/([A-Za-z0-9]+(?:\+\+|#)?)/).map((part, index) => {
+    const word = part.toLowerCase();
+    return index % 2 && !isStopword(word) && matched.has(canon(word)) ? <mark key={index}>{part}</mark> : part;
+  })}</>;
 }
 
 function SeekMark() {
@@ -210,11 +191,12 @@ export function SearchScreen() {
     : working
       ? status
       : response
-        ? `${response.results.length} ${response.results.length === 1 ? "match" : "matches"} for ${response.query}.`
+        ? `${response.results.length} ${response.results.length === 1 ? "lecture" : "lectures"} for ${response.query}${response.weak && response.results.length ? ", closest matches only" : ""}.`
         : "The index is ready. Enter a concept to search.";
 
   const showResults = Boolean(response || working || error);
-  const literalAvailable = Boolean(response?.interpretations.length || options.literal);
+  const literalAvailable = Boolean(response?.interpretations.length || response?.corrections.length || options.literal);
+  const weak = Boolean(response?.weak && response.results.length);
   const suggestions = response?.suggestions ?? [];
   const lectureSuggestions = suggestions.length ? (
     <section className="lecture-suggestions" aria-labelledby="suggestions-heading">
@@ -268,7 +250,7 @@ export function SearchScreen() {
               </fieldset>
               <p id="search-help" className={mode === "keyword" ? "sr-only" : "search-help"}>{mode === "keyword"
                 ? "Matches words in the transcript."
-                : semanticReady ? "Words and related concepts." : "Adds related concepts. First use: ~60 MiB + runtime."}</p>
+                : semanticReady ? "Words and related concepts." : "Adds related concepts. First use: ~50 MB + runtime."}</p>
               {corpus?.denseAvailable === false && <span className="mode-unavailable">Hybrid unavailable</span>}
             </div>
           </form>
@@ -283,7 +265,7 @@ export function SearchScreen() {
         {showResults && <section className="results-section" aria-labelledby="results-heading" aria-busy={working}>
           {response && <div className="results-heading-row">
             <h2 id="results-heading">Results for <span>“{response.query}”</span></h2>
-            <p className="result-meta">{response.results.length} moments <span aria-hidden="true">·</span> {response.mode === "hybrid" ? "Hybrid" : "Keyword"}</p>
+            <p className="result-meta">{response.results.length} {response.results.length === 1 ? "lecture" : "lectures"} <span aria-hidden="true">·</span> {response.mode === "hybrid" ? "Hybrid" : "Keyword"}</p>
           </div>}
           {!response && <h2 id="results-heading" className="sr-only">Search results</h2>}
 
@@ -291,6 +273,10 @@ export function SearchScreen() {
           {response?.notice && response.results.length > 0 && !working && !error && <p className="search-notice">Hybrid search couldn’t load. Showing keyword matches.</p>}
 
           {response && literalAvailable && !working && <div className="query-refinements">
+            {response.corrections.length > 0 && !options.literal && <div className="query-interpretation"><div>
+              <p>Showing results for <strong>{response.corrections.reduce((text, item) => text.replace(item.from, item.to), response.query)}</strong>.</p>
+              <button className="text-button" type="button" onClick={() => {const next={literal:true};setOptions(next);search(response.query,false,next);}}>Search “{response.query}” instead</button>
+            </div></div>}
             {response.interpretations.length > 0 && <div className="query-interpretation">{response.interpretations.map(item => <div key={item.acronym}>
               <p>Interpreting <strong>{item.acronym}</strong> as <strong>{item.meaning}</strong>.</p>
               {item.alternatives.map(meaning => <button className="text-button" type="button" key={meaning} onClick={() => search(response.query,false,{meaning})}>Use “{meaning}” instead</button>)}
@@ -300,21 +286,31 @@ export function SearchScreen() {
             }} /><span>Use original wording only</span></label>
           </div>}
 
-          {response && response.results.length > 0 && <ol className={`result-list${working ? " is-stale" : ""}`} aria-label="Matching lecture passages">
-            {response.results.map(result => <li key={result.id} className="result-row">
+          {response && weak && !working && !error && lectureSuggestions}
+          {response && weak && !working && !error && <p className="search-notice weak-notice">Closest matches. This collection may not cover “{response.query}” directly.</p>}
+
+          {response && response.results.length > 0 && <ol className={`result-list${working ? " is-stale" : ""}`} aria-label="Matching lectures">
+            {response.results.map(result => <li key={result.lecture} className="result-row">
               <p className="course-name">NPTEL <span aria-hidden="true">/</span> {result.course}</p>
-              <h3><a href={playbackUrl(result)} target="_blank" rel="noreferrer" aria-label={`Watch ${result.title} at ${timestamp(result.start)} on YouTube (opens in a new tab)`}>
+              <h3><a href={playbackUrl(result.youtube, result.best)} target="_blank" rel="noreferrer" aria-label={`Watch ${result.title} at ${timestamp(result.best.start)} on YouTube (opens in a new tab)`}>
                 <span className="lecture-title">{result.title}</span>
-                <span className="time-link"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 5 7 5-7 5V5Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /></svg><span>{timestamp(result.start)}</span></span>
+                <span className="time-link"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 5 7 5-7 5V5Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /></svg><span>{timestamp(result.best.start)}</span></span>
               </a></h3>
-              <p className="result-snippet"><Snippet text={result.snippet} query={response.interpretations.length ? response.interpretations.map(item => item.meaning).join(" ")+" "+response.query : response.query} /></p>
+              <p className="result-snippet"><Snippet text={result.best.snippet} terms={response.terms} /></p>
+              {result.more.length > 0 && <details className="more-moments">
+                <summary>{result.more.length} more {result.more.length === 1 ? "moment" : "moments"}</summary>
+                <ul>{result.more.map(moment => <li key={moment.id}>
+                  <a href={playbackUrl(result.youtube, moment)} target="_blank" rel="noreferrer" aria-label={`Watch ${result.title} at ${timestamp(moment.start)} on YouTube (opens in a new tab)`}>{timestamp(moment.start)}</a>
+                  <p className="result-snippet"><Snippet text={moment.snippet} terms={response.terms} /></p>
+                </li>)}</ul>
+              </details>}
             </li>)}
           </ol>}
 
           {response && !working && !error && !response.results.length && <div className="empty-state">
             <h3>No matching transcript passages</h3><p>{suggestions.length ? "You can still open these lectures below." : "Try fewer words or a broader topic. This collection may not cover it yet."}</p>
           </div>}
-          {response && !working && !error && (response.results.length ? lectureSuggestions && <details className="more-lectures"><summary>Other lecture titles</summary>{lectureSuggestions}</details> : lectureSuggestions)}
+          {response && !working && !error && !weak && (response.results.length ? lectureSuggestions && <details className="more-lectures"><summary>Other lecture titles</summary>{lectureSuggestions}</details> : lectureSuggestions)}
         </section>}
       </main>
 

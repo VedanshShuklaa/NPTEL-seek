@@ -1,4 +1,4 @@
-import { tokenize } from "./search.ts";
+import { analyze, cleanTitle, fixText } from "./analyzer.ts";
 
 /** Lecture metadata is separate from transcript passages and has no invented timing. */
 export type LectureSuggestion = {
@@ -60,13 +60,13 @@ export function buildDiscovery(
   };
 }
 
-/** Every token in a query variant must occur in the course or lecture title. */
+/** Every token in a query variant must occur in the course or lecture title (shared analyzer). */
 export function findLectures(data: DiscoveryData, queries: string[], limit = 5): LectureSuggestion[] {
-  const variants = queries.map(query => [...new Set(tokenize(query))]).filter(tokens => tokens.length);
+  const variants = queries.map(query => [...new Set(analyze(query))]).filter(tokens => tokens.length);
   const matches = new Map<string, { lecture: LectureSuggestion; titleMatch: number; exact: number }>();
   for (const lecture of data.lectures) {
-    const title = new Set(tokenize(lecture.title));
-    const combined = new Set([...title, ...tokenize(lecture.course)]);
+    const title = new Set(analyze(cleanTitle(lecture.title)));
+    const combined = new Set([...title, ...analyze(fixText(lecture.course))]);
     for (const tokens of variants) {
       if (!tokens.every(token => combined.has(token))) continue;
       const titleMatch = tokens.filter(token => title.has(token)).length / tokens.length;

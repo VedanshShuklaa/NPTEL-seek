@@ -100,6 +100,12 @@ mark { padding: 1px 0; background: var(--highlight); color: inherit; border-radi
 .error-state p { margin-top: 8px; color: var(--muted); font-size: 14px; }
 .retry-button { min-height: 44px; margin-top: 16px; }
 .search-notice { margin-top: 18px; color: var(--muted); font-size: 13px; }
+.weak-notice { margin-top: 26px; padding-bottom: 4px; }
+.more-moments { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.more-moments > summary { display: list-item; width: fit-content; min-height: 44px; padding: 10px 0; }
+.more-moments li { margin-top: 10px; }
+.more-moments li a { display: inline-flex; align-items: center; min-height: 36px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.more-moments .result-snippet { margin-top: 2px; color: var(--ink); }
 .footer { display: flex; align-items: baseline; justify-content: space-between; gap: 28px; margin-top: 64px; padding: 20px 0 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 .collection-details { flex: 1; }
 .collection-details > div { max-width: 56ch; padding: 4px 0 8px; }

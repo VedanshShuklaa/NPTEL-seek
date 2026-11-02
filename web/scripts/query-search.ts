@@ -13,4 +13,4 @@ const runtime=new SearchRuntime(async url=> {
 });
 const ready=await runtime.initialize("");
 const response=await runtime.search(query,"keyword",{literal:values.literal,meaning:values.meaning});
-console.log(JSON.stringify({...response,coverage:ready.coverage,results:response.results.slice(0,10).map(doc=>({...doc,url:`https://www.youtube.com/watch?v=${doc.youtube}&t=${Math.floor(doc.start)}s`})),suggestions:response.suggestions.map(lecture=>({...lecture,url:`https://www.youtube.com/watch?v=${lecture.youtube}`}))},null,2));
+console.log(JSON.stringify({...response,coverage:ready.coverage,results:response.results.map(lecture=>({...lecture,url:`https://www.youtube.com/watch?v=${lecture.youtube}&t=${Math.floor(lecture.best.start)}s`})),suggestions:response.suggestions.map(lecture=>({...lecture,url:`https://www.youtube.com/watch?v=${lecture.youtube}`}))},null,2));

@@ -4,10 +4,12 @@ Moment search for NPTEL lectures: type a concept in English or Hindi and jump to
 the lecture that teaches it. It is a search tool with a benchmark, not a chatbot. For every
 benchmark query, the returned timestamp is either right or wrong.
 
-Status: local English keyword and hybrid search work over 1,328 lectures and 69,890
-timestamped passages. The full BGE embedding index is generated; a browser worker handles
-retrieval and query embedding. Public deployment, a physical-phone check and Week 3's
-labelled relevance benchmark remain pending. Week 1's collection and local/cloud validation
+Status: ranker v2 runs locally over 1,321 lectures and 69,327 timestamped passages (563 junk
+or duplicate windows are dropped at build time). Results are one row per lecture at its best
+moment. On a held-out half of a 426-query lecture-level benchmark, MRR is 0.838 keyword and
+0.875 hybrid (shipped v1: 0.663 and 0.686); see `reports/search-eval.json`. The labels were
+written by Claude from lecture titles, so they are not an independent assessment. Public
+deployment, a physical-phone check and Week 3's independent minute-level benchmark remain pending. Week 1's collection and local/cloud validation
 are complete; the GitHub runner subtitle probe passed 40/40 files.
 
 ## Stack
@@ -30,6 +32,17 @@ Common CS acronyms are expanded visibly: `BST` searches binary search tree(s), w
 `npm run search -- --literal BST` or `npm run search -- --meaning "bounded skew tree" BST`.
 Lectures without indexed transcripts appear separately as title matches, without invented
 timestamps. The current collection has searchable passages from 47 of 120 sampled courses.
+
+How ranking works (design: `docs/superpowers/specs/2026-11-02-search-ranker-v2-design.md`):
+one shared analyzer for index and query (UK→US spelling, a reviewed misspelling list, Porter2
+stemming, reviewed compounds such as `quick sort`/`quicksort` and `or gate`); question wording
+is stripped; typos are corrected against the collection's own vocabulary and always shown with
+an undo; about 120 reviewed acronyms expand as one concept each. Lectures are scored by a fixed
+linear model over passage text, title and course matches, plus z-scored similarity from
+`Snowflake/snowflake-arctic-embed-xs` in hybrid mode. Queries without enough support inside any
+lecture are shown as "closest matches" below any title suggestions. The flag is set on the dev
+split; on held-out queries it catches 58% of out-of-scope queries while keeping 91% of answerable
+ones, so it is a hint, not a guarantee.
 
 ## Data
 
@@ -97,15 +110,16 @@ Collect the validated English corpus first, then run these from `web/`:
 
 ```sh
 npm ci
-npm run index:build             # BM25 postings + metadata and <=280-character snippets
+npm run index:build             # filtered corpus, binary keyword index, lecture table, per-course snippets
 npm run index:discovery         # separate lecture-title suggestions + collection coverage
-npm run index:embed             # full English embeddings; downloads pinned model on first use
+npm run index:embed             # contextual passage + lecture-title embeddings; downloads pinned model once
 npm run index:publish-current   # verifies corpus/order/checksums and selects int8 for the site
 npm run index:check             # audits public data against source; writes reports/week2-search.json
 npm run build
 npm run preview
-npm run search -- "cache coherence"  # offline BM25 command-line check
-npm run search:check            # actual-corpus reported-query regressions; cached model required
+npm run search -- "cache coherence"  # offline keyword command-line check (same runtime as the site)
+npm run search:check            # actual-corpus acceptance cases; cached model required
+npm run search:eval             # lecture-level benchmark, dev split; `-- --split all` for test too
 ```
 
 `index:embed` resumes verified batches and binds its cache to the exact corpus, order,
@@ -119,6 +133,8 @@ Generated indexes and model caches are ignored by git. A fresh clone can build t
 but needs the collection/index commands above before search will work. Only derived search
 files enter `web/public/search/`; raw subtitle caches stay under `data/`.
 
-The optional hybrid path downloads roughly 26 MiB of vectors, a 34 MiB encoder and its
-WebAssembly runtime on first use. Keyword search needs no model. Model/runtime files are
+Keyword search downloads a 4.3 MB binary index and 0.8 MB of metadata, then only the snippet
+file of each course shown (at most 1.3 MB each). The optional hybrid path adds about 27 MB of
+passage and title vectors, a 23 MB encoder and its WebAssembly runtime on first use. Do not tune
+ranking weights against the benchmark's test split; it has been used once. Keyword search needs no model. Model/runtime files are
 cached by Transformers.js; index files use normal HTTP caching. Queries run on the device.

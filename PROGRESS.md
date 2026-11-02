@@ -71,6 +71,21 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
 - [ ] SQ5: Define relevance/weak-match evaluation with labelled in-/out-of-corpus queries.
   Do not use an arbitrary cosine cutoff or RRF score as a confidence probability.
 
+- [x] RV2: Search ranker v2 implemented (spec `docs/superpowers/specs/2026-11-02-search-ranker-v2-design.md`,
+  plan `docs/superpowers/plans/2026-11-02-search-ranker-v2.md`). Shared analyzer (`web/lib/analyzer.ts`,
+  `porter2.ts`, `compounds.ts`), query plan with typo correction and a 124-entry glossary (`query.ts`,
+  `glossary.ts`), lecture ranker with fixed weights and weak-match flag (`rank.ts`), index v2 (binary
+  postings, lecture table, per-course snippets), arctic-embed-xs contextual passage and title vectors,
+  lecture-row UI with more-moments disclosure, correction undo and closest-matches notice.
+  Benchmark moved to `web/eval/benchmark.txt`; `npm run search:eval`. Baseline (v1 runtime) in
+  `reports/search-eval-baseline.json`; v2 in `reports/search-eval.json`.
+  Held-out test, one run, weights fixed beforehand: MRR keyword 0.663→0.838, hybrid 0.686→0.875;
+  correct lecture first 53.5%→76.3% / 55.6%→79.8%; rewording top-1 agreement 23.5%→92.2% /
+  43.1%→86.3%. Paraphrase MRR stays weakest (keyword 0.482, hybrid 0.611). Weak-match thresholds set
+  on dev (keyword 0.331, hybrid 0.965 support): dev keeps 95% answerable and flags 77%/85% of
+  out-of-scope queries; test keeps 91% and flags only 58% (12 queries) in both modes, so treat the
+  flag as a hint. Weak-match and the test split must not be retuned without fresh test queries.
+
 ## Remaining release and later milestones
 
 - [x] 2 November design refinement with Impeccable, Taste and Emil: one reading column,
@@ -143,6 +158,43 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
   proposal and acceptance cases; its historical status may be superseded by this file.
 
 ## Latest session log
+
+- 2026-11-02 — Claude: implemented ranker v2 (RV2 above) at the user's request; no commit, push or
+  deployment. Fresh verification: `npm test` from `web/` 40 passed, 1 model test skipped by default;
+  `SEEK_MODEL_TEST=1 node --test tests/model.integration.test.ts` passed with arctic-xs; `npm run
+  typecheck`; root and `NEXT_PUBLIC_BASE_PATH=/NPTEL-seek` builds; `npm run search:check` 24
+  real-corpus cases; `npm run index:check` audit passed (keyword 5.1 MB, snippets 23.9 MB over 47
+  course files, largest 1.3 MB, vectors 26.6 MB + 0.5 MB titles); `.venv/bin/python -m pytest -q` 45
+  passed. Browser QA via Playwright MCP on a local project-prefix preview: both scripts passed (12 + 13
+  checks, `reports/browser-search-quality.json`), including WASM hybrid with the real model; not a
+  physical phone or GPU. Embedding build took 415 s. Stale v1 generated files were removed from the
+  ignored `web/public/search/`. Limits: labels written by Claude; moment choice not measured; weak
+  flag weaker on test than dev. Next action: user review, then commit and the Week 2 deployment run
+  (the CI cache key still says `search-v1`, harmless because embeddings are keyed by identity).
+
+- 2026-11-02 — Claude: investigated the user's report that search is inconsistent. No product
+  code changed. Experiments and a 426-query lecture-level benchmark are in the session scratchpad,
+  which may not survive; the numbers and design are in
+  `docs/superpowers/specs/2026-11-02-search-ranker-v2-design.md`. Held-out test MRR: shipped hybrid
+  0.689, candidate hybrid 0.873. Tested through the shared runtime in Node, not a real browser.
+  Next action: get the user's approval of that design, then write the implementation plan and
+  claim files. The scratchpad benchmark should move into the repository first.
+
+- 2026-11-02 — Claude: read-only status review against the product doc
+  (claude.ai/artifact/HB3JnQyDf9T5k9aBC4DNDS), `docs/build-plan.md` and the reports. No source
+  changed. Fresh checks: `.venv/bin/python -m pytest -q` (45 passed), `.venv/bin/ruff check .`
+  (passed); from `web/`, `npm test` (30 passed, 1 skipped). Typecheck, builds and browser QA
+  were not rerun. Confirmed blockers: `search.yml` is absent from `main`, so it is not
+  registered as a workflow; Pages API returns 404; no PR exists. Flagged for the user: SQ4's
+  YouTube caption check conflicts with the product doc ("YouTube captions are avoided
+  entirely"; speech-to-text is its stated stretch route). Next action awaits the user's choice
+  between release first (recommended) and SQ4.
+
+- 2026-11-02 — Codex: reconciled the requested Week 2/3 status against this tracker,
+  `docs/build-plan.md` and `reports/week2.md`. No implementation changes or tests run
+  for this documentation review. Week 2 release/device checks and SQ4/SQ5 remain open;
+  Week 3 is the independent relevance benchmark. Next concrete action remains SQ4:
+  verify legitimate external captions and record provenance plus an ingestion decision.
 
 - 2026-11-02 — Codex: prepared the requested GitHub checkpoint of all pending project
   source, tests, workflows, reports and documentation on `feat/week2-search`. Preserved

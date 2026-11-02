@@ -1,0 +1,428 @@
+# type|group|query|gold  (gold = CODE:lesson,lesson;CODE:lesson...). Labels come from lecture titles only;
+# concepts_covered is held out. Written before inspecting ranked output for these queries.
+exact||binary search tree|PDSA:50
+exact||quicksort|DAA:15,16
+exact||merge sort|DAA:13,14;PDSA:32
+exact||insertion sort|DAA:12;PDSA:32
+exact||selection sort|DAA:11
+exact||counting sort and radix sort|PDSA:33
+exact||breadth first search|DAA:20,22
+exact||depth first search|DAA:21,22
+exact||topological sort|DAA:23
+exact||dijkstra's algorithm|PDSA:58
+exact||dynamic programming|PDSA:56,57
+exact||greedy algorithms|PDSA:55
+exact||matrix chain multiplication|PDSA:57
+exact||heap data structure|PDSA:51
+exact||linked list|PDSA:40,43
+exact||stack data structure|PDSA:46;CPP:5
+exact||queue data structure|PDSA:47
+exact||tree traversal|PDSA:49
+exact||boyer moore string matching|PDSA:59
+exact||big o notation|DAA:7
+exact||pointers in c|PDSA:14,15,16
+exact||do while loop|IPC:13
+exact||break statement|IPC:17
+exact||operator precedence|IPC:23;PDSA:4
+exact||operator overloading|CPP:10
+exact||function overloading|CPP:9
+exact||copy constructor|CPP:16
+exact||constructors and destructors|CPP:15
+exact||access specifiers|CPP:14
+exact||dynamic memory allocation|PDSA:39;CPP:11
+exact||memory consistency|CA:32,33
+exact||tomasulo algorithm|CA:25;ACA2:11
+exact||branch prediction|CA:21,22;ACA2:6
+exact||register renaming|CA:24
+exact||pipeline hazards|ACA2:5,8;CA:13,14,15,16,17
+exact||virtual memory|COA:29;IS2:14
+exact||page replacement algorithms|COA:33
+exact||translation lookaside buffer|COA:31
+exact||direct mapped cache|COA:26
+exact||addressing modes|COA:12,18;CAO:7
+exact||risc and cisc architecture|CAO:8
+exact||amdahl's law|CAO:15,16
+exact||interrupt driven io|COA:37
+exact||microprogrammed control unit|COA:21,22
+exact||hardwired control unit|COA:20
+exact||gradient descent|DLCV:19,20;ANLP:37,84;DL:16,17
+exact||convolutional neural network|ML:39,40;DL:34,36,37,38,39;MLES:13
+exact||recurrent neural network|ANLP:54,55,56
+exact||word2vec|ANLP:39,40,41,42,44,45,46,47,48,49,50
+exact||batch normalization|DL:46,47,48,49
+exact||decision tree|ML:10,18,19;BIA:25,27,28,29
+exact||q learning|ML:28
+exact||reinforcement learning|ML:26,27,28
+exact||perceptron|ANLP:30,33,34;ML:32
+exact||autoencoder|DL:28,29,30,31,32,33,57,58,59
+exact||generative adversarial network|DL:60
+exact||variational autoencoder|DL:57,58,59
+exact||hopfield network|ML:37,38
+exact||genetic algorithm|ML:13
+exact||bayesian belief network|ML:11
+exact||attention in neural machine translation|ANLP:80,81
+exact||beam search|ANLP:83
+exact||bleu score|ANLP:75,76
+exact||topic modeling|ANLP:19
+exact||vector space model|ANLP:4,11
+exact||edge detection|DLCV:8
+exact||sift features|DLCV:11
+exact||image pyramids|DLCV:10
+exact||semantic segmentation|DL:53,54,55
+exact||resnet|DL:42
+exact||adam optimizer|DL:45
+exact||vanishing gradient problem|DL:40;ANLP:59
+exact||entity relationship model|DBMS:13,14,15
+exact||relational model|DBMS:4,5
+exact||online analytical processing|BIA:12
+exact||cryptographic hash function|CRY:16,17,19
+exact||rsa cryptosystem|CRY:11,12,15
+exact||caesar cipher|CRY:1
+exact||block cipher modes of operation|CRY:6
+exact||miller rabin primality test|CRY:13
+exact||perfect secrecy|CRY:4,5
+exact||proof of work|BC:19,20
+exact||smart contracts|BC:12
+exact||byzantine fault tolerance|BC:30,31,32
+exact||paxos consensus|BC:28,29
+exact||hyperledger fabric|BC:34,35,36,37
+exact||ethereum|BC:22,23,24,25
+exact||leader election|CCDS:8
+exact||mapreduce|CCDS:19;CC:14
+exact||apache spark|CCDS:20
+exact||apache kafka|CCDS:21
+exact||zookeeper|CCDS:9
+exact||server virtualization|CCDS:4;CC:7
+exact||service level agreement|CC:11
+exact||software defined networking|CCDS:5
+exact||key value store|CCDS:16
+exact||clock synchronization|CCDS:10
+exact||lexical analysis|CD:7,8,9,10,11,12
+exact||symbol table|CD:43,44,45,46
+exact||intermediate code generation|CD:50,51,56,57,58,60,61
+exact||runtime environment activation record|CD:46,47,48
+exact||stationarity in time series|TS:3,4,11,13
+exact||seasonal arima|TS:14
+exact||garch model|TS:48,49
+exact||cointegration|TS:36,38
+exact||autocorrelation function|TS:8,9
+exact||exponential smoothing|TS:23,24
+exact||markov switching model|TS:54
+exact||gaussian elimination|LP:3,4
+exact||linear programming|LP:1,2
+exact||group homomorphism|MA:2
+exact||finite fields|MA:17;DS:57,58
+exact||ideals in a ring|MA:9,10,11
+exact||quotient groups|MA:4
+exact||propositional logic|DS:2,4,6
+exact||pigeonhole principle|DS:37,40
+exact||recurrence relations|DS:32,33,34
+exact||modular arithmetic|DS:52,54;CRY:2
+exact||eulerian circuit|AGT:3
+exact||spanning trees|AGT:6
+exact||bipartite matching|AGT:10
+exact||planar graphs|AGT:19
+exact||network flow|AGT:15
+exact||blossom algorithm|AGT:12
+exact||google page rank|SN:8
+exact||clustering coefficient|SN:29
+exact||girvan newman algorithm|SN:38
+exact||strength of weak ties|SN:28,30,31,40
+exact||betweenness centrality|SN:36
+exact||citation analysis|CN:18,19,20,21
+exact||class diagram|OOSD:7,16
+exact||use case|OOSD:4,5
+exact||sequence diagram|OOSD:27
+exact||observer design pattern|OOSD:43,44
+exact||singleton pattern|OOSD:46
+exact||decorator pattern|OOSD:57,58,59
+exact||facade pattern|OOSD:42
+exact||dependency inversion principle|OOSD:36
+exact||3d graphics pipeline|CG:4
+exact||spline representation|CG:7,8
+exact||numpy arrays|PY:12
+exact||pandas dataframe|PY:14,15,16
+exact||handling missing data|PY:21
+exact||earliest deadline first scheduling|RTS:15
+exact||cyclic scheduler|RTS:10,11
+exact||clock driven scheduling|RTS:9
+exact||stack smashing|IS2:5
+exact||memory segmentation|IS2:12,16,17,18,19,20;COA:30
+exact||floorplanning|VLSI:8,9
+exact||global routing|VLSI:18,19
+exact||clock tree synthesis|VLSI:24,25,26,28,29,30
+exact||fault simulation|VLSI:51
+exact||built in self test|VLSI:57
+exact||boundary scan|VLSI:55
+exact||analog to digital conversion|ESD:13,14
+exact||digital to analog conversion|ESD:12
+exact||arm instruction set|ESD:7,8,9
+exact||sensors and actuators|IOT:3,4;ESD:15,16,17;I40:1
+exact||mental model|HCI:17
+exact||spatial indexing|SI:17,18,19,20
+exact||remote sensing|SI:31,32,33,34,35
+exact||gaussian process regression|MLES:4
+exact||extreme value theory|MLES:7
+exact||data assimilation|MLES:10
+exact||higher order functions|HS:14,17
+exact||type classes|HS:18
+exact||customer lifetime value|BIA:15
+exact||churn analysis|BIA:14
+exact||text mining|BIA:44,45,46
+exact||software testing|SCD:5
+para||how do we keep the caches of several cores in sync when one core writes|CA:29,30
+para||why does the cpu guess which way an if statement will go|CA:21,22;ACA2:6
+para||executing instructions out of order with reservation stations|CA:25;ACA2:11
+para||removing false dependencies between instructions|CA:24
+para||what happens when a program touches memory that is not in ram|COA:31,32
+para||mapping program addresses to physical addresses|COA:29,30,31;IS2:14
+para||maximum speedup when only part of a program can run in parallel|CAO:15,16
+para||moving data to memory without involving the processor|COA:38
+para||how to compute derivatives layer by layer in a neural net|DL:23,25;ML:34;DLCV:17,18;ANLP:38
+para||why do deep networks stop learning when updates become tiny|DL:40;ANLP:59
+para||reducing internal covariate shift while training|DL:47,48
+para||compress the input into a small hidden code and reconstruct it|DL:28,31
+para||two networks competing to produce realistic images|DL:60
+para||skip connections in very deep networks|DL:42
+para||learning the meaning of a word from its neighbours|ANLP:14,39,40,44
+para||keeping only the top few candidate output sequences while decoding|ANLP:83
+para||how to score the quality of a machine translated sentence|ANLP:74,75,76
+para||finding hidden themes in a collection of documents|ANLP:19
+para||an agent improves from rewards through trial and error|ML:26,27,28
+para||finding the maximum margin separating hyperplane|DL:11,12
+para||grouping similar customers without any labels|BIA:32,33,34,35,39
+para||removing redundancy from database tables|BIA:10
+para||how miners agree on the next block|BC:10,11,19
+para||nodes that lie or behave maliciously during distributed agreement|BC:30,31,32
+para||self executing code that runs on a blockchain|BC:12,22,23,24,25
+para||encryption where everybody has two different keys|IS2:36;CRY:11
+para||a function that maps a message to a fixed length digest|CRY:16,17,19
+para||check whether a very large number is prime|CRY:13,14
+para||processing huge data with a map phase and a reduce phase on a cluster|CCDS:19;CC:14
+para||running many operating systems on one physical server|CCDS:4;CC:7
+para||choosing a coordinator among distributed processes|CCDS:8
+para||breaking source code into tokens|CD:7,8,9,10,11,12
+para||storing identifiers and their attributes during compilation|CD:43,44,45,46
+para||visit every vertex level by level using a queue|DAA:20,22
+para||ordering tasks with dependencies in a directed graph|DAA:23
+para||solve a problem by storing answers of overlapping subproblems|PDSA:56,57
+para||making the locally best choice at each step|PDSA:55
+para||sorting by choosing a pivot and partitioning|DAA:15,16
+para||structure where the smallest element is always at the root|PDSA:51
+para||a variable that stores the address of another variable|PDSA:14;CPP:8;PSC:10
+para||a function that calls itself|PDSA:24;DS:27,29,30
+para||repeat a block of statements until a condition fails|IPC:7,15;PDSA:7
+para||same function name with different parameters|CPP:9
+para||overwrite the return address on the stack to hijack a program|IS2:5
+para||only one object of a class should ever exist|OOSD:46
+para||notify dependents automatically when an object changes|OOSD:43,44
+para||depend on abstractions instead of concrete classes|OOSD:36
+para||data whose mean and variance do not change over time|TS:3,4
+para||volatility clustering in financial returns|TS:46,47,48,49
+para||long run equilibrium between non stationary series|TS:36,37,38
+para||ranking web pages by their incoming links|SN:8
+para||friends of my friends tend to become my friends|SN:28,29,30
+para||finding groups of densely connected people in a network|SN:37,38;CN:12,13,14,15,16,17
+para||colouring vertices so that adjacent ones differ|AGT:16,18
+para||a walk that uses every edge exactly once|AGT:3
+para||solving simultaneous linear equations by row operations|LP:3,4
+para||always run the task whose deadline is closest|RTS:15
+para||where to put blocks on a chip to minimise area|VLSI:8,9,11,13,14
+para||distributing the clock signal with minimal skew|VLSI:24,25,26,28,29,30
+para||representing a smooth curve with control points|CG:7,8
+para||translation rotation and scaling using matrices|CG:10,11,12
+para||table with rows and columns in python|PY:14,15,16
+para||making an interface usable by people with disabilities|HCI:7
+para||quick mockup to try an interface with users|HCI:12,26,27,28,29
+para||converting a sensor voltage into a digital number|ESD:13,14
+para||connecting everyday devices to the internet|IOT:1,2;ESD:34
+para||detecting sharp intensity changes in an image|DLCV:8
+para||keypoints that do not change with scale|DLCV:11
+acro||bst|PDSA:50
+acro||bfs|DAA:20,22
+acro||dfs|DAA:21,22
+acro||dbms|DBMS:1,2,3
+acro||cnn|DL:36,37;ML:39,40
+acro||rnn|ANLP:54,55,56
+acro||lstm|ANLP:60;MLES:14
+acro||gru|ANLP:62
+acro||svm|DL:11,12,14,15
+acro||pca|DL:29,30
+acro||gan|DL:60
+acro||vae|DL:57,58,59
+acro||mst|AGT:5,6
+acro||tlb|COA:31
+acro||dma|COA:38
+acro||sql|DBMS:6,7,8,9,10,11;BIA:9
+acro||rsa|CRY:11,12,15
+acro||pow|BC:19,20,21
+acro||oop|DPIP:19;OOSD:29,30;PDSA:41;CPP:13
+acro||hci|HCI:1,2
+acro||iot|IOT:1,2;ESD:34
+acro||nlp|ANLP:1;LLM:2
+acro||sla|CC:11
+acro||sdn|CCDS:5
+acro||pbft|BC:32
+acro||smt|ANLP:64,65,66
+acro||nmt|ANLP:77,78,80,82
+acro||olap|BIA:12
+acro||oltp|BIA:8
+acro||er diagram|DBMS:13,14,15
+acro||ilp|CA:20;ACA2:10
+acro||mips|CAO:9,10,11;ACA2:7
+acro||risc|CAO:8;ACA2:3
+acro||edf|RTS:15
+acro||garch|TS:48,49
+acro||acf|TS:8,9
+acro||uml|OOSD:2
+acro||gis|SI:31,32,33,34,35
+acro||noc|ACA2:31,33
+acro||gpu|ACA1:16,17,18
+acro||rfm|BIA:37,38,39
+acro||ann|BIA:40,41;ML:12,30,31
+acro||adc|ESD:13,14
+acro||dac|ESD:12
+acro||pwm|ESD:11
+typo||djikstra|PDSA:58
+typo||dijkstras algorithm|PDSA:58
+typo||backpropogation|DL:23,25,26,27;ML:34;DLCV:17,18;ANLP:38
+typo||recurssion|PDSA:24;DS:27,29,30
+typo||binary serach tree|PDSA:50
+typo||quik sort|DAA:15,16
+typo||hash tabel|PDSA:45
+typo||convolutional nueral network|ML:39,40;DL:34,36,37,38,39;MLES:13
+typo||gradiant descent|DLCV:19,20;ANLP:37,84;DL:16,17
+typo||virtual memmory|COA:29;IS2:14
+typo||cashe coherence|CA:29,30
+typo||bizantine fault|BC:30,31,32
+typo||tomasolu algorithm|CA:25;ACA2:11
+typo||perceptorn|ANLP:30,33,34;ML:32
+typo||paxsos|BC:28,29
+typo||etherium|BC:22,23,24,25
+typo||blockchian security|BC:52,53,54
+typo||hierarchial softmax|ANLP:47,49
+typo||semantic segmantation|DL:53,54,55
+typo||stationarty|TS:3,4,11,13
+var|bst|binary search trees|PDSA:50
+var|bst|Binary Search Tree|PDSA:50
+var|bst|BST|PDSA:50
+var|bst|what is a binary search tree|PDSA:50
+var|bst|binary-search tree|PDSA:50
+var|qsort|quick sort|DAA:15,16
+var|qsort|quicksort algorithm|DAA:15,16
+var|qsort|quick-sort|DAA:15,16
+var|qsort|Quick Sort|DAA:15,16
+var|norm|normalization database|BIA:10
+var|norm|normalisation database|BIA:10
+var|norm|database normalization|BIA:10
+var|norm|normalizing tables|BIA:10
+var|norm|normal forms in databases|BIA:10
+var|bp|backpropagation|DL:23,25,26,27;ML:34;DLCV:17,18;ANLP:38
+var|bp|back propagation|DL:23,25,26,27;ML:34;DLCV:17,18;ANLP:38
+var|bp|back-propagation|DL:23,25,26,27;ML:34;DLCV:17,18;ANLP:38
+var|bp|how does backpropagation work|DL:23,25,26,27;ML:34;DLCV:17,18;ANLP:38
+var|hash|hash table|PDSA:45
+var|hash|hash tables|PDSA:45
+var|hash|hashtable|PDSA:45
+var|hash|implementing a hash table|PDSA:45
+var|dp|dp|PDSA:56,57
+var|dp|DP algorithm|PDSA:56,57
+var|dp|dynamic programing|PDSA:56,57
+var|dp|what is dynamic programming|PDSA:56,57
+var|dfs|depth-first search|DAA:21,22
+var|dfs|DFS|DAA:21,22
+var|dfs|dfs traversal|DAA:21,22
+var|dfs|depth first traversal|DAA:21,22
+var|km|k means|BIA:35
+var|km|k-means|BIA:35
+var|km|kmeans|BIA:35
+var|km|k means clustering|BIA:35
+var|svm|support vector machine|DL:11,12,14,15
+var|svm|support vector machines|DL:11,12,14,15
+var|svm|SVM|DL:11,12,14,15
+var|svm|svms|DL:11,12,14,15
+var|train|neural network training|DLCV:23,24;BIA:41;DL:23
+var|train|training neural networks|DLCV:23,24;BIA:41;DL:23
+var|train|how to train a neural network|DLCV:23,24;BIA:41;DL:23
+var|train|train neural nets|DLCV:23,24;BIA:41;DL:23
+var|sorting|sorting algorithms|DAA:11,12,13,14,15,16,17;PDSA:32,33;CPP:4
+var|sorting|sorting algorithm|DAA:11,12,13,14,15,16,17;PDSA:32,33;CPP:4
+var|sorting|sort algorithms|DAA:11,12,13,14,15,16,17;PDSA:32,33;CPP:4
+var|sorting|algorithms for sorting|DAA:11,12,13,14,15,16,17;PDSA:32,33;CPP:4
+var|ptr|pointers|PDSA:14,15,16;CPP:8
+var|ptr|pointer|PDSA:14,15,16;CPP:8
+var|ptr|what is a pointer|PDSA:14,15,16;CPP:8
+var|ptr|c pointer|PDSA:14,15,16;CPP:8
+var|opt|optimizer|DL:42,43,44,45
+var|opt|optimiser|DL:42,43,44,45
+var|opt|optimizers|DL:42,43,44,45
+var|opt|optimisers|DL:42,43,44,45
+var|reg|regularization|DLCV:21,22;DL:50
+var|reg|regularisation|DLCV:21,22;DL:50
+var|reg|regularizing a neural network|DLCV:21,22;DL:50
+var|cache|cache memory|COA:24,25,26,27;ACA1:19,20,21,22,23,24;ACA2:18;CA:6,7,8,9
+var|cache|caches|COA:24,25,26,27;ACA1:19,20,21,22,23,24;ACA2:18;CA:6,7,8,9
+var|cache|cache|COA:24,25,26,27;ACA1:19,20,21,22,23,24;ACA2:18;CA:6,7,8,9
+var|cache|caching|COA:24,25,26,27;ACA1:19,20,21,22,23,24;ACA2:18;CA:6,7,8,9
+var|for|for loop|IPC:15,16;PDSA:7
+var|for|for loops|IPC:15,16;PDSA:7
+var|for|for-loop|IPC:15,16;PDSA:7
+var|cluster|clustering|BIA:32,33,34,35
+var|cluster|cluster analysis|BIA:32,33,34,35
+var|cluster|clusters|BIA:32,33,34,35
+var|rec|recursion|PDSA:24;DS:27,29,30
+var|rec|recursive functions|PDSA:24;DS:27,29,30
+var|rec|recursive function|PDSA:24;DS:27,29,30
+var|rec|recursive algorithm|PDSA:24;DS:27,29,30
+var|color|graph coloring|AGT:16,18
+var|color|graph colouring|AGT:16,18
+var|color|vertex coloring|AGT:16,18
+var|color|colouring of graphs|AGT:16,18
+var|data|dataset|SN:14,18,19,20,21,26
+var|data|data set|SN:14,18,19,20,21,26
+var|data|datasets|SN:14,18,19,20,21,26
+var|data|data sets|SN:14,18,19,20,21,26
+var|btc|bitcoin mining|BC:10,11,19
+var|btc|mining bitcoin|BC:10,11,19
+var|btc|how does bitcoin mining work|BC:10,11,19
+var|btc|bitcoin miners|BC:10,11,19
+var|cc|cache coherence|CA:29,30
+var|cc|cache coherency|CA:29,30
+var|cc|coherence protocol for caches|CA:29,30
+var|cc|cache coherence protocols|CA:29,30
+stop||or gate|COA:2
+stop||and gate|COA:2
+stop||not gate|COA:2
+stop||if else statement|PSC:15;PDSA:6
+stop||do while|IPC:13
+stop||while loop|IPC:7,8,9;PDSA:7
+stop||c language|PSC:7;IPC:1
+stop||c programming|PSC:7;IPC:1
+stop||c++|CPP:1
+stop||r programming|TS:5
+stop||x86|IS2:9,10,11
+oos||photosynthesis|
+oos||black holes|
+oos||french revolution|
+oos||newton's laws of motion|
+oos||organic chemistry reactions|
+oos||human anatomy|
+oos||macroeconomics and inflation|
+oos||indian constitution|
+oos||shakespeare plays|
+oos||quantum entanglement|
+oos||kirchhoff circuit laws|
+oos||cell biology mitosis|
+oos||cooking pasta|
+oos||cricket world cup|
+oos||bollywood movies|
+oos||kubernetes pods|
+oos||javascript closures|
+oos||react hooks|
+oos||rust ownership and borrowing|
+oos||tcp congestion control|
+oos||ip subnetting|
+oos||undecidability|
+oos||pushdown automata|
+oos||turing machine|
+oos||thermodynamics second law|
