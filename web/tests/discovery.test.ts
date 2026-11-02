@@ -93,6 +93,26 @@ test("lecture-title matches outrank course-only matches with deterministic ties 
   assert.deepEqual(findLectures(queryData, ["Undecidability"], 0), []);
 });
 
+test("NPTEL concepts_covered make untimed lectures findable, below lecture-title matches", () => {
+  const data = buildDiscovery([{ course_id: "106106931" }], [{ course_id: "106106931", title: "Functional Programming in Haskell" }], [
+    { course_id: "106106931", lesson_id: 23, title: "Recursive data types: 2", youtube_id: "4EsJDKLt7yg", concepts_covered: "Recursive data types -- Trees, AVL trees" },
+    { course_id: "106106931", lesson_id: 30, title: "AVL trees in practice", youtube_id: "CSkN0wj0zZU", concepts_covered: null },
+  ], [], "saved-corpus");
+  assert.equal(data.lectures[0].concepts, "Recursive data types -- Trees, AVL trees");
+  assert.equal("concepts" in data.lectures[1], false);
+  assert.deepEqual(findLectures(data, ["AVL trees"]).map(row => row.id), ["106106931/30", "106106931/23"]);
+});
+
+test("queries of three or more words may miss one word, ranked after full matches", () => {
+  const data: DiscoveryData = { ...queryData, lectures: [
+    suggestion("d/1", "AVL tree insertion", "Algorithms"),
+    suggestion("d/2", "AVL tree insertion with rotation example", "Algorithms"),
+  ] };
+  assert.deepEqual(findLectures(data, ["AVL tree insertion example"]).map(row => row.id), ["d/2", "d/1"]);
+  assert.deepEqual(findLectures(data, ["AVL tree deletion example"]).map(row => row.id), ["d/2"]);
+  assert.deepEqual(findLectures(data, ["AVL deletion"]), []);
+});
+
 async function discoveryFixture() {
   const folder = await mkdtemp(join(tmpdir(), "seek-discovery-test-"));
   const processed = join(folder, "processed"), output = join(folder, "public");
