@@ -36,6 +36,10 @@ export type QuestionManifest = {
   form: "bare" | "title" | "prefixed"; maxRank: number | null; generator: { model: string; prompt: string };
   meta: Shard; index: Shard; vectors: Shard;
 };
+export type SparseManifest = {
+  version: 1; fingerprint: string; lectures: number; input: string; pooling: "max" | "top3"; topK: number; postings: number;
+  model: string; revision: string; meta: Shard; index: Shard;
+};
 
 export function sha256(bytes: string | Uint8Array): string {
   return createHash("sha256").update(bytes).digest("hex");

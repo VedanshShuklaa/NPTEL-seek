@@ -4,13 +4,15 @@ import { planQuery, Speller } from "./query.ts";
 import type { Correction, Interpretation, QueryOptions } from "./query.ts";
 import { decodeQuestions } from "./questions.ts";
 import type { QuestionMeta } from "./questions.ts";
-import { catalog, QUESTION_WEIGHTS, rankLectures, WEAK_SUPPORT } from "./rank.ts";
+import { catalog, QUESTION_WEIGHTS, rankLectures, SPARSE_WEIGHTS, WEAK_SUPPORT } from "./rank.ts";
 import type { Catalog } from "./rank.ts";
 import { cosines, keywordIndex, unpackInt4 } from "./search.ts";
+import { decodeSparse } from "./sparse.ts";
+import type { SparseMeta } from "./sparse.ts";
 import type { SearchMeta, SnippetRecord } from "./search.ts";
 import { findLectures } from "./discovery.ts";
 import type { DiscoveryData, DiscoveryManifest, LectureSuggestion } from "./discovery.ts";
-import type { DenseManifest, Manifest, QuestionManifest, Shard } from "../scripts/search-artifacts.ts";
+import type { DenseManifest, Manifest, QuestionManifest, Shard, SparseManifest } from "../scripts/search-artifacts.ts";
 
 type Fetcher = (url: string | URL | Request) => Promise<Response>;
 type Embedder = { embed(texts: string[], query?: boolean): Promise<Float32Array>; dispose(): Promise<void> };
@@ -54,6 +56,7 @@ export class SearchRuntime {
   private questionManifest: QuestionManifest | null = null;
   private modelTimeoutMs: number;
   questionWeights = QUESTION_WEIGHTS;
+  sparseWeights = SPARSE_WEIGHTS;
 
   constructor(fetcher: Fetcher = fetch, status: (message: string) => void = () => {}, embeddingFactory = browserEmbedder, modelTimeoutMs = 60_000) {
     this.fetcher = fetcher.bind(globalThis); this.status = status; this.embeddingFactory = embeddingFactory;
@@ -122,6 +125,16 @@ export class SearchRuntime {
         }
       }
     } catch (error) { console.warn("Generated question index unavailable:", error); /* Optional ranking signal. */ }
+    try {
+      const response = await this.fetcher(`${this.basePath}/search/sparse-manifest.json`);
+      if (response.ok) {
+        const sparse = await response.json() as SparseManifest;
+        if (sparse.version === 1 && sparse.fingerprint === manifest.fingerprint && sparse.lectures === manifest.lectures) {
+          const [sparseMeta, sparseBytes] = await Promise.all([this.json<SparseMeta>(sparse.meta), this.bytes(sparse.index)]);
+          this.catalog.sparse = decodeSparse(sparseMeta, new Uint8Array(sparseBytes), this.catalog.lectures);
+        }
+      }
+    } catch (error) { console.warn("Sparse expansion index unavailable:", error); /* Optional ranking signal. */ }
     return {documents: manifest.documents, lectures: manifest.lectures, denseAvailable: this.denseManifest !== null, coverage: this.discovery?.coverage,
       courses: meta.courses.map(course => ({id: course.id, title: course.title}))};
   }
@@ -183,7 +196,7 @@ export class SearchRuntime {
     let notice: string | undefined;
     const plan = planQuery(query, options, this.speller ?? undefined);
     const terms = [...new Set(plan.variants.flatMap(variant => [variant.text, ...variant.expansion ?? []]).flatMap(text => analyze(text)))];
-    let ranked = rankLectures(this.catalog, plan.variants, undefined, 10, this.questionWeights);
+    let ranked = rankLectures(this.catalog, plan.variants, undefined, 10, this.questionWeights, this.sparseWeights);
     const suggestions = this.discovery ? findLectures(this.discovery, plan.variants.map(variant => variant.text)) : [];
     if (requestedMode === "hybrid" && !ranked.lectures.length && suggestions.length) {
       mode = "keyword";
@@ -200,7 +213,7 @@ export class SearchRuntime {
         ranked = rankLectures(this.catalog, plan.variants, {
           passages: cosines(embedded, loaded.passages, dimensions), titles: cosines(embedded, loaded.titles, dimensions),
           questions: loaded.questions ? cosines(embedded, loaded.questions, dimensions) : undefined,
-        }, 10, this.questionWeights);
+        }, 10, this.questionWeights, this.sparseWeights);
       } catch (error) {
         if (this.denseManifest) console.warn("Semantic search unavailable:", error);
         mode = "keyword";
