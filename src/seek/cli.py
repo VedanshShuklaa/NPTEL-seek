@@ -11,11 +11,15 @@ from typing import Annotated
 
 import typer
 
+from seek import goal1 as goal1_lib
 from seek import pipeline
 from seek.client import PoliteClient
 from seek.nptel import course_url, parse_course
+from seek.state import LectureStore
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
+goal1 = typer.Typer(no_args_is_help=True, help="Goal 1: transcripts for the IIITN course map.")
+app.add_typer(goal1, name="goal1")
 
 DataDir = Annotated[Path, typer.Option(help="Cache and intermediate files.")]
 ReportsDir = Annotated[Path, typer.Option(help="Published reports.")]
@@ -107,6 +111,26 @@ def run(
         pipeline.chunk(client, paths, lang="English")
         pipeline.chunk(client, paths, lang="Hindi")
     coverage(data, reports)
+
+
+Goal1Data = Annotated[Path, typer.Option(help="Goal 1 state, transcripts and chunks.")]
+RawCache = Annotated[Path, typer.Option(help="HTTP cache shared with earlier scrapes.")]
+
+
+@goal1.command("plan")
+def goal1_plan(
+    data: Goal1Data = Path("data/goal1"),
+    raw: RawCache = Path("data/raw"),
+    config: Path = Path("config/goal1-courses.json"),
+    interval: Interval = 3.0,
+) -> None:
+    """Read the course map and fill the state store. Reruns keep recorded progress."""
+    courses = goal1_lib.main_courses(json.loads(config.read_text()))
+    store = LectureStore(data / "state.sqlite")
+    with PoliteClient(raw, min_interval=interval) as client:
+        summary = goal1_lib.plan_lectures(store, client, courses)
+    typer.echo(json.dumps(summary, indent=1))
+    store.close()
 
 
 @app.command()
