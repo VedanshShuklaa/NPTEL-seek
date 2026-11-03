@@ -1,0 +1,1013 @@
+{
+  "split": "dev",
+  "generated": "2026-11-03T02:56:31.255Z",
+  "baseline": {
+    "keyword": {
+      "all": 0.91,
+      "types": {
+        "exact": 0.93,
+        "para": 0.715,
+        "acro": 0.956,
+        "typo": 1,
+        "var": 0.96,
+        "stop": 0.8
+      }
+    },
+    "hybrid": {
+      "all": 0.926,
+      "types": {
+        "exact": 0.941,
+        "para": 0.759,
+        "acro": 0.956,
+        "typo": 1,
+        "var": 0.97,
+        "stop": 0.9
+      }
+    }
+  },
+  "chosen": {
+    "form": "prefixed",
+    "maxRank": 50,
+    "weights": {
+      "keyword": {
+        "text": 0,
+        "cos": 0
+      },
+      "hybrid": {
+        "text": 0.5,
+        "cos": 1
+      }
+    }
+  },
+  "chosenScores": {
+    "keyword": {
+      "all": 0.91,
+      "types": {
+        "exact": 0.93,
+        "para": 0.715,
+        "acro": 0.956,
+        "typo": 1,
+        "var": 0.96,
+        "stop": 0.8
+      }
+    },
+    "hybrid": {
+      "all": 0.926,
+      "types": {
+        "exact": 0.937,
+        "para": 0.782,
+        "acro": 0.953,
+        "typo": 1,
+        "var": 0.98,
+        "stop": 0.767
+      }
+    }
+  },
+  "trials": [
+    {
+      "stage": "form",
+      "mode": "hybrid",
+      "form": "bare",
+      "maxRank": null,
+      "weight": {
+        "text": 0,
+        "cos": 1.5
+      },
+      "scores": {
+        "all": 0.923,
+        "types": {
+          "exact": 0.937,
+          "para": 0.78,
+          "acro": 0.953,
+          "typo": 0.944,
+          "var": 0.98,
+          "stop": 0.767
+        }
+      }
+    },
+    {
+      "stage": "form",
+      "mode": "hybrid",
+      "form": "title",
+      "maxRank": null,
+      "weight": {
+        "text": 0,
+        "cos": 1.5
+      },
+      "scores": {
+        "all": 0.922,
+        "types": {
+          "exact": 0.957,
+          "para": 0.703,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.767
+        }
+      }
+    },
+    {
+      "stage": "form",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": null,
+      "weight": {
+        "text": 0,
+        "cos": 1.5
+      },
+      "scores": {
+        "all": 0.925,
+        "types": {
+          "exact": 0.943,
+          "para": 0.761,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.75
+        }
+      }
+    },
+    {
+      "stage": "filter",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": null,
+      "weight": {
+        "text": 1,
+        "cos": 1.5
+      },
+      "scores": {
+        "all": 0.914,
+        "types": {
+          "exact": 0.937,
+          "para": 0.732,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.95,
+          "stop": 0.85
+        }
+      }
+    },
+    {
+      "stage": "filter",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 1000,
+      "weight": {
+        "text": 1,
+        "cos": 1.5
+      },
+      "scores": {
+        "all": 0.918,
+        "types": {
+          "exact": 0.936,
+          "para": 0.766,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.95,
+          "stop": 0.85
+        }
+      }
+    },
+    {
+      "stage": "filter",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 200,
+      "weight": {
+        "text": 1,
+        "cos": 1.5
+      },
+      "scores": {
+        "all": 0.918,
+        "types": {
+          "exact": 0.936,
+          "para": 0.766,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.95,
+          "stop": 0.85
+        }
+      }
+    },
+    {
+      "stage": "filter",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 1,
+        "cos": 1.5
+      },
+      "scores": {
+        "all": 0.921,
+        "types": {
+          "exact": 0.932,
+          "para": 0.768,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.85
+        }
+      }
+    },
+    {
+      "stage": "filter",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 20,
+      "weight": {
+        "text": 1,
+        "cos": 1.5
+      },
+      "scores": {
+        "all": 0.919,
+        "types": {
+          "exact": 0.932,
+          "para": 0.753,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.85
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 0,
+        "cos": 0
+      },
+      "scores": {
+        "all": 0.926,
+        "types": {
+          "exact": 0.941,
+          "para": 0.759,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 0.5,
+        "cos": 0
+      },
+      "scores": {
+        "all": 0.925,
+        "types": {
+          "exact": 0.946,
+          "para": 0.736,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 1,
+        "cos": 0
+      },
+      "scores": {
+        "all": 0.922,
+        "types": {
+          "exact": 0.943,
+          "para": 0.724,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 1.5,
+        "cos": 0
+      },
+      "scores": {
+        "all": 0.925,
+        "types": {
+          "exact": 0.941,
+          "para": 0.74,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 1
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 2,
+        "cos": 0
+      },
+      "scores": {
+        "all": 0.927,
+        "types": {
+          "exact": 0.939,
+          "para": 0.741,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 1
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 0,
+        "cos": 0.5
+      },
+      "scores": {
+        "all": 0.923,
+        "types": {
+          "exact": 0.938,
+          "para": 0.747,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 0.5,
+        "cos": 0.5
+      },
+      "scores": {
+        "all": 0.923,
+        "types": {
+          "exact": 0.939,
+          "para": 0.747,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 1,
+        "cos": 0.5
+      },
+      "scores": {
+        "all": 0.922,
+        "types": {
+          "exact": 0.935,
+          "para": 0.753,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.8
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 1.5,
+        "cos": 0.5
+      },
+      "scores": {
+        "all": 0.926,
+        "types": {
+          "exact": 0.934,
+          "para": 0.77,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 2,
+        "cos": 0.5
+      },
+      "scores": {
+        "all": 0.922,
+        "types": {
+          "exact": 0.932,
+          "para": 0.748,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 0,
+        "cos": 1
+      },
+      "scores": {
+        "all": 0.925,
+        "types": {
+          "exact": 0.938,
+          "para": 0.766,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.8
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 0.5,
+        "cos": 1
+      },
+      "scores": {
+        "all": 0.926,
+        "types": {
+          "exact": 0.937,
+          "para": 0.782,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.767
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 1,
+        "cos": 1
+      },
+      "scores": {
+        "all": 0.927,
+        "types": {
+          "exact": 0.935,
+          "para": 0.777,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.867
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 1.5,
+        "cos": 1
+      },
+      "scores": {
+        "all": 0.926,
+        "types": {
+          "exact": 0.932,
+          "para": 0.778,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.867
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 2,
+        "cos": 1
+      },
+      "scores": {
+        "all": 0.918,
+        "types": {
+          "exact": 0.925,
+          "para": 0.772,
+          "acro": 0.914,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.867
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 0,
+        "cos": 1.5
+      },
+      "scores": {
+        "all": 0.923,
+        "types": {
+          "exact": 0.937,
+          "para": 0.761,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.75
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 0.5,
+        "cos": 1.5
+      },
+      "scores": {
+        "all": 0.918,
+        "types": {
+          "exact": 0.933,
+          "para": 0.759,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.75
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 1,
+        "cos": 1.5
+      },
+      "scores": {
+        "all": 0.921,
+        "types": {
+          "exact": 0.932,
+          "para": 0.768,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.85
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 1.5,
+        "cos": 1.5
+      },
+      "scores": {
+        "all": 0.916,
+        "types": {
+          "exact": 0.925,
+          "para": 0.75,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.85
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 2,
+        "cos": 1.5
+      },
+      "scores": {
+        "all": 0.904,
+        "types": {
+          "exact": 0.922,
+          "para": 0.72,
+          "acro": 0.914,
+          "typo": 1,
+          "var": 0.96,
+          "stop": 0.84
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 0,
+        "cos": 2
+      },
+      "scores": {
+        "all": 0.916,
+        "types": {
+          "exact": 0.935,
+          "para": 0.759,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.957,
+          "stop": 0.74
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 0.5,
+        "cos": 2
+      },
+      "scores": {
+        "all": 0.913,
+        "types": {
+          "exact": 0.933,
+          "para": 0.745,
+          "acro": 0.924,
+          "typo": 1,
+          "var": 0.957,
+          "stop": 0.84
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 1,
+        "cos": 2
+      },
+      "scores": {
+        "all": 0.908,
+        "types": {
+          "exact": 0.924,
+          "para": 0.739,
+          "acro": 0.924,
+          "typo": 1,
+          "var": 0.957,
+          "stop": 0.833
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 1.5,
+        "cos": 2
+      },
+      "scores": {
+        "all": 0.902,
+        "types": {
+          "exact": 0.924,
+          "para": 0.739,
+          "acro": 0.884,
+          "typo": 1,
+          "var": 0.947,
+          "stop": 0.833
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 2,
+        "cos": 2
+      },
+      "scores": {
+        "all": 0.897,
+        "types": {
+          "exact": 0.922,
+          "para": 0.727,
+          "acro": 0.884,
+          "typo": 1,
+          "var": 0.937,
+          "stop": 0.833
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 0,
+        "cos": 3
+      },
+      "scores": {
+        "all": 0.886,
+        "types": {
+          "exact": 0.931,
+          "para": 0.695,
+          "acro": 0.924,
+          "typo": 0.944,
+          "var": 0.891,
+          "stop": 0.825
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 0.5,
+        "cos": 3
+      },
+      "scores": {
+        "all": 0.884,
+        "types": {
+          "exact": 0.924,
+          "para": 0.696,
+          "acro": 0.924,
+          "typo": 0.944,
+          "var": 0.894,
+          "stop": 0.822
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 1,
+        "cos": 3
+      },
+      "scores": {
+        "all": 0.881,
+        "types": {
+          "exact": 0.923,
+          "para": 0.702,
+          "acro": 0.894,
+          "typo": 0.944,
+          "var": 0.894,
+          "stop": 0.822
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 1.5,
+        "cos": 3
+      },
+      "scores": {
+        "all": 0.88,
+        "types": {
+          "exact": 0.921,
+          "para": 0.726,
+          "acro": 0.884,
+          "typo": 0.944,
+          "var": 0.884,
+          "stop": 0.822
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 2,
+        "cos": 3
+      },
+      "scores": {
+        "all": 0.874,
+        "types": {
+          "exact": 0.919,
+          "para": 0.726,
+          "acro": 0.845,
+          "typo": 0.944,
+          "var": 0.874,
+          "stop": 0.822
+        }
+      }
+    },
+    {
+      "stage": "keyword-weight",
+      "mode": "keyword",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 0,
+        "cos": 0
+      },
+      "scores": {
+        "all": 0.91,
+        "types": {
+          "exact": 0.93,
+          "para": 0.715,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.96,
+          "stop": 0.8
+        }
+      }
+    },
+    {
+      "stage": "keyword-weight",
+      "mode": "keyword",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 0.25,
+        "cos": 0
+      },
+      "scores": {
+        "all": 0.907,
+        "types": {
+          "exact": 0.93,
+          "para": 0.695,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.96,
+          "stop": 0.8
+        }
+      }
+    },
+    {
+      "stage": "keyword-weight",
+      "mode": "keyword",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 0.5,
+        "cos": 0
+      },
+      "scores": {
+        "all": 0.9,
+        "types": {
+          "exact": 0.935,
+          "para": 0.677,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.93,
+          "stop": 0.8
+        }
+      }
+    },
+    {
+      "stage": "keyword-weight",
+      "mode": "keyword",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 1,
+        "cos": 0
+      },
+      "scores": {
+        "all": 0.904,
+        "types": {
+          "exact": 0.935,
+          "para": 0.695,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.94,
+          "stop": 0.8
+        }
+      }
+    },
+    {
+      "stage": "keyword-weight",
+      "mode": "keyword",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 1.5,
+        "cos": 0
+      },
+      "scores": {
+        "all": 0.897,
+        "types": {
+          "exact": 0.928,
+          "para": 0.669,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.94,
+          "stop": 0.8
+        }
+      }
+    },
+    {
+      "stage": "keyword-weight",
+      "mode": "keyword",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 2,
+        "cos": 0
+      },
+      "scores": {
+        "all": 0.893,
+        "types": {
+          "exact": 0.927,
+          "para": 0.671,
+          "acro": 0.924,
+          "typo": 1,
+          "var": 0.94,
+          "stop": 0.75
+        }
+      }
+    },
+    {
+      "stage": "keyword-weight",
+      "mode": "keyword",
+      "form": "prefixed",
+      "maxRank": 50,
+      "weight": {
+        "text": 3,
+        "cos": 0
+      },
+      "scores": {
+        "all": 0.874,
+        "types": {
+          "exact": 0.91,
+          "para": 0.671,
+          "acro": 0.873,
+          "typo": 0.944,
+          "var": 0.92,
+          "stop": 0.75
+        }
+      }
+    }
+  ]
+}

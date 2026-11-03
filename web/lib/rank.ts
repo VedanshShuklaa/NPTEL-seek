@@ -22,8 +22,11 @@ export type Semantic = { passages: Float32Array; titles: Float32Array; questions
 export type RankedLecture = { lecture: number; score: number; best: number; more: number[] };
 export type QuestionWeights = { keyword: { text: number; cos: number }; hybrid: { text: number; cos: number } };
 
-/** Weight of the question features per mode. Set on the dev split by `scripts/tune-questions.ts`. */
-export const QUESTION_WEIGHTS: QuestionWeights = { keyword: { text: 0, cos: 0 }, hybrid: { text: 0, cos: 0 } };
+/**
+ * Weight of the question features per mode, frozen from the dev grid in `scripts/tune-questions.ts`
+ * (`reports/questions-tuning-dev.json`). Keyword mode stays off: every dev setting lowered paraphrase MRR.
+ */
+export const QUESTION_WEIGHTS: QuestionWeights = { keyword: { text: 0, cos: 0 }, hybrid: { text: 0.5, cos: 1 } };
 
 /**
  * Weak-match thresholds on support, set as the 5th percentile of answerable dev queries by
