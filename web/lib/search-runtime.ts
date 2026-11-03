@@ -2,13 +2,15 @@ import { analyze } from "./analyzer.ts";
 import { EMBEDDING_CONFIG } from "./embedding.ts";
 import { planQuery, Speller } from "./query.ts";
 import type { Correction, Interpretation, QueryOptions } from "./query.ts";
-import { catalog, rankLectures, WEAK_SUPPORT } from "./rank.ts";
+import { decodeQuestions } from "./questions.ts";
+import type { QuestionMeta } from "./questions.ts";
+import { catalog, QUESTION_WEIGHTS, rankLectures, WEAK_SUPPORT } from "./rank.ts";
 import type { Catalog } from "./rank.ts";
 import { cosines, keywordIndex, unpackInt4 } from "./search.ts";
 import type { SearchMeta, SnippetRecord } from "./search.ts";
 import { findLectures } from "./discovery.ts";
 import type { DiscoveryData, DiscoveryManifest, LectureSuggestion } from "./discovery.ts";
-import type { DenseManifest, Manifest, Shard } from "../scripts/search-artifacts.ts";
+import type { DenseManifest, Manifest, QuestionManifest, Shard } from "../scripts/search-artifacts.ts";
 
 type Fetcher = (url: string | URL | Request) => Promise<Response>;
 type Embedder = { embed(texts: string[], query?: boolean): Promise<Float32Array>; dispose(): Promise<void> };
@@ -48,8 +50,10 @@ export class SearchRuntime {
   private denseManifest: DenseManifest | null = null;
   private discovery: DiscoveryData | null = null;
   private snippetCache = new Map<string, Promise<SnippetRecord[]>>();
-  private densePromise: Promise<{passages: Int8Array; titles: Int8Array; embedder: Embedder}> | null = null;
+  private densePromise: Promise<{passages: Int8Array; titles: Int8Array; questions: Int8Array | null; embedder: Embedder}> | null = null;
+  private questionManifest: QuestionManifest | null = null;
   private modelTimeoutMs: number;
+  questionWeights = QUESTION_WEIGHTS;
 
   constructor(fetcher: Fetcher = fetch, status: (message: string) => void = () => {}, embeddingFactory = browserEmbedder, modelTimeoutMs = 60_000) {
     this.fetcher = fetcher.bind(globalThis); this.status = status; this.embeddingFactory = embeddingFactory;
@@ -106,6 +110,18 @@ export class SearchRuntime {
         }
       }
     } catch { /* Optional title discovery must not break passage search. */ }
+    try {
+      const response = await this.fetcher(`${this.basePath}/search/questions-manifest.json`);
+      if (response.ok) {
+        const questions = await response.json() as QuestionManifest;
+        if (questions.version === 1 && questions.fingerprint === manifest.fingerprint && questions.lectures === manifest.lectures) {
+          const [questionMeta, questionBytes] = await Promise.all([this.json<QuestionMeta>(questions.meta), this.bytes(questions.index)]);
+          if (questionMeta.count !== questions.questions) throw new Error("Question index count integrity failed");
+          this.catalog.questions = decodeQuestions(questionMeta, new Uint8Array(questionBytes), this.catalog.lectures);
+          this.questionManifest = questions;
+        }
+      }
+    } catch (error) { console.warn("Generated question index unavailable:", error); /* Optional ranking signal. */ }
     return {documents: manifest.documents, lectures: manifest.lectures, denseAvailable: this.denseManifest !== null, coverage: this.discovery?.coverage,
       courses: meta.courses.map(course => ({id: course.id, title: course.title}))};
   }
@@ -140,10 +156,24 @@ export class SearchRuntime {
         }
         const titles = new Int8Array(await this.bytes(manifest.titles));
         if (expectedStart !== manifest.documents || titles.length !== manifest.lectures * dimensions) throw new Error("Semantic document count integrity failed");
-        return {passages, titles, embedder: await this.embeddingFactory()};
+        return {passages, titles, questions: await this.questionVectors(), embedder: await this.embeddingFactory()};
       })().catch(error => { this.densePromise = null; throw error; });
     }
     return this.densePromise;
+  }
+
+  /** Optional: a failure here costs one ranking feature, never semantic search. */
+  private async questionVectors(): Promise<Int8Array | null> {
+    const questions = this.questionManifest;
+    if (!questions || questions.dimensions !== EMBEDDING_CONFIG.dimensions || questions.format !== "int4" || JSON.stringify(questions.config) !== JSON.stringify(EMBEDDING_CONFIG)) return null;
+    try {
+      const packed = new Uint8Array(await this.bytes(questions.vectors));
+      if (packed.length !== questions.questions * questions.dimensions / 2) throw new Error("Question vector count integrity failed");
+      return unpackInt4(packed, questions.dimensions, questions.range);
+    } catch (error) {
+      console.warn("Generated question vectors unavailable:", error);
+      return null;
+    }
   }
 
   async search(query: string, requestedMode: SearchMode, options: QueryOptions = {}): Promise<SearchResponse> {
@@ -153,7 +183,7 @@ export class SearchRuntime {
     let notice: string | undefined;
     const plan = planQuery(query, options, this.speller ?? undefined);
     const terms = [...new Set(plan.variants.flatMap(variant => [variant.text, ...variant.expansion ?? []]).flatMap(text => analyze(text)))];
-    let ranked = rankLectures(this.catalog, plan.variants);
+    let ranked = rankLectures(this.catalog, plan.variants, undefined, 10, this.questionWeights);
     const suggestions = this.discovery ? findLectures(this.discovery, plan.variants.map(variant => variant.text)) : [];
     if (requestedMode === "hybrid" && !ranked.lectures.length && suggestions.length) {
       mode = "keyword";
@@ -167,7 +197,10 @@ export class SearchRuntime {
         ]).finally(() => clearTimeout(timer));
         const embedded = await loaded.embedder.embed([plan.denseQuery], true);
         const dimensions = this.denseManifest!.dimensions;
-        ranked = rankLectures(this.catalog, plan.variants, {passages: cosines(embedded, loaded.passages, dimensions), titles: cosines(embedded, loaded.titles, dimensions)});
+        ranked = rankLectures(this.catalog, plan.variants, {
+          passages: cosines(embedded, loaded.passages, dimensions), titles: cosines(embedded, loaded.titles, dimensions),
+          questions: loaded.questions ? cosines(embedded, loaded.questions, dimensions) : undefined,
+        }, 10, this.questionWeights);
       } catch (error) {
         if (this.denseManifest) console.warn("Semantic search unavailable:", error);
         mode = "keyword";

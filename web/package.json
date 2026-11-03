@@ -20,7 +20,10 @@
     "search:eval": "node scripts/eval-search.ts",
     "search": "node scripts/query-search.ts",
     "integrity:check": "node scripts/check-integrity.ts",
-    "questions:generate": "node scripts/generate-questions.ts"
+    "questions:generate": "node scripts/generate-questions.ts",
+    "questions:embed": "node scripts/embed-questions.ts",
+    "questions:publish": "node scripts/publish-questions.ts",
+    "questions:tune": "node scripts/tune-questions.ts"
   },
   "engines": {
     "node": ">=24 <25"
