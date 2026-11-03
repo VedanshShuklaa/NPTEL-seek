@@ -167,6 +167,7 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
 ## Key references
 
 - [Build plan](docs/build-plan.md): architecture and Week 1–5 scope.
+- [Paraphrase plan and MRR history](docs/research/2026-11-02-wording-mismatch.md): option outcomes, and every step's MRR in section 4.
 - [Week 1 evidence](reports/week1.md), [Week 2 evidence](reports/week2.md).
 - [Index audit](reports/week2-search.json): full-corpus artifact measurements.
 - [Query regression results](reports/search-quality-checks.json),
