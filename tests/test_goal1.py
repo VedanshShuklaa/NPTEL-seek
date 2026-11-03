@@ -4,9 +4,17 @@ from pathlib import Path
 import httpx
 
 from seek.client import PoliteClient
-from seek.goal1 import main_courses, plan_lectures
+from seek.goal1 import (
+    fetch_captions_lane,
+    main_courses,
+    plan_lectures,
+    read_transcript,
+    transcript_path,
+    write_transcript,
+)
 from seek.nptel import course_url, downloads_url
-from seek.state import LectureStore
+from seek.state import Lecture, LectureStore
+from seek.vtt import Cue
 
 
 def devalue_course(course_id: str, lessons: list[dict]) -> dict:
@@ -189,3 +197,169 @@ def test_plan_is_rerunnable_without_losing_progress(tmp_path):
         plan_lectures(store, client, {"1": "core"})
     assert store.counts()["done"] == 1
     assert store.counts()["lectures"] == 1
+
+
+FIXTURES = Path(__file__).parent / "fixtures"
+VTT_URL = "https://drive.google.com/uc?export=download&id=caption1"
+PDF_URL = "https://drive.google.com/file/d/pdf1/view"
+
+
+def caption_lecture(**fields) -> Lecture:
+    values = {
+        "course_id": "106106145",
+        "lesson_id": "1",
+        "youtube_id": "yt1",
+        "title": "Lecture 1",
+        "tier": "core",
+        "vtt_url": VTT_URL,
+        "pdf_url": PDF_URL,
+        "pdf_label": "english-Verified",
+    }
+    return Lecture(**{**values, **fields})
+
+
+def counting_client(tmp_path: Path, responses: list[tuple[int, bytes]], **options) -> PoliteClient:
+    """Answer requests from a list; the last answer repeats. ``client.calls`` counts them."""
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(str(request.url))
+        status, body = responses[min(len(calls) - 1, len(responses) - 1)]
+        return httpx.Response(status, content=body)
+
+    client = PoliteClient(
+        tmp_path / "raw",
+        min_interval=0,
+        transport=httpx.MockTransport(handler),
+        sleep=lambda _: None,
+        **options,
+    )
+    client.calls = calls
+    return client
+
+
+def caption_store(tmp_path: Path, **fields) -> LectureStore:
+    store = LectureStore(tmp_path / "state.sqlite")
+    store.add(caption_lecture(**fields))
+    return store
+
+
+def real_vtt() -> bytes:
+    return (FIXTURES / "en_lec01.vtt").read_bytes()
+
+
+def test_vtt_ok_marks_done_with_source_official_captions(tmp_path):
+    store = caption_store(tmp_path)
+    with counting_client(tmp_path, [(200, real_vtt())]) as client:
+        result = fetch_captions_lane(store, client, tmp_path, limit=10)
+
+    assert (result.done, result.failed, result.blocked) == (1, 0, False)
+    lecture = store.get(caption_lecture().key)
+    assert lecture.status == "done"
+    assert lecture.source == "official_captions"
+    saved = read_transcript(transcript_path(tmp_path, lecture))
+    assert saved["source"] == "official_captions"
+    assert saved["timing"] == "precise"
+    assert saved["lesson_id"] == "1"
+    assert saved["cues"][0].start_ms >= 0
+    assert saved["cues"][0].text
+
+
+def test_http_404_moves_to_next_source(tmp_path):
+    store = caption_store(tmp_path)
+    with counting_client(tmp_path, [(404, b"")]) as client:
+        result = fetch_captions_lane(store, client, tmp_path, limit=10)
+
+    assert result.failed == 1
+    lecture = store.get(caption_lecture().key)
+    assert lecture.stage == "official_pdf"
+    assert lecture.error == "http_404"
+    assert not transcript_path(tmp_path, lecture).exists()
+
+
+def test_500_retries_three_times_then_moves_on(tmp_path):
+    store = caption_store(tmp_path)
+    with counting_client(tmp_path, [(500, b"")], retries=3) as client:
+        result = fetch_captions_lane(store, client, tmp_path, limit=10)
+        assert len(client.calls) == 4  # first try plus three retries
+
+    assert result.failed == 1
+    assert store.get(caption_lecture().key).stage == "official_pdf"
+
+
+def test_existing_all_cs_caption_is_reused_from_cache(tmp_path):
+    with counting_client(tmp_path, [(200, real_vtt())]) as earlier:
+        earlier.get(VTT_URL)
+
+    store = caption_store(tmp_path)
+    with counting_client(tmp_path, [(500, b"")]) as client:
+        result = fetch_captions_lane(store, client, tmp_path, limit=10)
+        assert client.calls == []
+    assert result.done == 1
+
+
+def test_drive_html_with_status_200_retries_later_then_moves_on(tmp_path):
+    store = caption_store(tmp_path)
+    html = b"<!DOCTYPE html><html>Google Drive - Virus scan warning</html>"
+    with counting_client(tmp_path, [(200, html)]) as client:
+        first = fetch_captions_lane(store, client, tmp_path, limit=10, now=lambda: 1000.0)
+        lecture = store.get(caption_lecture().key)
+        assert (first.done, first.failed, first.retried) == (0, 0, 1)
+        assert lecture.stage == "official_captions"
+        assert lecture.retry_at > 1000.0
+        assert client.cached(VTT_URL) is None
+
+        waiting = fetch_captions_lane(store, client, tmp_path, limit=10, now=lambda: 1000.0)
+        assert (waiting.done, waiting.failed, waiting.retried) == (0, 0, 0)
+
+        for _ in range(2):
+            due = store.get(caption_lecture().key).retry_at
+            last = fetch_captions_lane(store, client, tmp_path, limit=10, now=lambda d=due: d)
+
+    assert last.failed == 1
+    lecture = store.get(caption_lecture().key)
+    assert lecture.stage == "official_pdf"
+    assert lecture.error == "not_vtt"
+
+
+def test_network_failure_retries_later_instead_of_leaving_official_text(tmp_path):
+    def down(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("offline")
+
+    store = caption_store(tmp_path)
+    client = PoliteClient(
+        tmp_path / "raw",
+        min_interval=0,
+        retries=0,
+        transport=httpx.MockTransport(down),
+        sleep=lambda _: None,
+    )
+    with client:
+        result = fetch_captions_lane(store, client, tmp_path, limit=10, now=lambda: 5.0)
+    assert result.retried == 1
+    assert store.get(caption_lecture().key).stage == "official_captions"
+
+
+def test_lane_stops_at_limit(tmp_path):
+    store = caption_store(tmp_path)
+    store.add(caption_lecture(lesson_id="2", youtube_id="yt2"))
+    with counting_client(tmp_path, [(200, real_vtt())]) as client:
+        result = fetch_captions_lane(store, client, tmp_path, limit=1)
+    assert result.done == 1
+    assert store.counts()["pending"] == 1
+
+
+def test_transcript_paths_stay_separate_for_repeated_lesson_ids(tmp_path):
+    first = transcript_path(tmp_path, caption_lecture(youtube_id="yt1"))
+    second = transcript_path(tmp_path, caption_lecture(youtube_id="yt2"))
+    none = transcript_path(tmp_path, caption_lecture(youtube_id=None))
+    assert len({first, second, none}) == 3
+    assert first.parent == tmp_path / "transcripts" / "106106145"
+
+
+def test_write_transcript_leaves_no_partial_file(tmp_path):
+    lecture = caption_lecture()
+    cues = [Cue(0, 1000, "hello")]
+    path = write_transcript(tmp_path, lecture, cues, "official_captions", "precise")
+    assert read_transcript(path)["cues"] == cues
+    assert [p.name for p in path.parent.iterdir()] == [path.name]
