@@ -28,6 +28,7 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
 
 | Owner | Task | Owned files | State |
 | --- | --- | --- | --- |
+| Claude | Goal 1 scraper plan, Tasks 1 to 8 (user, 4 Nov), branch `feat/goal1-scraper`; stops after the pilot for the user's review | `src/seek/state.py`, `goal1.py`, `transcript_pdf.py`, `youtube.py`, `transcribe.py`, `mismatch.py`, `nptel.py`, `client.py`, `cli.py`, matching `tests/`, `pyproject.toml`, `uv.lock`, `reports/goal1-*`, `data/goal1/` | In progress |
 | Claude | CS-wide collection: all 274 CS video courses into a separate data root | `data/cs-all/` (raw cache symlinked to `data/raw`); no source files | Fetch done 2026-11-02 09:05 (2 h 45 min). 14,410 lectures; English 3,446 lectures in 117 courses, 169,135 passages (1,638 h); Hindi 1,207 lectures in 37 courses, 60,270 passages. 419 English failures: 396 HTTP 404, 19 not VTT, 4 HTTP 500. Index not rebuilt yet; deployed site still uses the 120-course sample |
 | Claude | Week 2 release: merge `feat/week2-search` to `main`, deploy on Vercel | `vercel.json`, `PROGRESS.md` | Done: PR #1 merged, live at https://nptel-seek.vercel.app/; phone and WebGPU checks need the user's devices |
 | Claude | Week 4 Hindi search, branch `feat/hindi-search` in a separate worktree | `web/lib/` Hindi additions, `web/scripts/` Hindi build/eval, `docs/` Hindi plan | Deferred to a later version (v3 plan, 2 Nov); worktree untouched |
@@ -37,7 +38,7 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
 | Claude | Paraphrase plan option B, vector pseudo-relevance feedback (user, 3 Nov), branch `feat/vector-prf` from `feat/v3-phase0` | `web/lib/search.ts` (new `rocchio`), `web/lib/search-runtime.ts`, `web/tests/prf.test.ts`, `reports/search-eval-prf.json` | Done, tested, not adopted (fails the decision rule). See the session log |
 | Claude | Paraphrase plan option C, generated student questions (user, 3 Nov), branch `feat/generated-questions` from `feat/v3-phase0` with the uncommitted label audit in the working tree | `web/lib/questions.ts`, `web/lib/rank.ts`, `web/lib/search-runtime.ts`, `web/scripts/*question*`, `web/scripts/eval-search.ts`, `web/tests/question*`, `web/package.json`, `data/generated-questions/`, `reports/search-eval-questions.json`, `docs/research/2026-11-03-generated-questions.md`, plan `docs/superpowers/plans/2026-11-03-generated-questions.md` | Done, tested, held, not adopted (fails the typo guard by one query; no human-written set). See the session log. Local Ollama stopped; question shards removed from `web/public/search` |
 | Claude | Integration (user, 3 Nov): `feat/v3-phase0` to `main` by PR, then fast-forward `feat/v3-phase0` to `feat/generated-questions` locally. Question files stay unpublished, so ranking is unchanged | Git branches, `PROGRESS.md` | Done: PR #3 merged, `main` merged back into `feat/v3-phase0` and pushed. Next is option D; steps are in the latest session log |
-| Claude | Paraphrase plan option D, sparse expansion, tested against option C (user, 3 Nov), branch `feat/sparse-expansion` from `feat/v3-phase0` | `web/lib/wordpiece.ts`, `web/lib/sparse.ts`, `web/lib/rank.ts`, `web/lib/search-runtime.ts`, `web/scripts/*sparse*`, `web/scripts/search-artifacts.ts`, `web/package.json`, `web/tests/sparse*`, `web/tests/wordpiece*`, `data/sparse-expansion/`, `reports/sparse-tuning-dev.json`, `docs/research/2026-11-03-sparse-expansion.md`, plan `docs/superpowers/plans/2026-11-03-sparse-expansion.md` | Done and adopted by the user: C in hybrid, D in keyword only. Merged into `feat/v3-phase0`; not pushed to `main`, not deployed. Shards published locally in gitignored `web/public/search`. See the session log |
+| Claude | Paraphrase plan option D, sparse expansion, tested against option C (user, 3 Nov), branch `feat/sparse-expansion` from `feat/v3-phase0` | `web/lib/wordpiece.ts`, `web/lib/sparse.ts`, `web/lib/rank.ts`, `web/lib/search-runtime.ts`, `web/scripts/*sparse*`, `web/scripts/search-artifacts.ts`, `web/package.json`, `web/tests/sparse*`, `web/tests/wordpiece*`, `data/sparse-expansion/`, `reports/sparse-tuning-dev.json`, `docs/research/2026-11-03-sparse-expansion.md`, plan `docs/superpowers/plans/2026-11-03-sparse-expansion.md` | Done and live: C in hybrid, D in keyword only. On `main` by PR #4 (`632d95d`), deployed to production by the user on 3 Nov. See the session log |
 | Claude | v3 Phase 0 on branch `feat/v3-phase0`. Hosting stays on Vercel only (user decision, 2 Nov); P0.1 deploy-size reduction done, then short forms, integrity check v1, untimed-lecture matching, all-CS index | `web/lib/glossary.ts`, `web/lib/query.ts`, `web/lib/discovery.ts`, new integrity script and report, `PROGRESS.md` | P0.1 done and committed (`23fdaaf`, not deployed). Cloudflare is out: test Worker `nptel-seek` was deleted by the user on 2 November 2026 (`npx wrangler@4 delete --name nptel-seek`, "Successfully deleted nptel-seek"). All-CS embedding run finished (`data/cs-all/embed.log` ends with exit 0, output in `data/search-embeddings/bcd50e1b36c9362164557057/export`) |
 
 ## Done before this continuation
@@ -181,6 +182,60 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
   proposal and acceptance cases; its historical status may be superseded by this file.
 
 ## Latest session log
+
+- 2026-11-04 — Claude: user confirmed keyword-only search for electives for now, and open courses wait. Asked to consider separate data hosts:
+  recorded in the plan doc, first choice Cloudflare Pages for data only, after this release; not set up. Saved `config/goal1-courses.json` (course
+  map), `reports/goal1-model-benchmark.json` and `reports/goal1-benchmark-lectures.json`. Wrote `docs/superpowers/plans/2026-11-04-goal1-scraper.md`.
+  No scraper code yet; nothing committed. The user accepted the plan and will clear the chat first. **Next action:** in the new session, execute that plan natively
+  (`superpowers:executing-plans`), starting at Task 1 on a new branch `feat/goal1-scraper`, and stop after the Task 8 pilot for the user's review.
+
+- 2026-11-04 — Claude: user revised Goal 1 scope: include all electives and open courses, and keep downloads to what college courses need; the
+  core course map is approved. All six programmes' schemes, syllabi and elective lists come from https://iiitn.ac.in/academics/curricula, whose
+  data is public at `https://iiitn.ac.in/api/card/cards` (category `curriculum`). The open-course list is not published there, and is the one gap.
+  Now 163 IIITN course entries map to 133 NPTEL courses and 6,995 lectures: 3,493 official captions listed, 1,251 PDF only, 2,251 YouTube only;
+  1,301 already held; 17 entries have no match. New estimate: about 13 h in one night, official text in the first 3 h. Removed from the first
+  release: YouTube captions for every PDF and official-caption lecture (12.8 of the earlier 17.8 h); PDFs use slide markers, and the mismatch
+  check runs on a 200-lecture sample. Size estimate: 139 MB with full search on everything, about 95 MB with electives keyword-only, not
+  measured. Plan updated. **Next action:** the user confirms keyword-only electives and shares the open-course list; then write the
+  implementation plan and run the 50-lecture pilot.
+
+- 2026-11-04 — Claude: **user decision: Goal 1 is IIITN's syllabus, semesters 1 to 6, CSE and ECE, and `yt-dlp` is allowed.** This
+  replaces the 2 November decision against YouTube and speech-to-text, and the all-CS index waits. No source changed; no code exists yet.
+  Plan: https://claude.ai/artifact/BxcuNqrkYXBNEjYEPWKbRp. Five of six programme schemes found (ECE IoT missing; CSE has no scheme table).
+  80 taught courses; 68 mapped to 100 NPTEL courses and 5,697 lectures, of which the 64 main courses hold 3,572. Listed routes over all
+  100: 3,168 official captions, 1,127 PDF only, 1,402 YouTube only. Benchmark on 5 captioned lectures, RTX 4050, against official
+  captions: `distil-large-v3` batch 16 at 96x, 11.9% word error, 3.7 GB; YouTube auto-captions 12.6%, about 18 s each including an 8 s
+  pause; `large-v3-turbo` 17.7%. Parakeet ran only on CPU and timed out after 2 lectures. Not tested: long YouTube runs, PDF alignment, the
+  `yt-dlp` library form. Topic-match numbers are lower bounds. Mapping and benchmark files are in the session scratchpad, which may not
+  survive; `distil-large-v3` stays in the Hugging Face cache, and other test models were removed. **Next action:** the user answers the plan's
+  open questions (IoT scheme, newer CSE scheme, course map, semester 6 electives) and approves it; then write the implementation plan
+  and start with the 50-lecture pilot.
+
+- 2026-11-04 — Claude: research only, no source changed. User wants all-CS completed, and asked first about lectures without
+  transcripts. Found a source our fetcher never read: NPTEL's downloads tab loads `https://nptel.ac.in/api/downloads/<course_id>`
+  (fields `course_downloads`, `transcripts`, `audio`, `books`, `assignments`; robots.txt allows all). This corrects the earlier note
+  that course pages show no download links. Scanned all 274 CS courses at 3 s per request, 0 errors; the listings are in the session
+  scratchpad, which may not survive, and a rescan takes about 15 minutes. Result over 14,201 distinct lectures: 3,444 have passages
+  now; 2,094 more have an official English PDF transcript (1,518 `english-Verified`, 576 `english-Unverified`); 3,288 more have only an
+  MP4 on `media.dev.nptel.ac.in`; 5,375 have neither, only a YouTube ID. No `audio` URLs in English were listed. Samples: 19 of 20 PDFs
+  downloaded (one returned Drive HTML), median 3,796 words and 16 `(Refer Slide Time: mm:ss)` markers, so PDF timing is coarse; 19 of
+  20 MP4s returned 200 (one 404), mean 170 MB, so about 560 GB for all MP4-only lectures. 2,456 lectures have both captions and a PDF,
+  which allows measuring PDF timing error. `lessons.jsonl` has 14,410 rows but 209 repeated `(course_id, lesson_id)` keys, for
+  example a "Live Session" sharing lecture 1's ID; the effect on passage attribution has not been checked. Not measured: Whisper speed
+  or accuracy on this GPU; `faster-whisper` is not installed. NPTEL's licence terms were not confirmed from an official page.
+  Rough size scaling from the 63 MB all-CS estimate: 101 MB with PDFs, 161 MB with MP4s, 260 MB with everything, against the 95 MB budget.
+  **Next action:** the user chooses the sources and hosting. Any new transcripts should be added before the all-CS index build, because
+  corpus changes require re-embedding and question generation.
+
+- 2026-11-03 — Claude: PR #4 merged into `main` (`632d95d`), and the user deployed it to production from `web/` with
+  `vercel build --prod` and `vercel deploy --prebuilt --prod`, at https://nptel-seek.vercel.app/ (deployment
+  `nptel-seek-iv1w8m8u6`). The first deploy attempt reported "not authorized" (exact text not seen); it worked after `vercel login`.
+  Checked against production: the sparse manifest is identical to the local one and both shard sets match the keyword index
+  fingerprint; `web/qa/search-quality.browser.js` passed 12/12 including hybrid with the real model, in Linux Chromium with the model
+  already cached; keyword searches fetched sparse shards and no model; a hybrid search fetched question vectors; no console warnings.
+  Not checked: a physical phone, or a cold first hybrid search on production. **Next action:** none pending for options C and D. E needs a
+  new condition; F waits for the concept graph; all-CS needs its own question generation and sparse encoding. `feat/v3-phase0` is
+  one `PROGRESS.md` commit ahead of `main`, so merging it later will conflict with this entry at the top of this log; keep both.
 
 - 2026-11-03 — Claude: **user decision: drop the human-written query set; adopt C in hybrid and D in keyword only.** Set
   `SPARSE_WEIGHTS` to keyword form `z` 0.5, hybrid 0; added `npm run sparse:publish` and `search:eval --no-sparse`; published both
