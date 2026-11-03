@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T00:20:58.679Z",
+  "generated": "2026-11-02T12:22:23.423Z",
   "passed": true,
   "version": 2,
   "fingerprint": "e49e46e2d79fe43f25947fbee05ed46d037d6e7cf1d37757a78a08f122f52493",
@@ -17,12 +17,12 @@
     "Dense corpus fingerprint agrees with the keyword index",
     "Full 384-dimensional normalized contextual embeddings generated"
   ],
-  "keywordBytes": 5072616,
-  "snippetBytes": 23910906,
-  "largestSnippetShardBytes": 1327242,
-  "denseBytes": 26621568,
-  "titleVectorBytes": 507264,
-  "largestShardBytes": 26214144,
+  "keywordBytes": 2386361,
+  "snippetBytes": 6542673,
+  "largestSnippetShardBytes": 355338,
+  "denseBytes": 12015074,
+  "titleVectorBytes": 281214,
+  "largestShardBytes": 12015074,
   "embedding": {
     "config": {
       "model": "Snowflake/snowflake-arctic-embed-xs",

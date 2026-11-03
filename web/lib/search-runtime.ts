@@ -4,7 +4,7 @@ import { planQuery, Speller } from "./query.ts";
 import type { Correction, Interpretation, QueryOptions } from "./query.ts";
 import { catalog, rankLectures, WEAK_SUPPORT } from "./rank.ts";
 import type { Catalog } from "./rank.ts";
-import { cosines, keywordIndex } from "./search.ts";
+import { cosines, keywordIndex, unpackInt4 } from "./search.ts";
 import type { SearchMeta, SnippetRecord } from "./search.ts";
 import { findLectures } from "./discovery.ts";
 import type { DiscoveryData, DiscoveryManifest, LectureSuggestion } from "./discovery.ts";
@@ -66,7 +66,11 @@ export class SearchRuntime {
     const bytes = await (await this.download(shard.file)).arrayBuffer();
     const digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), value => value.toString(16).padStart(2, "0")).join("");
     if (bytes.byteLength !== shard.bytes || bytes.byteLength > 25 * 1024 * 1024 || digest !== shard.sha256) throw new Error("Search index integrity checksum failed. Please reload and try again.");
-    return bytes;
+    if (!shard.encoding) return bytes;
+    if (shard.encoding !== "gzip") throw new Error("Unsupported search index encoding. Please reload.");
+    const decoded = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    if (decoded.byteLength !== shard.size) throw new Error("Search index integrity checksum failed. Please reload and try again.");
+    return decoded;
   }
 
   private async json<T>(shard: Shard): Promise<T> {
@@ -89,7 +93,7 @@ export class SearchRuntime {
       const response = await this.fetcher(`${this.basePath}/search/dense-manifest.json`);
       if (response.ok) {
         const dense = await response.json() as DenseManifest;
-        if (dense.version === 2 && dense.fingerprint === manifest.fingerprint && dense.documents === manifest.documents && dense.lectures === manifest.lectures && dense.dimensions === EMBEDDING_CONFIG.dimensions && dense.format === "int8" && JSON.stringify(dense.config) === JSON.stringify(EMBEDDING_CONFIG)) this.denseManifest = dense;
+        if (dense.version === 3 && dense.fingerprint === manifest.fingerprint && dense.documents === manifest.documents && dense.lectures === manifest.lectures && dense.dimensions === EMBEDDING_CONFIG.dimensions && dense.format === "int4" && JSON.stringify(dense.config) === JSON.stringify(EMBEDDING_CONFIG)) this.denseManifest = dense;
       }
     } catch { /* Keyword search remains usable when optional semantic metadata fails. */ }
     try {
@@ -102,7 +106,8 @@ export class SearchRuntime {
         }
       }
     } catch { /* Optional title discovery must not break passage search. */ }
-    return {documents: manifest.documents, lectures: manifest.lectures, denseAvailable: this.denseManifest !== null, coverage: this.discovery?.coverage};
+    return {documents: manifest.documents, lectures: manifest.lectures, denseAvailable: this.denseManifest !== null, coverage: this.discovery?.coverage,
+      courses: meta.courses.map(course => ({id: course.id, title: course.title}))};
   }
 
   private async moment(id: number, course: number): Promise<Moment> {
@@ -128,12 +133,13 @@ export class SearchRuntime {
         const passages = new Int8Array(manifest.documents * dimensions);
         let expectedStart = 0;
         for (const shard of manifest.shards) {
-          if (shard.start !== expectedStart || shard.bytes !== shard.count * dimensions) throw new Error("Semantic shard count integrity failed");
-          passages.set(new Int8Array(await this.bytes(shard)), shard.start * dimensions);
+          const packed = new Uint8Array(await this.bytes(shard));
+          if (shard.start !== expectedStart || packed.length !== shard.count * dimensions / 2) throw new Error("Semantic shard count integrity failed");
+          passages.set(unpackInt4(packed, dimensions, manifest.range), shard.start * dimensions);
           expectedStart += shard.count;
         }
-        if (expectedStart !== manifest.documents || manifest.titles.bytes !== manifest.lectures * dimensions) throw new Error("Semantic document count integrity failed");
         const titles = new Int8Array(await this.bytes(manifest.titles));
+        if (expectedStart !== manifest.documents || titles.length !== manifest.lectures * dimensions) throw new Error("Semantic document count integrity failed");
         return {passages, titles, embedder: await this.embeddingFactory()};
       })().catch(error => { this.densePromise = null; throw error; });
     }

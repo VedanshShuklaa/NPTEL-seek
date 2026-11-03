@@ -1,8 +1,4 @@
 /** Retrieval primitives shared by offline commands and the browser worker. No Node APIs. */
-export type Hit = { id: number; score: number };
-export type VectorFormat = "fp32" | "int8" | "binary";
-export type Vectors = Float32Array | Int8Array | Uint8Array;
-
 /** Lecture table, term dictionary and typo vocabulary, published as one JSON file. */
 export type SearchMeta = {
   courses: { id: string; title: string }[];
@@ -80,17 +76,62 @@ export function keywordIndex(meta: SearchMeta, bytes: Uint8Array, count: number,
   return new KeywordIndex({ count, averageLength, lengths, lectureOf, terms: meta.terms, df: meta.df, offsets: meta.offsets, postings: bytes.subarray(count * 4) });
 }
 
-export function quantize(values: Float32Array, dimensions: number, format: VectorFormat): Vectors {
+/** int8 copy of unit vectors (title vectors). */
+export function toInt8(values: Float32Array, dimensions: number): Int8Array {
   if (!Number.isInteger(dimensions) || dimensions <= 0 || values.length % dimensions) throw new Error("Invalid vector dimensions");
   if (values.some(value => !Number.isFinite(value))) throw new Error("Non-finite embedding");
-  if (format === "fp32") return values.slice();
-  if (format === "int8") return Int8Array.from(values, value => Math.max(-127, Math.min(127, Math.round(value * 127))));
-  const stride = Math.ceil(dimensions / 8);
-  const output = new Uint8Array(values.length / dimensions * stride);
-  for (let row = 0; row < values.length / dimensions; row++) {
+  // A loop, not Int8Array.from(values, fn): that builds a JS array of every value first,
+  // which exceeds V8's array length limit at all-CS scale (64.5M values).
+  const output = new Int8Array(values.length);
+  for (let i = 0; i < values.length; i++) output[i] = Math.max(-127, Math.min(127, Math.round(values[i] * 127)));
+  return output;
+}
+
+/** Per-dimension clipping range for 4-bit scalar quantization. */
+export type Int4Range = { lo: number[]; hi: number[] };
+
+/**
+ * 0.5th and 99.5th percentile per dimension (linear interpolation, as numpy). On the v2
+ * benchmark this kept hybrid MRR and paraphrase MRR within 0.003 of int8 at half the bytes.
+ */
+export function int4Range(values: Float32Array, dimensions: number): Int4Range {
+  const rows = values.length / dimensions;
+  if (!Number.isInteger(rows) || rows < 1) throw new Error("Invalid vector dimensions");
+  const lo: number[] = [], hi: number[] = [], column = new Float64Array(rows);
+  const at = (p: number) => { const x = p * (rows - 1), i = Math.floor(x), j = Math.min(i + 1, rows - 1); return column[i] + (x - i) * (column[j] - column[i]); };
+  for (let d = 0; d < dimensions; d++) {
+    for (let row = 0; row < rows; row++) column[row] = values[row * dimensions + d];
+    column.sort();
+    lo.push(at(.005)); hi.push(at(.995));
+  }
+  return { lo, hi };
+}
+
+/** Two 4-bit levels per byte: dimension 2k in the low nibble, 2k+1 in the high nibble. */
+export function packInt4(values: Float32Array, dimensions: number, range: Int4Range): Uint8Array {
+  if (dimensions % 2 || values.length % dimensions) throw new Error("int4 packing needs an even number of dimensions");
+  const output = new Uint8Array(values.length / 2);
+  for (let i = 0; i < values.length; i++) {
+    const d = i % dimensions, span = range.hi[d] - range.lo[d];
+    const level = span > 0 ? Math.max(0, Math.min(15, Math.round((values[i] - range.lo[d]) / span * 15))) : 0;
+    output[i >> 1] |= i & 1 ? level << 4 : level;
+  }
+  return output;
+}
+
+/** Reconstructs each row, renormalizes it and stores it as int8 for `cosines`. */
+export function unpackInt4(bytes: Uint8Array, dimensions: number, range: Int4Range): Int8Array {
+  if (dimensions % 2 || (bytes.length * 2) % dimensions || range.lo.length !== dimensions || range.hi.length !== dimensions) throw new Error("Invalid int4 vector dimensions");
+  const output = new Int8Array(bytes.length * 2), row = new Float64Array(dimensions);
+  for (let start = 0; start < output.length; start += dimensions) {
+    let norm = 0;
     for (let d = 0; d < dimensions; d++) {
-      if (values[row * dimensions + d] > 0) output[row * stride + (d >> 3)] |= 1 << (d & 7);
+      const byte = bytes[(start + d) >> 1], level = d & 1 ? byte >> 4 : byte & 15;
+      row[d] = range.lo[d] + level / 15 * (range.hi[d] - range.lo[d]);
+      norm += row[d] * row[d];
     }
+    const scale = norm > 0 ? 127 / Math.sqrt(norm) : 0;
+    for (let d = 0; d < dimensions; d++) output[start + d] = Math.max(-127, Math.min(127, Math.round(row[d] * scale)));
   }
   return output;
 }
@@ -108,37 +149,6 @@ export function cosines(query: Float32Array, values: Int8Array, dimensions: numb
     output[row] = norm ? dot / (queryNorm * Math.sqrt(norm)) : 0;
   }
   return output;
-}
-
-function top(scores: Map<number, number>, limit: number): Hit[] {
-  return Array.from(scores, ([id, score]) => ({ id, score }))
-    .sort((a, b) => b.score - a.score || a.id - b.id).slice(0, limit);
-}
-
-/** Cosine for fp32/int8; signed-bit agreement for binary. Used to compare stored formats. */
-export function rankDense(query: Float32Array, values: Vectors, dimensions: number, format: VectorFormat, limit = 100): Hit[] {
-  const stride = format === "binary" ? Math.ceil(dimensions / 8) : dimensions;
-  if (!Number.isInteger(dimensions) || dimensions <= 0 || query.length !== dimensions || values.length % stride) throw new Error("Invalid vector dimensions");
-  if (query.some(value => !Number.isFinite(value))) throw new Error("Non-finite query embedding");
-  const queryNorm = Math.sqrt(query.reduce((sum, value) => sum + value * value, 0));
-  if (!queryNorm) return [];
-  const scores = new Map<number, number>();
-  for (let id = 0; id < values.length / stride; id++) {
-    let dot = 0, norm = 0;
-    for (let d = 0; d < dimensions; d++) {
-      if (format === "binary") {
-        const bit = (values[id * stride + (d >> 3)] >> (d & 7)) & 1;
-        dot += bit === Number(query[d] > 0) ? 1 : -1;
-      } else {
-        const value = values[id * stride + d];
-        dot += value * query[d];
-        norm += value * value;
-      }
-    }
-    if (format === "binary") scores.set(id, dot / dimensions);
-    else if (norm) scores.set(id, dot / (queryNorm * Math.sqrt(norm)));
-  }
-  return top(scores, limit);
 }
 
 export function snippet(text: string): string {

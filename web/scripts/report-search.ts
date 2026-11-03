@@ -20,7 +20,8 @@ source.forEach((row, i) => {
 const lectureOf = new Map(meta.lectures.map(lecture => [`${meta.courses[lecture.course].id}/${lecture.lesson}`, lecture]));
 for (const row of source) assert.equal(lectureOf.get(`${row.course_id}/${row.lesson_id}`)?.youtube, row.youtube_id);
 const dense = JSON.parse(await readFile(resolve("public/search/dense-manifest.json"), "utf8"));
-assert.equal(dense.version, 2);
+assert.equal(dense.version, 3);
+assert.equal(dense.format, "int4");
 assert.equal(dense.fingerprint, manifest.fingerprint);
 for (const shard of [...dense.shards, dense.titles]) {
   const bytes = await readFile(resolve("public/search", shard.file));
@@ -54,7 +55,7 @@ const report = {
   denseBytes: dense.shards.reduce((total: number, shard: { bytes: number }) => total + shard.bytes, 0),
   titleVectorBytes: dense.titles.bytes,
   largestShardBytes: Math.max(...shards.map(shard => shard.bytes)),
-  embedding: { config: dense.config, elapsedSeconds: embeddingReport.elapsedSeconds, resumed: embeddingReport.resumed, minimumNorm, maximumNorm, sameBatchReloadCosine: embeddingReport.reloadCosine, singletonBatchCosine: embeddingReport.singletonBatchCosine, comparison: embeddingReport.comparison, comparisonQueries: embeddingReport.queryTexts },
+  embedding: { config: dense.config, elapsedSeconds: embeddingReport.elapsedSeconds, resumed: embeddingReport.resumed, minimumNorm, maximumNorm, sameBatchReloadCosine: embeddingReport.reloadCosine, singletonBatchCosine: embeddingReport.singletonBatchCosine },
   note: "Artifact audit, not relevance. Lecture-level relevance is in reports/search-eval.json.",
 };
 await writeAtomic(join(root, "reports/week2-search.json"), JSON.stringify(report, null, 2) + "\n");

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/prune-export.ts out",
     "typecheck": "next typegen && tsc --noEmit",
     "preview": "python3 -m http.server 3000 --directory out",
     "test": "node --test --test-isolation=none tests/*.test.ts",
@@ -17,7 +18,8 @@
     "index:check": "node scripts/report-search.ts",
     "search:check": "node scripts/check-search-quality.ts",
     "search:eval": "node scripts/eval-search.ts",
-    "search": "node scripts/query-search.ts"
+    "search": "node scripts/query-search.ts",
+    "integrity:check": "node scripts/check-integrity.ts"
   },
   "engines": {
     "node": ">=24 <25"

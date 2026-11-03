@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { gunzipSync, gzipSync } from "node:zlib";
 import { analyze, fixText, words } from "../lib/analyzer.ts";
 import { encodePostings, keywordIndex, snippet } from "../lib/search.ts";
-import type { KeywordIndex, SearchMeta, SnippetRecord } from "../lib/search.ts";
+import type { Int4Range, KeywordIndex, SearchMeta, SnippetRecord } from "../lib/search.ts";
 import type { EMBEDDING_CONFIG } from "../lib/embedding.ts";
 
 export const MAX_SHARD_BYTES = 25 * 1024 * 1024;
@@ -11,16 +12,21 @@ export type Passage = {
   id: string; lang: string; course_id: string; lesson_id: number | string; course_title: string | null;
   title: string; youtube_id: string; start_s: number; end_s: number; text: string;
 };
-export type Shard = { file: string; bytes: number; sha256: string; start: number; count: number };
+/**
+ * `bytes` and `sha256` describe the stored file. A gzip shard also records its decoded
+ * `size`; it is stored as `.bin` so no host adds or strips a Content-Encoding.
+ */
+export type Shard = { file: string; bytes: number; sha256: string; start: number; count: number; encoding?: "gzip"; size?: number };
 export type Manifest = {
   version: 2; fingerprint: string; documents: number; lectures: number; averageLength: number; attribution: string;
   meta: Shard; index: Shard;
   /** One shard per course; each covers a contiguous passage range. */
   snippets: Shard[];
 };
+/** Passage vectors are packed int4 (`range` per dimension); title vectors are int8. Shards are gzip. */
 export type DenseManifest = {
-  version: 2; fingerprint: string; documents: number; lectures: number; dimensions: number;
-  format: "int8"; config: typeof EMBEDDING_CONFIG; shards: Shard[]; titles: Shard;
+  version: 3; fingerprint: string; documents: number; lectures: number; dimensions: number;
+  format: "int4"; range: Int4Range; config: typeof EMBEDDING_CONFIG; shards: Shard[]; titles: Shard;
 };
 
 export function sha256(bytes: string | Uint8Array): string {
@@ -111,14 +117,11 @@ export async function buildArtifacts(rows: Passage[], folder: string, maxBytes =
       bytes: new TextEncoder().encode(JSON.stringify(rows.slice(range.start, range.start + range.count).map((row): SnippetRecord => ({ id: row.id, start: row.start_s, end: row.end_s, snippet: snippet(row.text) })))),
     })),
   ];
-  for (const file of files) if (file.bytes.length > maxBytes) throw new Error(`${file.name} exceeds the shard byte limit`);
   await mkdir(folder, { recursive: true });
   // Content-addressed names keep an earlier manifest readable while the new build writes.
   const shards: Shard[] = [];
   for (const file of files) {
-    const digest = sha256(file.bytes), extension = file.name === "index" ? "bin" : "json";
-    const shard = { file: `${prefix}-${file.name}-${digest.slice(0, 16)}.${extension}`, bytes: file.bytes.length, sha256: digest, start: file.start, count: file.count };
-    await writeAtomic(join(folder, shard.file), file.bytes);
+    const shard = await writeShard(folder, `${prefix}-${file.name}`, file.bytes, file.start, file.count, maxBytes);
     shards.push(shard);
   }
   const manifest: Manifest = {
@@ -130,10 +133,24 @@ export async function buildArtifacts(rows: Passage[], folder: string, maxBytes =
   return manifest;
 }
 
+/** Writes one gzip-compressed, content-addressed shard. The byte limit applies to the stored file. */
+export async function writeShard(folder: string, stem: string, decoded: Uint8Array, start: number, count: number, maxBytes = MAX_SHARD_BYTES): Promise<Shard> {
+  const stored = gzipSync(decoded, { level: 9 });
+  if (stored.length > maxBytes) throw new Error(`${stem} exceeds the shard byte limit`);
+  const digest = sha256(stored);
+  const shard: Shard = { file: `${stem}-${digest.slice(0, 16)}.bin`, bytes: stored.length, sha256: digest, start, count, encoding: "gzip", size: decoded.length };
+  await writeAtomic(join(folder, shard.file), stored);
+  return shard;
+}
+
+/** Verifies the stored file, then returns the decoded bytes. */
 export async function readShard(folder: string, shard: Shard): Promise<Buffer> {
   const bytes = await readFile(join(folder, shard.file));
   if (bytes.length !== shard.bytes || sha256(bytes) !== shard.sha256) throw new Error(`Shard integrity checksum failed: ${shard.file}`);
-  return bytes;
+  if (!shard.encoding) return bytes;
+  const decoded = gunzipSync(bytes);
+  if (decoded.length !== shard.size) throw new Error(`Shard decoded size integrity failed: ${shard.file}`);
+  return decoded;
 }
 
 export async function loadArtifacts(folder: string): Promise<{ manifest: Manifest; meta: SearchMeta; index: KeywordIndex; snippets: SnippetRecord[] }> {

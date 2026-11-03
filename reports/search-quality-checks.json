@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T00:20:57.038Z",
+  "generated": "2026-11-02T12:23:02.111Z",
   "passed": true,
   "coverage": {
     "sampledCourses": 120,
@@ -72,6 +72,15 @@
           "reason": "no_indexed_transcript"
         },
         {
+          "id": "106106931/40",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 2",
+          "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- search, insert, delete",
+          "reason": "no_indexed_transcript"
+        },
+        {
           "id": "106105157/10",
           "courseId": "106105157",
           "course": "Fundamental Algorithms: Design and Analysis",
@@ -85,14 +94,7 @@
           "course": "Introduction To Haskell Programming",
           "title": "Binary search trees: 1",
           "youtube": "wB6coGYmuHc",
-          "reason": "no_indexed_transcript"
-        },
-        {
-          "id": "106106931/40",
-          "courseId": "106106931",
-          "course": "Introduction To Haskell Programming",
-          "title": "Binary search trees: 2",
-          "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- basic functions",
           "reason": "no_indexed_transcript"
         }
       ]
@@ -162,6 +164,15 @@
           "reason": "no_indexed_transcript"
         },
         {
+          "id": "106106931/40",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 2",
+          "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- search, insert, delete",
+          "reason": "no_indexed_transcript"
+        },
+        {
           "id": "106105157/10",
           "courseId": "106105157",
           "course": "Fundamental Algorithms: Design and Analysis",
@@ -175,14 +186,7 @@
           "course": "Introduction To Haskell Programming",
           "title": "Binary search trees: 1",
           "youtube": "wB6coGYmuHc",
-          "reason": "no_indexed_transcript"
-        },
-        {
-          "id": "106106931/40",
-          "courseId": "106106931",
-          "course": "Introduction To Haskell Programming",
-          "title": "Binary search trees: 2",
-          "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- basic functions",
           "reason": "no_indexed_transcript"
         }
       ]
@@ -252,6 +256,15 @@
           "reason": "no_indexed_transcript"
         },
         {
+          "id": "106106931/40",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 2",
+          "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- search, insert, delete",
+          "reason": "no_indexed_transcript"
+        },
+        {
           "id": "106105157/10",
           "courseId": "106105157",
           "course": "Fundamental Algorithms: Design and Analysis",
@@ -265,14 +278,7 @@
           "course": "Introduction To Haskell Programming",
           "title": "Binary search trees: 1",
           "youtube": "wB6coGYmuHc",
-          "reason": "no_indexed_transcript"
-        },
-        {
-          "id": "106106931/40",
-          "courseId": "106106931",
-          "course": "Introduction To Haskell Programming",
-          "title": "Binary search trees: 2",
-          "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- basic functions",
           "reason": "no_indexed_transcript"
         }
       ]
@@ -334,19 +340,30 @@
           "reason": "no_indexed_transcript"
         },
         {
-          "id": "106106931/39",
-          "courseId": "106106931",
-          "course": "Introduction To Haskell Programming",
-          "title": "Binary search trees: 1",
-          "youtube": "wB6coGYmuHc",
-          "reason": "no_indexed_transcript"
-        },
-        {
           "id": "106106931/40",
           "courseId": "106106931",
           "course": "Introduction To Haskell Programming",
           "title": "Binary search trees: 2",
           "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- search, insert, delete",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/39",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 1",
+          "youtube": "wB6coGYmuHc",
+          "concepts": "BSTs -- basic functions",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/37",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary trees: 1",
+          "youtube": "BXtKG0i3Zc0",
+          "concepts": "Binary trees -- basic functions, breadth-first listing",
           "reason": "no_indexed_transcript"
         }
       ]
@@ -408,19 +425,30 @@
           "reason": "no_indexed_transcript"
         },
         {
-          "id": "106106931/39",
-          "courseId": "106106931",
-          "course": "Introduction To Haskell Programming",
-          "title": "Binary search trees: 1",
-          "youtube": "wB6coGYmuHc",
-          "reason": "no_indexed_transcript"
-        },
-        {
           "id": "106106931/40",
           "courseId": "106106931",
           "course": "Introduction To Haskell Programming",
           "title": "Binary search trees: 2",
           "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- search, insert, delete",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/39",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 1",
+          "youtube": "wB6coGYmuHc",
+          "concepts": "BSTs -- basic functions",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/37",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary trees: 1",
+          "youtube": "BXtKG0i3Zc0",
+          "concepts": "Binary trees -- basic functions, breadth-first listing",
           "reason": "no_indexed_transcript"
         }
       ]
@@ -482,19 +510,30 @@
           "reason": "no_indexed_transcript"
         },
         {
-          "id": "106106931/39",
-          "courseId": "106106931",
-          "course": "Introduction To Haskell Programming",
-          "title": "Binary search trees: 1",
-          "youtube": "wB6coGYmuHc",
-          "reason": "no_indexed_transcript"
-        },
-        {
           "id": "106106931/40",
           "courseId": "106106931",
           "course": "Introduction To Haskell Programming",
           "title": "Binary search trees: 2",
           "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- search, insert, delete",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/39",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 1",
+          "youtube": "wB6coGYmuHc",
+          "concepts": "BSTs -- basic functions",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/37",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary trees: 1",
+          "youtube": "BXtKG0i3Zc0",
+          "concepts": "Binary trees -- basic functions, breadth-first listing",
           "reason": "no_indexed_transcript"
         }
       ]
@@ -546,7 +585,17 @@
           "start": 1172.2
         }
       ],
-      "suggestions": []
+      "suggestions": [
+        {
+          "id": "106105161/27",
+          "courseId": "106105161",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 27: CLOCK NETWORK SYNTHESIS (PART 1)",
+          "youtube": "XT2Ef8nFsKM",
+          "concepts": "• Explains the basic problem of clock routing • Discusses the single-phase and two-phase clocking requirements in latches and flip-flops • Explains the clocking requirement for a pipeline",
+          "reason": "no_indexed_transcript"
+        }
+      ]
     },
     {
       "query": "BST",
@@ -677,11 +726,21 @@
           "reason": "no_indexed_transcript"
         },
         {
+          "id": "106106242/49",
+          "courseId": "106106242",
+          "course": "Theory of Computation",
+          "title": "Checking Ambiguity in CFG is Undecidable",
+          "youtube": "q9q4LQkIrX8",
+          "concepts": "00:00 - Recap 01:32 - AMBIG-CFG is undecidable 17:01 - Summary",
+          "reason": "no_indexed_transcript"
+        },
+        {
           "id": "106106242/41",
           "courseId": "106106242",
           "course": "Theory of Computation",
           "title": "Proof of Existence of Undecidable Languages",
           "youtube": "Fwsy8ampXVc",
+          "concepts": "00:00 - Recap 01:04 - Set of infinite strings is uncountable 05:56 - Set of all strings generated from finite alphabet is countable 08:24 - Set of all Languages over an finite alphabet is uncountable 17:12 - Proof of existence of non-turing recognizable languages 25:36 - Summary",
           "reason": "no_indexed_transcript"
         },
         {
@@ -690,14 +749,6 @@
           "course": "Theory of Computation",
           "title": "Examples of Proving Undecidability Using Reductions",
           "youtube": "0niOxXMi4ME",
-          "reason": "no_indexed_transcript"
-        },
-        {
-          "id": "106106242/49",
-          "courseId": "106106242",
-          "course": "Theory of Computation",
-          "title": "Checking Ambiguity in CFG is Undecidable",
-          "youtube": "q9q4LQkIrX8",
           "reason": "no_indexed_transcript"
         }
       ]
@@ -787,6 +838,15 @@
           "reason": "no_indexed_transcript"
         },
         {
+          "id": "106106931/40",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 2",
+          "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- search, insert, delete",
+          "reason": "no_indexed_transcript"
+        },
+        {
           "id": "106105157/10",
           "courseId": "106105157",
           "course": "Fundamental Algorithms: Design and Analysis",
@@ -800,14 +860,7 @@
           "course": "Introduction To Haskell Programming",
           "title": "Binary search trees: 1",
           "youtube": "wB6coGYmuHc",
-          "reason": "no_indexed_transcript"
-        },
-        {
-          "id": "106106931/40",
-          "courseId": "106106931",
-          "course": "Introduction To Haskell Programming",
-          "title": "Binary search trees: 2",
-          "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- basic functions",
           "reason": "no_indexed_transcript"
         }
       ]
@@ -877,6 +930,15 @@
           "reason": "no_indexed_transcript"
         },
         {
+          "id": "106106931/40",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 2",
+          "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- search, insert, delete",
+          "reason": "no_indexed_transcript"
+        },
+        {
           "id": "106105157/10",
           "courseId": "106105157",
           "course": "Fundamental Algorithms: Design and Analysis",
@@ -890,14 +952,7 @@
           "course": "Introduction To Haskell Programming",
           "title": "Binary search trees: 1",
           "youtube": "wB6coGYmuHc",
-          "reason": "no_indexed_transcript"
-        },
-        {
-          "id": "106106931/40",
-          "courseId": "106106931",
-          "course": "Introduction To Haskell Programming",
-          "title": "Binary search trees: 2",
-          "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- basic functions",
           "reason": "no_indexed_transcript"
         }
       ]
@@ -967,6 +1022,15 @@
           "reason": "no_indexed_transcript"
         },
         {
+          "id": "106106931/40",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 2",
+          "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- search, insert, delete",
+          "reason": "no_indexed_transcript"
+        },
+        {
           "id": "106105157/10",
           "courseId": "106105157",
           "course": "Fundamental Algorithms: Design and Analysis",
@@ -980,14 +1044,7 @@
           "course": "Introduction To Haskell Programming",
           "title": "Binary search trees: 1",
           "youtube": "wB6coGYmuHc",
-          "reason": "no_indexed_transcript"
-        },
-        {
-          "id": "106106931/40",
-          "courseId": "106106931",
-          "course": "Introduction To Haskell Programming",
-          "title": "Binary search trees: 2",
-          "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- basic functions",
           "reason": "no_indexed_transcript"
         }
       ]
@@ -1049,19 +1106,30 @@
           "reason": "no_indexed_transcript"
         },
         {
-          "id": "106106931/39",
-          "courseId": "106106931",
-          "course": "Introduction To Haskell Programming",
-          "title": "Binary search trees: 1",
-          "youtube": "wB6coGYmuHc",
-          "reason": "no_indexed_transcript"
-        },
-        {
           "id": "106106931/40",
           "courseId": "106106931",
           "course": "Introduction To Haskell Programming",
           "title": "Binary search trees: 2",
           "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- search, insert, delete",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/39",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 1",
+          "youtube": "wB6coGYmuHc",
+          "concepts": "BSTs -- basic functions",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/37",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary trees: 1",
+          "youtube": "BXtKG0i3Zc0",
+          "concepts": "Binary trees -- basic functions, breadth-first listing",
           "reason": "no_indexed_transcript"
         }
       ]
@@ -1123,19 +1191,30 @@
           "reason": "no_indexed_transcript"
         },
         {
-          "id": "106106931/39",
-          "courseId": "106106931",
-          "course": "Introduction To Haskell Programming",
-          "title": "Binary search trees: 1",
-          "youtube": "wB6coGYmuHc",
-          "reason": "no_indexed_transcript"
-        },
-        {
           "id": "106106931/40",
           "courseId": "106106931",
           "course": "Introduction To Haskell Programming",
           "title": "Binary search trees: 2",
           "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- search, insert, delete",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/39",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 1",
+          "youtube": "wB6coGYmuHc",
+          "concepts": "BSTs -- basic functions",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/37",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary trees: 1",
+          "youtube": "BXtKG0i3Zc0",
+          "concepts": "Binary trees -- basic functions, breadth-first listing",
           "reason": "no_indexed_transcript"
         }
       ]
@@ -1197,19 +1276,30 @@
           "reason": "no_indexed_transcript"
         },
         {
-          "id": "106106931/39",
-          "courseId": "106106931",
-          "course": "Introduction To Haskell Programming",
-          "title": "Binary search trees: 1",
-          "youtube": "wB6coGYmuHc",
-          "reason": "no_indexed_transcript"
-        },
-        {
           "id": "106106931/40",
           "courseId": "106106931",
           "course": "Introduction To Haskell Programming",
           "title": "Binary search trees: 2",
           "youtube": "aLiK3DIVGaQ",
+          "concepts": "BSTs -- search, insert, delete",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/39",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary search trees: 1",
+          "youtube": "wB6coGYmuHc",
+          "concepts": "BSTs -- basic functions",
+          "reason": "no_indexed_transcript"
+        },
+        {
+          "id": "106106931/37",
+          "courseId": "106106931",
+          "course": "Introduction To Haskell Programming",
+          "title": "Binary trees: 1",
+          "youtube": "BXtKG0i3Zc0",
+          "concepts": "Binary trees -- basic functions, breadth-first listing",
           "reason": "no_indexed_transcript"
         }
       ]
@@ -1246,7 +1336,7 @@
           "lecture": "106105161/28",
           "course": "VLSI Physical Design",
           "title": "Lecture 28: CLOCK NETWORK SYNTHESIS (PART 2)",
-          "start": 19.25
+          "start": 1660.659
         },
         {
           "lecture": "106105161/25",
@@ -1261,7 +1351,17 @@
           "start": 1433.41
         }
       ],
-      "suggestions": []
+      "suggestions": [
+        {
+          "id": "106105161/27",
+          "courseId": "106105161",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 27: CLOCK NETWORK SYNTHESIS (PART 1)",
+          "youtube": "XT2Ef8nFsKM",
+          "concepts": "• Explains the basic problem of clock routing • Discusses the single-phase and two-phase clocking requirements in latches and flip-flops • Explains the clocking requirement for a pipeline",
+          "reason": "no_indexed_transcript"
+        }
+      ]
     },
     {
       "query": "BST",
@@ -1293,16 +1393,16 @@
           "start": 794.199
         },
         {
-          "lecture": "106106361/5",
-          "course": "Business Intelligence & Analytics",
-          "title": "CASE: Bizocity scoring at AT&T | BI&A",
-          "start": 1239.46
-        },
-        {
           "lecture": "106105193/35",
           "course": "Embedded System Design with ARM",
           "title": "Lecture 35: Gsm And Bluetooth",
           "start": 1058.99
+        },
+        {
+          "lecture": "106106361/5",
+          "course": "Business Intelligence & Analytics",
+          "title": "CASE: Bizocity scoring at AT&T | BI&A",
+          "start": 1239.46
         }
       ],
       "suggestions": [
@@ -1398,6 +1498,12 @@
           "start": 1547.8
         },
         {
+          "lecture": "106105235/19",
+          "course": "Blockchain and its Applications",
+          "title": "Lecture 19: Nakamoto Consensus (Proof of Work)",
+          "start": 659.04
+        },
+        {
           "lecture": "106105235/47",
           "course": "Blockchain and its Applications",
           "title": "Lecture 47: Blockchain Interoperability - II",
@@ -1408,12 +1514,6 @@
           "course": "Cloud Computing and Distributed Systems",
           "title": "Leader Election (Ring LE & Bully LE Algorithm)",
           "start": 396.62
-        },
-        {
-          "lecture": "106105235/19",
-          "course": "Blockchain and its Applications",
-          "title": "Lecture 19: Nakamoto Consensus (Proof of Work)",
-          "start": 659.04
         }
       ],
       "suggestions": [
@@ -1434,11 +1534,21 @@
           "reason": "no_indexed_transcript"
         },
         {
+          "id": "106106242/49",
+          "courseId": "106106242",
+          "course": "Theory of Computation",
+          "title": "Checking Ambiguity in CFG is Undecidable",
+          "youtube": "q9q4LQkIrX8",
+          "concepts": "00:00 - Recap 01:32 - AMBIG-CFG is undecidable 17:01 - Summary",
+          "reason": "no_indexed_transcript"
+        },
+        {
           "id": "106106242/41",
           "courseId": "106106242",
           "course": "Theory of Computation",
           "title": "Proof of Existence of Undecidable Languages",
           "youtube": "Fwsy8ampXVc",
+          "concepts": "00:00 - Recap 01:04 - Set of infinite strings is uncountable 05:56 - Set of all strings generated from finite alphabet is countable 08:24 - Set of all Languages over an finite alphabet is uncountable 17:12 - Proof of existence of non-turing recognizable languages 25:36 - Summary",
           "reason": "no_indexed_transcript"
         },
         {
@@ -1447,14 +1557,6 @@
           "course": "Theory of Computation",
           "title": "Examples of Proving Undecidability Using Reductions",
           "youtube": "0niOxXMi4ME",
-          "reason": "no_indexed_transcript"
-        },
-        {
-          "id": "106106242/49",
-          "courseId": "106106242",
-          "course": "Theory of Computation",
-          "title": "Checking Ambiguity in CFG is Undecidable",
-          "youtube": "q9q4LQkIrX8",
           "reason": "no_indexed_transcript"
         }
       ]
@@ -1486,10 +1588,10 @@
           "start": 1080.6
         },
         {
-          "lecture": "106102576/1",
-          "course": "Introduction to Large Language Models (LLMs)",
-          "title": "Lec 01 : Introduction and Recent Advances",
-          "start": 2623.585
+          "lecture": "106105166/13",
+          "course": "Introduction to Internet of Things",
+          "title": "Lecture 13: Connectivity Technologies- Part- V",
+          "start": 114.72
         },
         {
           "lecture": "106104467/5",
@@ -1533,10 +1635,10 @@
           "start": 3.03
         },
         {
-          "lecture": "106106211/59",
-          "course": "Applied Natural Language Processing",
-          "title": "BPTT - Exploding and vanishing gradient",
-          "start": 169.65
+          "lecture": "106106202/23",
+          "course": "Machine Learning, ML",
+          "title": "Machine Learning enabled by Prior Theories",
+          "start": 1154.96
         }
       ],
       "suggestions": []

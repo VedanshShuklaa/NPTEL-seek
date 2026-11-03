@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { EMBEDDING_CONFIG, embeddingText, browserDevice } from "../lib/embedding.ts";
-import { openCache, readBatch, saveBatch, compareFormats } from "../scripts/embedding-cache.ts";
+import { openCache, readBatch, saveBatch } from "../scripts/embedding-cache.ts";
 
 test("passages stay unprefixed while retrieval queries use the BGE instruction", () => {
   assert.equal(embeddingText("cache coherence", false), "cache coherence");
@@ -31,16 +31,6 @@ test("embedding cache resumes verified batches and rejects stale identities or d
     await assert.rejects(readBatch(folder, 0, 2), /integrity|checksum/i);
     await assert.rejects(saveBatch(folder, 0, new Float32Array(3)), /dimension/i);
   } finally { await rm(folder, { recursive: true, force: true }); }
-});
-
-test("format comparison measures ranking agreement and actual storage bytes", () => {
-  const vectors = new Float32Array([.8, .6, 0, 0, -.8, -.6, 0, 0, 0, 0, .6, .8]);
-  const report = compareFormats(vectors, [new Float32Array([.8, .6, 0, 0])], 4, 1);
-  assert.equal(report.fp32.bytes, 48);
-  assert.equal(report.int8.bytes, 12);
-  assert.equal(report.binary.bytes, 3);
-  assert.equal(report.int8.topKOverlapWithFp32, 1);
-  assert.equal(report.binary.topKOverlapWithFp32, 1);
 });
 
 test("browser without a usable GPU adapter selects WASM before model initialization", async () => {

@@ -2,8 +2,8 @@ import { mkdir } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import { parseArgs } from "node:util";
 import { createEmbedder, EMBEDDING_CONFIG } from "../lib/embedding.ts";
-import { quantize } from "../lib/search.ts";
-import { compareFormats, openCache, readBatch, saveBatch } from "./embedding-cache.ts";
+import { toInt8 } from "../lib/search.ts";
+import { openCache, readBatch, saveBatch } from "./embedding-cache.ts";
 import { lectureKey, passageText, prepareCorpus, titleText } from "./corpus.ts";
 import { fingerprint, MAX_SHARD_BYTES, readPassages, sha256, writeAtomic } from "./search-artifacts.ts";
 
@@ -49,9 +49,6 @@ try {
   for (let start = 0; start < titleRows.length; start += batchSize) {
     titleVectors.set(await embedder.embed(titleRows.slice(start, start + batchSize).map(titleText)), start * dimensions);
   }
-  const queries = ["cache coherence", "binary search trees", "deadlock prevention", "normal subgroups", "gradient descent"];
-  const queryVectors = await embedder.embed(queries, true);
-  const queryRows = queries.map((_, i) => queryVectors.slice(i * dimensions, (i + 1) * dimensions));
   const sampleText = passageText(rows[0]);
   // A fresh pipeline reload catches accidental dependence on state from document batches.
   await embedder.dispose();
@@ -72,30 +69,24 @@ try {
   } finally { await reloaded.dispose(); }
   const output = join(folder, "export");
   await mkdir(output, { recursive: true });
-  const formats = [];
-  for (const format of ["fp32", "int8", "binary"] as const) {
-    const strideBytes = format === "fp32" ? dimensions * 4 : format === "int8" ? dimensions : Math.ceil(dimensions / 8);
-    const perShard = Math.floor(MAX_SHARD_BYTES / strideBytes);
-    const shards = [];
-    for (let start = 0; start < rows.length; start += perShard) {
-      const count = Math.min(perShard, rows.length - start);
-      const encoded = quantize(vectors.subarray(start * dimensions, (start + count) * dimensions), dimensions, format);
-      const bytes = new Uint8Array(encoded.buffer, encoded.byteOffset, encoded.byteLength);
-      const file = `${format}-${start}.bin`;
-      await writeAtomic(join(output, file), bytes);
-      shards.push({ file, start, count, bytes: bytes.byteLength, sha256: sha256(bytes) });
-    }
-    formats.push({ format, shards });
+  // fp32 only: `publish-dense` derives the shipped int4 vectors from it.
+  const perShard = Math.floor(MAX_SHARD_BYTES / (dimensions * 4));
+  const shards = [];
+  for (let start = 0; start < rows.length; start += perShard) {
+    const count = Math.min(perShard, rows.length - start);
+    const values = vectors.subarray(start * dimensions, (start + count) * dimensions);
+    const bytes = new Uint8Array(values.buffer, values.byteOffset, values.byteLength);
+    const file = `fp32-${start}.bin`;
+    await writeAtomic(join(output, file), bytes);
+    shards.push({ file, start, count, bytes: bytes.byteLength, sha256: sha256(bytes) });
   }
-  const titleBytes = new Uint8Array(quantize(titleVectors, dimensions, "int8").buffer);
+  const titleBytes = new Uint8Array(toInt8(titleVectors, dimensions).buffer);
   await writeAtomic(join(output, "titles-int8.bin"), titleBytes);
   const report = {
     ...identity, sourceDocuments: allRows.length, sample: rows.length !== allRows.length,
-    passageIds: rows.map(row => row.id), lectureKeys: titleRows.map(lectureKey), queryTexts: queries,
+    passageIds: rows.map(row => row.id), lectureKeys: titleRows.map(lectureKey),
     elapsedSeconds: (performance.now() - started) / 1000, resumed, reloadCosine, singletonBatchCosine,
-    formats, titles: { file: "titles-int8.bin", start: 0, count: titleRows.length, bytes: titleBytes.byteLength, sha256: sha256(titleBytes) },
-    comparison: compareFormats(vectors, queryRows, dimensions),
-    note: "Ranking agreement with fp32 is not relevance accuracy; see reports/search-eval.json for the lecture-level benchmark.",
+    formats: [{ format: "fp32", shards }], titles: { file: "titles-int8.bin", start: 0, count: titleRows.length, bytes: titleBytes.byteLength, sha256: sha256(titleBytes) },
   };
   await writeAtomic(join(output, "dense-manifest.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(JSON.stringify({ ...report, passageIds: undefined, lectureKeys: undefined, output }, null, 2));

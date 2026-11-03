@@ -30,7 +30,10 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
 | --- | --- | --- | --- |
 | Claude | CS-wide collection: all 274 CS video courses into a separate data root | `data/cs-all/` (raw cache symlinked to `data/raw`); no source files | Fetch done 2026-11-02 09:05 (2 h 45 min). 14,410 lectures; English 3,446 lectures in 117 courses, 169,135 passages (1,638 h); Hindi 1,207 lectures in 37 courses, 60,270 passages. 419 English failures: 396 HTTP 404, 19 not VTT, 4 HTTP 500. Index not rebuilt yet; deployed site still uses the 120-course sample |
 | Claude | Week 2 release: merge `feat/week2-search` to `main`, deploy on Vercel | `vercel.json`, `PROGRESS.md` | Done: PR #1 merged, live at https://nptel-seek.vercel.app/; phone and WebGPU checks need the user's devices |
-| Claude | Week 4 Hindi search, branch `feat/hindi-search` in a separate worktree | `web/lib/` Hindi additions, `web/scripts/` Hindi build/eval, `docs/` Hindi plan | Starting after the merge |
+| Claude | Week 4 Hindi search, branch `feat/hindi-search` in a separate worktree | `web/lib/` Hindi additions, `web/scripts/` Hindi build/eval, `docs/` Hindi plan | Deferred to a later version (v3 plan, 2 Nov); worktree untouched |
+| Claude | Frontend redesign (user, 2 Nov): research a new visual direction with Taste, Impeccable, Emil, frontend-design and ECC skills, then rebuild the search screen; retrieval behavior unchanged | `web/app/globals.css`, `web/app/layout.tsx`, `web/app/icon.svg`, `web/components/search-screen.tsx`, `web/lib/url-state.ts`, `web/tests/url-state.test.ts`, `web/qa/*.browser.js`, one field in `web/lib/search-runtime.ts`, `PRODUCT.md`, `DESIGN.md`, `docs/design-textbook-index.md` | Done (Textbook Index direction; finish review "ship"); not committed or deployed. See the session log |
+| Claude | Light/dark theme toggle and Hybrid hint (user, 3 Nov) | `web/app/globals.css`, `web/app/layout.tsx`, `web/components/search-screen.tsx`, `web/components/theme-toggle.tsx`, `DESIGN.md` | Done, not committed or deployed. 44px icon key at the masthead's right, styled like the clear button; moon on light, sun on dark, picked in CSS from `data-theme` and the device scheme (no hydration flash). Choosing the device's own scheme clears the override (localStorage key `nptel-seek-theme`). In Keyword mode the help line is visible: "Keyword matches only the words spoken. If a time looks off or the list runs long, try Hybrid: it finds closer minutes with more context", where "try Hybrid" switches the mode; it is hidden when the index has no dense vectors. Verified in Playwright at 390 px in both themes, the switch, reload persistence and the mode switch; typecheck and unit tests pass. Not in `web/qa` scripts; `theme-color` meta still follows the device |
+| Claude | v3 Phase 0 on branch `feat/v3-phase0`. Hosting stays on Vercel only (user decision, 2 Nov); P0.1 deploy-size reduction done, then short forms, integrity check v1, untimed-lecture matching, all-CS index | `web/lib/glossary.ts`, `web/lib/query.ts`, `web/lib/discovery.ts`, new integrity script and report, `PROGRESS.md` | P0.1 done and committed (`23fdaaf`, not deployed). Cloudflare is out: test Worker `nptel-seek` was deleted by the user on 2 November 2026 (`npx wrangler@4 delete --name nptel-seek`, "Successfully deleted nptel-seek"). All-CS embedding run finished (`data/cs-all/embed.log` ends with exit 0, output in `data/search-embeddings/bcd50e1b36c9362164557057/export`) |
 
 ## Done before this continuation
 
@@ -94,6 +97,9 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
   reduced copy, contextual acronym controls, matching moments before untimed suggestions,
   clear/refocus action, immediate mode reruns, duplicate-submit guard, stable loading controls
   and keyword escape during optional model loading. See `docs/design-refinement.md`.
+- [x] 2 November redesign: Textbook Index look chosen by the user, plus URL state, pinned search
+  bar, keyboard shortcuts and dark mode. Verified locally; not committed or deployed. See
+  `docs/design-textbook-index.md`.
 
 - [x] Week 1: GitHub runner probe completed successfully: English 20/20, Hindi 20/20;
   `reports/probe-actions.json`, run `41295786133`. All original Week 1 checklist items done.
@@ -104,7 +110,8 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
   would ship without the index. All 12 checks in `web/qa/search-quality.browser.js` passed
   against production (Linux Chromium, including WASM hybrid with the real model). GitHub
   Pages (`search.yml` deploy job) is not used; its weekly schedule is now active on `main`.
-- [ ] Week 2: test a physical phone and record device/browser/network details.
+- [x] Week 2: physical phone check: the user reported on 2 November 2026 that the live site
+  "works perfectly on phone". Device, browser and network were not recorded.
 - [ ] Week 2: verify optional WebGPU inference on real compatible hardware.
 - [ ] Week 3: ~100 independent syllabus queries, gold lecture intervals, BM25/dense/hybrid
   Recall@10/MRR, latency/size evaluation and published measured results.
@@ -161,11 +168,174 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
   [browser regression results](reports/browser-search-quality.json),
   [alternate course metadata](reports/toc-caption-sources.json),
   [cloud probe results](reports/probe-actions.json).
-- [UI refinement notes](docs/design-refinement.md), [UI verification](reports/ux-refinement.json).
+- [Textbook Index redesign](docs/design-textbook-index.md), [product context](PRODUCT.md),
+  [design system](DESIGN.md); earlier [UI refinement notes](docs/design-refinement.md) (look
+  superseded), [UI verification](reports/ux-refinement.json).
 - [Search-quality handoff](docs/claude-search-quality-handoff.md): original diagnosis,
   proposal and acceptance cases; its historical status may be superseded by this file.
 
 ## Latest session log
+
+- 2026-11-02 23:40 — Claude: frontend redesign at the user's request (ECC, Taste, Impeccable,
+  Emil, frontend-design). User answers: students revising on phones are the primary users; only
+  the name is kept; ship URL state, a compact pinned search bar, keyboard shortcuts and dark mode.
+  Wrote `PRODUCT.md`. Researched moment-search products and calm search pages; Impeccable's
+  decision page offered the rolled "Lecture Ink", its pick "Textbook Index" and the category
+  standard; **the user chose Textbook Index** (results set as a textbook's back index: letter
+  tile, concept headword with the acronym, see-also/corrected-from references, run-in times with
+  the best in bold, quoted excerpts). Martel and Martel Sans via next/font (Devanagari-ready).
+  Search state lives in `?q=&mode=&literal=&meaning=` (`web/lib/url-state.ts`); in-page anchors
+  do not reset an unsent query. The worker's `ready` message now carries `courses` (searchable
+  course titles, listed on the home page under letter tiles with an A–Z jump strip). Old look and
+  record: `docs/design-refinement.md` (marked superseded); new record:
+  `docs/design-textbook-index.md`; contract: `.impeccable/surfaces/`; decision sketches:
+  `.impeccable/mocks/decision/`. Verification on the final files: `npm test` 54 (53 pass, 1 model
+  test skipped), typecheck, root and `NEXT_PUBLIC_BASE_PATH=/NPTEL-seek` builds (23.1 MB), browser
+  `web/qa/ux-refinement.browser.js` 23/23 and `web/qa/search-quality.browser.js` 12/12 including
+  hybrid with the real model (both scripts updated for the new markup: headword, cross-refs,
+  "Exact wording", `.search-band`), Taste lint 0 FAIL, Taste inspector 0 FAIL (home 0 WARN;
+  results 1 WARN for the visually hidden h1), Impeccable detector clean. Impeccable finish review:
+  "fix" (5 items: quote density, navy on the mode toggle, weak-state count, checkbox row,
+  orphaned example), all applied, then "ship". Not checked: a physical phone. Note: on a cold
+  browser cache the first hybrid search fell back to keyword at the 60 s deadline (model ~70 s,
+  ORT wasm ~50 s to download here); it passed once cached. `.taste-skill/` and
+  `.impeccable/review/` hold screenshots and could be gitignored.
+  **Next action:** the user reviews the local build (`web/out`), then commit on
+  `feat/v3-phase0` (or a separate branch) and deploy with `vercel build --prod` and
+  `vercel deploy --prebuilt --prod` from `web/`.
+
+- 2026-11-03 01:45 — Claude: at the user's request, stopped the local dev server (3001) and
+  static server (4310) and made a Vercel **preview** deploy of the uncommitted working tree
+  (redesign + theme toggle, current 21 MB index): `vercel build` then
+  `vercel deploy --prebuilt` from `web/`, ready at
+  https://nptel-seek-qk42oxgv9-vedanshshuklaas-projects.vercel.app. Production
+  (https://nptel-seek.vercel.app/) is unchanged. Full-catalogue fetch still running:
+  664/3,050 courses, 372 with zero English captions, 8,929 of 31,779 lessons captioned.
+  Then, at the user's request, committed (`f546889` dead-code removal, `dcaed5c` redesign +
+  theme toggle; typecheck passed, `npm test` 54: 53 pass, 1 skipped) and deployed to
+  production with `vercel build --prod` + `vercel deploy --prebuilt --prod`; aliased to
+  https://nptel-seek.vercel.app (200, new theme toggle served). Index is still the
+  120-course sample. Not pushed.
+
+- 2026-11-02 — Claude: research only, no source changed. Plan for paraphrase ("wording
+  mismatch") MRR without paid APIs: `docs/research/2026-11-02-wording-mismatch.md`. Found a
+  label/data problem: gold "Beam Search" (`106106211/83`) carries the Conversation Modeling
+  transcript; 23 of 509 gold lectures are integrity-v1 flagged (8 in NLP course `106106211`).
+  **Next action:** audit the 33 paraphrase queries with hybrid reciprocal rank 0.5 or lower and
+  the flagged gold lectures, then write a fresh human paraphrase set before any tuning.
+
+- 2026-11-02 21:42 — Claude: at the user's request, restarted the full-catalogue scrape
+  English-only (`seek fetch --langs English --data data/all`, then English chunk and coverage;
+  log `data/all/fetch.log`, earlier log kept as `data/all/fetch-with-hindi.log`). The first run
+  reached 427/3,050 courses in 6 h 24 min; cached responses replay instantly. Hindi captions
+  for the remaining courses are not fetched; `lessons.jsonl` will list English status only.
+  Rough estimate: about 25 h left. Hindi can be fetched later from the same cache.
+
+- 2026-11-02 — Claude: dead-code pass at the user's request (knip, vulture, karpathy
+  guidelines). Removed the unused int8/binary embedding exports and their format comparison
+  (`rankDense`, `compareFormats`, `quantize` binary/fp32 branches; `quantize` is now
+  `toInt8`). `embed-search.ts` writes only the fp32 export, which is all `publish-dense` and
+  `report-search` read; the manifest schema is unchanged, so existing caches still publish.
+  `reports/week2-search.json` loses its `comparison` fields on the next report run. Net -87
+  lines. `npm test` 49 (48 pass, 1 model test skipped), typecheck passed. Not committed.
+  Old `int8-*.bin`/`binary-*.bin` files in `data/search-embeddings/*/export/` are now unused.
+
+- 2026-11-02 — Claude: v3 P0.4 done (`7d7bd05`): untimed title suggestions also match NPTEL
+  `concepts_covered`; queries of 3+ words may miss one word (ranked after full matches);
+  exact titles still beat concept matches (a first version let a concept match outrank the
+  exact "Undecidability" title; `search:check` caught it). 50 tests (49 pass, 1 skipped),
+  `search:check` 24 cases pass. Finding: some `concepts_covered` hold official chapter
+  timestamps ("00:00 - Recap 01:32 - AMBIG-CFG is undecidable"), a possible honest
+  timed link for uncaptioned lectures; not used yet.
+  **Remaining Phase 0, in order:** (1) wait for the all-CS embedding
+  (`data/cs-all/embed.log`, about 168k passages on CPU; resumable); (2) integrity v2 with
+  embeddings, then quarantine only flags that pass a reviewed precision of 0.95;
+  (3) build the all-CS index (`index:build`/`index:discovery` take the cs-all source and
+  `public/search`; `publish-current.ts`, `report-search.ts` and `eval-search.ts` hardcode
+  `../data/processed` and need a `--data` option), check the 95 MB budget, rerun eval
+  and both browser checks; (4) user deploys to Vercel (`vercel build --prod` then
+  `vercel deploy --prebuilt --prod` from `web/`; the agent's permission classifier blocks
+  production deploys). Also update the v3 plan doc's hosting section: Vercel only, no
+  Cloudflare. The full 3,050-course catalogue will not fit Vercel Hobby's 100 MB at this
+  density; Phase 3 needs a decision.
+
+- 2026-11-02 — Claude: v3 P0.2 and P0.3 (part). P0.2 done (`9751ad5`): 19 Indian syllabus
+  subject short forms (DAA, COA, TOC, CN, DSA, …); DIP now defaults to digital image
+  processing; dev benchmark unchanged (keyword 0.915, hybrid 0.932). P0.3 integrity check
+  v1 is lexical (`web/lib/integrity.ts`, `npm run integrity:check -- --seeded 200`,
+  `reports/integrity.json`): over 3,210 checkable all-CS lectures it flags 172; seeded
+  swaps (200 pairs) are caught at recall 0.585, with no flags outside the seeds. A review
+  of 20 random real flags found 4–7 true mismatches (precision about 0.2–0.35): titles
+  whose words are not spoken (Wireshark, SMT, project names, numbered titles) look like
+  mismatches. So the report is candidates only and nothing is quarantined. The Haskell
+  course 106106931 is shifted far more than noted before: lessons 14–20 and 24 carry other
+  lessons' transcripts (e.g. "Folds" is sorting, "Computation as rewriting" is AVL trees);
+  v1 flags 14, 16 and 24. Next: an embedding-based v2 (transcript centroid against
+  title+concepts embeddings, same rank rules), which needs all-CS embeddings; that build
+  started in the background (`data/cs-all/embed.log`, resumable cache in
+  `data/search-embeddings/`).
+
+- 2026-11-02 — Claude: v3 P0.1, deploy size for Vercel (user: stay on Vercel, shrink it).
+  Static export 82 MB to 22.8 MB (89 files); `vercel build --prod` output 22 MB, no wasm.
+  (1) `postbuild` runs `scripts/prune-export.ts`: deletes the bundled 25.6 MB
+  `ort-wasm-simd-threaded*.wasm` (transformers.js always loads ORT wasm from jsDelivr,
+  `onnx.js` `wasmPaths`) and fails the build over 95 MB total or 25 MiB per file.
+  (2) Keyword meta/index, snippets and discovery are gzip shards (`.bin`, `encoding`,
+  decoded `size`), decoded with `DecompressionStream` after the SHA-256 check:
+  keyword 5.1 to 2.4 MB, snippets 23.9 to 6.5 MB. (3) Passage vectors are int4
+  (per-dimension 0.5–99.5 percentile range, renormalized to int8 at load), dense manifest
+  v3: 26.6 to 12.0 MB. Chosen on the dev split from int4, PQ96, PQ48 and binary,
+  each measured with the unchanged runtime: PQ lost paraphrase MRR (dev 0.726 int8,
+  0.688 PQ96, 0.676 PQ48); binary broke the weak flag (test kept 0.737). Shipped int4,
+  `--split all`: hybrid MRR dev 0.932 / test 0.882 (int8 0.933 / 0.875), paraphrase
+  0.724 / 0.628 (0.726 / 0.611), weak flag unchanged; keyword identical. Saved to
+  `reports/search-eval.json`. Checks: `npm test` 45 (44 pass, 1 model test skipped),
+  typecheck, `index:check` passed, both browser scripts passed on a local root build
+  (12 + 13 checks, hybrid with the real model). Estimate at all-CS scale (2.44x
+  passages): about 55 MB, under the 95 MB budget; the full 3,050-course catalogue would
+  not fit Vercel Hobby and needs a plan before Phase 3. Not deployed yet.
+
+- 2026-11-02 — Claude: v2 checkpoint committed (`30f692f` on `docs/v3-plan`, annotated tag
+  `v2-checkpoint`, local only, not pushed). Started v3 on `feat/v3-phase0`. Wrangler is now
+  logged in. Staged upload = copy of `web/out` (15:04 root build, 120-course sample index)
+  minus the asyncify wasm: 90 files, 56 MB, none over 25 MiB (largest is the 26,214,144-byte
+  dense shard, just under 25 MiB). Two bundled JS files still mention "asyncify"; check the
+  live site loads the model from jsDelivr. No Pages project exists. Next action: on the
+  user's approval, run `npx wrangler@4 pages project create nptel-seek --production-branch
+  main`, then `npx wrangler@4 pages deploy <staged dir> --project-name nptel-seek --branch
+  main`, then the two Playwright browser checks against `https://nptel-seek.pages.dev/`.
+  After that: write the Phase 0 implementation plan (all-CS index, integrity check v1,
+  Indian short forms, `concepts_covered` and looser title matching for untimed lectures).
+
+- 2026-11-02 — Claude: diagnosed the user's "AVL" and "self balancing trees" reports. Not a
+  model fault: across all 274 CS courses, "AVL" appears in 9 passages (one real AVL lecture),
+  "self-balancing" in none, and about 20 balanced-tree lectures (AVL, red-black, 2-3, splay,
+  B+) have no English captions. The one captioned AVL lecture ranks first but shows as
+  "Computation as rewriting": in Haskell course 106106931 the subtitles sit on the wrong
+  videos (lessons 19, 20, 23 and 24 shifted; YouTube's own title agrees with the wrong
+  title). Wrote the v3 build plan as a Claude Docs doc:
+  https://claude.ai/artifact/Q5Ftiu2dQCHb6KPup3btYk. At the user's request it is $0-only:
+  open models on Kaggle's free GPUs, a concept graph from Wikidata/Wikipedia/syllabi, the
+  site moved to Cloudflare Pages' free plan (Vercel Hobby has a 100 MB static upload limit;
+  today's deploy is 82 MB). No code changed. Next action: the user answers the plan's
+  decisions (audio source, Hindi query form, hosting move, local GPU), then Phase 0.
+- 2026-11-02 — Claude: user decisions recorded in the plan. Hindi search is deferred to a
+  later version entirely (the `feat/hindi-search` worktree stays untouched). Local GPU is an
+  NVIDIA RTX 4050 Laptop, 6 GB, driver 595.99.02, CUDA 13.2. Move to Cloudflare Pages is
+  approved: fresh root build passed after clearing a corrupt `web/.next` cache (Turbopack
+  panic); staged upload is `web/out` minus the 25.6 MiB bundled
+  `ort-wasm-simd-threaded.asyncify` wasm, which exceeds Pages' 25 MiB file limit and is
+  unused at runtime (Playwright on the live site showed transformers.js caching the jsDelivr
+  copy). Wrangler 4.156.1 is not logged in yet. Open: audio source for transcription
+  (NPTEL course pages show no download links; archive pages return 404).
+- 2026-11-02 — Claude: user decided no YouTube and no speech-to-text in v3; the plan doc now
+  uses official NPTEL captions only, with untimed lectures found by title,
+  `concepts_covered` and the concept graph. Started the full-catalogue caption scrape (all
+  3,050 video courses, English and Hindi captions) into `data/all/` (raw cache symlinked to
+  `data/raw`, slice = every Video course in the catalogue, log `data/all/fetch.log`), at the
+  default 3 s per host; NPTEL robots.txt allows all crawling. The scrape is resumable from
+  cache; chunking and the coverage report run after it. Next: user logs in to Wrangler, then
+  deploy the staged build to Cloudflare Pages and rerun the browser checks there.
 
 - 2026-11-02 — Claude: merged PR #1 (`feat/week2-search` into `main`, merge 90b07da) after
   CI passed; local checks before the PR: pytest 45 passed, ruff clean, `npm test` 40 passed +

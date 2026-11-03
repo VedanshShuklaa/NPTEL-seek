@@ -1,8 +1,6 @@
 import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { EMBEDDING_CONFIG } from "../lib/embedding.ts";
-import { quantize, rankDense } from "../lib/search.ts";
-import type { VectorFormat } from "../lib/search.ts";
 import { sha256, writeAtomic } from "./search-artifacts.ts";
 
 type Identity = { fingerprint: string; documents: number; config: typeof EMBEDDING_CONFIG; batchSize?: number };
@@ -41,22 +39,4 @@ export async function saveBatch(folder: string, start: number, values: Float32Ar
   const bytes = new Uint8Array(values.buffer, values.byteOffset, values.byteLength);
   await writeAtomic(join(folder, file), bytes);
   await writeAtomic(join(folder, `batch-${start}.json`), JSON.stringify({ file, start, count: values.length / EMBEDDING_CONFIG.dimensions, sha256: sha256(bytes) }));
-}
-
-export function compareFormats(values: Float32Array, queries: Float32Array[], dimensions: number, k = 10) {
-  if (!queries.length) throw new Error("Format comparison requires query embeddings");
-  const reference = queries.map(query => rankDense(query, values, dimensions, "fp32", k));
-  const report = {} as Record<VectorFormat, { bytes: number; topKOverlapWithFp32: number; rankingMs: number }>;
-  for (const format of ["fp32", "int8", "binary"] as const) {
-    const encoded = quantize(values, dimensions, format);
-    const started = performance.now();
-    const rankings = queries.map(query => rankDense(query, encoded, dimensions, format, k));
-    const rankingMs = (performance.now() - started) / queries.length;
-    const overlap = rankings.reduce((total, ranking, i) => {
-      const expected = new Set(reference[i].map(hit => hit.id));
-      return total + ranking.filter(hit => expected.has(hit.id)).length / (expected.size || 1);
-    }, 0) / queries.length;
-    report[format] = { bytes: encoded.byteLength, topKOverlapWithFp32: overlap, rankingMs };
-  }
-  return report;
 }

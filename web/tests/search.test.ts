@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cosines, encodePostings, KeywordIndex, quantize, rankDense, snippet } from "../lib/search.ts";
+import { cosines, encodePostings, KeywordIndex, snippet, toInt8 } from "../lib/search.ts";
 
 function index(pairs: Record<string, number[]>, count: number) {
   const terms = Object.keys(pairs).sort(), offsets = [0], parts: Uint8Array[] = [];
@@ -29,17 +29,14 @@ test("cosines score every int8 row and keep zero rows at zero", () => {
   assert.throws(() => cosines(new Float32Array(3), values, 2), /dimension/);
 });
 
-test("dense representations preserve the nearest vector and defined zero-vector behavior", () => {
+test("int8 vectors keep the nearest row and reject bad shapes", () => {
   const values = new Float32Array([.8, .6, 0, 0, -.8, -.6, 0, 0, 0, 0, .6, .8]);
-  const query = new Float32Array([.8, .6, 0, 0]);
-  for (const format of ["fp32", "int8", "binary"] as const) {
-    const encoded = quantize(values, 4, format);
-    assert.equal(rankDense(query, encoded, 4, format)[0].id, 0);
-    assert.equal(encoded.byteLength, format === "fp32" ? 48 : format === "int8" ? 12 : 3);
-  }
-  assert.deepEqual(rankDense(new Float32Array(4), values, 4, "fp32"), []);
-  assert.throws(() => quantize(values, 5, "binary"), /dimension/);
-  assert.throws(() => rankDense(query, new Float32Array(3), 4, "fp32"), /dimension/);
+  const encoded = toInt8(values, 4);
+  assert.equal(encoded.byteLength, 12);
+  const scores = cosines(new Float32Array([.8, .6, 0, 0]), encoded, 4);
+  assert.equal(scores.indexOf(Math.max(...scores)), 0);
+  assert.throws(() => toInt8(values, 5), /dimension/);
+  assert.throws(() => toInt8(new Float32Array([NaN]), 1), /Non-finite/);
 });
 
 test("snippets are bounded and readable", () => {
