@@ -1,0 +1,412 @@
+import json
+from pathlib import Path
+
+import pytest
+from yt_dlp.utils import DownloadError
+
+from seek.goal1 import read_transcript, transcript_path
+from seek.state import Lecture, LectureStore
+from seek.vtt import Cue
+from seek.youtube import (
+    NotEnglish,
+    VideoUnavailable,
+    YouTubeBlocked,
+    YouTubeClient,
+    YouTubeError,
+    fetch_youtube_lane,
+    parse_json3,
+)
+
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def json3(events: list[dict]) -> bytes:
+    return json.dumps({"events": events}).encode()
+
+
+# --- parser ---
+
+
+def test_json3_uses_word_offsets():
+    body = json3(
+        [
+            {
+                "tStartMs": 1000,
+                "dDurationMs": 5000,
+                "segs": [
+                    {"utf8": "in"},
+                    {"utf8": " the", "tOffsetMs": 900},
+                    {"utf8": " last", "tOffsetMs": 1290},
+                ],
+            }
+        ]
+    )
+    assert parse_json3(body) == [
+        Cue(1000, 1900, "in"),
+        Cue(1900, 2290, "the"),
+        Cue(2290, 6000, "last"),
+    ]
+
+
+def test_json3_skips_newline_only_segments():
+    body = json3(
+        [
+            {"tStartMs": 0, "dDurationMs": 100000, "id": 1, "wpWinPosId": 1},
+            {"tStartMs": 100, "dDurationMs": 4000, "segs": [{"utf8": "hello"}]},
+            {"tStartMs": 4280, "aAppend": 1, "segs": [{"utf8": "\n"}]},
+            {"tStartMs": 4290, "dDurationMs": 8000, "segs": [{"utf8": "world"}]},
+        ]
+    )
+    assert [cue.text for cue in parse_json3(body)] == ["hello", "world"]
+
+
+def test_json3_word_ends_at_next_word_across_events():
+    body = json3(
+        [
+            {"tStartMs": 0, "dDurationMs": 9000, "segs": [{"utf8": "first"}]},
+            {"tStartMs": 3000, "dDurationMs": 2000, "segs": [{"utf8": "second"}]},
+        ]
+    )
+    assert parse_json3(body) == [Cue(0, 3000, "first"), Cue(3000, 5000, "second")]
+
+
+def test_json3_drops_non_speech_labels():
+    body = json3(
+        [
+            {
+                "tStartMs": 0,
+                "dDurationMs": 1000,
+                "segs": [{"utf8": "[Music]"}, {"utf8": " okay", "tOffsetMs": 500}],
+            }
+        ]
+    )
+    assert [cue.text for cue in parse_json3(body)] == ["okay"]
+
+
+def test_json3_real_file_is_ordered_speech():
+    cues = parse_json3((FIXTURES / "youtube_auto.json3").read_bytes())
+    assert len(cues) > 50
+    assert all(cue.start_ms < cue.end_ms for cue in cues)
+    assert all(a.start_ms <= b.start_ms for a, b in zip(cues, cues[1:], strict=False))
+    assert not any("\n" in cue.text or not cue.text.strip() for cue in cues)
+
+
+def test_json3_empty_or_invalid_gives_no_cues():
+    assert parse_json3(b"{}") == []
+    assert parse_json3(b"<html>not json</html>") == []
+
+
+# --- client ---
+
+
+class FakeYdl:
+    """Plays the part of ``YoutubeDL``; a test scripts what it answers."""
+
+    def __init__(self, options, info=None, error=None, body=b"{}", on_download=None):
+        self.options = options
+        self.info = info
+        self.error = error
+        self.body = body
+        self.on_download = on_download
+        self.calls = []
+        self.opened = []
+
+    def extract_info(self, url, download=True):
+        self.calls.append((url, download))
+        if self.error:
+            raise DownloadError(self.error)
+        if download and self.on_download:
+            return self.on_download(self.options)
+        return self.info
+
+    def urlopen(self, url):
+        self.opened.append(url)
+        return _Response(self.body)
+
+
+class _Response:
+    def __init__(self, body):
+        self.body = body
+
+    def read(self):
+        return self.body
+
+
+def english_info(tracks=("en-orig", "en"), language="en", **extra) -> dict:
+    return {
+        "id": "abc",
+        "language": language,
+        "automatic_captions": {name: [] for name in [*tracks, "hi", "fr"]},
+        "requested_subtitles": {
+            name: {"ext": "json3", "url": f"https://yt/{name}"} for name in tracks
+        },
+        **extra,
+    }
+
+
+def youtube(**script) -> tuple[YouTubeClient, list]:
+    made: list[FakeYdl] = []
+
+    def factory(options):
+        fake = FakeYdl(options, **script)
+        made.append(fake)
+        return fake
+
+    return YouTubeClient(factory=factory, sleep=lambda _: None, rng=lambda a, b: a), made
+
+
+CAPTION_BODY = json3([{"tStartMs": 0, "dDurationMs": 1000, "segs": [{"utf8": "hello"}]}])
+
+
+def test_only_english_tracks_requested():
+    client, made = youtube(info=english_info(), body=CAPTION_BODY)
+    client.captions("abc")
+    options = made[0].options
+    assert options["subtitleslangs"] == ["en-orig", "en"]
+    assert options["subtitlesformat"] == "json3"
+    assert options["writeautomaticsub"] is True
+    assert options["js_runtimes"] == {"node": {}}
+    assert options["noprogress"] is True
+
+
+def test_no_accounts_cookies_or_proxies():
+    client, made = youtube(info=english_info(), body=CAPTION_BODY)
+    client.captions("abc")
+    for banned in ("cookiefile", "cookiesfrombrowser", "proxy", "username", "password"):
+        assert banned not in made[0].options
+
+
+def test_captions_prefer_the_original_track():
+    client, made = youtube(info=english_info(), body=CAPTION_BODY)
+    assert client.captions("abc") == [Cue(0, 1000, "hello")]
+    assert made[0].opened == ["https://yt/en-orig"]
+    assert made[0].calls == [("https://www.youtube.com/watch?v=abc", False)]
+
+
+def test_captions_accept_plain_en_on_an_english_video():
+    client, made = youtube(info=english_info(tracks=("en",)), body=CAPTION_BODY)
+    assert client.captions("abc") == [Cue(0, 1000, "hello")]
+    assert made[0].opened == ["https://yt/en"]
+
+
+def test_captions_pause_between_videos():
+    pauses = []
+    client = YouTubeClient(
+        factory=lambda options: FakeYdl(options, info=english_info(), body=CAPTION_BODY),
+        sleep=pauses.append,
+        rng=lambda low, high: (low + high) / 2,
+    )
+    client.captions("a")
+    client.captions("b")
+    assert pauses == [7.5]
+
+
+def test_translated_english_on_hindi_lecture_is_refused():
+    """YouTube offers auto-translated ``en`` for any video, so Hindi speech must not pass."""
+    info = english_info(tracks=("en",), language="hi")
+    info["automatic_captions"]["hi-orig"] = []
+    client, made = youtube(info=info, body=CAPTION_BODY)
+    with pytest.raises(NotEnglish):
+        client.captions("abc")
+    assert made[0].opened == []
+
+
+def test_translated_english_with_unknown_language_is_refused():
+    info = english_info(tracks=("en",), language=None)
+    info["automatic_captions"]["hi-orig"] = []
+    client, _ = youtube(info=info, body=CAPTION_BODY)
+    with pytest.raises(NotEnglish):
+        client.captions("abc")
+
+
+def test_regional_english_counts_as_english():
+    client, _ = youtube(info=english_info(tracks=("en",), language="en-IN"), body=CAPTION_BODY)
+    assert client.captions("abc")
+
+
+def test_missing_english_captions_returns_nothing():
+    info = {"id": "abc", "language": "en", "automatic_captions": {}, "requested_subtitles": None}
+    client, _ = youtube(info=info)
+    assert client.captions("abc") == []
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "ERROR: [youtube] abc: Private video. Sign in if you've been granted access",
+        "ERROR: [youtube] abc: Video unavailable",
+        "ERROR: [youtube] abc: This video has been removed by the uploader",
+        "ERROR: [youtube] abc: This video is not available",
+        "ERROR: [youtube] abc: Join this channel to get access to members-only content",
+        "ERROR: [youtube] abc: This video is age-restricted and YouTube is requiring sign in",
+    ],
+)
+def test_private_video_raises_unavailable_not_blocked(message):
+    client, _ = youtube(error=message)
+    with pytest.raises(VideoUnavailable):
+        client.captions("abc")
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "ERROR: [youtube] abc: HTTP Error 429: Too Many Requests",
+        "ERROR: [youtube] abc: This content isn't available, try again later",
+        "ERROR: [youtube] abc: Video unavailable. This content isn't available, try again later",
+        "ERROR: [youtube] abc: Sign in to confirm you're not a bot",
+        "ERROR: Unable to download video subtitles for 'en-orig': HTTP Error 429",
+    ],
+)
+def test_429_and_content_not_available_raise_blocked(message):
+    client, _ = youtube(error=message)
+    with pytest.raises(YouTubeBlocked):
+        client.captions("abc")
+
+
+def test_other_failures_stay_general():
+    client, _ = youtube(error="ERROR: Unable to download webpage: timed out")
+    with pytest.raises(YouTubeError) as caught:
+        client.captions("abc")
+    assert not isinstance(caught.value, YouTubeBlocked | VideoUnavailable)
+
+
+def test_429_while_fetching_the_track_raises_blocked():
+    class Limited(FakeYdl):
+        def urlopen(self, url):
+            raise DownloadError("HTTP Error 429: Too Many Requests")
+
+    client = YouTubeClient(
+        factory=lambda options: Limited(options, info=english_info()),
+        sleep=lambda _: None,
+        rng=lambda a, b: a,
+    )
+    with pytest.raises(YouTubeBlocked):
+        client.captions("abc")
+
+
+def test_audio_prefers_139_then_140_then_251(tmp_path):
+    saved = tmp_path / "abc.m4a"
+
+    def download(options):
+        saved.write_bytes(b"audio")
+        return {"id": "abc", "language": "en", "requested_downloads": [{"filepath": str(saved)}]}
+
+    client, made = youtube(on_download=download)
+    assert client.audio("abc", tmp_path) == saved
+    options = made[0].options
+    assert options["format"] == "139/140/251/bestaudio"
+    assert options["skip_download"] is False
+    assert options["sleep_interval"] == 5
+    assert options["max_sleep_interval"] == 10
+    assert str(tmp_path) in options["outtmpl"]
+    assert made[0].calls == [("https://www.youtube.com/watch?v=abc", True)]
+
+
+def test_audio_block_is_reported(tmp_path):
+    client, _ = youtube(error="ERROR: HTTP Error 429: Too Many Requests")
+    with pytest.raises(YouTubeBlocked):
+        client.audio("abc", tmp_path)
+
+
+# --- lane ---
+
+
+class ScriptedYouTube:
+    def __init__(self, outcomes: dict):
+        self.outcomes = outcomes
+        self.asked: list[str] = []
+
+    def captions(self, video_id: str):
+        self.asked.append(video_id)
+        outcome = self.outcomes[video_id]
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+
+def yt_lecture(video: str = "v1", lesson: str = "1", **fields) -> Lecture:
+    values = {
+        "course_id": "106106145",
+        "lesson_id": lesson,
+        "youtube_id": video,
+        "title": "Lecture",
+        "tier": "core",
+        "mp4_url": "https://media.dev.nptel.ac.in/a.mp4",
+    }
+    return Lecture(**{**values, **fields})
+
+
+def yt_store(tmp_path, *lectures) -> LectureStore:
+    store = LectureStore(tmp_path / "state.sqlite")
+    for lecture in lectures:
+        store.add(lecture)
+    return store
+
+
+def test_lane_saves_word_level_transcript(tmp_path):
+    store = yt_store(tmp_path, yt_lecture())
+    yt = ScriptedYouTube({"v1": [Cue(0, 500, "hello"), Cue(500, 900, "world")]})
+    result = fetch_youtube_lane(store, yt, tmp_path, 10)
+
+    assert result.done == 1
+    lecture = store.get(yt_lecture().key)
+    assert (lecture.status, lecture.source) == ("done", "youtube_captions")
+    saved = read_transcript(transcript_path(tmp_path, lecture))
+    assert saved["timing"] == "word"
+    assert saved["source"] == "youtube_captions"
+    assert len(saved["cues"]) == 2
+
+
+def test_missing_english_captions_goes_to_audio_queue(tmp_path):
+    store = yt_store(tmp_path, yt_lecture())
+    result = fetch_youtube_lane(store, ScriptedYouTube({"v1": []}), tmp_path, 10)
+    assert result.failed == 1
+    lecture = store.get(yt_lecture().key)
+    assert lecture.stage == "youtube_audio"
+    assert lecture.error == "no_english_captions"
+
+
+def test_unavailable_video_is_permanent_and_never_blocks_the_lane(tmp_path):
+    store = yt_store(tmp_path, yt_lecture("gone", "1"), yt_lecture("v2", "2"))
+    yt = ScriptedYouTube({"gone": VideoUnavailable("private"), "v2": [Cue(0, 500, "hi")]})
+    result = fetch_youtube_lane(store, yt, tmp_path, 10)
+
+    assert result.blocked is False
+    assert result.done == 1
+    gone = store.get(yt_lecture("gone", "1").key)
+    assert gone.stage == "nptel_mp4"
+
+
+def test_hindi_lecture_is_never_stored_and_never_transcribed(tmp_path):
+    store = yt_store(tmp_path, yt_lecture())
+    result = fetch_youtube_lane(store, ScriptedYouTube({"v1": NotEnglish("hi")}), tmp_path, 10)
+
+    assert result.failed == 1
+    lecture = store.get(yt_lecture().key)
+    assert lecture.status == "failed"
+    assert lecture.error == "not_english"
+    assert store.next_jobs("audio", 10, now=0) == []
+    assert not transcript_path(tmp_path, lecture).exists()
+
+
+def test_block_stops_the_lane_and_leaves_the_lecture_untouched(tmp_path):
+    store = yt_store(tmp_path, yt_lecture("v1", "1"), yt_lecture("v2", "2"))
+    yt = ScriptedYouTube({"v1": YouTubeBlocked("429"), "v2": [Cue(0, 500, "hi")]})
+    result = fetch_youtube_lane(store, yt, tmp_path, 10)
+
+    assert result.blocked is True
+    assert yt.asked == ["v1"]
+    lecture = store.get(yt_lecture("v1", "1").key)
+    assert lecture.stage == "youtube_captions"
+    assert lecture.attempts == 0
+    assert lecture.history == []
+
+
+def test_general_failure_retries_later_then_moves_on(tmp_path):
+    store = yt_store(tmp_path, yt_lecture())
+    yt = ScriptedYouTube({"v1": YouTubeError("timed out")})
+    first = fetch_youtube_lane(store, yt, tmp_path, 10, now=lambda: 100.0)
+    assert first.retried == 1
+    lecture = store.get(yt_lecture().key)
+    assert lecture.stage == "youtube_captions"
+    assert lecture.retry_at > 100.0
