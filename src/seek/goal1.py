@@ -2,11 +2,13 @@
 
 import json
 import logging
+import random
+import re
 import threading
 import time
 from collections import Counter
 from collections.abc import Callable, Collection, Mapping
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -15,11 +17,19 @@ from seek.chunk import windows
 from seek.client import PoliteClient
 from seek.nptel import Downloads, course_url, downloads_url, parse_course, parse_downloads
 from seek.pipeline import subtitle_status
-from seek.state import OFFICIAL_CAPTIONS, OFFICIAL_PDF, Key, Lecture, LectureStore
+from seek.state import (
+    OFFICIAL_CAPTIONS,
+    OFFICIAL_PDF,
+    YOUTUBE_CAPTIONS,
+    Key,
+    Lecture,
+    LectureStore,
+)
 from seek.vtt import Cue, parse_vtt
 
 log = logging.getLogger(__name__)
 
+_WORD = re.compile(r"[a-z0-9]+")
 _BAD_PAYLOAD = (ValueError, KeyError, TypeError, AttributeError)
 RETRY_LATER = {"not_vtt", "not_pdf", "network", "http_429", "http_403"}
 RETRY_DELAYS = (900.0, 3600.0)  # seconds before the second and third attempts
@@ -563,3 +573,79 @@ def build_status_report(store: LectureStore) -> dict[str, Any]:
         "courses": rows,
         "failed_lectures": failed,
     }
+
+
+PILOT_SIZES = {
+    "captions": 15,
+    "pdf": 10,
+    "youtube": 20,
+    "known_failing_captions": 5,
+    "gpu_check": 5,
+}
+
+
+def pick_pilot(
+    lectures: list[Lecture],
+    captions_fail: Callable[[Lecture], bool],
+    has_official_text: Callable[[Lecture], bool],
+    *,
+    seed: int = 20261104,
+) -> dict[str, list[Lecture]]:
+    """A seeded mix covering every route, plus lectures with official text to score the GPU."""
+    ordered = sorted(lectures, key=lambda row: (row.course_id, row.lesson_id, row.youtube_id or ""))
+    captioned = [row for row in ordered if row.vtt_url]
+    pools = {
+        "captions": [
+            row for row in captioned if not captions_fail(row) and not has_official_text(row)
+        ],
+        "pdf": [row for row in ordered if row.pdf_url and not row.vtt_url],
+        "youtube": [row for row in ordered if not row.vtt_url and not row.pdf_url],
+        "known_failing_captions": [row for row in captioned if captions_fail(row)],
+        "gpu_check": [row for row in captioned if has_official_text(row) and row.youtube_id],
+    }
+    rng = random.Random(seed)
+    return {
+        name: rng.sample(pool, min(PILOT_SIZES[name], len(pool))) for name, pool in pools.items()
+    }
+
+
+def fill_pilot(target: LectureStore, picks: Mapping[str, list[Lecture]]) -> None:
+    """Copy the picks into their own store. GPU-check rows go straight to the audio queue."""
+    for name, rows in picks.items():
+        for row in rows:
+            if name == "gpu_check":
+                row = replace(row, vtt_url=None, pdf_url=None, pdf_label=None)
+                target.add(row)
+                target.record(row.key, YOUTUBE_CAPTIONS, "failed", error="pilot_forced_to_audio")
+            else:
+                target.add(row)
+
+
+def word_error_rate(reference: str, hypothesis: str) -> float:
+    """Word-level edit distance over the reference length, ignoring case and punctuation."""
+    ref = _WORD.findall(reference.lower())
+    hyp = _WORD.findall(hypothesis.lower())
+    if not ref:
+        return 0.0 if not hyp else 1.0
+    previous = list(range(len(hyp) + 1))
+    for i, word in enumerate(ref, 1):
+        current = [i]
+        for j, other in enumerate(hyp, 1):
+            current.append(
+                min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + (word != other))
+            )
+        previous = current
+    return previous[-1] / len(ref)
+
+
+def record_run(root: Path, command: str, lanes: Mapping[str, LaneResult], wall_s: float) -> None:
+    """Append one run's numbers to ``runs.jsonl``, the record behind time estimates."""
+    Path(root).mkdir(parents=True, exist_ok=True)
+    row = {
+        "at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "command": command,
+        "wall_s": round(wall_s, 1),
+        "lanes": {name: asdict(result) for name, result in lanes.items()},
+    }
+    with (Path(root) / "runs.jsonl").open("a", encoding="utf-8") as out:
+        out.write(json.dumps(row) + "\n")

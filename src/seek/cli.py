@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import tempfile
+import time
 from collections import Counter
 from dataclasses import asdict
 from datetime import UTC, datetime
@@ -16,9 +17,10 @@ from seek import goal1 as goal1_lib
 from seek import pipeline
 from seek.client import PoliteClient
 from seek.mismatch import mismatch_check
-from seek.nptel import course_url, parse_course
+from seek.nptel import course_url, looks_like_vtt, parse_course
 from seek.state import LectureStore
 from seek.transcript_pdf import fetch_pdf_lane, pdf_timing_check
+from seek.vtt import parse_vtt
 from seek.youtube import YouTubeClient, fetch_youtube_lane
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
@@ -164,7 +166,9 @@ def goal1_run(
     store = LectureStore(data / "state.sqlite")
     with PoliteClient(raw, min_interval=interval) as client:
         built = _build_lanes(lanes, store, client, YouTubeClient(), data)
+        started = time.monotonic()
         results = goal1_lib.run_lanes(store, built, limit=limit)
+    goal1_lib.record_run(data, "run", results, time.monotonic() - started)
     typer.echo(json.dumps({name: asdict(result) for name, result in results.items()}, indent=1))
     typer.echo(json.dumps(goal1_lib.status_summary(store), indent=1))
     store.close()
@@ -180,9 +184,11 @@ def goal1_transcribe(
 
     transcribe.ensure_gpu_libraries()
     store = LectureStore(data / "state.sqlite")
+    started = time.monotonic()
     result = transcribe.transcribe_all(
         store, YouTubeClient(), transcribe.Transcriber(), data, limit
     )
+    goal1_lib.record_run(data, "transcribe", {"audio": result}, time.monotonic() - started)
     typer.echo(json.dumps(asdict(result), indent=1))
     typer.echo(json.dumps(goal1_lib.status_summary(store), indent=1))
     store.close()
@@ -232,6 +238,113 @@ def goal1_report(
     (reports / "goal1-status.json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
     typer.echo(json.dumps({k: report[k] for k in ("counts", "coverage", "sources")}, indent=1))
     store.close()
+
+
+def _official_captions(client: PoliteClient, lecture) -> list | None:
+    """Official captions from the cache alone. A pilot should not spend requests to pick."""
+    cached = client.cached(lecture.vtt_url) if lecture.vtt_url else None
+    if cached is None or cached.status != 200 or not looks_like_vtt(cached.body):
+        return None
+    return parse_vtt(cached.body.decode("utf-8", errors="replace")) or None
+
+
+@goal1.command("pilot-pick")
+def goal1_pilot_pick(
+    data: Goal1Data = Path("data/goal1"),
+    to: Annotated[Path, typer.Option(help="Folder for the pilot's own state.")] = Path(
+        "data/goal1-pilot"
+    ),
+    raw: RawCache = Path("data/raw"),
+    seed: int = 20261104,
+) -> None:
+    """Pick the seeded pilot mix and copy it into its own store."""
+    store = LectureStore(data / "state.sqlite")
+    with PoliteClient(raw, min_interval=0) as client:
+
+        def captions_fail(lecture) -> bool:
+            cached = client.cached(lecture.vtt_url)
+            return cached is not None and cached.status in (404, 410)
+
+        picks = goal1_lib.pick_pilot(
+            store.lectures(),
+            captions_fail,
+            lambda lecture: _official_captions(client, lecture) is not None,
+            seed=seed,
+        )
+    target = LectureStore(to / "state.sqlite")
+    goal1_lib.fill_pilot(target, picks)
+    for course_id, course in store.courses().items():
+        target.record_course(
+            course_id,
+            course["status"],
+            title=course["title"],
+            tier=course["tier"],
+            lessons=course["lessons"],
+            error=course["error"],
+        )
+    listing = {name: [list(row.key) for row in rows] for name, rows in picks.items()}
+    (to / "picks.json").write_text(json.dumps({"seed": seed, **listing}, indent=1))
+    typer.echo(json.dumps({name: len(rows) for name, rows in picks.items()}, indent=1))
+    target.close()
+    store.close()
+
+
+@goal1.command("pilot-report")
+def goal1_pilot_report(
+    data: Annotated[Path, typer.Option(help="The pilot's folder.")] = Path("data/goal1-pilot"),
+    full: Annotated[Path, typer.Option(help="The full plan's folder.")] = Path("data/goal1"),
+    raw: RawCache = Path("data/raw"),
+    reports: ReportsDir = Path("reports"),
+) -> None:
+    """Write reports/goal1-pilot.json: speed per lane, failures and GPU word error."""
+    store = LectureStore(data / "state.sqlite")
+    planned = LectureStore(full / "state.sqlite")
+    picks = json.loads((data / "picks.json").read_text())
+    runs = pipeline.read_jsonl(data / "runs.jsonl")
+    gpu_rows = []
+    with PoliteClient(raw, min_interval=0) as client:
+        for key in picks["gpu_check"]:
+            lecture = store.get(tuple(key))
+            original = planned.get(tuple(key))
+            official = _official_captions(client, original)
+            path = goal1_lib.transcript_path(data, lecture)
+            if lecture.status != "done" or official is None or not path.exists():
+                gpu_rows.append({"key": key, "status": lecture.status, "error": lecture.error})
+                continue
+            document = goal1_lib.read_transcript(path)
+            spoken = " ".join(cue.text for cue in document["cues"])
+            reference = " ".join(cue.text for cue in official)
+            gpu_rows.append(
+                {
+                    "key": key,
+                    "status": "done",
+                    "source": lecture.source,
+                    "audio_s": round(document["cues"][-1].end_ms / 1000),
+                    "word_error": round(goal1_lib.word_error_rate(reference, spoken), 4),
+                }
+            )
+    groups = {}
+    for name in ("captions", "pdf", "youtube", "known_failing_captions"):
+        lectures = [store.get(tuple(key)) for key in picks[name]]
+        groups[name] = {
+            "picked": len(lectures),
+            "status": dict(Counter(row.status for row in lectures)),
+            "sources": dict(Counter(row.source for row in lectures if row.source)),
+            "stages": dict(Counter(row.stage for row in lectures if row.stage)),
+        }
+    report = {
+        "generated": datetime.now(UTC).isoformat(timespec="seconds"),
+        "seed": picks["seed"],
+        "runs": runs,
+        "groups": groups,
+        "gpu_check": gpu_rows,
+        **goal1_lib.status_summary(store),
+    }
+    reports.mkdir(parents=True, exist_ok=True)
+    (reports / "goal1-pilot.json").write_text(json.dumps(report, indent=1))
+    typer.echo(json.dumps(report, indent=1))
+    store.close()
+    planned.close()
 
 
 @goal1.command("status")

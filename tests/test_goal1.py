@@ -5,17 +5,22 @@ import time
 from pathlib import Path
 
 import httpx
+import pytest
 
 from seek.client import PoliteClient
 from seek.goal1 import (
     LaneResult,
     fetch_captions_lane,
+    fill_pilot,
     main_courses,
+    pick_pilot,
     plan_lectures,
     read_transcript,
+    record_run,
     run_lanes,
     status_summary,
     transcript_path,
+    word_error_rate,
     write_transcript,
 )
 from seek.nptel import course_url, downloads_url
@@ -612,3 +617,92 @@ def test_status_summary_counts_sources_and_failure_reasons(tmp_path):
     assert summary["sources"] == {"official_captions": 1}
     assert summary["stages"] == {"youtube_captions": 1}
     assert summary["failure_reasons"] == {"official_captions: http_404": 1}
+
+
+# --- pilot ---
+
+
+def pilot_lectures() -> list[Lecture]:
+    rows = []
+    for n in range(40):
+        rows.append(lane_lecture(f"c{n}", lesson_id=str(n)))
+    for n in range(40):
+        rows.append(
+            lane_lecture(f"p{n}", lesson_id=str(100 + n), vtt_url=None, pdf_url="https://d/p")
+        )
+    for n in range(40):
+        rows.append(lane_lecture(f"y{n}", lesson_id=str(200 + n), vtt_url=None))
+    return rows
+
+
+def pilot_store(tmp_path, name="state.sqlite") -> LectureStore:
+    store = LectureStore(tmp_path / name)
+    for row in pilot_lectures():
+        store.add(row)
+    return store
+
+
+def known_fail(lecture: Lecture) -> bool:
+    return lecture.vtt_url is not None and int(lecture.lesson_id) < 10
+
+
+def has_official(lecture: Lecture) -> bool:
+    return lecture.vtt_url is not None and 10 <= int(lecture.lesson_id) < 20
+
+
+def test_pilot_pick_takes_the_planned_mix(tmp_path):
+    store = pilot_store(tmp_path)
+    picks = pick_pilot(store.lectures(), known_fail, has_official, seed=7)
+    assert {name: len(rows) for name, rows in picks.items()} == {
+        "captions": 15,
+        "pdf": 10,
+        "youtube": 20,
+        "known_failing_captions": 5,
+        "gpu_check": 5,
+    }
+    assert all(known_fail(row) for row in picks["known_failing_captions"])
+    assert all(has_official(row) for row in picks["gpu_check"])
+    assert not any(known_fail(row) or has_official(row) for row in picks["captions"])
+    assert all(row.pdf_url and not row.vtt_url for row in picks["pdf"])
+    assert all(not row.vtt_url and not row.pdf_url for row in picks["youtube"])
+
+
+def test_pilot_pick_is_seeded(tmp_path):
+    store = pilot_store(tmp_path)
+    first = pick_pilot(store.lectures(), known_fail, has_official, seed=7)
+    again = pick_pilot(list(reversed(store.lectures())), known_fail, has_official, seed=7)
+    other = pick_pilot(store.lectures(), known_fail, has_official, seed=8)
+    keys = lambda picks: {name: [r.key for r in rows] for name, rows in picks.items()}  # noqa: E731
+    assert keys(first) == keys(again)
+    assert keys(first) != keys(other)
+
+
+def test_fill_pilot_sends_gpu_check_lectures_to_the_audio_queue(tmp_path):
+    store = pilot_store(tmp_path)
+    picks = pick_pilot(store.lectures(), known_fail, has_official, seed=7)
+    target = LectureStore(tmp_path / "pilot.sqlite")
+    fill_pilot(target, picks)
+
+    assert target.counts()["lectures"] == 55
+    assert len(target.next_jobs("audio", 10, now=0)) == 5
+    assert len(target.next_jobs("nptel", 100, now=0)) == 20
+    assert len(target.next_jobs("storage", 100, now=0)) == 10
+    assert len(target.next_jobs("youtube", 100, now=0)) == 20
+
+
+def test_word_error_rate():
+    assert word_error_rate("the cat sat", "the cat sat") == 0.0
+    assert word_error_rate("the cat sat", "the dog sat") == pytest.approx(1 / 3)
+    assert word_error_rate("the cat sat", "The, CAT sat!") == 0.0
+    assert word_error_rate("the cat sat down", "the sat") == pytest.approx(2 / 4)
+    assert word_error_rate("a b", "a b c d") == pytest.approx(1.0)
+    assert word_error_rate("", "") == 0.0
+
+
+def test_record_run_appends_a_line(tmp_path):
+    record_run(tmp_path, "run", {"nptel": LaneResult(done=2)}, 12.5)
+    record_run(tmp_path, "transcribe", {"audio": LaneResult(done=1)}, 3.0)
+    rows = [json.loads(line) for line in (tmp_path / "runs.jsonl").read_text().splitlines()]
+    assert [row["command"] for row in rows] == ["run", "transcribe"]
+    assert rows[0]["wall_s"] == 12.5
+    assert rows[0]["lanes"]["nptel"]["done"] == 2
