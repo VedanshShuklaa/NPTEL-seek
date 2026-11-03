@@ -71,6 +71,8 @@ al. 2022). MRR is this project's main metric, so expect little; try it only afte
 
 ### C. Generated student questions per lecture, in a separate index (GPU, one evening)
 
+Tested 3 November 2026 and held, not adopted: see `2026-11-03-generated-questions.md`.
+
 For each captioned lecture, a small open model writes about 10 questions or descriptions a student
 might type, from the title, `concepts_covered` when present, and the lecture's most distinctive
 transcript passages. Keep them out of passage text and use them two ways:

@@ -2,6 +2,10 @@
 
 > **For agentic workers:** executed natively in the session that wrote it, on branch
 > `feat/generated-questions`. Steps use checkbox syntax for tracking.
+>
+> **Status, 3 November 2026:** Tasks 1 to 5 are done. Results and the two departures from this plan are in
+> `docs/research/2026-11-03-generated-questions.md`: output moved from a JSON schema to plain lines, and a
+> bounded extra fusion search ran on dev. The paraphrase plan artifact could not be updated ("artifact not found").
 
 **Goal:** Close the paraphrase gap with questions a small open model writes offline for each
 captioned lecture, kept in their own index and used only for ranking.
@@ -68,10 +72,10 @@ is redone.
 **Produces:** `lectureInputs(rows, concepts): LectureInput[]`, `selectPassages(windows, idf)`,
 `buildPrompt(input): string`, `cleanQuestions(raw: unknown): string[]`, `PROMPT_VERSION`.
 
-- [ ] Failing tests: distinctive windows win over filler; output stays under the character cap and in
+- [x] Failing tests: distinctive windows win over filler; output stays under the character cap and in
       time order; prompt carries title and concepts when present; cleaning drops admin talk, duplicates and
       out-of-range lengths; bad shapes return `[]`.
-- [ ] Implement; tests pass.
+- [x] Implement; tests pass.
 
 ### Task 2: Resumable generator
 
@@ -81,8 +85,8 @@ is redone.
 lecture: `{lecture, input, questions, attempts, promptTokens, outputTokens, seconds}`, or
 `{lecture, input, error, attempts}`.
 
-- [ ] Run with `--limit 30` (hash-sampled) and read the output; fix defects under the rules above.
-- [ ] Freeze the prompt, commit, and run in the background.
+- [x] Run with `--limit 30` (hash-sampled) and read the output; fix defects under the rules above.
+- [x] Freeze the prompt, commit, and run in the background.
 
 ### Task 3: Question index format and ranker features
 
@@ -93,10 +97,10 @@ test `web/tests/questions.test.ts`.
 `rankLectures(catalog, variants, semantic?, limit?, weights?)` reading `catalog.questions` and
 `semantic.questions`.
 
-- [ ] Failing tests: keyword match lifts the right lecture; question-only lecture opens at its anchor;
+- [x] Failing tests: keyword match lifts the right lecture; question-only lecture opens at its anchor;
       no base match stays empty; support equal with and without questions; a lecture with no
       questions scores as today; stale fingerprint is ignored; missing vector shard still searches.
-- [ ] Implement; tests pass, existing suite passes.
+- [x] Implement; tests pass, existing suite passes.
 
 ### Task 4: Embed, filter and publish
 
@@ -106,8 +110,8 @@ test `web/tests/questions.test.ts`.
 **Produces:** per-question own-lecture rank and anchor, vectors per document form, and
 `questions-manifest.json` with shards in `public/search`.
 
-- [ ] Failing test: publish roundtrip keeps lecture and anchor mapping; shards contain no question text.
-- [ ] Implement; run on the real output.
+- [x] Failing test: publish roundtrip keeps lecture and anchor mapping; shards contain no question text.
+- [x] Implement; run on the real output.
 
 ### Task 5: Dev tuning, test run, write-up
 
@@ -118,8 +122,8 @@ test `web/tests/questions.test.ts`.
 Pre-registered dev grid, by coordinate descent: question document form (bare, with lecture title, query
 prefix); filter rank (none, 1000, 200, 50, 20); keyword weight 0–2; cosine weight 0–3.
 
-- [ ] Freeze on dev, then run test once. Report paraphrase, exact, acronym, typo, rewording agreement,
+- [x] Freeze on dev, then run test once. Report paraphrase, exact, acronym, typo, rewording agreement,
       query latency and download size against the baseline, with the provisional caveat.
-- [ ] Inspect moved queries by hand for contamination: did a win come from question wording that
+- [x] Inspect moved queries by hand for contamination: did a win come from question wording that
       resembles the Claude-written query rather than the student's own?
-- [ ] Update the paraphrase plan artifact and `PROGRESS.md`.
+- [x] Update the paraphrase plan artifact and `PROGRESS.md`.
