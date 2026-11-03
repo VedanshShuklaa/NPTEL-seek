@@ -17,7 +17,7 @@ from seek.vtt import Cue, parse_vtt
 log = logging.getLogger(__name__)
 
 _BAD_PAYLOAD = (ValueError, KeyError, TypeError, AttributeError)
-RETRY_LATER = {"not_vtt", "network", "http_429", "http_403"}
+RETRY_LATER = {"not_vtt", "not_pdf", "network", "http_429", "http_403"}
 RETRY_DELAYS = (900.0, 3600.0)  # seconds before the second and third attempts
 
 
@@ -160,7 +160,7 @@ def read_transcript(path: Path) -> dict[str, Any]:
     return document
 
 
-def _settle_failure(
+def settle_failure(
     store: LectureStore,
     lecture: Lecture,
     source: str,
@@ -190,7 +190,7 @@ def fetch_captions_lane(
     for lecture in store.next_jobs("nptel", limit, now()):
         status = subtitle_status(client, lecture.vtt_url)
         if status != "ok":
-            _settle_failure(store, lecture, OFFICIAL_CAPTIONS, status, result, now())
+            settle_failure(store, lecture, OFFICIAL_CAPTIONS, status, result, now())
             continue
         body = client.get(lecture.vtt_url).body
         cues = parse_vtt(body.decode("utf-8", errors="replace"))

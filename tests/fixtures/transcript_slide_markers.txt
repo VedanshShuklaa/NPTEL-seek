@@ -1,0 +1,88 @@
+                                 Operating Systems
+                                 Prof. Sorav Bansal
+                  Department of Computer Science and Engineering
+                        Indian Institute of Technology, Delhi
+
+                                     Lecture - 08
+                                 Traps, Trap Handlers
+
+
+So, welcome to Operating Systems, lecture 8, right. So far, we have been looking at how
+an operating system implements the abstractions that it does. And the first abstraction we
+looked at was the address space, and we said look segmentation is one way to implement
+address spaces.
+
+(Refer Slide Time: 00:46)
+
+
+
+
+And there is something, there is a structure called a global descriptor table which lives in
+the physical memory. It is roughly of the size 2 to the power 13 which is perhaps the
+reason why it should live in the physical memory, right because the chip will not have
+that much capacity to be able to store large structures like this. So, structures like this
+which are relatively large need to be stored somewhere else and the typical plays are
+stored in is memory, right.
+
+And then, but on the processor you have this register which is called the global
+descriptor table register which points to this GDT and that is how the hardware knows
+where to look for when it is actually try executing the MMU operations, right.
+Now, these segments, these registers code segment, data segment, etcetera these are
+called the segment registers and within them they store the segment selectors, right.
+Depending on the instruction a virtual address will choose one of these registers. For
+example, if its if you are dereferencing the instruction pointer you will go through the CS
+register.
+
+If you are dereferencing you know any regular data the default segment will be the data
+segment, so you will dereference a DS register. If you are dereferencing the stack
+through esp or ebp point registers, then the default segment will be SS registers. So, there
+are certain default segments.
+
+And then you can also override the default segments by explicitly specifying that this is
+the segment register that I want to use for this particular address. In any case, the
+segment selector is used to index into the GDT. So, the algorithm inside the hardware is
+that will first dereference GDTR, it will first read GDTR to find the address of GDT.
+
+You know, add the selector to that value to understand where exactly the descriptor lives,
+read the descriptor, get the corresponding base and limit values, perform the appropriate
+operation of pa = va + base and checking a va < limit. And if these checks succeed it
+actually uses the computed physical address to index the physical memory, all right.
+Question.
+
+Student: Sir, is the value of GDTR checked that every memory access instruction?
+
+Is the value of GDTR read at every memory access instruction? That is a great question.
+In other words, for every memory access do I make another memory access, so does do
+as every memory access that a program makes does the hardware need to make two
+memory access, one to the GDT and then one to the real physical address.
+
+Well, logically speaking yes, but actually no because you know these entries get cached
+inside the chip, right. So, there you know there are semantics on you know when the
+cache gets, when the caching takes place and when it gets invalidated and let us ignore
+that discussion for now.
+
+But you know you can imagine that you know the descriptors for all the 6 segments that
+are present on the CPU they just get cached inside the CPU. So, you do not have to go
+over the bus every time to access the GDT descriptor, right. So, that is in it; that is an
+optimization, but let us look at the semantics for now.
+
+So, each segment descriptor has a base and limit and it also has permissions which
+basically says at which privilege level am I allowed to go through this segment, all right.
+So, the privilege level is determined by the lowest two bits of the CS register.
+
+So, if the lowest two bits of the CS register are 0 which means I am executing in
+privileged mode, I can you know I can access any of the configured segment descriptors
+here or I can dereference to any other segment descriptors. On the other hand, if its 3
+then I can only dereference segment descriptors that have permission set to 3, right or
+unprivileged, all right. So, all right so, far so good.
+
+Basically, this what this allows you to do is every process will have a private address
+space, nobody else can touch it. The OS will have its own protected address space no
+process can touch it, and moreover each process has a uniform address space you know
+starting at 0 for example, right.
+
+So, you do it the process the compiler or the linker does not need to be worried about
+where the process will actually get loaded. So, the loader and the linker can become
+completely independent in some sense, all right.
+
+(Refer Slide Time: 05:00)

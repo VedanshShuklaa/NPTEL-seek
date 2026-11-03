@@ -1,0 +1,58 @@
+                                Data Analytics with Python
+                                Prof. Ramesh Anbanandam
+                      Departrment of Computer Science and Engineering
+                          Indian Institute of Technology – Roorkee
+
+                                          Lecture – 35
+                                 Categorical Variable Regression
+
+Dear students, in this lecture, we will see how to handle Categorical Variable linear regression
+analysis. Whenever we do a linear regression analysis, the assumption is the nature of
+independent and dependent variable has to be continuous variable. Sometimes what will happen
+we have to include the categorical variable into independent variable category? How to handle
+that kind of regression analysis that we will see in this class?
+(Refer Slide Time: 00:57)
+
+
+
+
+The Agenda of this lecturer is, to show how categorical variable are handled in regression
+analysis. Illustrate and will interpret how to do the categorical independent regression analysis.
+The same problem we will do in Python will explain how to code and how to do this categorical
+regression in Python programming.
+(Refer Slide Time: 01:17)
+Another name for categorical variable is called dummy variable dummy variable also called
+indicator variable. It allows us to include categorical nature in regression analysis. For example,
+gender is one of a categorical data where there is only two levels are possible male or female. If
+dummy variable can take only two values, when it is gender category, for example, zero means
+absence of category and one means the presence of category. Here zero will be taken as their
+reference. With respect to zero, we will compare what will happen to another level of the
+categorical variable.
+(Refer Slide Time: 01:51)
+
+
+
+
+We will take a problem with the help of problem I will explain how to use categorical variable
+into the regression analysis and how to interpret it. This problem is taken from statistics for
+Business and Economics from David Anderson, Sweeney and Williams. It is Syncage
+Publication in 2003 to 2013 edition. Johnson filtration Incorporation provides maintenance
+service for water filtration systems.
+
+
+Customers contact Johnson's with a request for maintenance service on their water filtration
+system. To estimate the service time and the service cost Johnson's managers want to predict the
+repair time necessary for each maintenance request. Hence, the repair time in hours is the
+dependent variable. Repair time is believed to be related to two factors. One factor is number of
+months since the last maintenance service was done; second factor is the type of repair problem.
+Here the type of repair problem, mechanical or electrical is the categorical variable.
+(Refer Slide Time: 02:53)
+
+
+
+
+This is the given data. What is there is a Column 1 is the service call, the column 2 says months
+since the last service was done, in terms of month. Column 3 says the type of repair whether it is
+the repairs with respect to electrical system or mechanical system. The last column is repair time
+in hours. How much time it is taken for doing repairing?
+(Refer Slide Time: 03:18)

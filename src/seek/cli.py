@@ -16,6 +16,7 @@ from seek import pipeline
 from seek.client import PoliteClient
 from seek.nptel import course_url, parse_course
 from seek.state import LectureStore
+from seek.transcript_pdf import pdf_timing_check
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 goal1 = typer.Typer(no_args_is_help=True, help="Goal 1: transcripts for the IIITN course map.")
@@ -130,6 +131,25 @@ def goal1_plan(
     with PoliteClient(raw, min_interval=interval) as client:
         summary = goal1_lib.plan_lectures(store, client, courses)
     typer.echo(json.dumps(summary, indent=1))
+    store.close()
+
+
+@goal1.command("pdf-timing-check")
+def goal1_pdf_timing_check(
+    sample: int = 50,
+    seed: int = 20261104,
+    data: Goal1Data = Path("data/goal1"),
+    raw: RawCache = Path("data/raw"),
+    reports: ReportsDir = Path("reports"),
+    interval: Interval = 3.0,
+) -> None:
+    """Measure how far PDF timing falls from official captions on lectures with both."""
+    store = LectureStore(data / "state.sqlite")
+    with PoliteClient(raw, min_interval=interval) as client:
+        report = pdf_timing_check(store, client, sample=sample, seed=seed)
+    reports.mkdir(parents=True, exist_ok=True)
+    (reports / "goal1-pdf-timing.json").write_text(json.dumps(report, indent=1))
+    typer.echo(json.dumps({k: v for k, v in report.items() if k != "lectures"}, indent=1))
     store.close()
 
 

@@ -172,6 +172,11 @@ class LectureStore:
             ).fetchone()
         return self._lecture(row) if row else None
 
+    def lectures(self) -> list[Lecture]:
+        with self._lock:
+            rows = self._db.execute("SELECT * FROM lectures").fetchall()
+        return [self._lecture(row) for row in rows]
+
     def next_jobs(self, lane: str, limit: int, now: float) -> list[Lecture]:
         stages = LANE_STAGES[lane]
         marks = ", ".join("?" for _ in stages)
@@ -205,11 +210,12 @@ class LectureStore:
         error: str | None = None,
         retry_at: float | None = None,
     ) -> None:
-        """Apply one attempt's result: ``done``, ``retry``, ``failed`` or ``unavailable``.
+        """Apply one result: ``done``, ``retry``, ``failed``, ``unavailable`` or ``rejected``.
 
         ``failed`` rules out this source; ``unavailable`` means the video itself is gone, which
-        rules out every YouTube source. A result for a source the lecture has already left is
-        ignored, so a late worker cannot undo a finished lecture.
+        rules out every YouTube source; ``rejected`` ends the ladder, for a lecture no source
+        should serve. A result for a source the lecture has already left is ignored, so a late
+        worker cannot undo a finished lecture.
         """
         lecture = self.get(key)
         if lecture is None:
@@ -228,6 +234,8 @@ class LectureStore:
             skip = (YOUTUBE_CAPTIONS, YOUTUBE_AUDIO) if status == "unavailable" else ()
             stage = lecture.next_source(after=source, skip=skip)
             updates.update(stage=stage, status="pending" if stage else "failed")
+        elif status == "rejected":
+            updates.update(stage=None, status="failed")
         else:
             raise ValueError(f"unknown status {status!r}")
 

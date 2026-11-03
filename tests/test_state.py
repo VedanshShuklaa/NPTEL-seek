@@ -99,6 +99,15 @@ def test_unavailable_video_skips_both_youtube_sources(tmp_path):
     assert db.next_jobs("audio", 10, now=0)[0].stage == "nptel_mp4"
 
 
+def test_rejected_lecture_ends_the_ladder_even_with_sources_left(tmp_path):
+    db = store(tmp_path)
+    db.add(lecture(vtt_url=None, pdf_url=None, pdf_label=None))
+    db.record(lecture().key, "youtube_captions", "rejected", error="not_english")
+    assert db.counts()["failed"] == 1
+    assert db.next_jobs("audio", 10, now=0) == []
+    assert db.get(lecture().key).error == "not_english"
+
+
 def test_stale_record_cannot_move_a_lecture_it_no_longer_owns(tmp_path):
     db = store(tmp_path)
     db.add(lecture())
