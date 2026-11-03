@@ -25,6 +25,11 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.3",
 ]
+gpu = [
+    "faster-whisper>=1.2.1",
+    "nvidia-cublas-cu12>=12.0",
+    "nvidia-cudnn-cu12==9.*",
+]
 
 [tool.ruff]
 line-length = 100

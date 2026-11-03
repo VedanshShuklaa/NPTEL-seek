@@ -169,6 +169,24 @@ def goal1_run(
     store.close()
 
 
+@goal1.command("transcribe")
+def goal1_transcribe(
+    limit: Annotated[int | None, typer.Option(help="Stop after this many lectures.")] = None,
+    data: Goal1Data = Path("data/goal1"),
+) -> None:
+    """Local AI on what is left. Needs `uv sync --group gpu`; runs apart from any Ollama job."""
+    from seek import transcribe
+
+    transcribe.ensure_gpu_libraries()
+    store = LectureStore(data / "state.sqlite")
+    result = transcribe.transcribe_all(
+        store, YouTubeClient(), transcribe.Transcriber(), data, limit
+    )
+    typer.echo(json.dumps(asdict(result), indent=1))
+    typer.echo(json.dumps(goal1_lib.status_summary(store), indent=1))
+    store.close()
+
+
 @goal1.command("status")
 def goal1_status(data: Goal1Data = Path("data/goal1")) -> None:
     """Print lecture counts, the sources used and failure reasons so far."""

@@ -38,6 +38,7 @@ class LaneResult:
     blocks: int = 0
     seconds: float = 0.0
     interrupted: bool = False
+    low_disk: bool = False
 
     @property
     def handled(self) -> int:
