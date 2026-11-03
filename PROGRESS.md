@@ -36,7 +36,7 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
 | Claude | Benchmark label audit (paraphrase plan step 1, user 3 Nov): 33 paraphrase queries hybrid does not rank first, plus gold lectures flagged by integrity v1 | `web/eval/benchmark.txt`, `docs/research/2026-11-03-label-audit.md`, `reports/search-eval.json`, `PROGRESS.md` | Done, not committed. See the session log |
 | Claude | Paraphrase plan option B, vector pseudo-relevance feedback (user, 3 Nov), branch `feat/vector-prf` from `feat/v3-phase0` | `web/lib/search.ts` (new `rocchio`), `web/lib/search-runtime.ts`, `web/tests/prf.test.ts`, `reports/search-eval-prf.json` | Done, tested, not adopted (fails the decision rule). See the session log |
 | Claude | Paraphrase plan option C, generated student questions (user, 3 Nov), branch `feat/generated-questions` from `feat/v3-phase0` with the uncommitted label audit in the working tree | `web/lib/questions.ts`, `web/lib/rank.ts`, `web/lib/search-runtime.ts`, `web/scripts/*question*`, `web/scripts/eval-search.ts`, `web/tests/question*`, `web/package.json`, `data/generated-questions/`, `reports/search-eval-questions.json`, `docs/research/2026-11-03-generated-questions.md`, plan `docs/superpowers/plans/2026-11-03-generated-questions.md` | Done, tested, held, not adopted (fails the typo guard by one query; no human-written set). See the session log. Local Ollama stopped; question shards removed from `web/public/search` |
-| Claude | Integration (user, 3 Nov): `feat/v3-phase0` to `main` by PR, then fast-forward `feat/v3-phase0` to `feat/generated-questions` locally. Question files stay unpublished, so ranking is unchanged | Git branches, `PROGRESS.md` | Waiting for the user to merge PR #3; CI passed. Do not push `feat/v3-phase0` before that. D, E and F each get their own branch from `feat/v3-phase0` afterwards |
+| Claude | Integration (user, 3 Nov): `feat/v3-phase0` to `main` by PR, then fast-forward `feat/v3-phase0` to `feat/generated-questions` locally. Question files stay unpublished, so ranking is unchanged | Git branches, `PROGRESS.md` | Done: PR #3 merged, `main` merged back into `feat/v3-phase0` and pushed. Next is option D; steps are in the latest session log |
 | Claude | v3 Phase 0 on branch `feat/v3-phase0`. Hosting stays on Vercel only (user decision, 2 Nov); P0.1 deploy-size reduction done, then short forms, integrity check v1, untimed-lecture matching, all-CS index | `web/lib/glossary.ts`, `web/lib/query.ts`, `web/lib/discovery.ts`, new integrity script and report, `PROGRESS.md` | P0.1 done and committed (`23fdaaf`, not deployed). Cloudflare is out: test Worker `nptel-seek` was deleted by the user on 2 November 2026 (`npx wrangler@4 delete --name nptel-seek`, "Successfully deleted nptel-seek"). All-CS embedding run finished (`data/cs-all/embed.log` ends with exit 0, output in `data/search-embeddings/bcd50e1b36c9362164557057/export`) |
 
 ## Done before this continuation
@@ -179,6 +179,25 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
   proposal and acceptance cases; its historical status may be superseded by this file.
 
 ## Latest session log
+
+- 2026-11-03 — Claude: integration finished. The user merged PR #3 (`main` at `60463af`). Merged `main`
+  into `feat/v3-phase0` (`fb6f30c`, no file changes) and pushed it, so pushing is safe again. `main` holds
+  v3 without option C; `feat/v3-phase0` holds option C with its question files unpublished, so ranking there
+  is baseline. Next action, option D, from `feat/v3-phase0`:
+  1. `git switch -c feat/sparse-expansion feat/v3-phase0`, and claim the task in Active work.
+  2. Read section D of `docs/research/2026-11-02-wording-mismatch.md` and
+     `docs/research/2026-11-03-generated-questions.md`. Confirm the licence on the model cards and choose
+     between `opensearch-neural-sparse-encoding-doc-v3-distill` and `doc-v2-mini`.
+  3. Write a pre-registered plan and dev grid in `docs/superpowers/plans/` before computing any ranking number.
+  4. Encode passages offline, max-pool per lecture, keep about the top 200 tokens, and add one feature to
+     `rankLectures`. Keyword mode must still download no model. Reuse the optional shard loading in
+     `web/lib/search-runtime.ts`, `web/scripts/benchmark.ts` and the shape of `web/scripts/tune-questions.ts`.
+  5. Tune on dev only, with question files absent, against `reports/search-eval.json` (test paraphrase:
+     keyword 0.540, hybrid 0.668). Hold the test run until the human-written paraphrase set exists.
+
+  After D: F with the concept graph work, then E only if C passes on the human-written set. Each gets its own
+  branch and merges into `feat/v3-phase0` only if it passes. Waiting on the user: 100+ human-written
+  paraphrase queries, and whether to resume the full-catalogue scrape (stopped after course 1,425 of 3,050).
 
 - 2026-11-03 — Claude: integration at the user's request. Committed the label audit and baseline
   (`2431d1b`) on `feat/generated-questions`. Pushed `feat/v3-phase0` at `f67b0b6` and opened PR #3 into
