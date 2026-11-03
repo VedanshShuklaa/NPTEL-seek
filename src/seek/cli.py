@@ -5,6 +5,7 @@ import logging
 import os
 import tempfile
 from collections import Counter
+from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
@@ -16,7 +17,8 @@ from seek import pipeline
 from seek.client import PoliteClient
 from seek.nptel import course_url, parse_course
 from seek.state import LectureStore
-from seek.transcript_pdf import pdf_timing_check
+from seek.transcript_pdf import fetch_pdf_lane, pdf_timing_check
+from seek.youtube import YouTubeClient, fetch_youtube_lane
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 goal1 = typer.Typer(no_args_is_help=True, help="Goal 1: transcripts for the IIITN course map.")
@@ -131,6 +133,47 @@ def goal1_plan(
     with PoliteClient(raw, min_interval=interval) as client:
         summary = goal1_lib.plan_lectures(store, client, courses)
     typer.echo(json.dumps(summary, indent=1))
+    store.close()
+
+
+def _build_lanes(
+    names: str, store: LectureStore, client: PoliteClient, youtube: YouTubeClient, root: Path
+) -> dict[str, goal1_lib.Lane]:
+    """Lanes in ladder order. Captions and PDFs share one client, as both live on Drive."""
+    known: dict[str, goal1_lib.Lane] = {
+        "nptel": lambda limit: goal1_lib.fetch_captions_lane(store, client, root, limit),
+        "storage": lambda limit: fetch_pdf_lane(store, client, root, limit),
+        "youtube": lambda limit: fetch_youtube_lane(store, youtube, root, limit),
+    }
+    wanted = {name.strip() for name in names.split(",")}
+    if unknown := wanted - known.keys():
+        raise typer.BadParameter(f"unknown lanes: {sorted(unknown)}")
+    return {name: lane for name, lane in known.items() if name in wanted}
+
+
+@goal1.command("run")
+def goal1_run(
+    limit: Annotated[int | None, typer.Option(help="Stop after this many lectures.")] = None,
+    lanes: str = "nptel,storage,youtube",
+    data: Goal1Data = Path("data/goal1"),
+    raw: RawCache = Path("data/raw"),
+    interval: Interval = 3.0,
+) -> None:
+    """Fetch transcripts down the source ladder. Resumes from saved state after any stop."""
+    store = LectureStore(data / "state.sqlite")
+    with PoliteClient(raw, min_interval=interval) as client:
+        built = _build_lanes(lanes, store, client, YouTubeClient(), data)
+        results = goal1_lib.run_lanes(store, built, limit=limit)
+    typer.echo(json.dumps({name: asdict(result) for name, result in results.items()}, indent=1))
+    typer.echo(json.dumps(goal1_lib.status_summary(store), indent=1))
+    store.close()
+
+
+@goal1.command("status")
+def goal1_status(data: Goal1Data = Path("data/goal1")) -> None:
+    """Print lecture counts, the sources used and failure reasons so far."""
+    store = LectureStore(data / "state.sqlite")
+    typer.echo(json.dumps(goal1_lib.status_summary(store), indent=1))
     store.close()
 
 

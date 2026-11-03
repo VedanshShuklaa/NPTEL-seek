@@ -1,3 +1,6 @@
+import threading
+import time
+
 import httpx
 import pytest
 
@@ -110,3 +113,25 @@ def test_request_budget(tmp_path):
     client.get("https://a.example/1")  # cache hit costs nothing
     with pytest.raises(BudgetExhausted):
         client.get("https://a.example/2")
+
+
+def test_one_client_paces_a_host_across_threads(tmp_path):
+    """Two lanes share a client, so Drive must still see one request per interval."""
+    seen: list[float] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(time.monotonic())
+        return httpx.Response(200, content=b"ok")
+
+    client = PoliteClient(tmp_path, min_interval=0.05, transport=httpx.MockTransport(handler))
+    threads = [
+        threading.Thread(target=client.get, args=(f"https://drive.example/{i}",)) for i in range(6)
+    ]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+
+    gaps = [b - a for a, b in zip(sorted(seen), sorted(seen)[1:], strict=False)]
+    assert len(seen) == 6
+    assert min(gaps) >= 0.04

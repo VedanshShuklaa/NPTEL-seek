@@ -2,7 +2,9 @@
 
 import json
 import logging
+import threading
 import time
+from collections import Counter
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -21,12 +23,28 @@ RETRY_LATER = {"not_vtt", "not_pdf", "network", "http_429", "http_403"}
 RETRY_DELAYS = (900.0, 3600.0)  # seconds before the second and third attempts
 
 
+BLOCK_PAUSE_S = 3600.0
+MAX_BLOCK_PAUSE_S = 12 * 3600.0
+IDLE_POLL_S = 30.0
+PROGRESS_EVERY = 50
+
+
 @dataclass
 class LaneResult:
     done: int = 0
     failed: int = 0
     retried: int = 0
     blocked: bool = False
+    blocks: int = 0
+    seconds: float = 0.0
+    interrupted: bool = False
+
+    @property
+    def handled(self) -> int:
+        return self.done + self.failed + self.retried
+
+
+Lane = Callable[[int], LaneResult]
 
 
 def main_courses(config: Mapping[str, Any]) -> dict[str, str]:
@@ -198,3 +216,145 @@ def fetch_captions_lane(
         store.record(lecture.key, OFFICIAL_CAPTIONS, "done")
         result.done += 1
     return result
+
+
+class _SharedLimit:
+    """Lectures left in this run, across every lane. ``None`` means no limit."""
+
+    def __init__(self, limit: int | None):
+        self._left = limit
+        self._lock = threading.Lock()
+
+    def take(self) -> bool:
+        with self._lock:
+            if self._left is None:
+                return True
+            if self._left <= 0:
+                return False
+            self._left -= 1
+            return True
+
+    def give_back(self) -> None:
+        with self._lock:
+            if self._left is not None:
+                self._left += 1
+
+
+def _run_lane(
+    store: LectureStore,
+    name: str,
+    lane: Lane,
+    result: LaneResult,
+    limit: _SharedLimit,
+    upstream_done: Callable[[], bool],
+    stop: threading.Event,
+    clock: Callable[[], float],
+    nap: Callable[[float], None],
+) -> None:
+    """One lecture at a time. Only this lane pauses on a block; the store keeps all progress."""
+    pause = BLOCK_PAUSE_S
+    while not stop.is_set():
+        jobs = store.next_jobs(name, 1, clock())
+        if not jobs:
+            retry_at = store.next_retry_at(name)
+            if retry_at is not None:
+                nap(max(retry_at - clock(), 0.0))
+            elif upstream_done():
+                return
+            else:
+                nap(IDLE_POLL_S)
+            continue
+        if not limit.take():
+            return
+
+        started = clock()
+        try:
+            step = lane(1)
+        except Exception as error:  # one bad lecture must not end a long unattended run
+            log.exception("%s: crashed on %s", name, jobs[0].key)
+            store.record(jobs[0].key, jobs[0].stage, "failed", error=f"crash: {error!r}"[:200])
+            result.failed += 1
+            continue
+        finally:
+            result.seconds += clock() - started
+
+        result.done += step.done
+        result.failed += step.failed
+        result.retried += step.retried
+        if step.blocked:
+            limit.give_back()
+            result.blocks += 1
+            log.warning("%s: blocked, pausing this lane for %.0f s", name, pause)
+            nap(pause)
+            pause = min(pause * 2, MAX_BLOCK_PAUSE_S)
+            continue
+        if step.done:
+            pause = BLOCK_PAUSE_S
+        if result.handled and result.handled % PROGRESS_EVERY == 0:
+            log.info("%s: %d done, %d failed", name, result.done, result.failed)
+
+
+def run_lanes(
+    store: LectureStore,
+    lanes: Mapping[str, Lane],
+    *,
+    limit: int | None = None,
+    clock: Callable[[], float] = time.time,
+    sleep: Callable[[float], None] | None = None,
+) -> dict[str, LaneResult]:
+    """Run each lane on its own thread, in ladder order, until nothing is left.
+
+    Lectures a lane gives up on move down the ladder, so a lane with no work stays alive until
+    the lanes above it finish. Ctrl-C stops new work; every finished lecture is already saved.
+    """
+    stop = threading.Event()
+    nap = sleep or stop.wait
+    results = {name: LaneResult() for name in lanes}
+    shared_limit = _SharedLimit(limit)
+    threads: list[threading.Thread] = []
+
+    for name, lane in lanes.items():
+        earlier = list(threads)
+
+        def upstream_done(earlier: list[threading.Thread] = earlier) -> bool:
+            return not any(thread.is_alive() for thread in earlier)
+
+        thread = threading.Thread(
+            target=_run_lane,
+            args=(store, name, lane, results[name], shared_limit, upstream_done, stop, clock, nap),
+            name=f"lane-{name}",
+            daemon=True,
+        )
+        threads.append(thread)
+        thread.start()
+
+    try:
+        for thread in threads:
+            while thread.is_alive():
+                thread.join(0.2)
+    except KeyboardInterrupt:
+        log.warning("interrupted; saved work stays, and the next run resumes from it")
+        stop.set()
+        for thread in threads:
+            thread.join(30)
+        for result in results.values():
+            result.interrupted = True
+    return results
+
+
+def status_summary(store: LectureStore) -> dict[str, Any]:
+    """Where the scrape stands. Failure reasons count every attempt that did not succeed."""
+    sources: Counter[str] = Counter()
+    reasons: Counter[str] = Counter()
+    for lecture in store.lectures():
+        if lecture.source:
+            sources[lecture.source] += 1
+        for attempt in lecture.history:
+            if attempt["status"] != "done":
+                reasons[f"{attempt['source']}: {attempt['error']}"] += 1
+    return {
+        "counts": store.counts(),
+        "stages": store.stage_counts(),
+        "sources": dict(sources),
+        "failure_reasons": dict(reasons.most_common()),
+    }
