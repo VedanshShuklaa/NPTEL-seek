@@ -35,8 +35,11 @@ export const QUESTION_WEIGHTS: QuestionWeights = { keyword: { text: 0, cos: 0 },
 export type SparseWeight = { weight: number; form: "ratio" | "z" };
 export type SparseWeights = { keyword: SparseWeight; hybrid: SparseWeight };
 
-/** Off until an option D setting is adopted. Trials set `SearchRuntime.sparseWeights`; see `scripts/tune-sparse.ts`. */
-export const SPARSE_WEIGHTS: SparseWeights = { keyword: { weight: 0, form: "ratio" }, hybrid: { weight: 0, form: "ratio" } };
+/**
+ * Weight of sparse expansion per mode, frozen from the dev grid in `scripts/tune-sparse.ts`
+ * (`reports/sparse-tuning-dev.json`). Keyword only, by the user's decision: hybrid relies on option C.
+ */
+export const SPARSE_WEIGHTS: SparseWeights = { keyword: { weight: 0.5, form: "z" }, hybrid: { weight: 0, form: "ratio" } };
 
 /**
  * Weak-match thresholds on support, set as the 5th percentile of answerable dev queries by

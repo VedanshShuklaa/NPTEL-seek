@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { gunzipSync } from "node:zlib";
-import { catalog, rankLectures } from "../lib/rank.ts";
+import { catalog, rankLectures, SPARSE_WEIGHTS } from "../lib/rank.ts";
 import { SearchRuntime } from "../lib/search-runtime.ts";
 import { decodeSparse, encodeSparse, sparseMatches } from "../lib/sparse.ts";
 import type { SparseRow } from "../lib/sparse.ts";
@@ -13,6 +13,7 @@ import { buildArtifacts, loadArtifacts } from "../scripts/search-artifacts.ts";
 import type { Passage } from "../scripts/search-artifacts.ts";
 
 const ON = { keyword: { weight: 2, form: "ratio" as const }, hybrid: { weight: 2, form: "ratio" as const } };
+const OFF = { keyword: { weight: 0, form: "ratio" as const }, hybrid: { weight: 0, form: "ratio" as const } };
 const VOCABULARY = ["[UNK]", "guess", "branch", "predictor", "registers", "fetch", "unseen"];
 const IDF = [0, 3, 4, 5, 2, 1, 6];
 
@@ -110,7 +111,17 @@ test("weight 0 ranks exactly as without the index", async () => {
   await withIndex(async folder => {
     const { plain, withSparse } = await catalogs(folder);
     const variants = [{ text: "registers fetch", weight: 1 }];
-    assert.deepEqual(rankLectures(withSparse, variants), rankLectures(plain, variants));
+    assert.deepEqual(rankLectures(withSparse, variants, undefined, 10, undefined, OFF), rankLectures(plain, variants));
+  });
+});
+
+test("by default sparse expansion applies to keyword mode only", async () => {
+  assert.deepEqual(SPARSE_WEIGHTS, { keyword: { weight: 0.5, form: "z" }, hybrid: { weight: 0, form: "ratio" } });
+  await withIndex(async folder => {
+    const { plain, withSparse } = await catalogs(folder);
+    const variants = [{ text: "branch registers", weight: 1 }];
+    const semantic = { passages: Float32Array.from([0.1, 0.9, 0.2, 0.3]), titles: Float32Array.from([0.1, 0.2]) };
+    assert.deepEqual(rankLectures(withSparse, variants, semantic), rankLectures(plain, variants, semantic));
   });
 });
 

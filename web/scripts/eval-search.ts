@@ -1,5 +1,5 @@
 // Lecture-level benchmark of the shipped runtime, in both modes, exactly as the browser runs it.
-// Usage: npm run search:eval -- [--split dev|test|all] [--out ../reports/search-eval.json] [--no-questions]
+// Usage: npm run search:eval -- [--split dev|test|all] [--out ../reports/search-eval.json] [--no-questions] [--no-sparse]
 // Weights are fixed by the design. Never tune them against the test split.
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -13,6 +13,7 @@ const { values: args } = parseArgs({ options: {
   split: { type: "string", default: "dev" },
   out: { type: "string", default: "../reports/search-eval.json" },
   "no-questions": { type: "boolean", default: false },
+  "no-sparse": { type: "boolean", default: false },
 } });
 if (!["dev", "test", "all"].includes(args.split!)) throw new Error("--split must be dev, test or all");
 
@@ -33,6 +34,7 @@ const selected = queries.filter(query => args.split === "all" || query.split ===
 let encoder: Awaited<ReturnType<typeof createEmbedder>> | undefined;
 const runtime = new SearchRuntime(async url => {
   if (args["no-questions"] && String(url).endsWith("questions-manifest.json")) return new Response("missing", {status: 404});
+  if (args["no-sparse"] && String(url).endsWith("sparse-manifest.json")) return new Response("missing", {status: 404});
   try { return new Response(await readFile(join(resolve("public/search"), String(url).split("/").at(-1)!))); }
   catch (error) { if (error instanceof Error && "code" in error && error.code === "ENOENT") return new Response("missing", {status: 404}); throw error; }
 }, () => {}, async () => encoder ??= await createEmbedder({ device: "cpu", cacheDir: resolve(".cache/models"), localFilesOnly: true }));

@@ -1,10 +1,67 @@
-# Sparse expansion (option D): results on dev
+# Sparse expansion (option D): results
 
-Date: 3 November 2026. Branch: `feat/sparse-expansion`, not pushed, not merged, not deployed.
-Plan and pre-registered grid: `docs/superpowers/plans/2026-11-03-sparse-expansion.md`. Numbers:
-`reports/sparse-tuning-dev.json`.
+Date: 3 November 2026. Plan and pre-registered grid: `docs/superpowers/plans/2026-11-03-sparse-expansion.md`.
+Numbers: `reports/sparse-tuning-dev.json` (dev grid), `reports/search-eval-c-plus-d.json` (both splits, as adopted).
 
-## Verdict
+## Adopted, by the user's decision
+
+On 3 November 2026 the user dropped the human-written query set and chose to adopt both options: **C in hybrid mode,
+D in keyword mode only.** Merged into `feat/v3-phase0`. Not pushed to `main` and not deployed.
+
+With the human-written set dropped, the frozen settings below had one run on the Claude-written test split, with no tuning
+afterwards. Against `reports/search-eval.json`:
+
+| Test split, MRR | Keyword: baseline → D | Hybrid: baseline → C |
+| --- | --- | --- |
+| Paraphrase (n 40) | 0.540 → 0.619 | 0.668 → 0.722 |
+| Paraphrase, correct lecture first | 0.375 → 0.475 | 0.500 → 0.575 |
+| Exact (n 75) | 0.925 → 0.938 | 0.947 → 0.952 |
+| Acronym (n 28) | 0.917 → 0.929 | 0.923 → 0.958 |
+| Typo (n 11) | 0.932 → 0.955 | 0.955 → 0.927 |
+| Variant (n 37) | 0.919 → 0.932 | 0.919 → 0.901 |
+| Stop words (n 6) | 0.889 → 0.917 | 0.917 → 0.833 |
+| All answerable (n 197) | 0.844 → 0.871 | 0.881 → 0.892 |
+| Top-1 agreement (51 pairs) | 0.922 → 0.922 | 0.863 → 0.745 |
+
+**D did better on test than dev suggested.** Keyword paraphrase changed by +0.079 (12 up, 2 down, paired bootstrap 95% interval
++0.030 to +0.133), and all answerable queries by +0.027 (22 up, 2 down, +0.014 to +0.042). These are the first intervals in this
+plan that exclude zero. The dev section below predicted closer to +0.03; that was too cautious. Exact, acronym and typo all
+rose, so keyword D passes the numbers in the decision rule, on Claude-written queries rather than the human-written set the rule named.
+
+**Hybrid still carries C's known costs:** the typo guard fails by one query ("hash tabel"), top-1 agreement falls on test, and
+short queries lose. The user accepted these. The weak flag is unchanged in every mode and split.
+
+**Disclosure.** The test split was scored twice. The first run had D switched off because an edit was blocked, so it measured
+only C, and it matched C's recorded numbers and revealed nothing about D. The second run is the one reported here.
+
+The finding below still stands: D's wins are mostly words the lecture does say, and nothing here measures human wording.
+
+### Browser check
+
+On a local root build with both sets of shards: `web/qa/search-quality.browser.js` passed 12 of 12, including hybrid with the
+real model, in Linux Chromium, not on a phone. Keyword searches fetched the sparse shards, requested no model and logged no warnings.
+
+The first hybrid search on a cold browser cache fell back to keyword at the existing 60 s deadline. The same happened before
+option D, and the check passed once the model was cached. D does not add to that load, but the fallback remains a real first-use limit on slow connections.
+
+### Costs as adopted
+
+Keyword mode's startup download is 2.39 → 4.18 MB: sparse 1.67 MB, plus question terms 121 KB that keyword mode loads but does not
+use. Hybrid adds 1.34 MB of question vectors. Static export 26.3 MB, budget 95 MB. Keyword median about 17 ms in Node.
+
+### Rebuilding the shards
+
+Shards are generated and gitignored, so a fresh checkout ranks as baseline until they are published. Before deploying, from `web/`:
+
+```sh
+npm run questions:publish -- --embedded ../data/generated-questions/1bdef517f3323634/embedded-e49e46e2d79fe43f --form prefixed --max-rank 50
+npm run sparse:publish
+```
+
+A corpus change alters the fingerprint, and old shards are then ignored safely. `data/generated-questions/` and
+`data/sparse-expansion/` must be regenerated for the new corpus; this has not been done for all-CS.
+
+## Verdict on dev, written before adoption
 
 **Does D improve on C? In hybrid mode, no. In keyword mode, yes on dev, provisionally.** The test split was
 not touched, so none of this meets the decision rule yet.
@@ -30,16 +87,16 @@ Every interval above includes zero or touches it, and 28 queries cannot separate
 → 0.742 (+0.027), under half the headline +0.060. The same check for hybrid D is 0.759 → 0.732, a loss, and for C+D
 0.782 → 0.791. Keyword's folds picked different settings each time. Expect closer to +0.03 than +0.06.
 
-## Frozen settings, not active
+## Frozen settings
 
-`SPARSE_WEIGHTS` in `web/lib/rank.ts` stays at weight 0 and no shard is published, so this branch ranks as baseline.
+`SPARSE_WEIGHTS` in `web/lib/rank.ts` holds the keyword setting and weight 0 for hybrid. The two hybrid rows were not adopted.
 
 | | Setting |
 | --- | --- |
 | Index | `titled` input, `top3` pooling, 400 tokens per lecture |
-| Keyword | form `z`, weight 0.5 |
-| Hybrid, D alone | form `ratio`, weight 1 |
-| Hybrid, with C | form `ratio`, weight 0.5 |
+| Keyword (adopted) | form `z`, weight 0.5 |
+| Hybrid, D alone (not adopted) | form `ratio`, weight 1 |
+| Hybrid, with C (not adopted) | form `ratio`, weight 0.5 |
 
 ## All query types, dev MRR
 
@@ -125,23 +182,22 @@ sensible with some noise: "gradient" added descent and minimize, but also java a
 
 ## Limits
 
-- Dev only, 28 paraphrase queries, Claude-written queries and labels. Every setting here is the best of a grid.
+- Claude wrote every query and label, on both splits. Every setting here is the best of a grid on dev.
 - Measured on the 120-course sample. All-CS has more competing lectures.
 - Moment quality was not measured. Lectures lifted by D open at the passage where the winning token peaked, a real
   caption, but nobody has judged whether it is a good place to start.
-- Not run in a browser, since no shard is published. Tested in Node through the shared runtime only.
 
 ## Verification
 
-From `web/`: `npm test` 97 (96 pass, 1 model test skipped), `npm run typecheck` passed, `npm run search:check` 24 real-corpus
-cases passed, `npm run build` passed at 23.2 MB. Ruff passed from the root. The TypeScript tokenizer matched the Python one
-on all 436 fixture cases.
+From `web/`, as adopted with shards published: `npm test` 98 (97 pass, 1 model test skipped), `npm run typecheck` passed,
+`npm run search:check` 24 real-corpus cases passed, `npm run build` passed at 26.3 MB. Ruff passed from the root. The TypeScript
+tokenizer matched the Python one on all 436 fixture cases.
 
 Inside the tuning run: baseline keyword 0.715, hybrid 0.759 and C 0.782 reproduced exactly before any D number, and shards at
 weight 0 changed 0 of 404 dev rows. Two mutations were tried, removing the no-real-match gate and the anchor credit; tests
-caught both. `web/public/search` holds no `sparse-` or `questions-` file.
+caught both.
 
-To reproduce, from `web/`:
+To reproduce the encoding and grid, from `web/`:
 
 ```sh
 npm run sparse:prepare
@@ -152,6 +208,6 @@ npm run sparse:tune
 
 ## Next
 
-1. Evaluate baseline, C, D and C+D at the settings above on the human-written paraphrase set, with no tuning. That one run
-   decides C and D together, and the reweighting finding above is why it matters more for D than for C.
-2. If keyword D passes: try delta encoding the postings and fixing the short-lecture bias, on dev only, then all-CS.
+1. Merge into `main` and deploy, when the user asks. Publish the shards first (commands above).
+2. Optional, on dev only: delta encode the postings to shrink the download, and test the short-lecture bias.
+3. All-CS: generate questions (about 3.8 h), encode passages, and rerun these checks. The current shards cover the 120-course sample only.

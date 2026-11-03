@@ -25,6 +25,7 @@
     "questions:publish": "node scripts/publish-questions.ts",
     "questions:tune": "node scripts/tune-questions.ts",
     "sparse:prepare": "node scripts/sparse-prepare.ts",
+    "sparse:publish": "node scripts/publish-sparse.ts",
     "sparse:tune": "node scripts/tune-sparse.ts"
   },
   "engines": {

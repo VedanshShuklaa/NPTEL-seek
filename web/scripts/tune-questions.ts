@@ -32,7 +32,7 @@ const embedder = { dispose: async () => {}, embed: async (texts: string[], query
 } };
 const serveFrom = (first: string | null) => async (url: string | URL | Request) => {
   const name = String(url).split("/").at(-1)!;
-  if (name === "questions-manifest.json" && !first) return new Response("missing", { status: 404 });
+  if (name === "sparse-manifest.json" || (name === "questions-manifest.json" && !first)) return new Response("missing", { status: 404 });
   for (const folder of [first, searchFolder]) {
     if (!folder) continue;
     try { return new Response(await readFile(join(folder, name))); }

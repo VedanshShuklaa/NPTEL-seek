@@ -1,6 +1,10 @@
 # Generated student questions (option C): results
 
-Date: 3 November 2026. Branch: `feat/generated-questions`, not merged, not pushed, not deployed.
+**Update, 3 November 2026: adopted for hybrid mode by the user's decision, who dropped the human-written query set and accepted
+the failed typo guard. Keyword mode uses option D instead: see `2026-11-03-sparse-expansion.md`. The "held" verdict below is the
+record as first written.**
+
+Date: 3 November 2026. Branch: `feat/generated-questions`.
 Plan: `docs/research/2026-11-02-wording-mismatch.md`, section C. Implementation plan:
 `docs/superpowers/plans/2026-11-03-generated-questions.md`.
 

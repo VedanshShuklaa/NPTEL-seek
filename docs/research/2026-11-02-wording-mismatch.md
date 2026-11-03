@@ -43,6 +43,9 @@ Actions:
 3. Decision rule for every experiment below: tune on dev only; ship only if paraphrase MRR rises
    by at least 0.05 on the fresh test set and exact, acronym and typo MRR drop by no more than 0.01.
 
+   **Update, 3 November 2026:** the user dropped the human-written set and adopted C for hybrid and D for keyword. See
+   `2026-11-03-sparse-expansion.md`. Option E below was conditional on that set, so it needs a new condition before it runs.
+
 ## 2. Options, cheapest first
 
 ### A. Query-adaptive semantic weight (CPU, about a day)
