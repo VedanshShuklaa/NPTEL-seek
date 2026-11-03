@@ -1,0 +1,1989 @@
+{
+  "split": "dev",
+  "generated": "2026-11-03T12:42:12.510Z",
+  "plan": "docs/superpowers/plans/2026-11-03-sparse-expansion.md",
+  "reference": {
+    "keyword": {
+      "all": 0.91,
+      "types": {
+        "exact": 0.93,
+        "para": 0.715,
+        "acro": 0.956,
+        "typo": 1,
+        "var": 0.96,
+        "stop": 0.8
+      }
+    },
+    "hybrid": {
+      "all": 0.926,
+      "types": {
+        "exact": 0.941,
+        "para": 0.759,
+        "acro": 0.956,
+        "typo": 1,
+        "var": 0.97,
+        "stop": 0.9
+      }
+    },
+    "c": {
+      "all": 0.926,
+      "types": {
+        "exact": 0.937,
+        "para": 0.782,
+        "acro": 0.953,
+        "typo": 1,
+        "var": 0.98,
+        "stop": 0.767
+      }
+    }
+  },
+  "chosen": {
+    "shape": {
+      "input": "titled",
+      "pooling": "top3",
+      "topK": 400
+    },
+    "shapeHeldGuards": true,
+    "keyword": {
+      "weight": 0.5,
+      "form": "z"
+    },
+    "hybrid": {
+      "weight": 1,
+      "form": "ratio"
+    },
+    "cPlusD": {
+      "weight": 0.5,
+      "form": "ratio"
+    }
+  },
+  "bytes": {
+    "index": 1493871,
+    "meta": 177674,
+    "postings": 527680
+  },
+  "weightZeroDiffers": {
+    "keyword": 0,
+    "hybrid": 0
+  },
+  "comparisons": {
+    "keywordDAgainstBaseline": {
+      "paraphrase": {
+        "n": 28,
+        "up": 8,
+        "down": 1,
+        "change": 0.06,
+        "low": -0.031,
+        "high": 0.144
+      },
+      "all": {
+        "n": 202,
+        "up": 11,
+        "down": 1,
+        "change": 0.014,
+        "low": 0,
+        "high": 0.029
+      },
+      "types": {
+        "before": {
+          "all": 0.91,
+          "types": {
+            "exact": 0.93,
+            "para": 0.715,
+            "acro": 0.956,
+            "typo": 1,
+            "var": 0.96,
+            "stop": 0.8
+          }
+        },
+        "after": {
+          "all": 0.924,
+          "types": {
+            "exact": 0.932,
+            "para": 0.775,
+            "acro": 0.956,
+            "typo": 1,
+            "var": 0.97,
+            "stop": 0.9
+          }
+        }
+      },
+      "agreement": {
+        "before": {
+          "pairs": 80,
+          "top1": 0.775
+        },
+        "after": {
+          "pairs": 80,
+          "top1": 0.788
+        }
+      },
+      "weakChanged": 0,
+      "latencyMs": {
+        "before": {
+          "median": 19.644,
+          "p95": 31.639
+        },
+        "after": {
+          "median": 18.35,
+          "p95": 22.874
+        }
+      },
+      "moved": [
+        {
+          "query": "betweenness centrality",
+          "type": "exact",
+          "before": 0.333,
+          "after": 0.5,
+          "top": "106105154/4"
+        },
+        {
+          "query": "removing redundancy from database tables",
+          "type": "para",
+          "before": 0.2,
+          "after": 0.5,
+          "top": "106106361/8"
+        },
+        {
+          "query": "choosing a coordinator among distributed processes",
+          "type": "para",
+          "before": 0.5,
+          "after": 1,
+          "top": "106104182/8"
+        },
+        {
+          "query": "breaking source code into tokens",
+          "type": "para",
+          "before": 0.5,
+          "after": 1,
+          "top": "106105190/7"
+        },
+        {
+          "query": "structure where the smallest element is always at the root",
+          "type": "para",
+          "before": 0.25,
+          "after": 0.5,
+          "top": "106106127/34"
+        },
+        {
+          "query": "long run equilibrium between non stationary series",
+          "type": "para",
+          "before": 0.5,
+          "after": 1,
+          "top": "106101578/37"
+        },
+        {
+          "query": "ranking web pages by their incoming links",
+          "type": "para",
+          "before": 1,
+          "after": 0.2,
+          "top": "106104182/20"
+        },
+        {
+          "query": "friends of my friends tend to become my friends",
+          "type": "para",
+          "before": 0.143,
+          "after": 0.333,
+          "top": "106106169/34"
+        },
+        {
+          "query": "always run the task whose deadline is closest",
+          "type": "para",
+          "before": 0.333,
+          "after": 0.5,
+          "top": "106105229/14"
+        },
+        {
+          "query": "converting a sensor voltage into a digital number",
+          "type": "para",
+          "before": 0.25,
+          "after": 0.333,
+          "top": "106105193/12"
+        },
+        {
+          "query": "bitcoin miners",
+          "type": "var",
+          "before": 0.5,
+          "after": 1,
+          "top": "106105235/11"
+        },
+        {
+          "query": "or gate",
+          "type": "stop",
+          "before": 0.5,
+          "after": 1,
+          "top": "106103180/2"
+        }
+      ]
+    },
+    "hybridCAgainstBaseline": {
+      "paraphrase": {
+        "n": 28,
+        "up": 5,
+        "down": 2,
+        "change": 0.023,
+        "low": -0.052,
+        "high": 0.101
+      },
+      "all": {
+        "n": 202,
+        "up": 6,
+        "down": 6,
+        "change": 0,
+        "low": -0.014,
+        "high": 0.014
+      },
+      "types": {
+        "before": {
+          "all": 0.926,
+          "types": {
+            "exact": 0.941,
+            "para": 0.759,
+            "acro": 0.956,
+            "typo": 1,
+            "var": 0.97,
+            "stop": 0.9
+          }
+        },
+        "after": {
+          "all": 0.926,
+          "types": {
+            "exact": 0.937,
+            "para": 0.782,
+            "acro": 0.953,
+            "typo": 1,
+            "var": 0.98,
+            "stop": 0.767
+          }
+        }
+      },
+      "agreement": {
+        "before": {
+          "pairs": 80,
+          "top1": 0.725
+        },
+        "after": {
+          "pairs": 80,
+          "top1": 0.788
+        }
+      },
+      "weakChanged": 0,
+      "latencyMs": {
+        "before": {
+          "median": 58.755,
+          "p95": 72.748
+        },
+        "after": {
+          "median": 58.58,
+          "p95": 67.639
+        }
+      },
+      "moved": [
+        {
+          "query": "resnet",
+          "type": "exact",
+          "before": 0.5,
+          "after": 0.333,
+          "top": "106105163/14"
+        },
+        {
+          "query": "caesar cipher",
+          "type": "exact",
+          "before": 0.5,
+          "after": 0.333,
+          "top": "106107155/4"
+        },
+        {
+          "query": "finding hidden themes in a collection of documents",
+          "type": "para",
+          "before": 0,
+          "after": 0.143,
+          "top": "106106211/12"
+        },
+        {
+          "query": "removing redundancy from database tables",
+          "type": "para",
+          "before": 0.25,
+          "after": 0.333,
+          "top": "106105175/6"
+        },
+        {
+          "query": "choosing a coordinator among distributed processes",
+          "type": "para",
+          "before": 0.333,
+          "after": 1,
+          "top": "106104182/8"
+        },
+        {
+          "query": "breaking source code into tokens",
+          "type": "para",
+          "before": 1,
+          "after": 0.333,
+          "top": "106105190/16"
+        },
+        {
+          "query": "structure where the smallest element is always at the root",
+          "type": "para",
+          "before": 0.167,
+          "after": 0.25,
+          "top": "106106127/34"
+        },
+        {
+          "query": "long run equilibrium between non stationary series",
+          "type": "para",
+          "before": 0.5,
+          "after": 1,
+          "top": "106101578/37"
+        },
+        {
+          "query": "friends of my friends tend to become my friends",
+          "type": "para",
+          "before": 0.5,
+          "after": 0.333,
+          "top": "106106169/40"
+        },
+        {
+          "query": "nmt",
+          "type": "acro",
+          "before": 0.25,
+          "after": 0.2,
+          "top": "106106211/77"
+        },
+        {
+          "query": "recursive algorithm",
+          "type": "var",
+          "before": 0.5,
+          "after": 1,
+          "top": "106105192/30"
+        },
+        {
+          "query": "or gate",
+          "type": "stop",
+          "before": 1,
+          "after": 0.333,
+          "top": "106105161/60"
+        }
+      ]
+    },
+    "hybridDAgainstBaseline": {
+      "paraphrase": {
+        "n": 28,
+        "up": 4,
+        "down": 2,
+        "change": 0.012,
+        "low": -0.042,
+        "high": 0.068
+      },
+      "all": {
+        "n": 202,
+        "up": 6,
+        "down": 2,
+        "change": 0.007,
+        "low": -0.003,
+        "high": 0.017
+      },
+      "types": {
+        "before": {
+          "all": 0.926,
+          "types": {
+            "exact": 0.941,
+            "para": 0.759,
+            "acro": 0.956,
+            "typo": 1,
+            "var": 0.97,
+            "stop": 0.9
+          }
+        },
+        "after": {
+          "all": 0.932,
+          "types": {
+            "exact": 0.946,
+            "para": 0.771,
+            "acro": 0.956,
+            "typo": 1,
+            "var": 0.98,
+            "stop": 0.9
+          }
+        }
+      },
+      "agreement": {
+        "before": {
+          "pairs": 80,
+          "top1": 0.725
+        },
+        "after": {
+          "pairs": 80,
+          "top1": 0.788
+        }
+      },
+      "weakChanged": 0,
+      "latencyMs": {
+        "before": {
+          "median": 58.755,
+          "p95": 72.748
+        },
+        "after": {
+          "median": 51.495,
+          "p95": 56.031
+        }
+      },
+      "moved": [
+        {
+          "query": "use case",
+          "type": "exact",
+          "before": 0.5,
+          "after": 1,
+          "top": "106105224/4"
+        },
+        {
+          "query": "skip connections in very deep networks",
+          "type": "para",
+          "before": 1,
+          "after": 0.5,
+          "top": "106105215/56"
+        },
+        {
+          "query": "removing redundancy from database tables",
+          "type": "para",
+          "before": 0.25,
+          "after": 0.5,
+          "top": "106106361/8"
+        },
+        {
+          "query": "choosing a coordinator among distributed processes",
+          "type": "para",
+          "before": 0.333,
+          "after": 0.5,
+          "top": "106104182/9"
+        },
+        {
+          "query": "structure where the smallest element is always at the root",
+          "type": "para",
+          "before": 0.167,
+          "after": 0.25,
+          "top": "106106127/34"
+        },
+        {
+          "query": "long run equilibrium between non stationary series",
+          "type": "para",
+          "before": 0.5,
+          "after": 1,
+          "top": "106101578/37"
+        },
+        {
+          "query": "friends of my friends tend to become my friends",
+          "type": "para",
+          "before": 0.5,
+          "after": 0.333,
+          "top": "106106169/34"
+        },
+        {
+          "query": "cache",
+          "type": "var",
+          "before": 0.5,
+          "after": 1,
+          "top": "106102229/19"
+        }
+      ]
+    },
+    "hybridDAgainstC": {
+      "paraphrase": {
+        "n": 28,
+        "up": 2,
+        "down": 3,
+        "change": -0.011,
+        "low": -0.08,
+        "high": 0.06
+      },
+      "all": {
+        "n": 202,
+        "up": 8,
+        "down": 4,
+        "change": 0.006,
+        "low": -0.008,
+        "high": 0.021
+      },
+      "types": {
+        "before": {
+          "all": 0.926,
+          "types": {
+            "exact": 0.937,
+            "para": 0.782,
+            "acro": 0.953,
+            "typo": 1,
+            "var": 0.98,
+            "stop": 0.767
+          }
+        },
+        "after": {
+          "all": 0.932,
+          "types": {
+            "exact": 0.946,
+            "para": 0.771,
+            "acro": 0.956,
+            "typo": 1,
+            "var": 0.98,
+            "stop": 0.9
+          }
+        }
+      },
+      "agreement": {
+        "before": {
+          "pairs": 80,
+          "top1": 0.788
+        },
+        "after": {
+          "pairs": 80,
+          "top1": 0.788
+        }
+      },
+      "weakChanged": 0,
+      "latencyMs": {
+        "before": {
+          "median": 58.58,
+          "p95": 67.639
+        },
+        "after": {
+          "median": 51.495,
+          "p95": 56.031
+        }
+      },
+      "moved": [
+        {
+          "query": "resnet",
+          "type": "exact",
+          "before": 0.333,
+          "after": 0.5,
+          "top": "106105163/14"
+        },
+        {
+          "query": "caesar cipher",
+          "type": "exact",
+          "before": 0.333,
+          "after": 0.5,
+          "top": "106107155/3"
+        },
+        {
+          "query": "use case",
+          "type": "exact",
+          "before": 0.5,
+          "after": 1,
+          "top": "106105224/4"
+        },
+        {
+          "query": "skip connections in very deep networks",
+          "type": "para",
+          "before": 1,
+          "after": 0.5,
+          "top": "106105215/56"
+        },
+        {
+          "query": "finding hidden themes in a collection of documents",
+          "type": "para",
+          "before": 0.143,
+          "after": 0,
+          "top": "106106575/14"
+        },
+        {
+          "query": "removing redundancy from database tables",
+          "type": "para",
+          "before": 0.333,
+          "after": 0.5,
+          "top": "106106361/8"
+        },
+        {
+          "query": "choosing a coordinator among distributed processes",
+          "type": "para",
+          "before": 1,
+          "after": 0.5,
+          "top": "106104182/9"
+        },
+        {
+          "query": "breaking source code into tokens",
+          "type": "para",
+          "before": 0.333,
+          "after": 1,
+          "top": "106105190/7"
+        },
+        {
+          "query": "nmt",
+          "type": "acro",
+          "before": 0.2,
+          "after": 0.25,
+          "top": "106106211/77"
+        },
+        {
+          "query": "cache",
+          "type": "var",
+          "before": 0.5,
+          "after": 1,
+          "top": "106102229/19"
+        },
+        {
+          "query": "recursive algorithm",
+          "type": "var",
+          "before": 1,
+          "after": 0.5,
+          "top": "106106131/8"
+        },
+        {
+          "query": "or gate",
+          "type": "stop",
+          "before": 0.333,
+          "after": 1,
+          "top": "106103180/2"
+        }
+      ]
+    },
+    "hybridCPlusDAgainstC": {
+      "paraphrase": {
+        "n": 28,
+        "up": 2,
+        "down": 0,
+        "change": 0.009,
+        "low": 0,
+        "high": 0.024
+      },
+      "all": {
+        "n": 202,
+        "up": 5,
+        "down": 1,
+        "change": 0.007,
+        "low": 0,
+        "high": 0.014
+      },
+      "types": {
+        "before": {
+          "all": 0.926,
+          "types": {
+            "exact": 0.937,
+            "para": 0.782,
+            "acro": 0.953,
+            "typo": 1,
+            "var": 0.98,
+            "stop": 0.767
+          }
+        },
+        "after": {
+          "all": 0.933,
+          "types": {
+            "exact": 0.942,
+            "para": 0.791,
+            "acro": 0.953,
+            "typo": 1,
+            "var": 0.99,
+            "stop": 0.8
+          }
+        }
+      },
+      "agreement": {
+        "before": {
+          "pairs": 80,
+          "top1": 0.788
+        },
+        "after": {
+          "pairs": 80,
+          "top1": 0.738
+        }
+      },
+      "weakChanged": 0,
+      "latencyMs": {
+        "before": {
+          "median": 58.58,
+          "p95": 67.639
+        },
+        "after": {
+          "median": 54.943,
+          "p95": 60.429
+        }
+      },
+      "moved": [
+        {
+          "query": "resnet",
+          "type": "exact",
+          "before": 0.333,
+          "after": 0.25,
+          "top": "106105163/14"
+        },
+        {
+          "query": "use case",
+          "type": "exact",
+          "before": 0.5,
+          "after": 1,
+          "top": "106105224/4"
+        },
+        {
+          "query": "breaking source code into tokens",
+          "type": "para",
+          "before": 0.333,
+          "after": 0.5,
+          "top": "106105190/16"
+        },
+        {
+          "query": "structure where the smallest element is always at the root",
+          "type": "para",
+          "before": 0.25,
+          "after": 0.333,
+          "top": "106106127/34"
+        },
+        {
+          "query": "cache",
+          "type": "var",
+          "before": 0.5,
+          "after": 1,
+          "top": "106102229/19"
+        },
+        {
+          "query": "or gate",
+          "type": "stop",
+          "before": 0.333,
+          "after": 0.5,
+          "top": "106105161/60"
+        }
+      ]
+    }
+  },
+  "crossValidation": {
+    "keyword": {
+      "picks": [
+        "titled/top3/400/ratio/0.5",
+        "passage/top3/400/ratio/1",
+        "titled/top3/100/ratio/1",
+        "titled/top3/400/z/0.5",
+        "titled/top3/400/z/0.5"
+      ],
+      "referencePara": 0.715,
+      "crossValidatedPara": 0.742,
+      "referenceAll": 0.91,
+      "crossValidatedAll": 0.916
+    },
+    "hybrid": {
+      "picks": [
+        "titled/top3/400/ratio/1",
+        "titled/top3/400/ratio/1.5",
+        "titled/top3/400/ratio/1",
+        "off",
+        "titled/top3/400/ratio/1"
+      ],
+      "referencePara": 0.759,
+      "crossValidatedPara": 0.732,
+      "referenceAll": 0.926,
+      "crossValidatedAll": 0.927
+    },
+    "cPlusD": {
+      "picks": [
+        "titled/top3/400/ratio/0.25",
+        "titled/top3/400/ratio/0.5",
+        "titled/top3/400/ratio/0.5",
+        "titled/top3/400/ratio/0.5",
+        "titled/top3/400/ratio/0.5"
+      ],
+      "referencePara": 0.782,
+      "crossValidatedPara": 0.791,
+      "referenceAll": 0.926,
+      "crossValidatedAll": 0.93
+    }
+  },
+  "trials": [
+    {
+      "stage": "shape",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "passage",
+        "pooling": "max",
+        "topK": 100
+      },
+      "weight": {
+        "weight": 1,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.916,
+        "types": {
+          "exact": 0.934,
+          "para": 0.715,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "shape",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "passage",
+        "pooling": "max",
+        "topK": 200
+      },
+      "weight": {
+        "weight": 1,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.91,
+        "types": {
+          "exact": 0.934,
+          "para": 0.72,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.95,
+          "stop": 0.8
+        }
+      }
+    },
+    {
+      "stage": "shape",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "passage",
+        "pooling": "max",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 1,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.91,
+        "types": {
+          "exact": 0.934,
+          "para": 0.708,
+          "acro": 0.956,
+          "typo": 0.944,
+          "var": 0.96,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "shape",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "passage",
+        "pooling": "top3",
+        "topK": 100
+      },
+      "weight": {
+        "weight": 1,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.911,
+        "types": {
+          "exact": 0.935,
+          "para": 0.687,
+          "acro": 0.961,
+          "typo": 1,
+          "var": 0.96,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "shape",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "passage",
+        "pooling": "top3",
+        "topK": 200
+      },
+      "weight": {
+        "weight": 1,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.918,
+        "types": {
+          "exact": 0.935,
+          "para": 0.742,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.96,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "shape",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "passage",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 1,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.925,
+        "types": {
+          "exact": 0.935,
+          "para": 0.811,
+          "acro": 0.956,
+          "typo": 0.944,
+          "var": 0.96,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "shape",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "max",
+        "topK": 100
+      },
+      "weight": {
+        "weight": 1,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.915,
+        "types": {
+          "exact": 0.937,
+          "para": 0.709,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.8
+        }
+      }
+    },
+    {
+      "stage": "shape",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "max",
+        "topK": 200
+      },
+      "weight": {
+        "weight": 1,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.914,
+        "types": {
+          "exact": 0.937,
+          "para": 0.701,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.96,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "shape",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "max",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 1,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.916,
+        "types": {
+          "exact": 0.936,
+          "para": 0.705,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "shape",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 100
+      },
+      "weight": {
+        "weight": 1,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.922,
+        "types": {
+          "exact": 0.937,
+          "para": 0.759,
+          "acro": 0.961,
+          "typo": 1,
+          "var": 0.96,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "shape",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 200
+      },
+      "weight": {
+        "weight": 1,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.917,
+        "types": {
+          "exact": 0.937,
+          "para": 0.711,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "shape",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 1,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.925,
+        "types": {
+          "exact": 0.937,
+          "para": 0.762,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "keyword-weights",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 0.25,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.915,
+        "types": {
+          "exact": 0.932,
+          "para": 0.745,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.96,
+          "stop": 0.8
+        }
+      }
+    },
+    {
+      "stage": "keyword-weights",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 0.5,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.926,
+        "types": {
+          "exact": 0.937,
+          "para": 0.771,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "keyword-weights",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 1,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.925,
+        "types": {
+          "exact": 0.937,
+          "para": 0.762,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "keyword-weights",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 1.5,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.917,
+        "types": {
+          "exact": 0.939,
+          "para": 0.721,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.96,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "keyword-weights",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 2,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.914,
+        "types": {
+          "exact": 0.939,
+          "para": 0.698,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.96,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "keyword-weights",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 3,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.916,
+        "types": {
+          "exact": 0.939,
+          "para": 0.714,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.96,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "keyword-weights",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 0.25,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.921,
+        "types": {
+          "exact": 0.932,
+          "para": 0.771,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.8
+        }
+      }
+    },
+    {
+      "stage": "keyword-weights",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 0.5,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.924,
+        "types": {
+          "exact": 0.932,
+          "para": 0.775,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "keyword-weights",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 1,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.914,
+        "types": {
+          "exact": 0.939,
+          "para": 0.696,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.96,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "keyword-weights",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 1.5,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.909,
+        "types": {
+          "exact": 0.939,
+          "para": 0.684,
+          "acro": 0.924,
+          "typo": 1,
+          "var": 0.96,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "keyword-weights",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 2,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.912,
+        "types": {
+          "exact": 0.944,
+          "para": 0.684,
+          "acro": 0.924,
+          "typo": 1,
+          "var": 0.96,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "keyword-weights",
+      "mode": "keyword",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 3,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.917,
+        "types": {
+          "exact": 0.944,
+          "para": 0.719,
+          "acro": 0.924,
+          "typo": 1,
+          "var": 0.96,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 0.25,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.928,
+        "types": {
+          "exact": 0.946,
+          "para": 0.754,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 0.5,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.928,
+        "types": {
+          "exact": 0.946,
+          "para": 0.757,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 1,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.932,
+        "types": {
+          "exact": 0.946,
+          "para": 0.771,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 1.5,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.934,
+        "types": {
+          "exact": 0.952,
+          "para": 0.765,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 2,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.927,
+        "types": {
+          "exact": 0.952,
+          "para": 0.714,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 3,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.922,
+        "types": {
+          "exact": 0.95,
+          "para": 0.683,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 0.25,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.928,
+        "types": {
+          "exact": 0.946,
+          "para": 0.757,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 0.5,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.927,
+        "types": {
+          "exact": 0.946,
+          "para": 0.751,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.97,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 1,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.931,
+        "types": {
+          "exact": 0.952,
+          "para": 0.744,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 1.5,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.921,
+        "types": {
+          "exact": 0.952,
+          "para": 0.67,
+          "acro": 0.956,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 2,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.922,
+        "types": {
+          "exact": 0.957,
+          "para": 0.659,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "hybrid-weights",
+      "mode": "hybrid",
+      "withC": false,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 3,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.921,
+        "types": {
+          "exact": 0.957,
+          "para": 0.675,
+          "acro": 0.924,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "c-plus-d-weights",
+      "mode": "hybrid",
+      "withC": true,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 0.25,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.931,
+        "types": {
+          "exact": 0.943,
+          "para": 0.791,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.8
+        }
+      }
+    },
+    {
+      "stage": "c-plus-d-weights",
+      "mode": "hybrid",
+      "withC": true,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 0.5,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.933,
+        "types": {
+          "exact": 0.942,
+          "para": 0.791,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.99,
+          "stop": 0.8
+        }
+      }
+    },
+    {
+      "stage": "c-plus-d-weights",
+      "mode": "hybrid",
+      "withC": true,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 1,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.931,
+        "types": {
+          "exact": 0.942,
+          "para": 0.76,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.99,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "c-plus-d-weights",
+      "mode": "hybrid",
+      "withC": true,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 1.5,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.933,
+        "types": {
+          "exact": 0.946,
+          "para": 0.742,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.99,
+          "stop": 1
+        }
+      }
+    },
+    {
+      "stage": "c-plus-d-weights",
+      "mode": "hybrid",
+      "withC": true,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 2,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.931,
+        "types": {
+          "exact": 0.946,
+          "para": 0.742,
+          "acro": 0.924,
+          "typo": 1,
+          "var": 0.99,
+          "stop": 1
+        }
+      }
+    },
+    {
+      "stage": "c-plus-d-weights",
+      "mode": "hybrid",
+      "withC": true,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 3,
+        "form": "ratio"
+      },
+      "scores": {
+        "all": 0.931,
+        "types": {
+          "exact": 0.946,
+          "para": 0.75,
+          "acro": 0.924,
+          "typo": 1,
+          "var": 0.99,
+          "stop": 1
+        }
+      }
+    },
+    {
+      "stage": "c-plus-d-weights",
+      "mode": "hybrid",
+      "withC": true,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 0.25,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.931,
+        "types": {
+          "exact": 0.944,
+          "para": 0.79,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.8
+        }
+      }
+    },
+    {
+      "stage": "c-plus-d-weights",
+      "mode": "hybrid",
+      "withC": true,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 0.5,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.929,
+        "types": {
+          "exact": 0.944,
+          "para": 0.772,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.98,
+          "stop": 0.8
+        }
+      }
+    },
+    {
+      "stage": "c-plus-d-weights",
+      "mode": "hybrid",
+      "withC": true,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 1,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.93,
+        "types": {
+          "exact": 0.949,
+          "para": 0.732,
+          "acro": 0.953,
+          "typo": 1,
+          "var": 0.99,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "c-plus-d-weights",
+      "mode": "hybrid",
+      "withC": true,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 1.5,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.928,
+        "types": {
+          "exact": 0.949,
+          "para": 0.75,
+          "acro": 0.892,
+          "typo": 1,
+          "var": 0.99,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "c-plus-d-weights",
+      "mode": "hybrid",
+      "withC": true,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 2,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.931,
+        "types": {
+          "exact": 0.954,
+          "para": 0.753,
+          "acro": 0.892,
+          "typo": 1,
+          "var": 0.99,
+          "stop": 0.9
+        }
+      }
+    },
+    {
+      "stage": "c-plus-d-weights",
+      "mode": "hybrid",
+      "withC": true,
+      "shape": {
+        "input": "titled",
+        "pooling": "top3",
+        "topK": 400
+      },
+      "weight": {
+        "weight": 3,
+        "form": "z"
+      },
+      "scores": {
+        "all": 0.931,
+        "types": {
+          "exact": 0.954,
+          "para": 0.735,
+          "acro": 0.892,
+          "typo": 1,
+          "var": 0.99,
+          "stop": 1
+        }
+      }
+    }
+  ]
+}

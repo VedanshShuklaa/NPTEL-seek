@@ -37,6 +37,7 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
 | Claude | Paraphrase plan option B, vector pseudo-relevance feedback (user, 3 Nov), branch `feat/vector-prf` from `feat/v3-phase0` | `web/lib/search.ts` (new `rocchio`), `web/lib/search-runtime.ts`, `web/tests/prf.test.ts`, `reports/search-eval-prf.json` | Done, tested, not adopted (fails the decision rule). See the session log |
 | Claude | Paraphrase plan option C, generated student questions (user, 3 Nov), branch `feat/generated-questions` from `feat/v3-phase0` with the uncommitted label audit in the working tree | `web/lib/questions.ts`, `web/lib/rank.ts`, `web/lib/search-runtime.ts`, `web/scripts/*question*`, `web/scripts/eval-search.ts`, `web/tests/question*`, `web/package.json`, `data/generated-questions/`, `reports/search-eval-questions.json`, `docs/research/2026-11-03-generated-questions.md`, plan `docs/superpowers/plans/2026-11-03-generated-questions.md` | Done, tested, held, not adopted (fails the typo guard by one query; no human-written set). See the session log. Local Ollama stopped; question shards removed from `web/public/search` |
 | Claude | Integration (user, 3 Nov): `feat/v3-phase0` to `main` by PR, then fast-forward `feat/v3-phase0` to `feat/generated-questions` locally. Question files stay unpublished, so ranking is unchanged | Git branches, `PROGRESS.md` | Done: PR #3 merged, `main` merged back into `feat/v3-phase0` and pushed. Next is option D; steps are in the latest session log |
+| Claude | Paraphrase plan option D, sparse expansion, tested against option C (user, 3 Nov), branch `feat/sparse-expansion` from `feat/v3-phase0` | `web/lib/wordpiece.ts`, `web/lib/sparse.ts`, `web/lib/rank.ts`, `web/lib/search-runtime.ts`, `web/scripts/*sparse*`, `web/scripts/search-artifacts.ts`, `web/package.json`, `web/tests/sparse*`, `web/tests/wordpiece*`, `data/sparse-expansion/`, `reports/sparse-tuning-dev.json`, `docs/research/2026-11-03-sparse-expansion.md`, plan `docs/superpowers/plans/2026-11-03-sparse-expansion.md` | Done on dev, committed on its branch, not pushed or merged, held for the human-written set. Test split untouched; nothing written to `web/public/search`; `SPARSE_WEIGHTS` stays 0. See the session log |
 | Claude | v3 Phase 0 on branch `feat/v3-phase0`. Hosting stays on Vercel only (user decision, 2 Nov); P0.1 deploy-size reduction done, then short forms, integrity check v1, untimed-lecture matching, all-CS index | `web/lib/glossary.ts`, `web/lib/query.ts`, `web/lib/discovery.ts`, new integrity script and report, `PROGRESS.md` | P0.1 done and committed (`23fdaaf`, not deployed). Cloudflare is out: test Worker `nptel-seek` was deleted by the user on 2 November 2026 (`npx wrangler@4 delete --name nptel-seek`, "Successfully deleted nptel-seek"). All-CS embedding run finished (`data/cs-all/embed.log` ends with exit 0, output in `data/search-embeddings/bcd50e1b36c9362164557057/export`) |
 
 ## Done before this continuation
@@ -179,6 +180,19 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
   proposal and acceptance cases; its historical status may be superseded by this file.
 
 ## Latest session log
+
+- 2026-11-03 — Claude: paraphrase plan option D (sparse expansion) tested against option C at the user's request, on branch
+  `feat/sparse-expansion` from `feat/v3-phase0` at `7a48bb1`. Committed on that branch at the user's request after the results
+  were in; not pushed, not merged. User decision: keep the branch, leave D off, and let the human-written set decide. Record: `docs/research/2026-11-03-sparse-expansion.md`; numbers:
+  `reports/sparse-tuning-dev.json`. `doc-v3-distill` (Apache-2.0) encoded 69,327 passages in about a minute per input form on
+  the RTX 4050. Dev paraphrase: keyword 0.715 → 0.775 (+0.060, interval −0.031 to +0.144, 8 up, 1 down; cross-validated
+  only +0.027), where C does nothing. Hybrid: C 0.782, D alone 0.771, C+D 0.791, so **D does not improve on C in hybrid**
+  and C+D falls far short of +0.05. Weak flag unchanged; keyword mode's index download grows 2.39 → 4.06 MB. Finding: about
+  81% of the sparse score on moved queries comes from words the lecture does say, so D mostly reweights rather than
+  expands, and may gain less on human wording. Verification: `npm test` 97 (96 pass, 1 skipped), typecheck, `search:check` 24,
+  build 23.2 MB, ruff, two mutations caught. The test split was not used; no browser run, since nothing is published.
+  **Next action:** the user collects the 100+ human-written paraphrase queries. Then run
+  baseline, C, D and C+D once at the frozen settings in the record, with no tuning. F and E stay as ordered below.
 
 - 2026-11-03 — Claude: integration finished. The user merged PR #3 (`main` at `60463af`). Merged `main`
   into `feat/v3-phase0` (`fb6f30c`, no file changes) and pushed it, so pushing is safe again. `main` holds
