@@ -15,6 +15,7 @@ import typer
 from seek import goal1 as goal1_lib
 from seek import pipeline
 from seek.client import PoliteClient
+from seek.mismatch import mismatch_check
 from seek.nptel import course_url, parse_course
 from seek.state import LectureStore
 from seek.transcript_pdf import fetch_pdf_lane, pdf_timing_check
@@ -184,6 +185,52 @@ def goal1_transcribe(
     )
     typer.echo(json.dumps(asdict(result), indent=1))
     typer.echo(json.dumps(goal1_lib.status_summary(store), indent=1))
+    store.close()
+
+
+@goal1.command("mismatch-check")
+def goal1_mismatch_check(
+    sample: int = 200,
+    data: Goal1Data = Path("data/goal1"),
+    raw: RawCache = Path("data/raw"),
+    reports: ReportsDir = Path("reports"),
+    interval: Interval = 3.0,
+) -> None:
+    """List official text that may belong to another lecture, for a person to review."""
+    store = LectureStore(data / "state.sqlite")
+    with PoliteClient(raw, min_interval=interval) as client:
+        report = mismatch_check(store, client, YouTubeClient(), data, sample=sample)
+    reports.mkdir(parents=True, exist_ok=True)
+    (reports / "goal1-mismatch.json").write_text(json.dumps(report, indent=1))
+    typer.echo(json.dumps({k: v for k, v in report.items() if k != "rows"}, indent=1))
+    store.close()
+
+
+@goal1.command("chunk")
+def goal1_chunk(
+    data: Goal1Data = Path("data/goal1"),
+    raw: RawCache = Path("data/raw"),
+    quarantine: Path = Path("config/goal1-quarantine.json"),
+) -> None:
+    """Write chunks_en.jsonl and the listing files the web build reads."""
+    store = LectureStore(data / "state.sqlite")
+    excluded = goal1_lib.read_quarantine(quarantine, store)
+    with PoliteClient(raw, min_interval=0) as client:
+        summary = goal1_lib.write_chunks(store, client, data, quarantine=excluded)
+    typer.echo(json.dumps(summary, indent=1))
+    store.close()
+
+
+@goal1.command("report")
+def goal1_report(
+    data: Goal1Data = Path("data/goal1"), reports: ReportsDir = Path("reports")
+) -> None:
+    """Write reports/goal1-status.json: lecture status per course and what failed."""
+    store = LectureStore(data / "state.sqlite")
+    report = goal1_lib.build_status_report(store)
+    reports.mkdir(parents=True, exist_ok=True)
+    (reports / "goal1-status.json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
+    typer.echo(json.dumps({k: report[k] for k in ("counts", "coverage", "sources")}, indent=1))
     store.close()
 
 

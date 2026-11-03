@@ -5,15 +5,17 @@ import logging
 import threading
 import time
 from collections import Counter
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from seek.chunk import windows
 from seek.client import PoliteClient
 from seek.nptel import Downloads, course_url, downloads_url, parse_course, parse_downloads
 from seek.pipeline import subtitle_status
-from seek.state import OFFICIAL_CAPTIONS, OFFICIAL_PDF, Lecture, LectureStore
+from seek.state import OFFICIAL_CAPTIONS, OFFICIAL_PDF, Key, Lecture, LectureStore
 from seek.vtt import Cue, parse_vtt
 
 log = logging.getLogger(__name__)
@@ -27,6 +29,7 @@ BLOCK_PAUSE_S = 3600.0
 MAX_BLOCK_PAUSE_S = 12 * 3600.0
 IDLE_POLL_S = 30.0
 PROGRESS_EVERY = 50
+MAX_WINDOW_MS = 60_000
 
 
 @dataclass
@@ -358,4 +361,205 @@ def status_summary(store: LectureStore) -> dict[str, Any]:
         "stages": store.stage_counts(),
         "sources": dict(sources),
         "failure_reasons": dict(reasons.most_common()),
+    }
+
+
+def _chunk_lesson_ids(lectures: list[Lecture]) -> dict[Key, int | str]:
+    """Lesson IDs for the web index, which keys a lecture by course and lesson.
+
+    NPTEL reuses an ID for extras such as live sessions; those get a video suffix so that two
+    videos never merge into one lecture. Every other ID stays a number, as earlier scrapes wrote.
+    """
+    videos: Counter[tuple[str, str]] = Counter()
+    for lecture in lectures:
+        videos[(lecture.course_id, lecture.lesson_id)] += 1
+    ids: dict[Key, int | str] = {}
+    for lecture in lectures:
+        lesson = lecture.lesson_id
+        if videos[(lecture.course_id, lesson)] > 1:
+            ids[lecture.key] = f"{lesson}-{lecture.youtube_id}"
+        else:
+            ids[lecture.key] = int(lesson) if lesson.isdigit() else lesson
+    return ids
+
+
+def _concepts(client: PoliteClient, course_id: str) -> dict[str, str | None]:
+    """NPTEL's concept notes, read only from the cache. A missing note is not worth a request."""
+    cached = client.cached(course_url(course_id))
+    if cached is None or cached.status != 200:
+        return {}
+    try:
+        _, lessons = parse_course(course_id, json.loads(cached.body))
+    except _BAD_PAYLOAD:
+        return {}
+    return {str(lesson["lesson_id"]): lesson.get("concepts_covered") for lesson in lessons}
+
+
+def read_quarantine(path: Path, store: LectureStore) -> set[Key]:
+    """Lectures a person has reviewed and excluded, by lesson or by whole course."""
+    if not Path(path).exists():
+        return set()
+    listed = json.loads(Path(path).read_text())
+    courses = {row["course_id"] for row in listed.get("courses", [])}
+    lessons = {(row["course_id"], str(row["lesson_id"])) for row in listed.get("lessons", [])}
+    return {
+        lecture.key
+        for lecture in store.lectures()
+        if lecture.course_id in courses or (lecture.course_id, lecture.lesson_id) in lessons
+    }
+
+
+def write_chunks(
+    store: LectureStore,
+    client: PoliteClient,
+    root: Path,
+    *,
+    quarantine: Collection[Key] = frozenset(),
+) -> dict[str, Any]:
+    """Cut every finished transcript into 30-60 s windows, in the format the web build reads."""
+    lectures = sorted(
+        store.lectures(),
+        key=lambda row: (
+            row.course_id,
+            int(row.lesson_id) if row.lesson_id.isdigit() else 0,
+            row.youtube_id or "",
+        ),
+    )
+    lesson_ids = _chunk_lesson_ids(lectures)
+    processed = Path(root) / "processed"
+    processed.mkdir(parents=True, exist_ok=True)
+    excluded: list[dict[str, Any]] = []
+    windows_over_limit = 0
+    chunks = 0
+    quarantined = 0
+
+    with (processed / "chunks_en.jsonl").open("w", encoding="utf-8") as out:
+        for lecture in lectures:
+            if lecture.status != "done":
+                continue
+            if lecture.key in quarantine:
+                quarantined += 1
+                continue
+            document = read_transcript(transcript_path(root, lecture))
+            cues = document["cues"]
+            reference = {"course_id": lecture.course_id, "lesson_id": lecture.lesson_id}
+            if any(b.start_ms < a.start_ms for a, b in zip(cues, cues[1:], strict=False)):
+                excluded.append({**reference, "reason": "non_monotonic_timestamps"})
+                continue
+            lesson_id = lesson_ids[lecture.key]
+            for window in windows(cues):
+                if window.end_ms - window.start_ms > MAX_WINDOW_MS:
+                    windows_over_limit += 1
+                    continue
+                row = {
+                    "id": f"en-{lecture.course_id}-{lesson_id}-{window.start_ms}",
+                    "lang": "en",
+                    "course_id": lecture.course_id,
+                    "lesson_id": lesson_id,
+                    "start_s": window.start_ms / 1000,
+                    "end_s": window.end_ms / 1000,
+                    "text": window.text,
+                    "youtube_id": lecture.youtube_id,
+                    "title": lecture.title,
+                    "week": lecture.week,
+                    "course_title": lecture.course_title,
+                    "source": document["source"],
+                    "timing": document["timing"],
+                    "tier": lecture.tier,
+                }
+                out.write(json.dumps(row, ensure_ascii=False) + "\n")
+                chunks += 1
+
+    _write_listing_files(store, client, processed, lectures, lesson_ids, quarantine)
+    return {
+        "chunks": chunks,
+        "quarantined": quarantined,
+        "windows_over_60_s": windows_over_limit,
+        "excluded_lectures": excluded,
+    }
+
+
+def _write_listing_files(
+    store: LectureStore,
+    client: PoliteClient,
+    processed: Path,
+    lectures: list[Lecture],
+    lesson_ids: dict[Key, int | str],
+    quarantine: Collection[Key],
+) -> None:
+    """``slice``, ``courses`` and ``lessons``: what the web build reads beside the chunks."""
+    courses = sorted(store.courses().values(), key=lambda row: row["course_id"])
+    with (processed / "slice.jsonl").open("w", encoding="utf-8") as out:
+        for course in courses:
+            if course["status"] == "ok":
+                row = {"course_id": course["course_id"], "title": course["title"]}
+                out.write(json.dumps({**row, "tier": course["tier"]}, ensure_ascii=False) + "\n")
+    with (processed / "courses.jsonl").open("w", encoding="utf-8") as out:
+        for course in courses:
+            out.write(json.dumps(course, ensure_ascii=False) + "\n")
+
+    concepts = {course["course_id"]: _concepts(client, course["course_id"]) for course in courses}
+    with (processed / "lessons.jsonl").open("w", encoding="utf-8") as out:
+        for lecture in lectures:
+            usable = lecture.status == "done" and lecture.key not in quarantine
+            row = {
+                "course_id": lecture.course_id,
+                "lesson_id": lesson_ids[lecture.key],
+                "week": lecture.week,
+                "title": lecture.title,
+                "youtube_id": lecture.youtube_id,
+                "concepts_covered": concepts.get(lecture.course_id, {}).get(lecture.lesson_id),
+                "subs": {"English": lecture.vtt_url} if lecture.vtt_url else {},
+                "fetch": {"English": "ok"} if usable else {},
+            }
+            out.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def build_status_report(store: LectureStore) -> dict[str, Any]:
+    """Lecture status per course and every lecture that ended without text, with its reason."""
+    per_course: dict[str, Counter[str]] = {}
+    sources: dict[str, Counter[str]] = {}
+    failed: list[dict[str, Any]] = []
+    for lecture in store.lectures():
+        tally = per_course.setdefault(lecture.course_id, Counter())
+        tally["lectures"] += 1
+        tally[lecture.status] += 1
+        if lecture.source:
+            sources.setdefault(lecture.course_id, Counter())[lecture.source] += 1
+        if lecture.status == "failed":
+            failed.append(
+                {
+                    "course_id": lecture.course_id,
+                    "lesson_id": lecture.lesson_id,
+                    "youtube_id": lecture.youtube_id,
+                    "title": lecture.title,
+                    "error": lecture.error,
+                }
+            )
+
+    courses = store.courses()
+    rows = [
+        {
+            "course_id": course_id,
+            "title": courses.get(course_id, {}).get("title"),
+            "tier": courses.get(course_id, {}).get("tier"),
+            "lectures": tally["lectures"],
+            "done": tally["done"],
+            "pending": tally["pending"],
+            "failed": tally["failed"],
+            "sources": dict(sources.get(course_id, {})),
+        }
+        for course_id, tally in sorted(per_course.items())
+    ]
+    summary = status_summary(store)
+    total = summary["counts"]["lectures"]
+    return {
+        "generated": datetime.now(UTC).isoformat(timespec="seconds"),
+        **summary,
+        "coverage": round(summary["counts"]["done"] / total, 4) if total else 0.0,
+        "course_errors": {
+            course_id: row["error"] for course_id, row in courses.items() if row["status"] != "ok"
+        },
+        "courses": rows,
+        "failed_lectures": failed,
     }
