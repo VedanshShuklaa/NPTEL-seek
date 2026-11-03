@@ -1,6 +1,6 @@
 # NPTEL Seek shared progress
 
-Updated: 2 November 2026. This is the continuation record for **all agents, including Claude**.
+Updated: 3 November 2026. This is the continuation record for **all agents, including Claude**.
 Read this file before starting work; update it before handing off or ending a work session.
 
 ## Current objective
@@ -33,6 +33,11 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
 | Claude | Week 4 Hindi search, branch `feat/hindi-search` in a separate worktree | `web/lib/` Hindi additions, `web/scripts/` Hindi build/eval, `docs/` Hindi plan | Deferred to a later version (v3 plan, 2 Nov); worktree untouched |
 | Claude | Frontend redesign (user, 2 Nov): research a new visual direction with Taste, Impeccable, Emil, frontend-design and ECC skills, then rebuild the search screen; retrieval behavior unchanged | `web/app/globals.css`, `web/app/layout.tsx`, `web/app/icon.svg`, `web/components/search-screen.tsx`, `web/lib/url-state.ts`, `web/tests/url-state.test.ts`, `web/qa/*.browser.js`, one field in `web/lib/search-runtime.ts`, `PRODUCT.md`, `DESIGN.md`, `docs/design-textbook-index.md` | Done (Textbook Index direction; finish review "ship"); not committed or deployed. See the session log |
 | Claude | Light/dark theme toggle and Hybrid hint (user, 3 Nov) | `web/app/globals.css`, `web/app/layout.tsx`, `web/components/search-screen.tsx`, `web/components/theme-toggle.tsx`, `DESIGN.md` | Done, not committed or deployed. 44px icon key at the masthead's right, styled like the clear button; moon on light, sun on dark, picked in CSS from `data-theme` and the device scheme (no hydration flash). Choosing the device's own scheme clears the override (localStorage key `nptel-seek-theme`). In Keyword mode the help line is visible: "Keyword matches only the words spoken. If a time looks off or the list runs long, try Hybrid: it finds closer minutes with more context", where "try Hybrid" switches the mode; it is hidden when the index has no dense vectors. Verified in Playwright at 390 px in both themes, the switch, reload persistence and the mode switch; typecheck and unit tests pass. Not in `web/qa` scripts; `theme-color` meta still follows the device |
+| Claude | Benchmark label audit (paraphrase plan step 1, user 3 Nov): 33 paraphrase queries hybrid does not rank first, plus gold lectures flagged by integrity v1 | `web/eval/benchmark.txt`, `docs/research/2026-11-03-label-audit.md`, `reports/search-eval.json`, `PROGRESS.md` | Done, not committed. See the session log |
+| Claude | Paraphrase plan option B, vector pseudo-relevance feedback (user, 3 Nov), branch `feat/vector-prf` from `feat/v3-phase0` | `web/lib/search.ts` (new `rocchio`), `web/lib/search-runtime.ts`, `web/tests/prf.test.ts`, `reports/search-eval-prf.json` | Done, tested, not adopted (fails the decision rule). See the session log |
+| Claude | Paraphrase plan option C, generated student questions (user, 3 Nov), branch `feat/generated-questions` from `feat/v3-phase0` with the uncommitted label audit in the working tree | `web/lib/questions.ts`, `web/lib/rank.ts`, `web/lib/search-runtime.ts`, `web/scripts/*question*`, `web/scripts/eval-search.ts`, `web/tests/question*`, `web/package.json`, `data/generated-questions/`, `reports/search-eval-questions.json`, `docs/research/2026-11-03-generated-questions.md`, plan `docs/superpowers/plans/2026-11-03-generated-questions.md` | Done, tested, held, not adopted (fails the typo guard by one query; no human-written set). See the session log. Local Ollama stopped; question shards removed from `web/public/search` |
+| Claude | Integration (user, 3 Nov): `feat/v3-phase0` to `main` by PR, then fast-forward `feat/v3-phase0` to `feat/generated-questions` locally. Question files stay unpublished, so ranking is unchanged | Git branches, `PROGRESS.md` | Done: PR #3 merged, `main` merged back into `feat/v3-phase0` and pushed. Next is option D; steps are in the latest session log |
+| Claude | Paraphrase plan option D, sparse expansion, tested against option C (user, 3 Nov), branch `feat/sparse-expansion` from `feat/v3-phase0` | `web/lib/wordpiece.ts`, `web/lib/sparse.ts`, `web/lib/rank.ts`, `web/lib/search-runtime.ts`, `web/scripts/*sparse*`, `web/scripts/search-artifacts.ts`, `web/package.json`, `web/tests/sparse*`, `web/tests/wordpiece*`, `data/sparse-expansion/`, `reports/sparse-tuning-dev.json`, `docs/research/2026-11-03-sparse-expansion.md`, plan `docs/superpowers/plans/2026-11-03-sparse-expansion.md` | Done and adopted by the user: C in hybrid, D in keyword only. Merged into `feat/v3-phase0`; not pushed to `main`, not deployed. Shards published locally in gitignored `web/public/search`. See the session log |
 | Claude | v3 Phase 0 on branch `feat/v3-phase0`. Hosting stays on Vercel only (user decision, 2 Nov); P0.1 deploy-size reduction done, then short forms, integrity check v1, untimed-lecture matching, all-CS index | `web/lib/glossary.ts`, `web/lib/query.ts`, `web/lib/discovery.ts`, new integrity script and report, `PROGRESS.md` | P0.1 done and committed (`23fdaaf`, not deployed). Cloudflare is out: test Worker `nptel-seek` was deleted by the user on 2 November 2026 (`npx wrangler@4 delete --name nptel-seek`, "Successfully deleted nptel-seek"). All-CS embedding run finished (`data/cs-all/embed.log` ends with exit 0, output in `data/search-embeddings/bcd50e1b36c9362164557057/export`) |
 
 ## Done before this continuation
@@ -162,6 +167,7 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
 ## Key references
 
 - [Build plan](docs/build-plan.md): architecture and Week 1–5 scope.
+- [Paraphrase plan and MRR history](docs/research/2026-11-02-wording-mismatch.md): option outcomes, and every step's MRR in section 4.
 - [Week 1 evidence](reports/week1.md), [Week 2 evidence](reports/week2.md).
 - [Index audit](reports/week2-search.json): full-corpus artifact measurements.
 - [Query regression results](reports/search-quality-checks.json),
@@ -175,6 +181,138 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
   proposal and acceptance cases; its historical status may be superseded by this file.
 
 ## Latest session log
+
+- 2026-11-03 — Claude: **user decision: drop the human-written query set; adopt C in hybrid and D in keyword only.** Set
+  `SPARSE_WEIGHTS` to keyword form `z` 0.5, hybrid 0; added `npm run sparse:publish` and `search:eval --no-sparse`; published both
+  shard sets into gitignored `web/public/search`; merged `feat/sparse-expansion` into `feat/v3-phase0` by fast-forward. Not pushed,
+  no PR, not deployed. Test split, one run at frozen settings (`reports/search-eval-c-plus-d.json`, against
+  `reports/search-eval.json`): keyword paraphrase 0.540 → 0.619 (12 up, 2 down, interval +0.030 to +0.133), exact 0.925 → 0.938,
+  acronym 0.917 → 0.929, typo 0.932 → 0.955, all 0.844 → 0.871; hybrid paraphrase 0.668 → 0.722, typo 0.955 → 0.927, top-1
+  agreement 0.863 → 0.745, as C recorded. Weak flag unchanged. Queries are still Claude-written. An earlier run the same day had
+  D off through a blocked edit and revealed nothing about D. Verification: `npm test` 98 (97 pass, 1 skipped), typecheck,
+  `search:check` 24, build 26.3 MB, ruff, browser `search-quality.browser.js` 12/12 with hybrid and the real model; keyword searches
+  fetched sparse shards and no model. **Next action:** on the user's say-so, open a PR from `feat/v3-phase0` into `main` and deploy
+  from `web/` (`vercel build --prod`, `vercel deploy --prebuilt --prod`), with shards published first; commands are in
+  `docs/research/2026-11-03-sparse-expansion.md`. Option E's condition no longer exists and needs a new one; F stays with the
+  concept graph work. All-CS needs its own question generation and sparse encoding.
+
+- 2026-11-03 — Claude: paraphrase plan option D (sparse expansion) tested against option C at the user's request, on branch
+  `feat/sparse-expansion` from `feat/v3-phase0` at `7a48bb1`. Committed on that branch at the user's request after the results
+  were in; not pushed, not merged. User decision: keep the branch, leave D off, and let the human-written set decide. Record: `docs/research/2026-11-03-sparse-expansion.md`; numbers:
+  `reports/sparse-tuning-dev.json`. `doc-v3-distill` (Apache-2.0) encoded 69,327 passages in about a minute per input form on
+  the RTX 4050. Dev paraphrase: keyword 0.715 → 0.775 (+0.060, interval −0.031 to +0.144, 8 up, 1 down; cross-validated
+  only +0.027), where C does nothing. Hybrid: C 0.782, D alone 0.771, C+D 0.791, so **D does not improve on C in hybrid**
+  and C+D falls far short of +0.05. Weak flag unchanged; keyword mode's index download grows 2.39 → 4.06 MB. Finding: about
+  81% of the sparse score on moved queries comes from words the lecture does say, so D mostly reweights rather than
+  expands, and may gain less on human wording. Verification: `npm test` 97 (96 pass, 1 skipped), typecheck, `search:check` 24,
+  build 23.2 MB, ruff, two mutations caught. The test split was not used; no browser run, since nothing is published.
+  **Next action:** the user collects the 100+ human-written paraphrase queries. Then run
+  baseline, C, D and C+D once at the frozen settings in the record, with no tuning. F and E stay as ordered below.
+
+- 2026-11-03 — Claude: integration finished. The user merged PR #3 (`main` at `60463af`). Merged `main`
+  into `feat/v3-phase0` (`fb6f30c`, no file changes) and pushed it, so pushing is safe again. `main` holds
+  v3 without option C; `feat/v3-phase0` holds option C with its question files unpublished, so ranking there
+  is baseline. Next action, option D, from `feat/v3-phase0`:
+  1. `git switch -c feat/sparse-expansion feat/v3-phase0`, and claim the task in Active work.
+  2. Read section D of `docs/research/2026-11-02-wording-mismatch.md` and
+     `docs/research/2026-11-03-generated-questions.md`. Confirm the licence on the model cards and choose
+     between `opensearch-neural-sparse-encoding-doc-v3-distill` and `doc-v2-mini`.
+  3. Write a pre-registered plan and dev grid in `docs/superpowers/plans/` before computing any ranking number.
+  4. Encode passages offline, max-pool per lecture, keep about the top 200 tokens, and add one feature to
+     `rankLectures`. Keyword mode must still download no model. Reuse the optional shard loading in
+     `web/lib/search-runtime.ts`, `web/scripts/benchmark.ts` and the shape of `web/scripts/tune-questions.ts`.
+  5. Tune on dev only, with question files absent, against `reports/search-eval.json` (test paraphrase:
+     keyword 0.540, hybrid 0.668). Hold the test run until the human-written paraphrase set exists.
+
+  After D: F with the concept graph work, then E only if C passes on the human-written set. Each gets its own
+  branch and merges into `feat/v3-phase0` only if it passes. Waiting on the user: 100+ human-written
+  paraphrase queries, and whether to resume the full-catalogue scrape (stopped after course 1,425 of 3,050).
+
+- 2026-11-03 — Claude: integration at the user's request. Committed the label audit and baseline
+  (`2431d1b`) on `feat/generated-questions`. Pushed `feat/v3-phase0` at `f67b0b6` and opened PR #3 into
+  `main` (https://github.com/VedanshShuklaa/NPTEL-seek/pull/3): 10 commits, mergeable, `check frontend`
+  passed on push and on the PR, both base paths. A clean export of `f67b0b6` also passed `npm test`
+  (54: 53 pass, 1 skipped), typecheck, both builds and `uv run pytest` (45 passed). `search.yml` was not
+  run. Local `feat/v3-phase0` was then fast-forwarded to include option C and this record. **Do not push
+  it until PR #3 has merged: pushing would add option C to the open PR.** Question files are not published
+  (`web/public/search` holds none), so ranking is baseline. Nothing was deployed. Next action: the user
+  merges PR #3; then merge `origin/main` into `feat/v3-phase0`, push it, and start option D on its own
+  branch from it, tuning on dev only. Option D's test run waits for the human-written paraphrase set.
+
+- 2026-11-03 — Claude: paraphrase plan option C (generated student questions) at the user's request,
+  on branch `feat/generated-questions` (from `feat/v3-phase0`; not merged, not pushed, not deployed).
+  Full record: `docs/research/2026-11-03-generated-questions.md`. `qwen3:4b-instruct-2507-q4_K_M`
+  (Apache-2.0) in local Ollama wrote 12,054 questions for all 1,321 sample lectures in 87 min, no
+  failures; cached in `data/generated-questions/` (67 MB, not in git). Optional shards hold terms, anchors
+  and int4 vectors, never question text. Dev grid froze query-prefixed form, filter rank 50, hybrid text
+  0.5 and cosine 1, keyword off (`064f3d3`). Hybrid test against `reports/search-eval.json`
+  (`reports/search-eval-questions.json`): paraphrase 0.668 → 0.722, exact 0.947 → 0.952, acronym 0.923 →
+  0.958, typo 0.955 → 0.927, all 0.881 → 0.892, rewording top-1 agreement 0.863 → 0.745 (dev 0.725 →
+  0.788); weak flag unchanged; keyword identical. Bootstrap 95% for test paraphrase −0.017 to +0.130. Costs:
+  1.46 MB download, hybrid median 55 → 59 ms. **Fails the decision rule** on typo (one query of 11, "hash
+  tabel") and was measured on the Claude-written split, so it is held. Verification: `npm test` 81 (80
+  pass, 1 skipped), model test, typecheck, `search:check` 24, build 24.7 MB, ruff, browser
+  `search-quality.browser.js` 12/12 with hybrid and the real model. Disclosed in the record: one
+  evaluation ran at zero weights because an edit was blocked; it matched baseline on all 848 rows, so it
+  revealed nothing, and the commit was amended before the real run. Could not update the paraphrase plan
+  artifact: the read of https://claude.ai/artifact/UqsF9nLWJWDNsG9WRLV95A returned "artifact not found".
+  The label audit stays uncommitted in the working tree, as for option B; `web/eval/benchmark.txt` and
+  `reports/search-eval.json` are needed to reproduce these numbers.
+  **Next action:** the user collects 100+ human-written paraphrase queries; run the frozen configuration
+  on them with no tuning (restore commands are in the record). Only if that passes: all-CS generation, about 3.8 h.
+
+- 2026-11-03 — Claude: found while working on option C, not fixed. The full-catalogue scrape
+  (`data/all/fetch.log`) stopped at 07:51 after course 1,425 of 3,050 with `DevalueError: payload has no
+  data nodes`, raised through `src/seek/nptel.py:65` and `src/seek/pipeline.py:120`. One bad course
+  response aborts the whole run, and chunking and the coverage report did not run. The background task reported exit
+  0 only because the wrapper's final `echo` succeeded; the log ends in `exit 1`. Cause not investigated. If
+  that response was a cached 200, a plain rerun will hit it again (`PoliteClient.forget` drops one URL).
+  **Next action:** the user decides whether to resume it; handle or skip the failing course first.
+
+- 2026-11-03 — Claude: paraphrase plan option B (vector pseudo-relevance feedback) at the user's
+  request, on branch `feat/vector-prf` (from `feat/v3-phase0`; not merged, not pushed). Hybrid
+  only: after the first pass the query vector becomes `q/|q| + beta * mean(normalized feedback
+  passages)` (Rocchio, `rocchio` and `topIds` in `web/lib/search.ts`), then passages and titles are
+  scored again; the weak-match flag keeps the first pass's support. Dev-only grid (scratch script,
+  not committed): source top passages by cosine vs best moment of top lectures, depth 2/3/5,
+  beta 0.25/0.5/1. Best: passages, depth 2, beta 0.5 (dev hybrid MRR 0.926 → 0.938, paraphrase
+  0.759 → 0.767); lecture-moment feedback and depth 5 did not help. One test run on the audited
+  labels (`reports/search-eval-prf.json` on that branch) against `reports/search-eval.json`:
+  hybrid test MRR 0.881 → 0.886, paraphrase 0.668 → 0.679 (3 up, 1 down of 40), exact 0.947 →
+  0.949, acronym 0.923 → 0.940, typo 0.955 unchanged, variant 0.919 → 0.905, rewording top-1
+  agreement 0.863 → 0.706; weak flag and keyword unchanged. Extra cost about 42 ms per hybrid
+  query in Node (one more cosine pass over 69,890 int4 vectors). Fails the plan's rule
+  (paraphrase +0.05) and loses rewording consistency, so the baseline stays. `npm test` 60
+  (59 pass, 1 skipped), typecheck passed.
+  **Next action:** unchanged from the label audit: realign or quarantine the misaligned lessons,
+  then a fresh human paraphrase set before options C–F.
+
+- 2026-11-03 — Claude: benchmark label audit (paraphrase plan step 1) at the user's request.
+  Record: `docs/research/2026-11-03-label-audit.md`. Found captions under the wrong lesson in
+  seven courses (ANLP from lesson 73 shifted by two, ACA2 5–7, Python for Data Science 13–21
+  shifted by four, Social Networks 35–39, PDSA 16–17, Haskell 14–20, ML 13/29 duplicates).
+  `web/eval/benchmark.txt`: 22 lines moved to where the transcript is, 2 dropped (genetic
+  algorithm, higher order functions: no transcript covers them), gold added to 8 paraphrase
+  queries by a written count rule. Integrity v1 precision on the 23 flagged gold lectures: 14/23.
+  Audited scores, current runtime: hybrid test paraphrase 0.628 → 0.668, keyword test paraphrase
+  0.482 → 0.540, hybrid test exact 0.970 → 0.947 (title feature prefers misaligned lessons).
+  Option A rerun on audited labels: paraphrase 0.668 → 0.662, still rejected. User decision:
+  drop option A, keep branch `feat/adaptive-semantic-weight` for reference; marked "Tested,
+  dropped" in the paraphrase plan artifact (https://claude.ai/artifact/UqsF9nLWJWDNsG9WRLV95A).
+  `reports/search-eval.json` regenerated with the audited labels. Not committed.
+  **Next action:** realign or quarantine the misaligned lessons (confirm against the videos),
+  then collect 100+ human-written paraphrase queries before options B–F.
+
+- 2026-11-03 — Claude: paraphrase plan option A (query-adaptive semantic weight) at the user's
+  request, on branch `feat/adaptive-semantic-weight` (`9a5830b`, not merged, not pushed). The
+  hybrid `W.cos` is scaled by `exp(alpha * (0.40 - s))`, `s` = mean normalized passage IDF of
+  the main variant (dev median 0.40; mean separated paraphrase from exact on dev, max did not).
+  Dev grid alpha 0–24 was flat (hybrid MRR 0.922–0.935); alpha 4 chosen. One test run against
+  this branch (same 120-course index, `--split all`): hybrid test MRR 0.882 → 0.877, paraphrase
+  0.628 → 0.627, exact 0.970 → 0.961, rewording top-1 agreement 0.863 → 0.745; dev 0.932 →
+  0.935; keyword and weak flag unchanged. Fails the plan's decision rule, so baseline stays.
+  Report: `reports/search-eval-adaptive.json` on that branch. `npm test` 55 pass, 1 skipped;
+  typecheck passed. **Next action:** option B (vector feedback) or the label audit first.
 
 - 2026-11-02 23:40 — Claude: frontend redesign at the user's request (ECC, Taste, Impeccable,
   Emil, frontend-design). User answers: students revising on phones are the primary users; only

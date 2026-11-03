@@ -29,6 +29,18 @@ export type DenseManifest = {
   format: "int4"; range: Int4Range; config: typeof EMBEDDING_CONFIG; shards: Shard[]; titles: Shard;
 };
 
+/** Optional generated-question shards: ranking signal only, so no question text is stored. */
+export type QuestionManifest = {
+  version: 1; fingerprint: string; questions: number; lectures: number; dimensions: number;
+  format: "int4"; range: Int4Range; config: typeof EMBEDDING_CONFIG;
+  form: "bare" | "title" | "prefixed"; maxRank: number | null; generator: { model: string; prompt: string };
+  meta: Shard; index: Shard; vectors: Shard;
+};
+export type SparseManifest = {
+  version: 1; fingerprint: string; lectures: number; input: string; pooling: "max" | "top3"; topK: number; postings: number;
+  model: string; revision: string; meta: Shard; index: Shard;
+};
+
 export function sha256(bytes: string | Uint8Array): string {
   return createHash("sha256").update(bytes).digest("hex");
 }

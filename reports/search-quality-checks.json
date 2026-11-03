@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T12:23:02.111Z",
+  "generated": "2026-11-03T13:27:17.635Z",
   "passed": true,
   "coverage": {
     "sampledCourses": 120,
@@ -27,7 +27,7 @@
           "lecture": "106106127/50",
           "course": "Programming, Data Structures and Algorithms using C",
           "title": "Binary Search Trees",
-          "start": 907.829
+          "start": 679.82
         },
         {
           "lecture": "106106127/30",
@@ -45,13 +45,13 @@
           "lecture": "106106931/23",
           "course": "Introduction To Haskell Programming",
           "title": "Recursive data types: 2",
-          "start": 319.88
+          "start": 351.15
         },
         {
-          "lecture": "106106127/48",
-          "course": "Programming, Data Structures and Algorithms using C",
-          "title": "Trees",
-          "start": 1082.851
+          "lecture": "106106931/24",
+          "course": "Introduction To Haskell Programming",
+          "title": "Computation as rewriting",
+          "start": 128.79
         }
       ],
       "suggestions": [
@@ -119,7 +119,7 @@
           "lecture": "106106127/50",
           "course": "Programming, Data Structures and Algorithms using C",
           "title": "Binary Search Trees",
-          "start": 907.829
+          "start": 679.82
         },
         {
           "lecture": "106106127/30",
@@ -137,13 +137,13 @@
           "lecture": "106106931/23",
           "course": "Introduction To Haskell Programming",
           "title": "Recursive data types: 2",
-          "start": 319.88
+          "start": 351.15
         },
         {
-          "lecture": "106106127/48",
-          "course": "Programming, Data Structures and Algorithms using C",
-          "title": "Trees",
-          "start": 1082.851
+          "lecture": "106106931/24",
+          "course": "Introduction To Haskell Programming",
+          "title": "Computation as rewriting",
+          "start": 128.79
         }
       ],
       "suggestions": [
@@ -211,7 +211,7 @@
           "lecture": "106106127/50",
           "course": "Programming, Data Structures and Algorithms using C",
           "title": "Binary Search Trees",
-          "start": 907.829
+          "start": 679.82
         },
         {
           "lecture": "106106127/30",
@@ -229,13 +229,13 @@
           "lecture": "106106931/23",
           "course": "Introduction To Haskell Programming",
           "title": "Recursive data types: 2",
-          "start": 319.88
+          "start": 351.15
         },
         {
-          "lecture": "106106127/48",
-          "course": "Programming, Data Structures and Algorithms using C",
-          "title": "Trees",
-          "start": 1082.851
+          "lecture": "106106931/24",
+          "course": "Introduction To Haskell Programming",
+          "title": "Computation as rewriting",
+          "start": 128.79
         }
       ],
       "suggestions": [
@@ -295,13 +295,13 @@
           "lecture": "106106127/50",
           "course": "Programming, Data Structures and Algorithms using C",
           "title": "Binary Search Trees",
-          "start": 907.829
+          "start": 679.82
         },
         {
           "lecture": "106106127/30",
           "course": "Programming, Data Structures and Algorithms using C",
           "title": "Linear and Binary Search Analysis",
-          "start": 1617.94
+          "start": 1278.21
         },
         {
           "lecture": "106106211/47",
@@ -313,13 +313,13 @@
           "lecture": "106106931/23",
           "course": "Introduction To Haskell Programming",
           "title": "Recursive data types: 2",
-          "start": 319.88
+          "start": 351.15
         },
         {
-          "lecture": "106106127/48",
-          "course": "Programming, Data Structures and Algorithms using C",
-          "title": "Trees",
-          "start": 1082.851
+          "lecture": "106106931/24",
+          "course": "Introduction To Haskell Programming",
+          "title": "Computation as rewriting",
+          "start": 128.79
         }
       ],
       "suggestions": [
@@ -380,13 +380,13 @@
           "lecture": "106106127/50",
           "course": "Programming, Data Structures and Algorithms using C",
           "title": "Binary Search Trees",
-          "start": 907.829
+          "start": 679.82
         },
         {
           "lecture": "106106127/30",
           "course": "Programming, Data Structures and Algorithms using C",
           "title": "Linear and Binary Search Analysis",
-          "start": 1617.94
+          "start": 1278.21
         },
         {
           "lecture": "106106211/47",
@@ -398,13 +398,13 @@
           "lecture": "106106931/23",
           "course": "Introduction To Haskell Programming",
           "title": "Recursive data types: 2",
-          "start": 319.88
+          "start": 351.15
         },
         {
-          "lecture": "106106127/48",
-          "course": "Programming, Data Structures and Algorithms using C",
-          "title": "Trees",
-          "start": 1082.851
+          "lecture": "106106931/24",
+          "course": "Introduction To Haskell Programming",
+          "title": "Computation as rewriting",
+          "start": 128.79
         }
       ],
       "suggestions": [
@@ -465,13 +465,13 @@
           "lecture": "106106127/50",
           "course": "Programming, Data Structures and Algorithms using C",
           "title": "Binary Search Trees",
-          "start": 907.829
+          "start": 679.82
         },
         {
           "lecture": "106106127/30",
           "course": "Programming, Data Structures and Algorithms using C",
           "title": "Linear and Binary Search Analysis",
-          "start": 1617.94
+          "start": 1278.21
         },
         {
           "lecture": "106106211/47",
@@ -483,13 +483,13 @@
           "lecture": "106106931/23",
           "course": "Introduction To Haskell Programming",
           "title": "Recursive data types: 2",
-          "start": 319.88
+          "start": 351.15
         },
         {
-          "lecture": "106106127/48",
-          "course": "Programming, Data Structures and Algorithms using C",
-          "title": "Trees",
-          "start": 1082.851
+          "lecture": "106106931/24",
+          "course": "Introduction To Haskell Programming",
+          "title": "Computation as rewriting",
+          "start": 128.79
         }
       ],
       "suggestions": [
@@ -558,31 +558,31 @@
           "lecture": "106105161/29",
           "course": "VLSI Physical Design",
           "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
-          "start": 1179.379
+          "start": 1575.129
         },
         {
           "lecture": "106105161/28",
           "course": "VLSI Physical Design",
           "title": "Lecture 28: CLOCK NETWORK SYNTHESIS (PART 2)",
-          "start": 19.25
+          "start": 815.14
         },
         {
           "lecture": "106105161/30",
           "course": "VLSI Physical Design",
           "title": "Lecture 30: CLOCK NETWORK SYNTHESIS (PART 4)",
-          "start": 1779.33
-        },
-        {
-          "lecture": "106105161/19",
-          "course": "VLSI Physical Design",
-          "title": "Lecture 19: Global Routing (Part 2)",
-          "start": 1674.289
+          "start": 19.029
         },
         {
           "lecture": "106105161/41",
           "course": "VLSI Physical Design",
           "title": "Lecture 41: Performance-Driven Design Flow",
           "start": 1172.2
+        },
+        {
+          "lecture": "106105161/19",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 19: Global Routing (Part 2)",
+          "start": 1674.289
         }
       ],
       "suggestions": [
@@ -613,6 +613,30 @@
           "course": "VLSI Physical Design",
           "title": "Lecture 29: CLOCK NETWORK SYNTHESIS (PART 3)",
           "start": 1074.059
+        },
+        {
+          "lecture": "106105234/4",
+          "course": "Programming in Modern C++",
+          "title": "Lecture 04 : Sorting and Searching",
+          "start": 1515.289
+        },
+        {
+          "lecture": "106101578/45",
+          "course": "Time Series Modelling and Forecasting with Applications in R",
+          "title": "Week 09: Lecture 45: Practical Session in R - 9",
+          "start": 564.525
+        },
+        {
+          "lecture": "106105190/56",
+          "course": "Compiler Design",
+          "title": "Lecture 56: Intermediate Code Generation (Contd.)",
+          "start": 568.48
+        },
+        {
+          "lecture": "106103224/9",
+          "course": "Computer Graphics",
+          "title": "Lec 9: Space representation methods",
+          "start": 1641.99
         }
       ],
       "suggestions": [
@@ -664,16 +688,16 @@
           "start": 907.829
         },
         {
+          "lecture": "106104182/10",
+          "course": "Cloud Computing and Distributed Systems",
+          "title": "Time and Clock Synchronization in Cloud Data Centers",
+          "start": 1712.399
+        },
+        {
           "lecture": "106106931/24",
           "course": "Introduction To Haskell Programming",
           "title": "Computation as rewriting",
           "start": 95.88
-        },
-        {
-          "lecture": "106105219/19",
-          "course": "Spatial Informatics",
-          "title": "Lecture 19: Spatial Indexing - III",
-          "start": 1499.78
         }
       ],
       "suggestions": [
@@ -706,6 +730,24 @@
           "course": "Practical Cyber Security for Cyber Security Practitioners",
           "title": "Lecture 16",
           "start": 1547.8
+        },
+        {
+          "lecture": "106106575/30",
+          "course": "Human Computer Interaction (In English)",
+          "title": "Evaluation",
+          "start": 539.92
+        },
+        {
+          "lecture": "106105235/38",
+          "course": "Blockchain and its Applications",
+          "title": "Lecture 38: Consensus Scalability",
+          "start": 1675.6
+        },
+        {
+          "lecture": "106106575/33",
+          "course": "Human Computer Interaction (In English)",
+          "title": "Iterative design and evaluation",
+          "start": 773.658
         }
       ],
       "suggestions": [
@@ -796,6 +838,12 @@
           "start": 679.82
         },
         {
+          "lecture": "106106127/48",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Trees",
+          "start": 1082.851
+        },
+        {
           "lecture": "106106127/30",
           "course": "Programming, Data Structures and Algorithms using C",
           "title": "Linear and Binary Search Analysis",
@@ -812,12 +860,6 @@
           "course": "Introduction To Haskell Programming",
           "title": "Recursive data types: 2",
           "start": 351.15
-        },
-        {
-          "lecture": "106106127/48",
-          "course": "Programming, Data Structures and Algorithms using C",
-          "title": "Trees",
-          "start": 1082.851
         }
       ],
       "suggestions": [
@@ -888,6 +930,12 @@
           "start": 679.82
         },
         {
+          "lecture": "106106127/48",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Trees",
+          "start": 1082.851
+        },
+        {
           "lecture": "106106127/30",
           "course": "Programming, Data Structures and Algorithms using C",
           "title": "Linear and Binary Search Analysis",
@@ -904,12 +952,6 @@
           "course": "Introduction To Haskell Programming",
           "title": "Recursive data types: 2",
           "start": 351.15
-        },
-        {
-          "lecture": "106106127/48",
-          "course": "Programming, Data Structures and Algorithms using C",
-          "title": "Trees",
-          "start": 1082.851
         }
       ],
       "suggestions": [
@@ -980,6 +1022,12 @@
           "start": 679.82
         },
         {
+          "lecture": "106106127/48",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Trees",
+          "start": 1082.851
+        },
+        {
           "lecture": "106106127/30",
           "course": "Programming, Data Structures and Algorithms using C",
           "title": "Linear and Binary Search Analysis",
@@ -996,12 +1044,6 @@
           "course": "Introduction To Haskell Programming",
           "title": "Recursive data types: 2",
           "start": 351.15
-        },
-        {
-          "lecture": "106106127/48",
-          "course": "Programming, Data Structures and Algorithms using C",
-          "title": "Trees",
-          "start": 1082.851
         }
       ],
       "suggestions": [
@@ -1064,6 +1106,12 @@
           "start": 679.82
         },
         {
+          "lecture": "106106127/48",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Trees",
+          "start": 1082.851
+        },
+        {
           "lecture": "106106127/30",
           "course": "Programming, Data Structures and Algorithms using C",
           "title": "Linear and Binary Search Analysis",
@@ -1080,12 +1128,6 @@
           "course": "Introduction To Haskell Programming",
           "title": "Recursive data types: 2",
           "start": 351.15
-        },
-        {
-          "lecture": "106106127/48",
-          "course": "Programming, Data Structures and Algorithms using C",
-          "title": "Trees",
-          "start": 1082.851
         }
       ],
       "suggestions": [
@@ -1149,6 +1191,12 @@
           "start": 679.82
         },
         {
+          "lecture": "106106127/48",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Trees",
+          "start": 1082.851
+        },
+        {
           "lecture": "106106127/30",
           "course": "Programming, Data Structures and Algorithms using C",
           "title": "Linear and Binary Search Analysis",
@@ -1165,12 +1213,6 @@
           "course": "Introduction To Haskell Programming",
           "title": "Recursive data types: 2",
           "start": 351.15
-        },
-        {
-          "lecture": "106106127/48",
-          "course": "Programming, Data Structures and Algorithms using C",
-          "title": "Trees",
-          "start": 1082.851
         }
       ],
       "suggestions": [
@@ -1234,6 +1276,12 @@
           "start": 679.82
         },
         {
+          "lecture": "106106127/48",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Trees",
+          "start": 1082.851
+        },
+        {
           "lecture": "106106127/30",
           "course": "Programming, Data Structures and Algorithms using C",
           "title": "Linear and Binary Search Analysis",
@@ -1250,12 +1298,6 @@
           "course": "Introduction To Haskell Programming",
           "title": "Recursive data types: 2",
           "start": 351.15
-        },
-        {
-          "lecture": "106106127/48",
-          "course": "Programming, Data Structures and Algorithms using C",
-          "title": "Trees",
-          "start": 1082.851
         }
       ],
       "suggestions": [
@@ -1327,16 +1369,16 @@
           "start": 1179.379
         },
         {
-          "lecture": "106105161/30",
-          "course": "VLSI Physical Design",
-          "title": "Lecture 30: CLOCK NETWORK SYNTHESIS (PART 4)",
-          "start": 1779.33
-        },
-        {
           "lecture": "106105161/28",
           "course": "VLSI Physical Design",
           "title": "Lecture 28: CLOCK NETWORK SYNTHESIS (PART 2)",
           "start": 1660.659
+        },
+        {
+          "lecture": "106105161/30",
+          "course": "VLSI Physical Design",
+          "title": "Lecture 30: CLOCK NETWORK SYNTHESIS (PART 4)",
+          "start": 1779.33
         },
         {
           "lecture": "106105161/25",
@@ -1348,7 +1390,7 @@
           "lecture": "106105161/24",
           "course": "VLSI Physical Design",
           "title": "Lecture 24 : Clock Design (Part 1)",
-          "start": 1433.41
+          "start": 2283.06
         }
       ],
       "suggestions": [
@@ -1381,6 +1423,12 @@
           "start": 1074.059
         },
         {
+          "lecture": "106105224/2",
+          "course": "Object Oriented System Development Using UML, Java And Patterns",
+          "title": "Lecture 02: Basic Concepts in UML",
+          "start": 184.76
+        },
+        {
           "lecture": "106106211/64",
           "course": "Applied Natural Language Processing",
           "title": "What is SMT?",
@@ -1397,12 +1445,6 @@
           "course": "Embedded System Design with ARM",
           "title": "Lecture 35: Gsm And Bluetooth",
           "start": 1058.99
-        },
-        {
-          "lecture": "106106361/5",
-          "course": "Business Intelligence & Analytics",
-          "title": "CASE: Bizocity scoring at AT&T | BI&A",
-          "start": 1239.46
         }
       ],
       "suggestions": [
@@ -1460,10 +1502,10 @@
           "start": 1028.64
         },
         {
-          "lecture": "106105161/30",
-          "course": "VLSI Physical Design",
-          "title": "Lecture 30: CLOCK NETWORK SYNTHESIS (PART 4)",
-          "start": 1418.47
+          "lecture": "106106211/47",
+          "course": "Applied Natural Language Processing",
+          "title": "Binay tree, Hierarchical softmax",
+          "start": 968.819
         }
       ],
       "suggestions": [
@@ -1504,10 +1546,10 @@
           "start": 659.04
         },
         {
-          "lecture": "106105235/47",
-          "course": "Blockchain and its Applications",
-          "title": "Lecture 47: Blockchain Interoperability - II",
-          "start": 416
+          "lecture": "106104170/2",
+          "course": "Advanced Graph Theory",
+          "title": "Paths, Cycles, and Trails",
+          "start": 2516.18
         },
         {
           "lecture": "106104182/8",
@@ -1588,16 +1630,16 @@
           "start": 1080.6
         },
         {
+          "lecture": "106102576/1",
+          "course": "Introduction to Large Language Models (LLMs)",
+          "title": "Lec 01 : Introduction and Recent Advances",
+          "start": 2623.585
+        },
+        {
           "lecture": "106105166/13",
           "course": "Introduction to Internet of Things",
           "title": "Lecture 13: Connectivity Technologies- Part- V",
           "start": 114.72
-        },
-        {
-          "lecture": "106104467/5",
-          "course": "Practical Cyber Security for Cyber Security Practitioners",
-          "title": "Lecture 05",
-          "start": 933.6
         }
       ],
       "suggestions": []
@@ -1629,16 +1671,16 @@
           "start": 752.12
         },
         {
-          "lecture": "106106361/42",
-          "course": "Business Intelligence & Analytics",
-          "title": "ANN FOR FINANCIAL TIME SERIES MODELLING | BI&A | Prof. Saji K Mathew",
-          "start": 3.03
+          "lecture": "106106127/38",
+          "course": "Programming, Data Structures and Algorithms using C",
+          "title": "Using structures and pointers to structures",
+          "start": 466.9
         },
         {
-          "lecture": "106106202/23",
+          "lecture": "106106202/11",
           "course": "Machine Learning, ML",
-          "title": "Machine Learning enabled by Prior Theories",
-          "start": 1154.96
+          "title": "Bayes (ian) Belief Networks",
+          "start": 45.14
         }
       ],
       "suggestions": []

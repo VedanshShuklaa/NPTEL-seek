@@ -1,5 +1,7 @@
 # type|group|query|gold  (gold = CODE:lesson,lesson;CODE:lesson...). Labels come from lecture titles only;
 # concepts_covered is held out. Written before inspecting ranked output for these queries.
+# Audited 3 Nov 2026 against transcripts (docs/research/2026-11-03-label-audit.md): labels moved where captions
+# sit under another lesson, two queries with no captioned transcript dropped, missing gold added to eight paraphrase queries.
 exact||binary search tree|PDSA:50
 exact||quicksort|DAA:15,16
 exact||merge sort|DAA:13,14;PDSA:32
@@ -20,7 +22,7 @@ exact||queue data structure|PDSA:47
 exact||tree traversal|PDSA:49
 exact||boyer moore string matching|PDSA:59
 exact||big o notation|DAA:7
-exact||pointers in c|PDSA:14,15,16
+exact||pointers in c|PDSA:14,15,17
 exact||do while loop|IPC:13
 exact||break statement|IPC:17
 exact||operator precedence|IPC:23;PDSA:4
@@ -32,7 +34,7 @@ exact||access specifiers|CPP:14
 exact||dynamic memory allocation|PDSA:39;CPP:11
 exact||memory consistency|CA:32,33
 exact||tomasulo algorithm|CA:25;ACA2:11
-exact||branch prediction|CA:21,22;ACA2:6
+exact||branch prediction|CA:21,22;ACA2:5
 exact||register renaming|CA:24
 exact||pipeline hazards|ACA2:5,8;CA:13,14,15,16,17
 exact||virtual memory|COA:29;IS2:14
@@ -45,7 +47,7 @@ exact||amdahl's law|CAO:15,16
 exact||interrupt driven io|COA:37
 exact||microprogrammed control unit|COA:21,22
 exact||hardwired control unit|COA:20
-exact||gradient descent|DLCV:19,20;ANLP:37,84;DL:16,17
+exact||gradient descent|DLCV:19,20;ANLP:37,82;DL:16,17
 exact||convolutional neural network|ML:39,40;DL:34,36,37,38,39;MLES:13
 exact||recurrent neural network|ANLP:54,55,56
 exact||word2vec|ANLP:39,40,41,42,44,45,46,47,48,49,50
@@ -58,11 +60,10 @@ exact||autoencoder|DL:28,29,30,31,32,33,57,58,59
 exact||generative adversarial network|DL:60
 exact||variational autoencoder|DL:57,58,59
 exact||hopfield network|ML:37,38
-exact||genetic algorithm|ML:13
 exact||bayesian belief network|ML:11
-exact||attention in neural machine translation|ANLP:80,81
-exact||beam search|ANLP:83
-exact||bleu score|ANLP:75,76
+exact||attention in neural machine translation|ANLP:78,79
+exact||beam search|ANLP:81
+exact||bleu score|ANLP:73,74
 exact||topic modeling|ANLP:19
 exact||vector space model|ANLP:4,11
 exact||edge detection|DLCV:8
@@ -126,9 +127,9 @@ exact||network flow|AGT:15
 exact||blossom algorithm|AGT:12
 exact||google page rank|SN:8
 exact||clustering coefficient|SN:29
-exact||girvan newman algorithm|SN:38
+exact||girvan newman algorithm|SN:36
 exact||strength of weak ties|SN:28,30,31,40
-exact||betweenness centrality|SN:36
+exact||betweenness centrality|SN:36,39
 exact||citation analysis|CN:18,19,20,21
 exact||class diagram|OOSD:7,16
 exact||use case|OOSD:4,5
@@ -141,8 +142,8 @@ exact||dependency inversion principle|OOSD:36
 exact||3d graphics pipeline|CG:4
 exact||spline representation|CG:7,8
 exact||numpy arrays|PY:12
-exact||pandas dataframe|PY:14,15,16
-exact||handling missing data|PY:21
+exact||pandas dataframe|PY:18,19,20
+exact||handling missing data|PY:20
 exact||earliest deadline first scheduling|RTS:15
 exact||cyclic scheduler|RTS:10,11
 exact||clock driven scheduling|RTS:9
@@ -164,17 +165,16 @@ exact||remote sensing|SI:31,32,33,34,35
 exact||gaussian process regression|MLES:4
 exact||extreme value theory|MLES:7
 exact||data assimilation|MLES:10
-exact||higher order functions|HS:14,17
-exact||type classes|HS:18
+exact||type classes|HS:17,18
 exact||customer lifetime value|BIA:15
 exact||churn analysis|BIA:14
 exact||text mining|BIA:44,45,46
 exact||software testing|SCD:5
 para||how do we keep the caches of several cores in sync when one core writes|CA:29,30
-para||why does the cpu guess which way an if statement will go|CA:21,22;ACA2:6
-para||executing instructions out of order with reservation stations|CA:25;ACA2:11
-para||removing false dependencies between instructions|CA:24
-para||what happens when a program touches memory that is not in ram|COA:31,32
+para||why does the cpu guess which way an if statement will go|CA:21,22;ACA2:5
+para||executing instructions out of order with reservation stations|CA:23,25,26;ACA2:10,11,13
+para||removing false dependencies between instructions|CA:24;ACA1:8
+para||what happens when a program touches memory that is not in ram|COA:29,31,32,33
 para||mapping program addresses to physical addresses|COA:29,30,31;IS2:14
 para||maximum speedup when only part of a program can run in parallel|CAO:15,16
 para||moving data to memory without involving the processor|COA:38
@@ -185,18 +185,18 @@ para||compress the input into a small hidden code and reconstruct it|DL:28,31
 para||two networks competing to produce realistic images|DL:60
 para||skip connections in very deep networks|DL:42
 para||learning the meaning of a word from its neighbours|ANLP:14,39,40,44
-para||keeping only the top few candidate output sequences while decoding|ANLP:83
-para||how to score the quality of a machine translated sentence|ANLP:74,75,76
+para||keeping only the top few candidate output sequences while decoding|ANLP:81
+para||how to score the quality of a machine translated sentence|ANLP:73,74
 para||finding hidden themes in a collection of documents|ANLP:19
-para||an agent improves from rewards through trial and error|ML:26,27,28
-para||finding the maximum margin separating hyperplane|DL:11,12
-para||grouping similar customers without any labels|BIA:32,33,34,35,39
+para||an agent improves from rewards through trial and error|ML:26,27,28,29
+para||finding the maximum margin separating hyperplane|DL:11,12;ML:21
+para||grouping similar customers without any labels|BIA:32,33,34,35,36,39
 para||removing redundancy from database tables|BIA:10
 para||how miners agree on the next block|BC:10,11,19
 para||nodes that lie or behave maliciously during distributed agreement|BC:30,31,32
 para||self executing code that runs on a blockchain|BC:12,22,23,24,25
 para||encryption where everybody has two different keys|IS2:36;CRY:11
-para||a function that maps a message to a fixed length digest|CRY:16,17,19
+para||a function that maps a message to a fixed length digest|CRY:16,17,19;BC:3,4
 para||check whether a very large number is prime|CRY:13,14
 para||processing huge data with a map phase and a reduce phase on a cluster|CCDS:19;CC:14
 para||running many operating systems on one physical server|CCDS:4;CC:7
@@ -222,7 +222,7 @@ para||volatility clustering in financial returns|TS:46,47,48,49
 para||long run equilibrium between non stationary series|TS:36,37,38
 para||ranking web pages by their incoming links|SN:8
 para||friends of my friends tend to become my friends|SN:28,29,30
-para||finding groups of densely connected people in a network|SN:37,38;CN:12,13,14,15,16,17
+para||finding groups of densely connected people in a network|SN:35,36,37;CN:12,13,14,15,16,17
 para||colouring vertices so that adjacent ones differ|AGT:16,18
 para||a walk that uses every edge exactly once|AGT:3
 para||solving simultaneous linear equations by row operations|LP:3,4
@@ -231,8 +231,8 @@ para||where to put blocks on a chip to minimise area|VLSI:8,9,11,13,14
 para||distributing the clock signal with minimal skew|VLSI:24,25,26,28,29,30
 para||representing a smooth curve with control points|CG:7,8
 para||translation rotation and scaling using matrices|CG:10,11,12
-para||table with rows and columns in python|PY:14,15,16
-para||making an interface usable by people with disabilities|HCI:7
+para||table with rows and columns in python|PY:18,19,20
+para||making an interface usable by people with disabilities|HCI:6,7,13
 para||quick mockup to try an interface with users|HCI:12,26,27,28,29
 para||converting a sensor voltage into a digital number|ESD:13,14
 para||connecting everyday devices to the internet|IOT:1,2;ESD:34
@@ -264,7 +264,7 @@ acro||sla|CC:11
 acro||sdn|CCDS:5
 acro||pbft|BC:32
 acro||smt|ANLP:64,65,66
-acro||nmt|ANLP:77,78,80,82
+acro||nmt|ANLP:75,76,78,80
 acro||olap|BIA:12
 acro||oltp|BIA:8
 acro||er diagram|DBMS:13,14,15
@@ -291,7 +291,7 @@ typo||binary serach tree|PDSA:50
 typo||quik sort|DAA:15,16
 typo||hash tabel|PDSA:45
 typo||convolutional nueral network|ML:39,40;DL:34,36,37,38,39;MLES:13
-typo||gradiant descent|DLCV:19,20;ANLP:37,84;DL:16,17
+typo||gradiant descent|DLCV:19,20;ANLP:37,82;DL:16,17
 typo||virtual memmory|COA:29;IS2:14
 typo||cashe coherence|CA:29,30
 typo||bizantine fault|BC:30,31,32
@@ -349,10 +349,10 @@ var|sorting|sorting algorithms|DAA:11,12,13,14,15,16,17;PDSA:32,33;CPP:4
 var|sorting|sorting algorithm|DAA:11,12,13,14,15,16,17;PDSA:32,33;CPP:4
 var|sorting|sort algorithms|DAA:11,12,13,14,15,16,17;PDSA:32,33;CPP:4
 var|sorting|algorithms for sorting|DAA:11,12,13,14,15,16,17;PDSA:32,33;CPP:4
-var|ptr|pointers|PDSA:14,15,16;CPP:8
-var|ptr|pointer|PDSA:14,15,16;CPP:8
-var|ptr|what is a pointer|PDSA:14,15,16;CPP:8
-var|ptr|c pointer|PDSA:14,15,16;CPP:8
+var|ptr|pointers|PDSA:14,15,17;CPP:8
+var|ptr|pointer|PDSA:14,15,17;CPP:8
+var|ptr|what is a pointer|PDSA:14,15,17;CPP:8
+var|ptr|c pointer|PDSA:14,15,17;CPP:8
 var|opt|optimizer|DL:42,43,44,45
 var|opt|optimiser|DL:42,43,44,45
 var|opt|optimizers|DL:42,43,44,45

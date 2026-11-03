@@ -1,49 +1,21 @@
 // Lecture-level benchmark of the shipped runtime, in both modes, exactly as the browser runs it.
-// Usage: npm run search:eval -- [--split dev|test|all] [--out ../reports/search-eval.json]
+// Usage: npm run search:eval -- [--split dev|test|all] [--out ../reports/search-eval.json] [--no-questions] [--no-sparse]
 // Weights are fixed by the design. Never tune them against the test split.
-import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { createEmbedder } from "../lib/embedding.ts";
 import { SearchRuntime } from "../lib/search-runtime.ts";
+import { mean, metrics, parseBenchmark, round } from "./benchmark.ts";
 import { writeAtomic } from "./search-artifacts.ts";
 
 const { values: args } = parseArgs({ options: {
   split: { type: "string", default: "dev" },
   out: { type: "string", default: "../reports/search-eval.json" },
+  "no-questions": { type: "boolean", default: false },
+  "no-sparse": { type: "boolean", default: false },
 } });
 if (!["dev", "test", "all"].includes(args.split!)) throw new Error("--split must be dev, test or all");
-
-/** Benchmark course codes. Gold labels come from lecture titles; concepts_covered was held out. */
-const CODES: Record<string, string> = {ACA1:"106102229",ACA2:"106103206",AGT:"106104170",ANLP:"106106211",BC:"106105235",BIA:"106106361",CPA:"106106210",CC:"106105167",CCDS:"106104182",CD:"106105190",CN:"106105154",CA:"106106134",CAO:"106105163",CG:"106103224",COA:"106103180",CSP:"106106248",DBMS:"106105175",DL:"106105215",DLCV:"106106224",DPIP:"106101182",DAA:"106106131",DS:"106105192",ESD:"106105193",HCI:"106106575",IS2:"106106141",CRY:"106107155",HS:"106106931",I40:"106105195",IOT:"106105166",LLM:"106102576",IPC:"106104128",LP:"106104356",MLES:"106105238",ML:"106106202",MA:"106104149",OOSD:"106105224",PCS:"106104467",PSC:"106105171",CPP:"106105234",PDSA:"106106127",PY:"106106212",RTS:"106105229",SN:"106106169",SCD:"106101235",SI:"106105219",TS:"106101578",VLSI:"106105161"};
-
-type Query = { type: string; group: string; query: string; gold: Set<string>; split: "dev" | "test" };
-
-export function parseBenchmark(text: string): Query[] {
-  return text.split("\n").filter(line => line && !line.startsWith("#")).map(line => {
-    const [type, group, query, gold = ""] = line.split("|");
-    const lectures = new Set<string>();
-    for (const part of gold.split(";").filter(Boolean)) {
-      const [code, ids] = part.split(":");
-      if (!CODES[code]) throw new Error(`Unknown course code ${code}`);
-      for (const id of ids.split(",")) lectures.add(`${CODES[code]}/${id}`);
-    }
-    const hash = parseInt(createHash("sha256").update("seek-bench-1:" + (group || query)).digest("hex").slice(0, 8), 16);
-    return { type, group, query, gold: lectures, split: hash % 2 ? "dev" : "test" };
-  });
-}
-
-function metrics(lectures: string[], gold: Set<string>) {
-  const rank = lectures.slice(0, 10).findIndex(id => gold.has(id));
-  let dcg = 0, ideal = 0;
-  lectures.slice(0, 10).forEach((id, i) => { if (gold.has(id)) dcg += 1 / Math.log2(i + 2); });
-  for (let i = 0; i < Math.min(10, gold.size); i++) ideal += 1 / Math.log2(i + 2);
-  return { rr: rank < 0 ? 0 : 1 / (rank + 1), first: Number(rank === 0), top10: Number(rank >= 0), ndcg: ideal ? dcg / ideal : 0 };
-}
-
-const mean = (values: number[]) => values.length ? values.reduce((a, b) => a + b, 0) / values.length : 0;
-const round = (value: number) => Math.round(value * 1000) / 1000;
 
 function auroc(positive: number[], negative: number[]) {
   let wins = 0;
@@ -61,11 +33,13 @@ const selected = queries.filter(query => args.split === "all" || query.split ===
 
 let encoder: Awaited<ReturnType<typeof createEmbedder>> | undefined;
 const runtime = new SearchRuntime(async url => {
+  if (args["no-questions"] && String(url).endsWith("questions-manifest.json")) return new Response("missing", {status: 404});
+  if (args["no-sparse"] && String(url).endsWith("sparse-manifest.json")) return new Response("missing", {status: 404});
   try { return new Response(await readFile(join(resolve("public/search"), String(url).split("/").at(-1)!))); }
   catch (error) { if (error instanceof Error && "code" in error && error.code === "ENOENT") return new Response("missing", {status: 404}); throw error; }
 }, () => {}, async () => encoder ??= await createEmbedder({ device: "cpu", cacheDir: resolve(".cache/models"), localFilesOnly: true }));
 
-type Row = { query: string; type: string; split: string; mode: string; rr: number; first: number; top10: number; ndcg: number; top: string[]; support?: number; weak?: boolean };
+type Row = { query: string; type: string; split: string; mode: string; rr: number; first: number; top10: number; ndcg: number; top: string[]; support?: number; weak?: boolean; elapsedMs?: number };
 const rows: Row[] = [];
 try {
   await runtime.initialize("");
@@ -74,7 +48,7 @@ try {
       const response = await runtime.search(query.query, mode);
       if (response.mode !== mode && response.results.length) throw new Error(`${mode} search fell back to ${response.mode} for "${query.query}"`);
       const lectures = response.results.map(result => result.lecture);
-      rows.push({ query: query.query, type: query.type, split: query.split, mode, ...metrics(lectures, query.gold), top: lectures.slice(0, 3), support: response.support, weak: response.weak });
+      rows.push({ query: query.query, type: query.type, split: query.split, mode, ...metrics(lectures, query.gold), top: lectures.slice(0, 3), support: response.support, weak: response.weak, elapsedMs: response.elapsedMs });
     }
   }
 } finally { await encoder?.dispose(); }
@@ -94,7 +68,8 @@ function summarize(subset: Row[]) {
     pairs++; agree += Number(items[i].top[0] !== undefined && items[i].top[0] === items[j].top[0]);
     jaccard += (a.size || b.size) ? [...a].filter(id => b.has(id)).length / new Set([...a, ...b]).size : 1;
   }
-  const summary: Record<string, unknown> = { all: by(answerable), types, agreement: { pairs, top1: round(pairs ? agree / pairs : 0), top3Jaccard: round(pairs ? jaccard / pairs : 0) } };
+  const times = subset.map(r => r.elapsedMs ?? 0).sort((a, b) => a - b);
+  const summary: Record<string, unknown> = { all: by(answerable), types, latencyMs: { median: Math.round(times[times.length >> 1] ?? 0), p95: Math.round(times[Math.floor(times.length * .95)] ?? 0) }, agreement: { pairs, top1: round(pairs ? agree / pairs : 0), top3Jaccard: round(pairs ? jaccard / pairs : 0) } };
   if (subset.some(row => row.support !== undefined)) {
     const positive = answerable.map(r => r.support!), negative = subset.filter(r => r.type === "oos").map(r => r.support!);
     const sorted = [...positive].sort((a, b) => a - b);

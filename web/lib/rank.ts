@@ -4,7 +4,11 @@
  * and were fixed before the held-out test run. Do not tune them against the test split.
  */
 import { analyze, cleanTitle, fixText } from "./analyzer.ts";
+import { questionMatches } from "./questions.ts";
+import type { QuestionIndex } from "./questions.ts";
 import type { KeywordIndex, SearchMeta } from "./search.ts";
+import { sparseMatches } from "./sparse.ts";
+import type { SparseIndex } from "./sparse.ts";
 import type { Variant } from "./query.ts";
 
 export type Catalog = {
@@ -13,9 +17,29 @@ export type Catalog = {
   courses: { terms: Set<string> }[];
   titleDf: Map<string, number>;
   courseDf: Map<string, number>;
+  /** Generated student questions, when published. Ranking signal only. */
+  questions?: QuestionIndex;
+  /** Learned sparse expansion per lecture, when published. Ranking signal only. */
+  sparse?: SparseIndex;
 };
-export type Semantic = { passages: Float32Array; titles: Float32Array };
+export type Semantic = { passages: Float32Array; titles: Float32Array; questions?: Float32Array };
 export type RankedLecture = { lecture: number; score: number; best: number; more: number[] };
+export type QuestionWeights = { keyword: { text: number; cos: number }; hybrid: { text: number; cos: number } };
+
+/**
+ * Weight of the question features per mode, frozen from the dev grid in `scripts/tune-questions.ts`
+ * (`reports/questions-tuning-dev.json`). Keyword mode stays off: every dev setting lowered paraphrase MRR.
+ */
+export const QUESTION_WEIGHTS: QuestionWeights = { keyword: { text: 0, cos: 0 }, hybrid: { text: 0.5, cos: 1 } };
+
+export type SparseWeight = { weight: number; form: "ratio" | "z" };
+export type SparseWeights = { keyword: SparseWeight; hybrid: SparseWeight };
+
+/**
+ * Weight of sparse expansion per mode, frozen from the dev grid in `scripts/tune-sparse.ts`
+ * (`reports/sparse-tuning-dev.json`). Keyword only, by the user's decision: hybrid relies on option C.
+ */
+export const SPARSE_WEIGHTS: SparseWeights = { keyword: { weight: 0.5, form: "z" }, hybrid: { weight: 0, form: "ratio" } };
 
 /**
  * Weak-match thresholds on support, set as the 5th percentile of answerable dev queries by
@@ -98,14 +122,16 @@ function features(catalog: Catalog, variants: Variant[]) {
   return { text, title, course };
 }
 
-export function rankLectures(catalog: Catalog, variants: Variant[], semantic?: Semantic, limit = 10): { lectures: RankedLecture[]; support: number } {
+export function rankLectures(catalog: Catalog, variants: Variant[], semantic?: Semantic, limit = 10, weights: QuestionWeights = QUESTION_WEIGHTS, sparseWeights: SparseWeights = SPARSE_WEIGHTS): { lectures: RankedLecture[]; support: number } {
   const { lectures } = catalog;
   const { text, title, course } = features(catalog, variants);
   const passageZ = semantic ? standardize(semantic.passages) : null;
   const titleZ = semantic ? standardize(semantic.titles) : null;
   // A similarity earns credit only once it stands two deviations above this query's corpus average.
   const lift = (z: number) => Math.max(0, z - W.z0) / 10;
-  const windowScore = (id: number) => text[id] + (passageZ ? W.cos * lift(passageZ(semantic!.passages[id])) : 0);
+  // Credit a question earned goes to its anchor too, so its lecture opens at a real, related caption.
+  const anchorCredit = new Map<number, number>();
+  const windowScore = (id: number) => text[id] + (passageZ ? W.cos * lift(passageZ(semantic!.passages[id])) : 0) + (anchorCredit.get(id) ?? 0);
   const scores = new Float64Array(lectures.length);
   let support = 0;
   lectures.forEach((lecture, l) => {
@@ -130,7 +156,40 @@ export function rankLectures(catalog: Catalog, variants: Variant[], semantic?: S
     scores[l] = score;
     support = Math.max(support, lectureSupport);
   });
-  const order = Array.from({ length: lectures.length }, (_, l) => l).filter(l => scores[l] > 0)
+  // Questions and sparse expansion reorder real matches and may add lectures to them. With no real match
+  // at all they stay silent, so a query only they contain cannot look answered.
+  const matched = scores.some(score => score > 0);
+  const credit = (lecture: number, anchor: number, gain: number) => {
+    if (gain <= 0) return;
+    scores[lecture] += gain;
+    anchorCredit.set(anchor, (anchorCredit.get(anchor) ?? 0) + gain);
+  };
+  if (catalog.sparse && matched) {
+    const { weight, form } = semantic ? sparseWeights.hybrid : sparseWeights.keyword;
+    if (weight) {
+      const { ratio, raw, anchor } = sparseMatches(catalog.sparse, variants, lectures.length);
+      const z = form === "z" ? standardize(raw) : null;
+      lectures.forEach((lecture, l) => {
+        if (anchor[l] >= 0) credit(l, lecture.first + anchor[l], weight * (z ? lift(z(raw[l])) : ratio[l]));
+      });
+    }
+  }
+  if (catalog.questions && matched) {
+    const { index, anchors } = catalog.questions, weight = semantic ? weights.hybrid : weights.keyword;
+    if (weight.text) {
+      const matches = questionMatches(catalog.questions, variants, lectures.length);
+      matches.score.forEach((value, l) => credit(l, matches.anchor[l], weight.text * value));
+    }
+    if (weight.cos && semantic?.questions) {
+      const similarity = semantic.questions, z = standardize(similarity), closest = new Int32Array(lectures.length).fill(-1);
+      for (let id = 0; id < index.count; id++) {
+        const l = index.lectureOf[id];
+        if (closest[l] < 0 || similarity[id] > similarity[closest[l]]) closest[l] = id;
+      }
+      closest.forEach((id, l) => { if (id >= 0) credit(l, anchors[id], weight.cos * lift(z(similarity[id]))); });
+    }
+  }
+  const order =Array.from({ length: lectures.length }, (_, l) => l).filter(l => scores[l] > 0)
     .sort((x, y) => scores[y] - scores[x] || x - y).slice(0, Math.max(0, limit));
   return {
     support,
