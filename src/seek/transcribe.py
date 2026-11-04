@@ -24,6 +24,7 @@ from seek.client import USER_AGENT
 from seek.goal1 import (
     BLOCK_PAUSE_S,
     MAX_BLOCK_PAUSE_S,
+    OFFLINE_POLL_S,
     LaneResult,
     defer_blocked,
     settle_failure,
@@ -372,8 +373,9 @@ def transcribe_all(
     download: Callable[[str, Path], None] = download_mp4,
     decode: Callable[[Path], Any] = decode_audio,
     now: Callable[[], float] = time.time,
+    online: Callable[[], bool] = lambda: True,
 ) -> LaneResult:
-    """Run until nothing is left: back off on a block, wait while the disk is low."""
+    """Run until nothing is left: back off on a block, wait while the disk or internet is out."""
     transcriber.ensure_loaded()
     total = LaneResult()
     pause = BLOCK_PAUSE_S
@@ -385,6 +387,10 @@ def transcribe_all(
             if retry_at is None:
                 break
             sleep(max(retry_at - now(), 0.0))
+            continue
+        if not online():
+            log.warning("audio: no internet, waiting")
+            sleep(OFFLINE_POLL_S)
             continue
         started = now()
         step = transcribe_batch(

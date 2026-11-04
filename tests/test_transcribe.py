@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import httpx
 import pytest
 
-from seek.goal1 import read_transcript, transcript_path
+from seek.goal1 import OFFLINE_POLL_S, read_transcript, transcript_path
 from seek.state import Lecture, LectureStore
 from seek.transcribe import (
     MIN_FREE_BYTES,
@@ -467,3 +467,25 @@ def test_real_model():
     words = re.findall(r"[a-z]+", " ".join(cue.text for cue in cues).lower())
     assert len(words) > 50
     assert {"the", "of", "a"} & set(words)
+
+
+def test_transcribe_all_waits_out_lost_internet(tmp_path):
+    store = audio_store(tmp_path, audio_lecture())
+    naps: list[float] = []
+    answers = iter([False, False])
+    youtube = FakeYouTube()
+
+    result = transcribe_all(
+        store,
+        youtube,
+        Transcriber(pipeline=FakePipeline()),
+        tmp_path,
+        sleep=naps.append,
+        free_bytes=lambda: PLENTY,
+        download=write_fake_video,
+        decode=lambda path: [0.0, 0.1],
+        online=lambda: next(answers, True),
+    )
+
+    assert naps == [OFFLINE_POLL_S, OFFLINE_POLL_S]
+    assert result.done == 1

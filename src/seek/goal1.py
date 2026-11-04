@@ -4,6 +4,7 @@ import json
 import logging
 import random
 import re
+import socket
 import threading
 import time
 from collections import Counter
@@ -50,6 +51,8 @@ MAX_BLOCK_PAUSE_S = 12 * 3600.0
 BLOCKS_PER_LECTURE = 3
 IDLE_POLL_S = 30.0
 TEMPORARY_STREAK = 5  # temporary failures in a row, across courses, mean the host is down
+OFFLINE_POLL_S = 60.0
+PROBE_HOSTS = ("www.youtube.com", "drive.google.com")
 PROGRESS_EVERY = 50
 MAX_WINDOW_MS = 60_000
 
@@ -320,6 +323,17 @@ class _SharedLimit:
                 self._left += 1
 
 
+def internet_reachable(connect: Callable[..., Any] = socket.create_connection) -> bool:
+    """Whether a host the lanes use accepts a connection. Sends no request, so costs no quota."""
+    for host in PROBE_HOSTS:
+        try:
+            connect((host, 443), timeout=5).close()
+        except OSError:
+            continue
+        return True
+    return False
+
+
 def _run_lane(
     store: LectureStore,
     name: str,
@@ -330,6 +344,7 @@ def _run_lane(
     stop: threading.Event,
     clock: Callable[[], float],
     nap: Callable[[float], None],
+    online: Callable[[], bool],
 ) -> None:
     """One lecture at a time. Only this lane pauses on a block; the store keeps all progress.
 
@@ -338,6 +353,7 @@ def _run_lane(
     pause = BLOCK_PAUSE_S
     temporary_streak = 0
     streak_courses: set[str] = set()
+    offline = False
     while not stop.is_set():
         jobs = store.next_jobs(name, 1, clock())
         if not jobs:
@@ -345,6 +361,15 @@ def _run_lane(
                 return
             nap(IDLE_POLL_S)
             continue
+        if not online():  # says nothing about the lecture, so it must not cost an attempt
+            if not offline:
+                log.warning("%s: no internet, waiting", name)
+            offline = True
+            nap(OFFLINE_POLL_S)
+            continue
+        if offline:
+            log.info("%s: internet back", name)
+            offline = False
         if not limit.take():
             return
 
@@ -403,10 +428,11 @@ def _run_guarded(
     stop: threading.Event,
     clock: Callable[[], float],
     nap: Callable[[float], None],
+    online: Callable[[], bool],
 ) -> None:
     """Report whatever ends a lane early, so a thread never dies without a trace."""
     try:
-        _run_lane(store, name, lane, result, limit, live_lanes, stop, clock, nap)
+        _run_lane(store, name, lane, result, limit, live_lanes, stop, clock, nap, online)
     except Exception as error:
         log.exception("%s: lane stopped", name)
         result.crashed = repr(error)[:200]
@@ -421,6 +447,7 @@ def run_lanes(
     limit: int | None = None,
     clock: Callable[[], float] = time.time,
     sleep: Callable[[float], None] | None = None,
+    online: Callable[[], bool] = lambda: True,
 ) -> dict[str, LaneResult]:
     """Run each lane on its own thread until no running lane has work left.
 
@@ -435,7 +462,18 @@ def run_lanes(
     threads = [
         threading.Thread(
             target=_run_guarded,
-            args=(store, name, lane, results[name], shared_limit, live_lanes, stop, clock, nap),
+            args=(
+                store,
+                name,
+                lane,
+                results[name],
+                shared_limit,
+                live_lanes,
+                stop,
+                clock,
+                nap,
+                online,
+            ),
             name=f"lane-{name}",
             daemon=True,
         )

@@ -167,7 +167,9 @@ def goal1_run(
     with PoliteClient(raw, min_interval=interval) as client:
         built = _build_lanes(lanes, store, client, YouTubeClient(), data)
         started = time.monotonic()
-        results = goal1_lib.run_lanes(store, built, limit=limit)
+        results = goal1_lib.run_lanes(
+            store, built, limit=limit, online=goal1_lib.internet_reachable
+        )
     goal1_lib.record_run(data, "run", results, time.monotonic() - started)
     typer.echo(json.dumps({name: asdict(result) for name, result in results.items()}, indent=1))
     typer.echo(json.dumps(goal1_lib.status_summary(store), indent=1))
@@ -188,7 +190,12 @@ def goal1_transcribe(
     store = LectureStore(data / "state.sqlite")
     started = time.monotonic()
     result = transcribe.transcribe_all(
-        store, YouTubeClient(), transcribe.Transcriber(), data, limit
+        store,
+        YouTubeClient(),
+        transcribe.Transcriber(),
+        data,
+        limit,
+        online=goal1_lib.internet_reachable,
     )
     goal1_lib.record_run(data, "transcribe", {"audio": result}, time.monotonic() - started)
     typer.echo(json.dumps(asdict(result), indent=1))

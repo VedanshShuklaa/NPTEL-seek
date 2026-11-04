@@ -10,9 +10,12 @@ import pytest
 
 from seek.client import PoliteClient
 from seek.goal1 import (
+    OFFLINE_POLL_S,
+    PROBE_HOSTS,
     LaneResult,
     fetch_captions_lane,
     fill_pilot,
+    internet_reachable,
     main_courses,
     pick_pilot,
     plan_lectures,
@@ -887,3 +890,81 @@ def test_record_run_appends_a_line(tmp_path):
     assert [row["command"] for row in rows] == ["run", "transcribe"]
     assert rows[0]["wall_s"] == 12.5
     assert rows[0]["lanes"]["nptel"]["done"] == 2
+
+
+def test_lane_waits_out_lost_internet_without_trying_a_lecture(tmp_path):
+    """An outage says nothing about a lecture, so it must not use up that lecture's attempts."""
+    store = LectureStore(tmp_path / "state.sqlite")
+    store.add(lane_lecture("v1", stage_urls=False))
+    clock = FakeClock()
+    lane = scripted_lane(store, "youtube", "", clock=clock)
+    answers = iter([False, False, False])
+    seen_offline: list[list[str]] = []
+
+    def online() -> bool:
+        answer = next(answers, True)
+        if not answer:
+            seen_offline.append(list(lane.asked))
+        return answer
+
+    results = run_lanes(
+        store, {"youtube": lane}, limit=None, clock=clock, sleep=clock.sleep, online=online
+    )
+
+    assert seen_offline == [[], [], []]
+    assert clock.sleeps == [OFFLINE_POLL_S] * 3
+    assert lane.asked == ["v1"]
+    assert results["youtube"].blocks == 0
+    assert store.counts()["done"] == 1
+
+
+def test_lost_internet_outlasts_every_retry_delay_and_keeps_the_stage(tmp_path):
+    """Without the wait, each try would fail and the lecture would lose its human track."""
+    store = LectureStore(tmp_path / "state.sqlite")
+    store.add(lane_lecture("v1", stage_urls=False))
+    first_stage = store.next_jobs("youtube", 1, 0)[0].stage
+    clock = FakeClock()
+    polls_left = [500]  # far longer than every retry delay added together
+
+    def online() -> bool:
+        polls_left[0] -= 1
+        return polls_left[0] < 0
+
+    def lane(limit: int) -> LaneResult:
+        result = LaneResult()
+        for job in store.next_jobs("youtube", limit, clock()):
+            if polls_left[0] > 0:
+                settle_failure(store, job, job.stage, "youtube_error", result, clock())
+            else:
+                store.record(job.key, job.stage, "done")
+                result.done += 1
+        return result
+
+    run_lanes(store, {"youtube": lane}, limit=None, clock=clock, sleep=clock.sleep, online=online)
+
+    lecture = store.lectures()[0]
+    assert lecture.source == first_stage
+    assert [entry["status"] for entry in lecture.history] == ["done"]
+
+
+def test_internet_reachable_needs_only_one_host():
+    closed: list[str] = []
+
+    class Socket:
+        def close(self) -> None:
+            closed.append("closed")
+
+    def second_answers(address, timeout):
+        if address[0] == PROBE_HOSTS[0]:
+            raise OSError("unreachable")
+        return Socket()
+
+    assert internet_reachable(second_answers) is True
+    assert closed == ["closed"]
+
+
+def test_internet_unreachable_when_no_host_answers():
+    def refuse(address, timeout):
+        raise OSError("Temporary failure in name resolution")
+
+    assert internet_reachable(refuse) is False
