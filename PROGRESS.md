@@ -183,6 +183,15 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
 
 ## Latest session log
 
+- 2026-11-04 — Claude: **user decisions: review before the full scrape; human-uploaded YouTube tracks are taken with no language, mismatch or quality checks; ladder is now official captions, human track, PDF,
+  auto-captions, GPU.** Three ECC agents (python-reviewer, silent-failure-hunter, performance-optimizer) reviewed the branch by reading it; `mypy`, `bandit` and `pip-audit` also ran. The main bug, confirmed in `yt-dlp`'s source:
+  `ignore_no_formats_error` plus `no_warnings` hid rate limits as warnings, so a block looked like "no captions" and burned lectures. Fixed with others in `8dd76f5`: warnings are checked; a falsely matching video steps aside and gives up after 3 blocks;
+  5 temporary failures in a row pause a lane; 5xx responses wait and retry; a full disk, missing tool or failing GPU stops work without burning lectures and exits non-zero; lanes that feed each other both finish; subprocess timeouts; lectures with no PDF
+  use auto-captions from the same request. Live check of the new ladder (`data/goal1-pilot2`, YouTube and PDF lanes, 30 lectures, `reports/goal1-ladder-check.json`): 29 done, 21 human tracks (6 of 10 with a PDF, 15 of 20 without), 4 PDFs, 4 auto-captions,
+  1 refused as Hindi, 10.2 s per YouTube lecture, no blocks. `data/goal1/state.sqlite` rebuilt from cache, nothing fetched: 3,493 official captions, 3,656 human stage. Estimate: about 12.7 h of YouTube for all courses, 6.5 h for core alone, not counting blocks; the user was quoted about 11 h before the check.
+  Verification: `.venv/bin/python -m pytest -q` 253 passed, 1 skipped; real model test passed; `ruff` clean; `mypy` clean; `pip-audit` no known vulnerabilities; `bandit` 4 medium SQL-string warnings, all fixed field names and placeholders. Limits: the block-warning path is tested with fakes and yt-dlp's source, not a real block;
+  human tracks compared with official captions on one lecture only, and a misfiled human track would not be caught; mismatch check still not run on real data. **Next action:** the user says go; then Task 9 from the entry below.
+
 - 2026-11-04 — Claude: Goal 1 scraper Tasks 1 to 8 done on `feat/goal1-scraper`, not pushed; stopped for the user's review before the full scrape.
   `uv sync --group gpu` is needed for the GPU step, and a plain `uv sync` removes those packages. Commands: `seek goal1 plan|run|transcribe|mismatch-check|pdf-timing-check|chunk|report|status`, plus
   `pilot-pick` and `pilot-report`. `data/goal1/state.sqlite` holds the full plan with nothing fetched: 133 courses, 0 errors, 7,149 rows (6,995 distinct course and
