@@ -154,6 +154,8 @@ def _fetch_pdf(client: PoliteClient, lecture: Lecture) -> tuple[bytes, str]:
         return b"", "network"
     if fetched.status != 200:
         return b"", f"http_{fetched.status}"
+    if not fetched.body.strip():
+        return b"", "empty_pdf"
     if not fetched.body.lstrip().startswith(b"%PDF"):
         client.forget(url)
         return b"", "not_pdf"

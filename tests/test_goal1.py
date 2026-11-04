@@ -364,6 +364,18 @@ def test_drive_html_with_status_200_retries_later_then_moves_on(tmp_path):
     assert lecture.error == "not_vtt"
 
 
+def test_empty_caption_file_moves_on_at_once(tmp_path):
+    """Seen on course 106105165: Drive answers 200, text/vtt, zero bytes, for every lesson."""
+    store = caption_store(tmp_path)
+    with counting_client(tmp_path, [(200, b"")]) as client:
+        result = fetch_captions_lane(store, client, tmp_path, limit=10, now=lambda: 1000.0)
+
+    assert (result.failed, result.retried, result.transient) == (1, 0, 0)
+    lecture = store.get(caption_lecture().key)
+    assert lecture.stage == "youtube_human_captions"
+    assert lecture.error == "empty_vtt"
+
+
 def test_network_failure_retries_later_instead_of_leaving_official_text(tmp_path):
     def down(request: httpx.Request) -> httpx.Response:
         raise httpx.ConnectError("offline")
@@ -714,10 +726,11 @@ def test_a_run_of_temporary_failures_pauses_the_lane(tmp_path):
     """A long Drive outage must not use up every lecture's retries."""
     store = LectureStore(tmp_path / "state.sqlite")
     videos = [f"v{n}" for n in range(1, 8)]
-    for video in videos:
-        store.add(lane_lecture(video))
+    for number, video in enumerate(videos):
+        store.add(lane_lecture(video, course_id=f"{number % 2}"))
     clock = FakeClock()
-    outcomes = {video: ["temporary"] for video in videos[:5]}
+    first_five = [job.youtube_id for job in store.next_jobs("nptel", 5, now=clock())]
+    outcomes = {video: ["temporary"] for video in first_five}
     lane = scripted_lane(store, "nptel", "", outcomes, clock)
 
     results = run_lanes(store, {"nptel": lane}, limit=None, clock=clock, sleep=clock.sleep)
@@ -726,6 +739,21 @@ def test_a_run_of_temporary_failures_pauses_the_lane(tmp_path):
     assert "temporary" in results["nptel"].block_reason
     assert 3600 in clock.sleeps
     assert store.counts()["done"] == 7
+
+
+def test_bad_files_in_one_course_do_not_pause_the_lane(tmp_path):
+    """Bad files cluster by course, so a run of them says nothing about the host."""
+    store = LectureStore(tmp_path / "state.sqlite")
+    videos = [f"v{n}" for n in range(1, 9)]
+    for video in videos:
+        store.add(lane_lecture(video))
+    clock = FakeClock()
+    lane = scripted_lane(store, "nptel", "", {v: ["temporary"] for v in videos}, clock)
+
+    results = run_lanes(store, {"nptel": lane}, limit=None, clock=clock, sleep=clock.sleep)
+
+    assert results["nptel"].blocks == 0
+    assert store.counts()["done"] == 8
 
 
 def test_scattered_temporary_failures_do_not_pause_the_lane(tmp_path):

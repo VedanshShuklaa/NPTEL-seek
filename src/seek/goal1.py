@@ -49,7 +49,7 @@ BLOCK_PAUSE_S = 3600.0
 MAX_BLOCK_PAUSE_S = 12 * 3600.0
 BLOCKS_PER_LECTURE = 3
 IDLE_POLL_S = 30.0
-TEMPORARY_STREAK = 5  # this many temporary failures in a row means the host is down, not the file
+TEMPORARY_STREAK = 5  # temporary failures in a row, across courses, mean the host is down
 PROGRESS_EVERY = 50
 MAX_WINDOW_MS = 60_000
 
@@ -337,6 +337,7 @@ def _run_lane(
     """
     pause = BLOCK_PAUSE_S
     temporary_streak = 0
+    streak_courses: set[str] = set()
     while not stop.is_set():
         jobs = store.next_jobs(name, 1, clock())
         if not jobs:
@@ -367,10 +368,14 @@ def _run_lane(
         result.transient += step.transient
         if step.transient:
             temporary_streak += 1
+            streak_courses.add(jobs[0].course_id)
         elif step.handled:
             temporary_streak = 0
+            streak_courses.clear()
 
-        if step.blocked or temporary_streak >= TEMPORARY_STREAK:
+        # Bad files cluster by course, so an outage has to show up in more than one.
+        outage = temporary_streak >= TEMPORARY_STREAK and len(streak_courses) > 1
+        if step.blocked or outage:
             if step.blocked:
                 limit.give_back()
             reason = step.block_reason or f"{temporary_streak} temporary failures in a row"
@@ -380,6 +385,7 @@ def _run_lane(
             nap(pause)
             pause = min(pause * 2, MAX_BLOCK_PAUSE_S)
             temporary_streak = 0
+            streak_courses.clear()
             continue
         if step.done:
             pause = BLOCK_PAUSE_S

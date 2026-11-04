@@ -253,6 +253,14 @@ def test_html_body_with_status_200_is_failed_fetch(tmp_path):
     assert not transcript_path(tmp_path, lecture).exists()
 
 
+def test_empty_pdf_moves_on_at_once(tmp_path):
+    store = pdf_store(tmp_path)
+    with fake_client(tmp_path, 200, b"") as client:
+        result = fetch_pdf_lane(store, client, tmp_path, 10, now=lambda: 100.0)
+    assert (result.failed, result.retried) == (1, 0)
+    assert store.get(pdf_lecture().key).error == "empty_pdf"
+
+
 def test_no_markers_moves_on_to_youtube_captions(tmp_path):
     text = (FIXTURES / "transcript_no_markers.txt").read_text()
     store = pdf_store(tmp_path)

@@ -72,6 +72,10 @@ def subtitle_status(client: PoliteClient, url: str) -> str:
         return "network"
     if result.status != 200:
         return f"http_{result.status}"
+    if not result.body.strip():
+        return (
+            "empty_vtt"  # kept in the cache: the file itself is empty, so asking again won't help
+        )
     if not looks_like_vtt(result.body):
         client.forget(url)
         return "not_vtt"
