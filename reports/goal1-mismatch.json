@@ -1,0 +1,1445 @@
+{
+ "generated": "2026-11-04T20:00:45+00:00",
+ "requested_sample": 200,
+ "seed": 20261104,
+ "compared": 167,
+ "blocked": false,
+ "skipped": {
+  "no_captions": 1
+ },
+ "threshold": 0.3364,
+ "known_gap": true,
+ "median_overlap": 0.7883,
+ "known_shifted": [
+  {
+   "course_id": "106106931",
+   "lesson_id": "15",
+   "youtube_id": "D9RuJQNciLI",
+   "kind": "known",
+   "source": "official_captions",
+   "overlap": 0.0316
+  },
+  {
+   "course_id": "106106211",
+   "lesson_id": "73",
+   "youtube_id": "peoON4737Tk",
+   "kind": "known",
+   "source": "official_captions",
+   "overlap": 0.0552
+  },
+  {
+   "course_id": "106106212",
+   "lesson_id": "20",
+   "youtube_id": "JhK2qVi5dC4",
+   "kind": "known",
+   "source": "official_captions",
+   "overlap": 0.0922
+  }
+ ],
+ "flagged": [
+  {
+   "course_id": "115104094",
+   "lesson_id": "24",
+   "youtube_id": "zzuCOndxub0",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.0446
+  },
+  {
+   "course_id": "106106126",
+   "lesson_id": "10",
+   "youtube_id": "ZOvRZ7UJMjk",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.0582
+  },
+  {
+   "course_id": "106104135",
+   "lesson_id": "44",
+   "youtube_id": "jTXzrIMx5PQ",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.0594
+  },
+  {
+   "course_id": "108108111",
+   "lesson_id": "19",
+   "youtube_id": "4HV1ZZjvDn0",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.0598
+  },
+  {
+   "course_id": "108105159",
+   "lesson_id": "60",
+   "youtube_id": "dmAGKrGE9wc",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.0713
+  },
+  {
+   "course_id": "106104128",
+   "lesson_id": "15",
+   "youtube_id": "bclqfVCDmqU",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.086
+  },
+  {
+   "course_id": "106106127",
+   "lesson_id": "37",
+   "youtube_id": "aFwkxsGB9wA",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.0978
+  },
+  {
+   "course_id": "106106129",
+   "lesson_id": "49",
+   "youtube_id": "FlBH_qL9y08",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.2867
+  }
+ ],
+ "rows": [
+  {
+   "course_id": "115104094",
+   "lesson_id": "24",
+   "youtube_id": "zzuCOndxub0",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.0446
+  },
+  {
+   "course_id": "106106126",
+   "lesson_id": "10",
+   "youtube_id": "ZOvRZ7UJMjk",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.0582
+  },
+  {
+   "course_id": "106104135",
+   "lesson_id": "44",
+   "youtube_id": "jTXzrIMx5PQ",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.0594
+  },
+  {
+   "course_id": "108108111",
+   "lesson_id": "19",
+   "youtube_id": "4HV1ZZjvDn0",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.0598
+  },
+  {
+   "course_id": "108105159",
+   "lesson_id": "60",
+   "youtube_id": "dmAGKrGE9wc",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.0713
+  },
+  {
+   "course_id": "106104128",
+   "lesson_id": "15",
+   "youtube_id": "bclqfVCDmqU",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.086
+  },
+  {
+   "course_id": "106106127",
+   "lesson_id": "37",
+   "youtube_id": "aFwkxsGB9wA",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.0978
+  },
+  {
+   "course_id": "106106129",
+   "lesson_id": "49",
+   "youtube_id": "FlBH_qL9y08",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.2867
+  },
+  {
+   "course_id": "102106065",
+   "lesson_id": "68",
+   "youtube_id": "jXvmk0lgf2Y",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.3605
+  },
+  {
+   "course_id": "117105131",
+   "lesson_id": "35",
+   "youtube_id": "RxIKYMsas6Y",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.5059
+  },
+  {
+   "course_id": "106104135",
+   "lesson_id": "32",
+   "youtube_id": "H9zYo0KY1Kw",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.521
+  },
+  {
+   "course_id": "108106168",
+   "lesson_id": "81",
+   "youtube_id": "-aUToDfaET4",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.5455
+  },
+  {
+   "course_id": "106106129",
+   "lesson_id": "44",
+   "youtube_id": "6A1fJACHMF4",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.5523
+  },
+  {
+   "course_id": "117105131",
+   "lesson_id": "4",
+   "youtube_id": "AoPf5LYf33w",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.564
+  },
+  {
+   "course_id": "102106065",
+   "lesson_id": "17",
+   "youtube_id": "6PLa1K1ViGU",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.5691
+  },
+  {
+   "course_id": "108106168",
+   "lesson_id": "48",
+   "youtube_id": "55Bti33qPpU",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.579
+  },
+  {
+   "course_id": "105107155",
+   "lesson_id": "13",
+   "youtube_id": "VmDDnIDUXjM",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.5805
+  },
+  {
+   "course_id": "106106126",
+   "lesson_id": "38",
+   "youtube_id": "Ru5c6LamlYM",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.5821
+  },
+  {
+   "course_id": "117105131",
+   "lesson_id": "14",
+   "youtube_id": "MXS4FrqVYxs",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.5852
+  },
+  {
+   "course_id": "106104135",
+   "lesson_id": "8",
+   "youtube_id": "-gVcV-OFOyI",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.597
+  },
+  {
+   "course_id": "115104094",
+   "lesson_id": "75",
+   "youtube_id": "4fyN78q7ieE",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.6039
+  },
+  {
+   "course_id": "106106126",
+   "lesson_id": "44",
+   "youtube_id": "zf1WkHq0k2o",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.6065
+  },
+  {
+   "course_id": "108106168",
+   "lesson_id": "60",
+   "youtube_id": "7KLOfXYmHUA",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.6302
+  },
+  {
+   "course_id": "111104137",
+   "lesson_id": "20",
+   "youtube_id": "qW7nH4YYcSI",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.6442
+  },
+  {
+   "course_id": "115104096",
+   "lesson_id": "32",
+   "youtube_id": "8yX6yc3eIg8",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.6448
+  },
+  {
+   "course_id": "115104094",
+   "lesson_id": "36",
+   "youtube_id": "1IVD39qqAvE",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.6561
+  },
+  {
+   "course_id": "102106065",
+   "lesson_id": "45",
+   "youtube_id": "KgykrpqmvLg",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.6622
+  },
+  {
+   "course_id": "108106168",
+   "lesson_id": "21",
+   "youtube_id": "_jE42V2TGOE",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.6661
+  },
+  {
+   "course_id": "108106168",
+   "lesson_id": "58",
+   "youtube_id": "W36THNWPYEI",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.667
+  },
+  {
+   "course_id": "111104137",
+   "lesson_id": "51",
+   "youtube_id": "tZeaoqiaStw",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.6723
+  },
+  {
+   "course_id": "106101578",
+   "lesson_id": "49",
+   "youtube_id": "XfNjrXec02U",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.6814
+  },
+  {
+   "course_id": "106106224",
+   "lesson_id": "16",
+   "youtube_id": "SMRF9c-xAtY",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.6849
+  },
+  {
+   "course_id": "108103158",
+   "lesson_id": "19",
+   "youtube_id": "3rU5fWNYarQ",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.6858
+  },
+  {
+   "course_id": "108105102",
+   "lesson_id": "28",
+   "youtube_id": "TphNPocrvQE",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.6882
+  },
+  {
+   "course_id": "106105166",
+   "lesson_id": "7",
+   "youtube_id": "nyUZn93Lr-o",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.6925
+  },
+  {
+   "course_id": "106105215",
+   "lesson_id": "7",
+   "youtube_id": "CEob4dAUvRE",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.706
+  },
+  {
+   "course_id": "106106361",
+   "lesson_id": "35",
+   "youtube_id": "ASko6QZ32L0",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7094
+  },
+  {
+   "course_id": "111104137",
+   "lesson_id": "7",
+   "youtube_id": "-eFvwJWyTs4",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.7127
+  },
+  {
+   "course_id": "106106224",
+   "lesson_id": "15",
+   "youtube_id": "VOxWdQxWcLg",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7152
+  },
+  {
+   "course_id": "106105192",
+   "lesson_id": "57",
+   "youtube_id": "G7oWCPsuE5M",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7154
+  },
+  {
+   "course_id": "121106013",
+   "lesson_id": "12",
+   "youtube_id": "WX9Q7JC78lI",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7164
+  },
+  {
+   "course_id": "111104137",
+   "lesson_id": "4",
+   "youtube_id": "UvZH_IfQCMo",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.7168
+  },
+  {
+   "course_id": "108106189",
+   "lesson_id": "14",
+   "youtube_id": "1-dt1ub08is",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7187
+  },
+  {
+   "course_id": "106105159",
+   "lesson_id": "5",
+   "youtube_id": "V53wURxHQVQ",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.7191
+  },
+  {
+   "course_id": "111105100",
+   "lesson_id": "16",
+   "youtube_id": "jRcOwMroTwU",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7203
+  },
+  {
+   "course_id": "108104100",
+   "lesson_id": "73",
+   "youtube_id": "ZPibkWim22M",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7223
+  },
+  {
+   "course_id": "106101578",
+   "lesson_id": "28",
+   "youtube_id": "SNjNLBi-YA8",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7235
+  },
+  {
+   "course_id": "108103158",
+   "lesson_id": "17",
+   "youtube_id": "rTYMfAI8mGE",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7303
+  },
+  {
+   "course_id": "117101001",
+   "lesson_id": "6",
+   "youtube_id": "58Yxhibf6Qw",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.7308
+  },
+  {
+   "course_id": "106105159",
+   "lesson_id": "34",
+   "youtube_id": "762opoqJ57Y",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.7325
+  },
+  {
+   "course_id": "106106129",
+   "lesson_id": "32",
+   "youtube_id": "n_P3NOhd1QA",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7378
+  },
+  {
+   "course_id": "115104094",
+   "lesson_id": "63",
+   "youtube_id": "GvP3wBYHL0k",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7391
+  },
+  {
+   "course_id": "106105159",
+   "lesson_id": "21",
+   "youtube_id": "M0k9sr9QgHY",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.7417
+  },
+  {
+   "course_id": "108105154",
+   "lesson_id": "13",
+   "youtube_id": "9UV4F6ImaIc",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.743
+  },
+  {
+   "course_id": "108104091",
+   "lesson_id": "17",
+   "youtube_id": "5UnsbH6Jwns",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.743
+  },
+  {
+   "course_id": "111104137",
+   "lesson_id": "43",
+   "youtube_id": "_IXB9L0REFY",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.7477
+  },
+  {
+   "course_id": "105107155",
+   "lesson_id": "15",
+   "youtube_id": "FuIRA-9aZqA",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7489
+  },
+  {
+   "course_id": "106106224",
+   "lesson_id": "1",
+   "youtube_id": "wXSmG9pxOlE",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7491
+  },
+  {
+   "course_id": "106106127",
+   "lesson_id": "29",
+   "youtube_id": "8lRi_ctSRxU",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7534
+  },
+  {
+   "course_id": "106102163",
+   "lesson_id": "24",
+   "youtube_id": "KM1tW_PdScg",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.754
+  },
+  {
+   "course_id": "117101001",
+   "lesson_id": "40",
+   "youtube_id": "z5QXEqaMW90",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.7568
+  },
+  {
+   "course_id": "108101112",
+   "lesson_id": "57",
+   "youtube_id": "GyO06FPu4Cs",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.761
+  },
+  {
+   "course_id": "127106533",
+   "lesson_id": "23",
+   "youtube_id": "5a8l8r3fuco",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7618
+  },
+  {
+   "course_id": "121106013",
+   "lesson_id": "30",
+   "youtube_id": "v6f8JuRxCLk",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7631
+  },
+  {
+   "course_id": "108106189",
+   "lesson_id": "63",
+   "youtube_id": "EbONSMnIqNQ",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7638
+  },
+  {
+   "course_id": "108106189",
+   "lesson_id": "75",
+   "youtube_id": "yG74TklRPoo",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7655
+  },
+  {
+   "course_id": "115104094",
+   "lesson_id": "47",
+   "youtube_id": "JFQR6kS4dIA",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7687
+  },
+  {
+   "course_id": "106106361",
+   "lesson_id": "20",
+   "youtube_id": "TYrO3F7RSeY",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.769
+  },
+  {
+   "course_id": "108106189",
+   "lesson_id": "43",
+   "youtube_id": "CTZDjzjAC5k",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7701
+  },
+  {
+   "course_id": "106106168",
+   "lesson_id": "9",
+   "youtube_id": "srcMQk8F3FQ",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7711
+  },
+  {
+   "course_id": "106104467",
+   "lesson_id": "9",
+   "youtube_id": "G6wEXhblNyY",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7725
+  },
+  {
+   "course_id": "106101578",
+   "lesson_id": "24",
+   "youtube_id": "6oaiHNnW5l4",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7725
+  },
+  {
+   "course_id": "117101001",
+   "lesson_id": "37",
+   "youtube_id": "v8MJv4NXGzU",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.7751
+  },
+  {
+   "course_id": "121106013",
+   "lesson_id": "82",
+   "youtube_id": "uo5i3KMjf-g",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7758
+  },
+  {
+   "course_id": "115104096",
+   "lesson_id": "39",
+   "youtube_id": "opp1fSBALmI",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7771
+  },
+  {
+   "course_id": "108106189",
+   "lesson_id": "37",
+   "youtube_id": "bTqHcPrGiPY",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7776
+  },
+  {
+   "course_id": "106105159",
+   "lesson_id": "2",
+   "youtube_id": "Lkk7h13s_jA",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.7784
+  },
+  {
+   "course_id": "108106189",
+   "lesson_id": "68",
+   "youtube_id": "ffYs3i2BAig",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7787
+  },
+  {
+   "course_id": "106106361",
+   "lesson_id": "21",
+   "youtube_id": "WobgNkUvhNk",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7796
+  },
+  {
+   "course_id": "108102120",
+   "lesson_id": "20",
+   "youtube_id": "_3o3IVXgRes",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7805
+  },
+  {
+   "course_id": "108104100",
+   "lesson_id": "12",
+   "youtube_id": "mRfFUUwfcG0",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7808
+  },
+  {
+   "course_id": "108106189",
+   "lesson_id": "24",
+   "youtube_id": "KQ3-ExkqPU8",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7816
+  },
+  {
+   "course_id": "106104467",
+   "lesson_id": "27",
+   "youtube_id": "2YR5KBGwdg0",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7824
+  },
+  {
+   "course_id": "108108147",
+   "lesson_id": "11",
+   "youtube_id": "PzUdoWZV478",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7883
+  },
+  {
+   "course_id": "108105102",
+   "lesson_id": "48",
+   "youtube_id": "5ZeOCRmfoXg",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7886
+  },
+  {
+   "course_id": "106106126",
+   "lesson_id": "30",
+   "youtube_id": "6kRYg1QVcWo",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7895
+  },
+  {
+   "course_id": "108106189",
+   "lesson_id": "8",
+   "youtube_id": "Gp5bVrqe9o4",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7898
+  },
+  {
+   "course_id": "117101001",
+   "lesson_id": "46",
+   "youtube_id": "umRPu7ikgZk",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.7909
+  },
+  {
+   "course_id": "115104094",
+   "lesson_id": "40",
+   "youtube_id": "E2gSRmO82CI",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7909
+  },
+  {
+   "course_id": "108108111",
+   "lesson_id": "21",
+   "youtube_id": "dgg6cIf4LTE",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7911
+  },
+  {
+   "course_id": "127106533",
+   "lesson_id": "22",
+   "youtube_id": "g5bXI89ZxR4",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7942
+  },
+  {
+   "course_id": "115104094",
+   "lesson_id": "6",
+   "youtube_id": "RF877EILEUs",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7942
+  },
+  {
+   "course_id": "111104137",
+   "lesson_id": "10",
+   "youtube_id": "4B0MyJOIEH8",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.796
+  },
+  {
+   "course_id": "106106179",
+   "lesson_id": "9",
+   "youtube_id": "AWca3GD7m7Y",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7962
+  },
+  {
+   "course_id": "108106151",
+   "lesson_id": "21",
+   "youtube_id": "TtkWEiqfMzg",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7972
+  },
+  {
+   "course_id": "108106098",
+   "lesson_id": "12",
+   "youtube_id": "ziu1OTwUrbw",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7982
+  },
+  {
+   "course_id": "106106361",
+   "lesson_id": "6",
+   "youtube_id": "F7HoC_1qraQ",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.7984
+  },
+  {
+   "course_id": "115104096",
+   "lesson_id": "2",
+   "youtube_id": "tXT3lRdrnZQ",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8
+  },
+  {
+   "course_id": "117101001",
+   "lesson_id": "48",
+   "youtube_id": "A97jOODD4W8",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.8004
+  },
+  {
+   "course_id": "115104096",
+   "lesson_id": "1",
+   "youtube_id": "fn85jYHNksw",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8026
+  },
+  {
+   "course_id": "108106151",
+   "lesson_id": "27",
+   "youtube_id": "auIDCPtxgjs",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.803
+  },
+  {
+   "course_id": "108106151",
+   "lesson_id": "64",
+   "youtube_id": "jH3GPNV85Bw",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8038
+  },
+  {
+   "course_id": "111105100",
+   "lesson_id": "25",
+   "youtube_id": "OevTUo87KsI",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8038
+  },
+  {
+   "course_id": "115104094",
+   "lesson_id": "45",
+   "youtube_id": "si9Ar1I_xw4",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8042
+  },
+  {
+   "course_id": "106106127",
+   "lesson_id": "38",
+   "youtube_id": "AlntwUv2S8M",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8045
+  },
+  {
+   "course_id": "106105192",
+   "lesson_id": "33",
+   "youtube_id": "V1gYFWV2A9g",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8059
+  },
+  {
+   "course_id": "106104135",
+   "lesson_id": "17",
+   "youtube_id": "tCJaZn8UkAU",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8061
+  },
+  {
+   "course_id": "127105006",
+   "lesson_id": "13",
+   "youtube_id": "64JzeU_jcp0",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8099
+  },
+  {
+   "course_id": "108106151",
+   "lesson_id": "45",
+   "youtube_id": "XEHwZ-65NBk",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8115
+  },
+  {
+   "course_id": "127106533",
+   "lesson_id": "26",
+   "youtube_id": "9LiMc11ei0g",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8124
+  },
+  {
+   "course_id": "111105100",
+   "lesson_id": "49",
+   "youtube_id": "yIk7ycDbWKM",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8128
+  },
+  {
+   "course_id": "108108111",
+   "lesson_id": "52",
+   "youtube_id": "2SYJyxGf0uA",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8173
+  },
+  {
+   "course_id": "111106101",
+   "lesson_id": "3",
+   "youtube_id": "K6v_37y0n8w",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8177
+  },
+  {
+   "course_id": "111104137",
+   "lesson_id": "6",
+   "youtube_id": "_tDwfmibdB8",
+   "kind": "sample",
+   "source": "official_pdf",
+   "overlap": 0.8181
+  },
+  {
+   "course_id": "106106127",
+   "lesson_id": "30",
+   "youtube_id": "Tsv7ChQVOXU",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8201
+  },
+  {
+   "course_id": "106103359",
+   "lesson_id": "14",
+   "youtube_id": "n2brFhaB-bA",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8207
+  },
+  {
+   "course_id": "106102229",
+   "lesson_id": "18",
+   "youtube_id": "RuB0N-AtNeI",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8227
+  },
+  {
+   "course_id": "108104100",
+   "lesson_id": "47",
+   "youtube_id": "6csmeOUY-ak",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.823
+  },
+  {
+   "course_id": "108103174",
+   "lesson_id": "11",
+   "youtube_id": "OZeACDAl424",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8282
+  },
+  {
+   "course_id": "121106013",
+   "lesson_id": "84",
+   "youtube_id": "46Z40FcRwh8",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8283
+  },
+  {
+   "course_id": "111106101",
+   "lesson_id": "40",
+   "youtube_id": "hJ6sfKa52ow",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8291
+  },
+  {
+   "course_id": "111102160",
+   "lesson_id": "35",
+   "youtube_id": "rlFR9Co8UgY",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8296
+  },
+  {
+   "course_id": "111105134",
+   "lesson_id": "59",
+   "youtube_id": "UvS-ALfnt1Y",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8327
+  },
+  {
+   "course_id": "106106131",
+   "lesson_id": "13",
+   "youtube_id": "2UP-XMgOyNw",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.833
+  },
+  {
+   "course_id": "108106189",
+   "lesson_id": "42",
+   "youtube_id": "FLb8M_wTk64",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8339
+  },
+  {
+   "course_id": "108101092",
+   "lesson_id": "48",
+   "youtube_id": "qa8NTwjLLD4",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8339
+  },
+  {
+   "course_id": "106103359",
+   "lesson_id": "26",
+   "youtube_id": "bBSmcFoFRYw",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8351
+  },
+  {
+   "course_id": "108103174",
+   "lesson_id": "8",
+   "youtube_id": "IvYu0O8ZQNI",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8355
+  },
+  {
+   "course_id": "111102160",
+   "lesson_id": "29",
+   "youtube_id": "8ypgIr4F3sA",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8366
+  },
+  {
+   "course_id": "121106013",
+   "lesson_id": "25",
+   "youtube_id": "V9SMcYzZNzY",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8411
+  },
+  {
+   "course_id": "110106124",
+   "lesson_id": "14",
+   "youtube_id": "veixQsRnZZU",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8417
+  },
+  {
+   "course_id": "121106013",
+   "lesson_id": "32",
+   "youtube_id": "S1XeaNV4p38",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8422
+  },
+  {
+   "course_id": "111106101",
+   "lesson_id": "8",
+   "youtube_id": "h099LyqT3ms",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8436
+  },
+  {
+   "course_id": "121106013",
+   "lesson_id": "81",
+   "youtube_id": "Fn4bLjTh1M8",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8448
+  },
+  {
+   "course_id": "108104100",
+   "lesson_id": "6",
+   "youtube_id": "VDy8nwyKaAw",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8462
+  },
+  {
+   "course_id": "106106144",
+   "lesson_id": "3",
+   "youtube_id": "ZDSzcs6NXx8",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8462
+  },
+  {
+   "course_id": "111105100",
+   "lesson_id": "28",
+   "youtube_id": "jMwGarjr9Eg",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8477
+  },
+  {
+   "course_id": "108103174",
+   "lesson_id": "18",
+   "youtube_id": "qRFwZD5jH1o",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8477
+  },
+  {
+   "course_id": "106107220",
+   "lesson_id": "19",
+   "youtube_id": "F5g_CptP480",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8498
+  },
+  {
+   "course_id": "106105172",
+   "lesson_id": "13",
+   "youtube_id": "rmca_vsLnuQ",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8521
+  },
+  {
+   "course_id": "106106127",
+   "lesson_id": "58",
+   "youtube_id": "jX2mix4vSDA",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8524
+  },
+  {
+   "course_id": "108106151",
+   "lesson_id": "42",
+   "youtube_id": "HSNPttJNsC0",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8535
+  },
+  {
+   "course_id": "108106151",
+   "lesson_id": "25",
+   "youtube_id": "cDnXI-1P24o",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8538
+  },
+  {
+   "course_id": "106106212",
+   "lesson_id": "7",
+   "youtube_id": "eG7T6HzL4LY",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8547
+  },
+  {
+   "course_id": "106105215",
+   "lesson_id": "29",
+   "youtube_id": "ZUbW0dsLEB4",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8624
+  },
+  {
+   "course_id": "106103359",
+   "lesson_id": "52",
+   "youtube_id": "bzNu_-VVye4",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8631
+  },
+  {
+   "course_id": "111105100",
+   "lesson_id": "34",
+   "youtube_id": "bZMRHWu7hvg",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8698
+  },
+  {
+   "course_id": "127106533",
+   "lesson_id": "15",
+   "youtube_id": "QKRTwRLrZpw",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.874
+  },
+  {
+   "course_id": "111105100",
+   "lesson_id": "27",
+   "youtube_id": "C4aiCQuIGNw",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8768
+  },
+  {
+   "course_id": "115104094",
+   "lesson_id": "39",
+   "youtube_id": "5seVJjwzx4g",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8771
+  },
+  {
+   "course_id": "108106151",
+   "lesson_id": "79",
+   "youtube_id": "hLm9r9P1sk0",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8855
+  },
+  {
+   "course_id": "108102120",
+   "lesson_id": "17",
+   "youtube_id": "7pGAr50ZcY0",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.8894
+  },
+  {
+   "course_id": "106105224",
+   "lesson_id": "56",
+   "youtube_id": "G8W3TFFjxpw",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.893
+  },
+  {
+   "course_id": "106105224",
+   "lesson_id": "43",
+   "youtube_id": "zFfSL8aoJA4",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.898
+  },
+  {
+   "course_id": "106106212",
+   "lesson_id": "6",
+   "youtube_id": "N8RADjBmIws",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.9068
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": "4",
+   "youtube_id": "gWu2Jxfae74",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.9149
+  },
+  {
+   "course_id": "106105182",
+   "lesson_id": "7",
+   "youtube_id": "_ziaLmfToSk",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.9177
+  },
+  {
+   "course_id": "106103237",
+   "lesson_id": "5",
+   "youtube_id": "CZfec0V4ZDQ",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.9323
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": "6",
+   "youtube_id": "wgWRLu8p90M",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.9376
+  },
+  {
+   "course_id": "106105195",
+   "lesson_id": "10",
+   "youtube_id": "De8MQWbhu3k",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 0.9492
+  },
+  {
+   "course_id": "106106575",
+   "lesson_id": "41",
+   "youtube_id": "z439x_LUUqo",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 1.0
+  },
+  {
+   "course_id": "108106181",
+   "lesson_id": "6",
+   "youtube_id": "qgIRRi8wkmg",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 1.0
+  },
+  {
+   "course_id": "108106181",
+   "lesson_id": "9",
+   "youtube_id": "V0cwKgX5HFc",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 1.0
+  },
+  {
+   "course_id": "108106181",
+   "lesson_id": "10",
+   "youtube_id": "68AcHaqfBgs",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 1.0
+  },
+  {
+   "course_id": "106102229",
+   "lesson_id": "31",
+   "youtube_id": "41OQctpUk8w",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 1.0
+  },
+  {
+   "course_id": "108106181",
+   "lesson_id": "19",
+   "youtube_id": "ZsOXhQemh10",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 1.0
+  },
+  {
+   "course_id": "108103174",
+   "lesson_id": "13",
+   "youtube_id": "61PEmScLFPY",
+   "kind": "sample",
+   "source": "official_captions",
+   "overlap": 1.0
+  }
+ ],
+ "temporary_errors": 37,
+ "known_missing": 0
+}

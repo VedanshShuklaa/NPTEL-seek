@@ -1,0 +1,1710 @@
+{
+ "generated": "2026-11-04T20:47:35+00:00",
+ "counts": {
+  "lectures": 6995,
+  "done": 6995,
+  "pending": 0,
+  "failed": 0
+ },
+ "stages": {},
+ "sources": {
+  "youtube_human_captions": 3195,
+  "official_captions": 2958,
+  "youtube_captions": 448,
+  "official_pdf": 240,
+  "youtube_audio": 154
+ },
+ "failure_reasons": {
+  "youtube_human_captions: no_human_track": 841,
+  "official_captions: http_404": 511,
+  "youtube_captions: not_english": 80,
+  "youtube_captions: english_speech_tagged_hindi": 80,
+  "youtube_captions: no_english_captions": 74,
+  "official_captions: http_500": 27,
+  "official_captions: empty_vtt": 15,
+  "official_pdf: no_timing": 12,
+  "official_captions: not_vtt": 5,
+  "youtube_human_captions: blocked": 1,
+  "youtube_human_captions: [youtube] Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/F": 1,
+  "youtube_captions: youtube_error": 1,
+  "youtube_human_captions: youtube_error": 1
+ },
+ "coverage": 1.0,
+ "course_errors": {},
+ "listing_errors": {},
+ "courses": [
+  {
+   "course_id": "102106065",
+   "title": "BioInformatics: Algorithms and Applications",
+   "tier": "elective",
+   "lectures": 69,
+   "done": 69,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 24,
+    "official_captions": 45
+   }
+  },
+  {
+   "course_id": "102106339",
+   "title": "Computational Genomics",
+   "tier": "elective",
+   "lectures": 44,
+   "done": 44,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_captions": 44
+   }
+  },
+  {
+   "course_id": "102106669",
+   "title": "Biomedical Instrumentation",
+   "tier": "elective",
+   "lectures": 109,
+   "done": 109,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 90,
+    "youtube_captions": 19
+   }
+  },
+  {
+   "course_id": "105107155",
+   "title": "Introduction to Geographic Information Systems",
+   "tier": "elective",
+   "lectures": 20,
+   "done": 20,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 17,
+    "youtube_human_captions": 3
+   }
+  },
+  {
+   "course_id": "106101007",
+   "title": "Natural Language Processing",
+   "tier": "core",
+   "lectures": 40,
+   "done": 40,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 40
+   }
+  },
+  {
+   "course_id": "106101163",
+   "title": "Software Testing",
+   "tier": "core",
+   "lectures": 57,
+   "done": 57,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 57
+   }
+  },
+  {
+   "course_id": "106101578",
+   "title": "Time Series Modelling and Forecasting with Applications in R",
+   "tier": "elective",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 60
+   }
+  },
+  {
+   "course_id": "106102013",
+   "title": "Logic for CS",
+   "tier": "elective",
+   "lectures": 39,
+   "done": 39,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 39
+   }
+  },
+  {
+   "course_id": "106102065",
+   "title": "Introduction to Computer Graphics",
+   "tier": "elective",
+   "lectures": 35,
+   "done": 35,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 34,
+    "youtube_captions": 1
+   }
+  },
+  {
+   "course_id": "106102067",
+   "title": "Principles of Programming Languages",
+   "tier": "core",
+   "lectures": 40,
+   "done": 40,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 40
+   }
+  },
+  {
+   "course_id": "106102114",
+   "title": "Parallel Computing",
+   "tier": "elective",
+   "lectures": 34,
+   "done": 34,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 34
+   }
+  },
+  {
+   "course_id": "106102163",
+   "title": "Introduction to parallel programming with OpenMP and MPI",
+   "tier": "core",
+   "lectures": 84,
+   "done": 84,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_captions": 49,
+    "official_captions": 17,
+    "youtube_human_captions": 18
+   }
+  },
+  {
+   "course_id": "106102229",
+   "title": "Advanced Computer Architecture",
+   "tier": "elective",
+   "lectures": 33,
+   "done": 33,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 33
+   }
+  },
+  {
+   "course_id": "106103180",
+   "title": "Computer Organization and Architecture: A Pedagogical Aspect",
+   "tier": "core",
+   "lectures": 39,
+   "done": 39,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 39
+   }
+  },
+  {
+   "course_id": "106103220",
+   "title": "User-centric Computing For Human-Computer Interaction",
+   "tier": "elective",
+   "lectures": 31,
+   "done": 31,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 19,
+    "youtube_human_captions": 12
+   }
+  },
+  {
+   "course_id": "106103224",
+   "title": "Computer Graphics",
+   "tier": "core",
+   "lectures": 46,
+   "done": 46,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 12,
+    "youtube_human_captions": 18,
+    "youtube_captions": 16
+   }
+  },
+  {
+   "course_id": "106103237",
+   "title": "Design & Implementation Of Human-Computer Interfaces",
+   "tier": "core",
+   "lectures": 44,
+   "done": 44,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 12,
+    "youtube_human_captions": 32
+   }
+  },
+  {
+   "course_id": "106103359",
+   "title": "Parallel Computer Architecture",
+   "tier": "elective",
+   "lectures": 65,
+   "done": 65,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 65
+   }
+  },
+  {
+   "course_id": "106104128",
+   "title": "Introduction to programming in C",
+   "tier": "core",
+   "lectures": 55,
+   "done": 55,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 28,
+    "youtube_human_captions": 27
+   }
+  },
+  {
+   "course_id": "106104135",
+   "title": "Fundamentals of Database Systems",
+   "tier": "core",
+   "lectures": 48,
+   "done": 48,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 48
+   }
+  },
+  {
+   "course_id": "106104189",
+   "title": "Big Data Computing",
+   "tier": "core",
+   "lectures": 34,
+   "done": 34,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 3,
+    "youtube_human_captions": 31
+   }
+  },
+  {
+   "course_id": "106104467",
+   "title": "Practical Cyber Security for Cyber Security Practitioners",
+   "tier": "elective",
+   "lectures": 31,
+   "done": 31,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 31
+   }
+  },
+  {
+   "course_id": "106105036",
+   "title": "Real Time Systems",
+   "tier": "elective",
+   "lectures": 40,
+   "done": 40,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 40
+   }
+  },
+  {
+   "course_id": "106105084",
+   "title": "Internet Technology",
+   "tier": "core",
+   "lectures": 40,
+   "done": 40,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 40
+   }
+  },
+  {
+   "course_id": "106105152",
+   "title": "Introduction to Machine Learning - IITKGP",
+   "tier": "core",
+   "lectures": 45,
+   "done": 45,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 44,
+    "youtube_captions": 1
+   }
+  },
+  {
+   "course_id": "106105159",
+   "title": "Embedded Systems Design",
+   "tier": "core",
+   "lectures": 49,
+   "done": 49,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 1,
+    "official_pdf": 48
+   }
+  },
+  {
+   "course_id": "106105160",
+   "title": "Wireless Ad Hoc and Sensor Networks",
+   "tier": "elective",
+   "lectures": 39,
+   "done": 39,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 39
+   }
+  },
+  {
+   "course_id": "106105162",
+   "title": "Cryptography and Network Security",
+   "tier": "core",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 60
+   }
+  },
+  {
+   "course_id": "106105165",
+   "title": "Hardware Modeling using Verilog",
+   "tier": "core",
+   "lectures": 41,
+   "done": 41,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 41
+   }
+  },
+  {
+   "course_id": "106105166",
+   "title": "Introduction to Internet of Things",
+   "tier": "core",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 14,
+    "youtube_captions": 2,
+    "youtube_human_captions": 44
+   }
+  },
+  {
+   "course_id": "106105167",
+   "title": "Cloud Computing",
+   "tier": "elective",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 15,
+    "youtube_human_captions": 45
+   }
+  },
+  {
+   "course_id": "106105172",
+   "title": "Real Time Operating System",
+   "tier": "elective",
+   "lectures": 20,
+   "done": 20,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 20
+   }
+  },
+  {
+   "course_id": "106105173",
+   "title": "Introduction To Soft Computing",
+   "tier": "elective",
+   "lectures": 40,
+   "done": 40,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 20,
+    "youtube_human_captions": 20
+   }
+  },
+  {
+   "course_id": "106105174",
+   "title": "Data Mining",
+   "tier": "core",
+   "lectures": 43,
+   "done": 43,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 43
+   }
+  },
+  {
+   "course_id": "106105182",
+   "title": "Software Engineering",
+   "tier": "core",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 15,
+    "youtube_human_captions": 45
+   }
+  },
+  {
+   "course_id": "106105183",
+   "title": "Computer Networks And Internet Protocol",
+   "tier": "core",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 26,
+    "official_captions": 34
+   }
+  },
+  {
+   "course_id": "106105184",
+   "title": "Blockchain Architecture Design and Use Cases",
+   "tier": "elective",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 57,
+    "youtube_audio": 2,
+    "official_pdf": 1
+   }
+  },
+  {
+   "course_id": "106105190",
+   "title": "Compiler Design",
+   "tier": "core",
+   "lectures": 61,
+   "done": 61,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 18,
+    "official_captions": 43
+   }
+  },
+  {
+   "course_id": "106105192",
+   "title": "Discrete Structures",
+   "tier": "core",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 23,
+    "official_captions": 37
+   }
+  },
+  {
+   "course_id": "106105195",
+   "title": "Introduction to Industry 4.0 and Industrial Internet of Things",
+   "tier": "elective",
+   "lectures": 65,
+   "done": 65,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 10,
+    "youtube_human_captions": 55
+   }
+  },
+  {
+   "course_id": "106105215",
+   "title": "Deep Learning",
+   "tier": "core",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 60
+   }
+  },
+  {
+   "course_id": "106105218",
+   "title": "Software Project Management",
+   "tier": "elective",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 15,
+    "youtube_human_captions": 45
+   }
+  },
+  {
+   "course_id": "106105220",
+   "title": "GPU Architectures and Programming",
+   "tier": "core",
+   "lectures": 63,
+   "done": 63,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 39,
+    "youtube_human_captions": 24
+   }
+  },
+  {
+   "course_id": "106105224",
+   "title": "Object Oriented System Development Using UML, Java And Patterns",
+   "tier": "elective",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 33,
+    "youtube_human_captions": 27
+   }
+  },
+  {
+   "course_id": "106106046",
+   "title": "Pattern Recognition",
+   "tier": "elective",
+   "lectures": 43,
+   "done": 43,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 43
+   }
+  },
+  {
+   "course_id": "106106126",
+   "title": "Artificial Intelligence : Search Methods for  Problem Solving",
+   "tier": "core",
+   "lectures": 48,
+   "done": 48,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 48
+   }
+  },
+  {
+   "course_id": "106106127",
+   "title": "Programming, Data Structures and Algorithms using C",
+   "tier": "core",
+   "lectures": 61,
+   "done": 61,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 60,
+    "official_pdf": 1
+   }
+  },
+  {
+   "course_id": "106106129",
+   "title": "Introduction to Information Security - I",
+   "tier": "core",
+   "lectures": 65,
+   "done": 65,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 65
+   }
+  },
+  {
+   "course_id": "106106131",
+   "title": "Design and analysis of algorithms",
+   "tier": "core",
+   "lectures": 56,
+   "done": 56,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 24,
+    "youtube_human_captions": 32
+   }
+  },
+  {
+   "course_id": "106106139",
+   "title": "Introduction to Machine Learning",
+   "tier": "elective",
+   "lectures": 71,
+   "done": 71,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 4,
+    "youtube_audio": 59,
+    "official_captions": 1,
+    "youtube_captions": 7
+   }
+  },
+  {
+   "course_id": "106106143",
+   "title": "Reinforcement Learning",
+   "tier": "core",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 60
+   }
+  },
+  {
+   "course_id": "106106144",
+   "title": "Introduction To Operating Systems",
+   "tier": "core",
+   "lectures": 39,
+   "done": 39,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 14,
+    "youtube_human_captions": 25
+   }
+  },
+  {
+   "course_id": "106106147",
+   "title": "Mobile Computing",
+   "tier": "elective",
+   "lectures": 39,
+   "done": 39,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 39
+   }
+  },
+  {
+   "course_id": "106106168",
+   "title": "Distributed Systems",
+   "tier": "elective",
+   "lectures": 27,
+   "done": 27,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 11,
+    "youtube_human_captions": 16
+   }
+  },
+  {
+   "course_id": "106106179",
+   "title": "Data Science for Engineers",
+   "tier": "core",
+   "lectures": 50,
+   "done": 50,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 22,
+    "youtube_captions": 11,
+    "youtube_human_captions": 12,
+    "youtube_audio": 5
+   }
+  },
+  {
+   "course_id": "106106211",
+   "title": "Applied Natural Language Processing",
+   "tier": "elective",
+   "lectures": 92,
+   "done": 92,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 92
+   }
+  },
+  {
+   "course_id": "106106212",
+   "title": "Python for Data Science",
+   "tier": "core",
+   "lectures": 40,
+   "done": 40,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 21,
+    "youtube_human_captions": 19
+   }
+  },
+  {
+   "course_id": "106106224",
+   "title": "Deep Learning for Computer Vision",
+   "tier": "core",
+   "lectures": 64,
+   "done": 64,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 23,
+    "youtube_human_captions": 1,
+    "youtube_captions": 40
+   }
+  },
+  {
+   "course_id": "106106232",
+   "title": "Introduction to Quantum Computing: Quantum Algorithms and Qiskit",
+   "tier": "elective",
+   "lectures": 23,
+   "done": 23,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_captions": 23
+   }
+  },
+  {
+   "course_id": "106106239",
+   "title": "Social Network Analysis",
+   "tier": "elective",
+   "lectures": 74,
+   "done": 74,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 12,
+    "youtube_human_captions": 62
+   }
+  },
+  {
+   "course_id": "106106242",
+   "title": "Theory of Computation",
+   "tier": "core",
+   "lectures": 69,
+   "done": 69,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 69
+   }
+  },
+  {
+   "course_id": "106106361",
+   "title": "Business Intelligence & Analytics",
+   "tier": "elective",
+   "lectures": 46,
+   "done": 46,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 46
+   }
+  },
+  {
+   "course_id": "106106472",
+   "title": "Responsible & Safe AI Systems",
+   "tier": "core",
+   "lectures": 55,
+   "done": 55,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_captions": 55
+   }
+  },
+  {
+   "course_id": "106106575",
+   "title": "Human Computer Interaction (In English)",
+   "tier": "core",
+   "lectures": 43,
+   "done": 43,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 43
+   }
+  },
+  {
+   "course_id": "106106852",
+   "title": "Introduction to Information Retrieval",
+   "tier": "elective",
+   "lectures": 71,
+   "done": 71,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 55,
+    "youtube_captions": 15,
+    "youtube_audio": 1
+   }
+  },
+  {
+   "course_id": "106107220",
+   "title": "Data Analytics with Python",
+   "tier": "core",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 37,
+    "youtube_human_captions": 23
+   }
+  },
+  {
+   "course_id": "106107574",
+   "title": "Fundamentals of Object Oriented Programming",
+   "tier": "core",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 60
+   }
+  },
+  {
+   "course_id": "106108002",
+   "title": "Fundamentals of Generative AI and Large Language Models: Theory and Practice",
+   "tier": "elective",
+   "lectures": 74,
+   "done": 74,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_captions": 74
+   }
+  },
+  {
+   "course_id": "106108113",
+   "title": "Principles of Compiler Design",
+   "tier": "elective",
+   "lectures": 40,
+   "done": 40,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 40
+   }
+  },
+  {
+   "course_id": "107107580",
+   "title": "Augmenting Design Thinking with Human-Computer Interaction",
+   "tier": "elective",
+   "lectures": 40,
+   "done": 40,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_audio": 40
+   }
+  },
+  {
+   "course_id": "108101091",
+   "title": "Basic Electronics",
+   "tier": "core",
+   "lectures": 72,
+   "done": 72,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 72
+   }
+  },
+  {
+   "course_id": "108101092",
+   "title": "Antennas",
+   "tier": "core",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 40,
+    "youtube_human_captions": 20
+   }
+  },
+  {
+   "course_id": "108101112",
+   "title": "Microwave Theory and Techniques",
+   "tier": "elective",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 60
+   }
+  },
+  {
+   "course_id": "108102117",
+   "title": "Information Theory, Coding and Cryptography",
+   "tier": "elective",
+   "lectures": 37,
+   "done": 37,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 37
+   }
+  },
+  {
+   "course_id": "108102120",
+   "title": "Principles of Digital Communication",
+   "tier": "core",
+   "lectures": 38,
+   "done": 38,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 20,
+    "youtube_human_captions": 18
+   }
+  },
+  {
+   "course_id": "108102481",
+   "title": "Electronic Systems Design: Hands-on Circuits and PCB Design with CAD software",
+   "tier": "elective",
+   "lectures": 36,
+   "done": 36,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 36
+   }
+  },
+  {
+   "course_id": "108103157",
+   "title": "Microprocessors And Interfacing",
+   "tier": "core",
+   "lectures": 36,
+   "done": 36,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 13,
+    "official_captions": 23
+   }
+  },
+  {
+   "course_id": "108103158",
+   "title": "Statistical Signal Processing",
+   "tier": "elective",
+   "lectures": 39,
+   "done": 39,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 18,
+    "official_captions": 21
+   }
+  },
+  {
+   "course_id": "108103174",
+   "title": "Computer Vision And Image Processing - Fundamentals And Applications",
+   "tier": "core",
+   "lectures": 41,
+   "done": 41,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 41
+   }
+  },
+  {
+   "course_id": "108103862",
+   "title": "Measurement and Instrumentation",
+   "tier": "core",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 60
+   }
+  },
+  {
+   "course_id": "108104049",
+   "title": "Intelligent Systems and Control",
+   "tier": "elective",
+   "lectures": 32,
+   "done": 32,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 32
+   }
+  },
+  {
+   "course_id": "108104091",
+   "title": "Principles of Communication Systems - I",
+   "tier": "core",
+   "lectures": 75,
+   "done": 75,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 52,
+    "youtube_human_captions": 23
+   }
+  },
+  {
+   "course_id": "108104100",
+   "title": "Principles of Signals and Systems",
+   "tier": "core",
+   "lectures": 75,
+   "done": 75,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 27,
+    "official_captions": 48
+   }
+  },
+  {
+   "course_id": "108104113",
+   "title": "Fiber-Optic Communication Systems and Techniques",
+   "tier": "elective",
+   "lectures": 61,
+   "done": 61,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 61
+   }
+  },
+  {
+   "course_id": "108105059",
+   "title": "Estimation of Signals and Systems",
+   "tier": "elective",
+   "lectures": 30,
+   "done": 30,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 30
+   }
+  },
+  {
+   "course_id": "108105064",
+   "title": "Industrial Instrumentation",
+   "tier": "elective",
+   "lectures": 40,
+   "done": 40,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 40
+   }
+  },
+  {
+   "course_id": "108105101",
+   "title": "Biomedical Signal Processing",
+   "tier": "elective",
+   "lectures": 67,
+   "done": 67,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 22,
+    "official_captions": 44,
+    "official_pdf": 1
+   }
+  },
+  {
+   "course_id": "108105102",
+   "title": "Microprocessors And Microcontrollers",
+   "tier": "core",
+   "lectures": 64,
+   "done": 64,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 36,
+    "youtube_human_captions": 28
+   }
+  },
+  {
+   "course_id": "108105132",
+   "title": "Digital Electronic Circuits",
+   "tier": "core",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 33,
+    "youtube_human_captions": 26,
+    "official_pdf": 1
+   }
+  },
+  {
+   "course_id": "108105154",
+   "title": "Principles and Techniques of Modern Radar Systems",
+   "tier": "elective",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 15,
+    "youtube_human_captions": 45
+   }
+  },
+  {
+   "course_id": "108105159",
+   "title": "Network Analysis",
+   "tier": "core",
+   "lectures": 82,
+   "done": 82,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 82
+   }
+  },
+  {
+   "course_id": "108105375",
+   "title": "EMI /EMC and Signal Integrity: Principles, Techniques and Applications",
+   "tier": "elective",
+   "lectures": 59,
+   "done": 59,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 59
+   }
+  },
+  {
+   "course_id": "108106073",
+   "title": "Electromagnetic Fields",
+   "tier": "core",
+   "lectures": 42,
+   "done": 42,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 42
+   }
+  },
+  {
+   "course_id": "108106098",
+   "title": "Control Engineering",
+   "tier": "core",
+   "lectures": 55,
+   "done": 55,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 14,
+    "youtube_human_captions": 38,
+    "youtube_audio": 3
+   }
+  },
+  {
+   "course_id": "108106151",
+   "title": "Digital Signal Processing",
+   "tier": "core",
+   "lectures": 82,
+   "done": 82,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 82
+   }
+  },
+  {
+   "course_id": "108106168",
+   "title": "Image Signal Processing",
+   "tier": "elective",
+   "lectures": 83,
+   "done": 83,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_pdf": 72,
+    "youtube_captions": 11
+   }
+  },
+  {
+   "course_id": "108106181",
+   "title": "Introduction to Semiconductor Devices",
+   "tier": "core",
+   "lectures": 78,
+   "done": 78,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 25,
+    "youtube_human_captions": 52,
+    "youtube_captions": 1
+   }
+  },
+  {
+   "course_id": "108106189",
+   "title": "Modern Computer Vision",
+   "tier": "elective",
+   "lectures": 90,
+   "done": 90,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 90
+   }
+  },
+  {
+   "course_id": "108107129",
+   "title": "CMOS Digital VLSI Design",
+   "tier": "core",
+   "lectures": 40,
+   "done": 40,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 40
+   }
+  },
+  {
+   "course_id": "108108076",
+   "title": "Basic Electrical Technology",
+   "tier": "core",
+   "lectures": 39,
+   "done": 39,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 39
+   }
+  },
+  {
+   "course_id": "108108111",
+   "title": "Integrated Circuits, Mosfets, OP-Amps and their Applications",
+   "tier": "core",
+   "lectures": 59,
+   "done": 59,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 20,
+    "official_captions": 39
+   }
+  },
+  {
+   "course_id": "108108113",
+   "title": "Fabrication Techniques for MEMs-based Sensors: Clinical Perspective",
+   "tier": "elective",
+   "lectures": 55,
+   "done": 55,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 12,
+    "youtube_human_captions": 43
+   }
+  },
+  {
+   "course_id": "108108123",
+   "title": "Advanced IOT Applications",
+   "tier": "elective",
+   "lectures": 44,
+   "done": 44,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 44
+   }
+  },
+  {
+   "course_id": "108108147",
+   "title": "Sensors and Actuators",
+   "tier": "core",
+   "lectures": 63,
+   "done": 63,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 35,
+    "official_captions": 28
+   }
+  },
+  {
+   "course_id": "108108179",
+   "title": "Design for internet of things",
+   "tier": "core",
+   "lectures": 52,
+   "done": 52,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 52
+   }
+  },
+  {
+   "course_id": "110106124",
+   "title": "Design Thinking - A Primer",
+   "tier": "core",
+   "lectures": 27,
+   "done": 27,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 20,
+    "youtube_human_captions": 7
+   }
+  },
+  {
+   "course_id": "111101137",
+   "title": "A Basic Course in Number Theory",
+   "tier": "elective",
+   "lectures": 63,
+   "done": 63,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_captions": 62,
+    "youtube_audio": 1
+   }
+  },
+  {
+   "course_id": "111102160",
+   "title": "Introduction to Probability Theory and Statistics",
+   "tier": "core",
+   "lectures": 58,
+   "done": 58,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 58
+   }
+  },
+  {
+   "course_id": "111103070",
+   "title": "Complex Analysis",
+   "tier": "elective",
+   "lectures": 40,
+   "done": 40,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 40
+   }
+  },
+  {
+   "course_id": "111104137",
+   "title": "Linear Algebra",
+   "tier": "core",
+   "lectures": 66,
+   "done": 66,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_pdf": 66
+   }
+  },
+  {
+   "course_id": "111104147",
+   "title": "Essentials of Data Science With R Software-2: Sampling Theory and Linear Regression Analysis",
+   "tier": "core",
+   "lectures": 53,
+   "done": 53,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 25,
+    "official_captions": 28
+   }
+  },
+  {
+   "course_id": "111105100",
+   "title": "Constrained And Unconstrained Optimization",
+   "tier": "core",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 60
+   }
+  },
+  {
+   "course_id": "111105134",
+   "title": "Engineering Mathematics II",
+   "tier": "core",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_pdf": 1,
+    "youtube_human_captions": 20,
+    "official_captions": 39
+   }
+  },
+  {
+   "course_id": "111106101",
+   "title": "Numerical Analysis",
+   "tier": "core",
+   "lectures": 54,
+   "done": 54,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 54
+   }
+  },
+  {
+   "course_id": "111106146",
+   "title": "Basic Calculus - 1",
+   "tier": "core",
+   "lectures": 72,
+   "done": 72,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 28,
+    "official_captions": 44
+   }
+  },
+  {
+   "course_id": "112101099",
+   "title": "Robotics",
+   "tier": "elective",
+   "lectures": 40,
+   "done": 40,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 40
+   }
+  },
+  {
+   "course_id": "112103295",
+   "title": "Finite Element Method: Variational Methods to Computer Programming",
+   "tier": "elective",
+   "lectures": 35,
+   "done": 35,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_audio": 33,
+    "youtube_captions": 2
+   }
+  },
+  {
+   "course_id": "113106062",
+   "title": "Fundamentals of Electronic Device Fabrication",
+   "tier": "elective",
+   "lectures": 13,
+   "done": 13,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_captions": 13
+   }
+  },
+  {
+   "course_id": "115104094",
+   "title": "Engineering Mechanics",
+   "tier": "core",
+   "lectures": 100,
+   "done": 100,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 100
+   }
+  },
+  {
+   "course_id": "115104096",
+   "title": "Introductory Quantum Mechanics",
+   "tier": "core",
+   "lectures": 55,
+   "done": 55,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 55
+   }
+  },
+  {
+   "course_id": "117101001",
+   "title": "Adv. Digital Signal Processing - Multirate and wavelets",
+   "tier": "elective",
+   "lectures": 50,
+   "done": 50,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_captions": 1,
+    "official_pdf": 49
+   }
+  },
+  {
+   "course_id": "117101123",
+   "title": "Foundations of Wavelets and Multirate Digital Signal Processing",
+   "tier": "elective",
+   "lectures": 31,
+   "done": 31,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 31
+   }
+  },
+  {
+   "course_id": "117102012",
+   "title": "RF Integrated Circuits",
+   "tier": "elective",
+   "lectures": 40,
+   "done": 40,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 40
+   }
+  },
+  {
+   "course_id": "117102062",
+   "title": "Wireless Communication",
+   "tier": "core",
+   "lectures": 38,
+   "done": 38,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 38
+   }
+  },
+  {
+   "course_id": "117105075",
+   "title": "Adaptive Signal Processing",
+   "tier": "elective",
+   "lectures": 41,
+   "done": 41,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 41
+   }
+  },
+  {
+   "course_id": "117105079",
+   "title": "Digital Image Processing",
+   "tier": "elective",
+   "lectures": 40,
+   "done": 40,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 40
+   }
+  },
+  {
+   "course_id": "117105131",
+   "title": "Satellite communication",
+   "tier": "elective",
+   "lectures": 40,
+   "done": 40,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 40
+   }
+  },
+  {
+   "course_id": "117105148",
+   "title": "Communication Networks",
+   "tier": "core",
+   "lectures": 58,
+   "done": 58,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 58
+   }
+  },
+  {
+   "course_id": "117106030",
+   "title": "Analog IC Design",
+   "tier": "core",
+   "lectures": 60,
+   "done": 60,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 60
+   }
+  },
+  {
+   "course_id": "117106033",
+   "title": "Semiconductor Device Modeling",
+   "tier": "elective",
+   "lectures": 57,
+   "done": 57,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "youtube_human_captions": 46,
+    "youtube_captions": 1,
+    "youtube_audio": 10
+   }
+  },
+  {
+   "course_id": "121106013",
+   "title": "Virtual Reality Engineering",
+   "tier": "core",
+   "lectures": 90,
+   "done": 90,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 90
+   }
+  },
+  {
+   "course_id": "127105006",
+   "title": "Fuzzy Logic and Neural Networks",
+   "tier": "elective",
+   "lectures": 42,
+   "done": 42,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 42
+   }
+  },
+  {
+   "course_id": "127106533",
+   "title": "Making Learning Engaging Through Interactive Games",
+   "tier": "core",
+   "lectures": 33,
+   "done": 33,
+   "pending": 0,
+   "failed": 0,
+   "sources": {
+    "official_captions": 26,
+    "youtube_human_captions": 7
+   }
+  }
+ ],
+ "failed_lectures": []
+}
