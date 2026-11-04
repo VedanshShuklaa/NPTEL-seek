@@ -1,0 +1,564 @@
+{
+ "configs": [
+  {
+   "model": "large-v3-turbo",
+   "compute": "int8_float16",
+   "batch": 16,
+   "beam": 1,
+   "load_s": 3.6,
+   "audio_s": 8626,
+   "wall_s": 89.7,
+   "decode_s": 15.8,
+   "speed_x": 96.1,
+   "mean_wer": 0.1765,
+   "mean_term_recall": 0.973,
+   "peak_vram_mib": 3663.0,
+   "mean_power_w": 42.9,
+   "peak_temp_c": 75.0,
+   "rows": [
+    {
+     "lecture": "106105242-42",
+     "secs": 13.2,
+     "audio": 1921,
+     "rtf": 145.7,
+     "wer": 0.2358,
+     "sub": 77,
+     "del": 273,
+     "ins": 50,
+     "ref_words": 1696,
+     "term_recall": 0.935,
+     "terms": 31,
+     "missed": [
+      "endpoint",
+      "endpoints"
+     ]
+    },
+    {
+     "lecture": "106106198-66",
+     "secs": 21.6,
+     "audio": 1993,
+     "rtf": 92.3,
+     "wer": 0.1395,
+     "sub": 136,
+     "del": 483,
+     "ins": 42,
+     "ref_words": 4739,
+     "term_recall": 0.95,
+     "terms": 80,
+     "missed": [
+      "cellphone",
+      "datasets",
+      "dataset",
+      "neutrons"
+     ]
+    },
+    {
+     "lecture": "106106127-17",
+     "secs": 17.0,
+     "audio": 1383,
+     "rtf": 81.3,
+     "wer": 0.1564,
+     "sub": 88,
+     "del": 371,
+     "ins": 89,
+     "ref_words": 3504,
+     "term_recall": 1.0,
+     "terms": 40,
+     "missed": []
+    },
+    {
+     "lecture": "106106136-16",
+     "secs": 16.9,
+     "audio": 1478,
+     "rtf": 87.2,
+     "wer": 0.1344,
+     "sub": 63,
+     "del": 271,
+     "ins": 23,
+     "ref_words": 2657,
+     "term_recall": 0.978,
+     "terms": 45,
+     "missed": [
+      "counterexample"
+     ]
+    },
+    {
+     "lecture": "106106202-9",
+     "secs": 21.0,
+     "audio": 1851,
+     "rtf": 88.2,
+     "wer": 0.2166,
+     "sub": 156,
+     "del": 549,
+     "ins": 42,
+     "ref_words": 3449,
+     "term_recall": 1.0,
+     "terms": 79,
+     "missed": []
+    }
+   ]
+  },
+  {
+   "model": "large-v3-turbo",
+   "compute": "int8_float16",
+   "batch": 8,
+   "beam": 5,
+   "load_s": 2.4,
+   "audio_s": 8626,
+   "wall_s": 122.4,
+   "decode_s": 17.1,
+   "speed_x": 70.5,
+   "mean_wer": 0.1861,
+   "mean_term_recall": 0.973,
+   "peak_vram_mib": 2479.0,
+   "mean_power_w": 41.4,
+   "peak_temp_c": 75.0,
+   "rows": [
+    {
+     "lecture": "106105242-42",
+     "secs": 15.9,
+     "audio": 1921,
+     "rtf": 121.0,
+     "wer": 0.2441,
+     "sub": 73,
+     "del": 287,
+     "ins": 54,
+     "ref_words": 1696,
+     "term_recall": 0.935,
+     "terms": 31,
+     "missed": [
+      "endpoint",
+      "endpoints"
+     ]
+    },
+    {
+     "lecture": "106106198-66",
+     "secs": 32.0,
+     "audio": 1993,
+     "rtf": 62.3,
+     "wer": 0.1652,
+     "sub": 143,
+     "del": 595,
+     "ins": 45,
+     "ref_words": 4739,
+     "term_recall": 0.95,
+     "terms": 80,
+     "missed": [
+      "cellphone",
+      "datasets",
+      "dataset",
+      "neutrons"
+     ]
+    },
+    {
+     "lecture": "106106127-17",
+     "secs": 23.9,
+     "audio": 1383,
+     "rtf": 57.9,
+     "wer": 0.1567,
+     "sub": 70,
+     "del": 404,
+     "ins": 75,
+     "ref_words": 3504,
+     "term_recall": 1.0,
+     "terms": 40,
+     "missed": []
+    },
+    {
+     "lecture": "106106136-16",
+     "secs": 22.3,
+     "audio": 1478,
+     "rtf": 66.1,
+     "wer": 0.1487,
+     "sub": 67,
+     "del": 304,
+     "ins": 24,
+     "ref_words": 2657,
+     "term_recall": 0.978,
+     "terms": 45,
+     "missed": [
+      "counterexample"
+     ]
+    },
+    {
+     "lecture": "106106202-9",
+     "secs": 28.3,
+     "audio": 1851,
+     "rtf": 65.4,
+     "wer": 0.2157,
+     "sub": 146,
+     "del": 549,
+     "ins": 49,
+     "ref_words": 3449,
+     "term_recall": 1.0,
+     "terms": 79,
+     "missed": []
+    }
+   ]
+  },
+  {
+   "model": "distil-large-v3",
+   "compute": "int8_float16",
+   "batch": 16,
+   "beam": 1,
+   "load_s": 3.1,
+   "audio_s": 8626,
+   "wall_s": 89.9,
+   "decode_s": 18.9,
+   "speed_x": 95.9,
+   "mean_wer": 0.1194,
+   "mean_term_recall": 0.978,
+   "peak_vram_mib": 3663.0,
+   "mean_power_w": 42.7,
+   "peak_temp_c": 76.0,
+   "rows": [
+    {
+     "lecture": "106105242-42",
+     "secs": 12.7,
+     "audio": 1921,
+     "rtf": 150.8,
+     "wer": 0.1592,
+     "sub": 87,
+     "del": 128,
+     "ins": 55,
+     "ref_words": 1696,
+     "term_recall": 1.0,
+     "terms": 31,
+     "missed": []
+    },
+    {
+     "lecture": "106106198-66",
+     "secs": 22.2,
+     "audio": 1993,
+     "rtf": 89.6,
+     "wer": 0.1165,
+     "sub": 256,
+     "del": 227,
+     "ins": 69,
+     "ref_words": 4739,
+     "term_recall": 0.938,
+     "terms": 80,
+     "missed": [
+      "cellphone",
+      "datasets",
+      "dataset",
+      "labelled",
+      "neutrons"
+     ]
+    },
+    {
+     "lecture": "106106127-17",
+     "secs": 16.6,
+     "audio": 1383,
+     "rtf": 83.3,
+     "wer": 0.1344,
+     "sub": 208,
+     "del": 138,
+     "ins": 125,
+     "ref_words": 3504,
+     "term_recall": 0.975,
+     "terms": 40,
+     "missed": [
+      "myarray"
+     ]
+    },
+    {
+     "lecture": "106106136-16",
+     "secs": 16.2,
+     "audio": 1478,
+     "rtf": 91.1,
+     "wer": 0.0613,
+     "sub": 75,
+     "del": 57,
+     "ins": 31,
+     "ref_words": 2657,
+     "term_recall": 0.978,
+     "terms": 45,
+     "missed": [
+      "counterexample"
+     ]
+    },
+    {
+     "lecture": "106106202-9",
+     "secs": 22.1,
+     "audio": 1851,
+     "rtf": 83.7,
+     "wer": 0.1258,
+     "sub": 175,
+     "del": 193,
+     "ins": 66,
+     "ref_words": 3449,
+     "term_recall": 1.0,
+     "terms": 79,
+     "missed": []
+    }
+   ]
+  },
+  {
+   "model": "small.en",
+   "compute": "int8_float16",
+   "batch": 16,
+   "beam": 1,
+   "load_s": 2.1,
+   "audio_s": 8626,
+   "wall_s": 44.2,
+   "decode_s": 16.7,
+   "speed_x": 195.1,
+   "mean_wer": 0.1934,
+   "mean_term_recall": 0.978,
+   "peak_vram_mib": 2031.0,
+   "mean_power_w": 35.3,
+   "peak_temp_c": 73.0,
+   "rows": [
+    {
+     "lecture": "106105242-42",
+     "secs": 6.9,
+     "audio": 1921,
+     "rtf": 277.8,
+     "wer": 0.2642,
+     "sub": 66,
+     "del": 330,
+     "ins": 52,
+     "ref_words": 1696,
+     "term_recall": 1.0,
+     "terms": 31,
+     "missed": []
+    },
+    {
+     "lecture": "106106198-66",
+     "secs": 11.3,
+     "audio": 1993,
+     "rtf": 176.6,
+     "wer": 0.1616,
+     "sub": 141,
+     "del": 580,
+     "ins": 45,
+     "ref_words": 4739,
+     "term_recall": 0.938,
+     "terms": 80,
+     "missed": [
+      "cellphone",
+      "datasets",
+      "dataset",
+      "labelled",
+      "neutrons"
+     ]
+    },
+    {
+     "lecture": "106106127-17",
+     "secs": 8.5,
+     "audio": 1383,
+     "rtf": 163.1,
+     "wer": 0.1778,
+     "sub": 102,
+     "del": 425,
+     "ins": 96,
+     "ref_words": 3504,
+     "term_recall": 0.975,
+     "terms": 40,
+     "missed": [
+      "myarray"
+     ]
+    },
+    {
+     "lecture": "106106136-16",
+     "secs": 7.8,
+     "audio": 1478,
+     "rtf": 189.6,
+     "wer": 0.14,
+     "sub": 68,
+     "del": 284,
+     "ins": 20,
+     "ref_words": 2657,
+     "term_recall": 0.978,
+     "terms": 45,
+     "missed": [
+      "counterexample"
+     ]
+    },
+    {
+     "lecture": "106106202-9",
+     "secs": 9.7,
+     "audio": 1851,
+     "rtf": 190.0,
+     "wer": 0.2235,
+     "sub": 158,
+     "del": 576,
+     "ins": 37,
+     "ref_words": 3449,
+     "term_recall": 1.0,
+     "terms": 79,
+     "missed": []
+    }
+   ]
+  },
+  {
+   "model": "large-v3",
+   "compute": "int8_float16",
+   "batch": 8,
+   "beam": 1,
+   "load_s": 6.0,
+   "audio_s": 8626,
+   "wall_s": 145.3,
+   "decode_s": 16.3,
+   "speed_x": 59.4,
+   "mean_wer": 0.1781,
+   "mean_term_recall": 0.961,
+   "peak_vram_mib": 4367.0,
+   "mean_power_w": 49.4,
+   "peak_temp_c": 77.0,
+   "rows": [
+    {
+     "lecture": "106105242-42",
+     "secs": 18.9,
+     "audio": 1921,
+     "rtf": 101.5,
+     "wer": 0.2417,
+     "sub": 67,
+     "del": 295,
+     "ins": 48,
+     "ref_words": 1696,
+     "term_recall": 0.903,
+     "terms": 31,
+     "missed": [
+      "endpoint",
+      "endpoints",
+      "traveling"
+     ]
+    },
+    {
+     "lecture": "106106198-66",
+     "secs": 37.8,
+     "audio": 1993,
+     "rtf": 52.8,
+     "wer": 0.1635,
+     "sub": 128,
+     "del": 602,
+     "ins": 45,
+     "ref_words": 4739,
+     "term_recall": 0.938,
+     "terms": 80,
+     "missed": [
+      "cellphone",
+      "datasets",
+      "dataset",
+      "labelled",
+      "neutrons"
+     ]
+    },
+    {
+     "lecture": "106106127-17",
+     "secs": 30.0,
+     "audio": 1383,
+     "rtf": 46.1,
+     "wer": 0.1601,
+     "sub": 97,
+     "del": 382,
+     "ins": 82,
+     "ref_words": 3504,
+     "term_recall": 1.0,
+     "terms": 40,
+     "missed": []
+    },
+    {
+     "lecture": "106106136-16",
+     "secs": 25.9,
+     "audio": 1478,
+     "rtf": 57.2,
+     "wer": 0.1159,
+     "sub": 68,
+     "del": 215,
+     "ins": 25,
+     "ref_words": 2657,
+     "term_recall": 0.978,
+     "terms": 45,
+     "missed": [
+      "counterexample"
+     ]
+    },
+    {
+     "lecture": "106106202-9",
+     "secs": 32.7,
+     "audio": 1851,
+     "rtf": 56.5,
+     "wer": 0.2093,
+     "sub": 148,
+     "del": 531,
+     "ins": 43,
+     "ref_words": 3449,
+     "term_recall": 0.987,
+     "terms": 79,
+     "missed": [
+      "there's"
+     ]
+    }
+   ]
+  }
+ ],
+ "youtube_auto": [
+  {
+   "lecture": "106105242-42",
+   "wer": 0.1368,
+   "sub": 124,
+   "del": 14,
+   "ins": 94,
+   "ref_words": 1696,
+   "term_recall": 0.968,
+   "terms": 31,
+   "missed": [
+    "endpoint"
+   ]
+  },
+  {
+   "lecture": "106106198-66",
+   "wer": 0.1245,
+   "sub": 341,
+   "del": 133,
+   "ins": 116,
+   "ref_words": 4739,
+   "term_recall": 0.95,
+   "terms": 80,
+   "missed": [
+    "datasets",
+    "dataset",
+    "labelled",
+    "neutrons"
+   ]
+  },
+  {
+   "lecture": "106106127-17",
+   "wer": 0.1564,
+   "sub": 279,
+   "del": 91,
+   "ins": 178,
+   "ref_words": 3504,
+   "term_recall": 0.975,
+   "terms": 40,
+   "missed": [
+    "myarray"
+   ]
+  },
+  {
+   "lecture": "106106136-16",
+   "wer": 0.0745,
+   "sub": 143,
+   "del": 23,
+   "ins": 32,
+   "ref_words": 2657,
+   "term_recall": 1.0,
+   "terms": 45,
+   "missed": []
+  },
+  {
+   "lecture": "106106202-9",
+   "wer": 0.1369,
+   "sub": 207,
+   "del": 60,
+   "ins": 205,
+   "ref_words": 3449,
+   "term_recall": 1.0,
+   "terms": 79,
+   "missed": []
+  }
+ ]
+}

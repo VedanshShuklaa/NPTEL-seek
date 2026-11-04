@@ -7,6 +7,7 @@ errors and network failures are not, so they get retried next run.
 
 import hashlib
 import json
+import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -57,6 +58,7 @@ class PoliteClient:
         self._clock = clock
         self._sleep = sleep
         self._last_hit: dict[str, float] = {}
+        self._pace_lock = threading.Lock()
         self._http = httpx.Client(
             headers={"User-Agent": USER_AGENT},
             follow_redirects=True,
@@ -107,12 +109,14 @@ class PoliteClient:
         meta_path.write_text(json.dumps(meta, indent=1))
 
     def _wait_turn(self, host: str) -> None:
-        last = self._last_hit.get(host)
-        if last is not None:
-            remaining = self.min_interval - (self._clock() - last)
-            if remaining > 0:
-                self._sleep(remaining)
-        self._last_hit[host] = self._clock()
+        """Lanes may share a client, so waiting holds the lock: one request per interval."""
+        with self._pace_lock:
+            last = self._last_hit.get(host)
+            if last is not None:
+                remaining = self.min_interval - (self._clock() - last)
+                if remaining > 0:
+                    self._sleep(remaining)
+            self._last_hit[host] = self._clock()
 
     def get(self, url: str, *, refresh: bool = False) -> FetchResult:
         """Return the cached copy, or fetch it. ``refresh`` revalidates with a conditional GET."""

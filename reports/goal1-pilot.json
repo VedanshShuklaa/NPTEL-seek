@@ -1,0 +1,202 @@
+{
+ "generated": "2026-11-04T01:04:15+00:00",
+ "seed": 20261104,
+ "runs": [
+  {
+   "at": "2026-11-04T00:49:09+00:00",
+   "command": "run",
+   "wall_s": 4523.6,
+   "lanes": {
+    "nptel": {
+     "done": 12,
+     "failed": 8,
+     "retried": 2,
+     "blocked": false,
+     "blocks": 0,
+     "seconds": 90.79319596290588,
+     "interrupted": false,
+     "low_disk": false
+    },
+    "storage": {
+     "done": 14,
+     "failed": 0,
+     "retried": 0,
+     "blocked": false,
+     "blocks": 0,
+     "seconds": 71.64952778816223,
+     "interrupted": false,
+     "low_disk": false
+    },
+    "youtube": {
+     "done": 16,
+     "failed": 8,
+     "retried": 0,
+     "blocked": false,
+     "blocks": 1,
+     "seconds": 263.5807008743286,
+     "interrupted": false,
+     "low_disk": false
+    }
+   }
+  },
+  {
+   "at": "2026-11-04T00:59:23+00:00",
+   "command": "run",
+   "wall_s": 242.3,
+   "lanes": {
+    "youtube": {
+     "done": 23,
+     "failed": 1,
+     "retried": 0,
+     "blocked": false,
+     "blocks": 0,
+     "block_reason": null,
+     "seconds": 242.30358266830444,
+     "interrupted": false,
+     "low_disk": false
+    }
+   }
+  },
+  {
+   "at": "2026-11-04T01:01:44+00:00",
+   "command": "transcribe",
+   "wall_s": 140.9,
+   "lanes": {
+    "audio": {
+     "done": 5,
+     "failed": 0,
+     "retried": 0,
+     "blocked": false,
+     "blocks": 0,
+     "block_reason": null,
+     "seconds": 140.8623263835907,
+     "interrupted": false,
+     "low_disk": false
+    }
+   }
+  }
+ ],
+ "groups": {
+  "captions": {
+   "picked": 15,
+   "status": {
+    "done": 15
+   },
+   "sources": {
+    "official_captions": 12,
+    "official_pdf": 2,
+    "youtube_captions": 1
+   },
+   "stages": {}
+  },
+  "pdf": {
+   "picked": 10,
+   "status": {
+    "done": 10
+   },
+   "sources": {
+    "official_pdf": 10
+   },
+   "stages": {}
+  },
+  "youtube": {
+   "picked": 20,
+   "status": {
+    "done": 19,
+    "failed": 1
+   },
+   "sources": {
+    "youtube_captions": 19
+   },
+   "stages": {}
+  },
+  "known_failing_captions": {
+   "picked": 5,
+   "status": {
+    "done": 5
+   },
+   "sources": {
+    "official_pdf": 2,
+    "youtube_captions": 3
+   },
+   "stages": {}
+  }
+ },
+ "gpu_check": [
+  {
+   "key": [
+    "105107155",
+    "13",
+    "VmDDnIDUXjM"
+   ],
+   "status": "done",
+   "source": "youtube_audio",
+   "audio_s": 1949,
+   "word_error": 0.1791
+  },
+  {
+   "key": [
+    "108106189",
+    "43",
+    "CTZDjzjAC5k"
+   ],
+   "status": "done",
+   "source": "youtube_audio",
+   "audio_s": 1407,
+   "word_error": 0.145
+  },
+  {
+   "key": [
+    "108101112",
+    "42",
+    "A-9BUnA1d3o"
+   ],
+   "status": "done",
+   "source": "youtube_audio",
+   "audio_s": 1756,
+   "word_error": 0.053
+  },
+  {
+   "key": [
+    "108106151",
+    "74",
+    "q_--cuBKAW0"
+   ],
+   "status": "done",
+   "source": "youtube_audio",
+   "audio_s": 1909,
+   "word_error": 0.0744
+  },
+  {
+   "key": [
+    "108103174",
+    "4",
+    "g0rPvQvTLGQ"
+   ],
+   "status": "done",
+   "source": "youtube_audio",
+   "audio_s": 2908,
+   "word_error": 0.0773
+  }
+ ],
+ "counts": {
+  "lectures": 55,
+  "done": 54,
+  "pending": 0,
+  "failed": 1
+ },
+ "stages": {},
+ "sources": {
+  "official_captions": 12,
+  "official_pdf": 14,
+  "youtube_captions": 23,
+  "youtube_audio": 5
+ },
+ "failure_reasons": {
+  "official_captions: http_404": 6,
+  "youtube_captions: pilot_forced_to_audio": 5,
+  "official_captions: not_vtt": 3,
+  "official_captions: http_500": 1,
+  "youtube_captions: not_english": 1
+ }
+}

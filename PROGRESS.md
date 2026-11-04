@@ -1,9 +1,11 @@
 # NPTEL Seek shared progress
 
-Updated: 3 November 2026. This is the continuation record for **all agents, including Claude**.
+Updated: 5 November 2026. This is the continuation record for **all agents, including Claude**.
 Read this file before starting work; update it before handing off or ending a work session.
 
 ## Current objective
+
+**Now: the Goal 1 scrape is finished and in PR #5, and deployment is next to discuss. Start from the handoff at the top of the latest session log.**
 
 Preserve the verified Week 2 search-quality fixes, then continue transcript-source
 investigation, relevance evaluation and public release. BST now finds binary search trees;
@@ -28,6 +30,7 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
 
 | Owner | Task | Owned files | State |
 | --- | --- | --- | --- |
+| Claude | Goal 1 scraper plan (user, 4 Nov), branch `feat/goal1-scraper` | `src/seek/state.py`, `goal1.py`, `transcript_pdf.py`, `youtube.py`, `transcribe.py`, `mismatch.py`, `nptel.py`, `client.py`, `cli.py`, matching `tests/`, `pyproject.toml`, `uv.lock`, `reports/goal1-*`, `data/goal1/`, `data/goal1-pilot/` | All 9 tasks done, nothing running. In PR #5, open, not merged. See the handoff at the top of the session log |
 | Claude | CS-wide collection: all 274 CS video courses into a separate data root | `data/cs-all/` (raw cache symlinked to `data/raw`); no source files | Fetch done 2026-11-02 09:05 (2 h 45 min). 14,410 lectures; English 3,446 lectures in 117 courses, 169,135 passages (1,638 h); Hindi 1,207 lectures in 37 courses, 60,270 passages. 419 English failures: 396 HTTP 404, 19 not VTT, 4 HTTP 500. Index not rebuilt yet; deployed site still uses the 120-course sample |
 | Claude | Week 2 release: merge `feat/week2-search` to `main`, deploy on Vercel | `vercel.json`, `PROGRESS.md` | Done: PR #1 merged, live at https://nptel-seek.vercel.app/; phone and WebGPU checks need the user's devices |
 | Claude | Week 4 Hindi search, branch `feat/hindi-search` in a separate worktree | `web/lib/` Hindi additions, `web/scripts/` Hindi build/eval, `docs/` Hindi plan | Deferred to a later version (v3 plan, 2 Nov); worktree untouched |
@@ -37,7 +40,7 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
 | Claude | Paraphrase plan option B, vector pseudo-relevance feedback (user, 3 Nov), branch `feat/vector-prf` from `feat/v3-phase0` | `web/lib/search.ts` (new `rocchio`), `web/lib/search-runtime.ts`, `web/tests/prf.test.ts`, `reports/search-eval-prf.json` | Done, tested, not adopted (fails the decision rule). See the session log |
 | Claude | Paraphrase plan option C, generated student questions (user, 3 Nov), branch `feat/generated-questions` from `feat/v3-phase0` with the uncommitted label audit in the working tree | `web/lib/questions.ts`, `web/lib/rank.ts`, `web/lib/search-runtime.ts`, `web/scripts/*question*`, `web/scripts/eval-search.ts`, `web/tests/question*`, `web/package.json`, `data/generated-questions/`, `reports/search-eval-questions.json`, `docs/research/2026-11-03-generated-questions.md`, plan `docs/superpowers/plans/2026-11-03-generated-questions.md` | Done, tested, held, not adopted (fails the typo guard by one query; no human-written set). See the session log. Local Ollama stopped; question shards removed from `web/public/search` |
 | Claude | Integration (user, 3 Nov): `feat/v3-phase0` to `main` by PR, then fast-forward `feat/v3-phase0` to `feat/generated-questions` locally. Question files stay unpublished, so ranking is unchanged | Git branches, `PROGRESS.md` | Done: PR #3 merged, `main` merged back into `feat/v3-phase0` and pushed. Next is option D; steps are in the latest session log |
-| Claude | Paraphrase plan option D, sparse expansion, tested against option C (user, 3 Nov), branch `feat/sparse-expansion` from `feat/v3-phase0` | `web/lib/wordpiece.ts`, `web/lib/sparse.ts`, `web/lib/rank.ts`, `web/lib/search-runtime.ts`, `web/scripts/*sparse*`, `web/scripts/search-artifacts.ts`, `web/package.json`, `web/tests/sparse*`, `web/tests/wordpiece*`, `data/sparse-expansion/`, `reports/sparse-tuning-dev.json`, `docs/research/2026-11-03-sparse-expansion.md`, plan `docs/superpowers/plans/2026-11-03-sparse-expansion.md` | Done and adopted by the user: C in hybrid, D in keyword only. Merged into `feat/v3-phase0`; not pushed to `main`, not deployed. Shards published locally in gitignored `web/public/search`. See the session log |
+| Claude | Paraphrase plan option D, sparse expansion, tested against option C (user, 3 Nov), branch `feat/sparse-expansion` from `feat/v3-phase0` | `web/lib/wordpiece.ts`, `web/lib/sparse.ts`, `web/lib/rank.ts`, `web/lib/search-runtime.ts`, `web/scripts/*sparse*`, `web/scripts/search-artifacts.ts`, `web/package.json`, `web/tests/sparse*`, `web/tests/wordpiece*`, `data/sparse-expansion/`, `reports/sparse-tuning-dev.json`, `docs/research/2026-11-03-sparse-expansion.md`, plan `docs/superpowers/plans/2026-11-03-sparse-expansion.md` | Done and live: C in hybrid, D in keyword only. On `main` by PR #4 (`632d95d`), deployed to production by the user on 3 Nov. See the session log |
 | Claude | v3 Phase 0 on branch `feat/v3-phase0`. Hosting stays on Vercel only (user decision, 2 Nov); P0.1 deploy-size reduction done, then short forms, integrity check v1, untimed-lecture matching, all-CS index | `web/lib/glossary.ts`, `web/lib/query.ts`, `web/lib/discovery.ts`, new integrity script and report, `PROGRESS.md` | P0.1 done and committed (`23fdaaf`, not deployed). Cloudflare is out: test Worker `nptel-seek` was deleted by the user on 2 November 2026 (`npx wrangler@4 delete --name nptel-seek`, "Successfully deleted nptel-seek"). All-CS embedding run finished (`data/cs-all/embed.log` ends with exit 0, output in `data/search-embeddings/bcd50e1b36c9362164557057/export`) |
 
 ## Done before this continuation
@@ -181,6 +184,145 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
   proposal and acceptance cases; its historical status may be superseded by this file.
 
 ## Latest session log
+
+- 2026-11-05 — Claude: **HANDOFF, written so the chat can be cleared. Goal 1 scrape is finished and in PR #5; nothing is running. The next conversation starts with deployment.**
+  **State:** https://github.com/VedanshShuklaa/NPTEL-seek/pull/5, `feat/goal1-scraper` into `main`, open, not merged, repo private. All 6,995 lectures have timed text; 394,838 chunks are in the gitignored `data/goal1/processed/` (`chunks_en.jsonl`, 305 MB), on this machine only. The live site still searches the 120-course sample. Tests at the PR's code: 265 passed, 1 skipped; `ruff` clean. The Goal 1 ledger was deleted as planned; its four deferred minors are listed below.
+  **What the spec says about deployment** (Claude Docs https://claude.ai/artifact/BxcuNqrkYXBNEjYEPWKbRp, sections "First release" and "Hosting data elsewhere, after this release"). This is the starting point for the discussion, and nothing here has been built:
+  - First release stays on Vercel Hobby: non-commercial use, 100 MB static uploads, 100 GB transfer a month. Cloudflare Pages is only the likely data host for later, once we outgrow 95 MB, and would reverse the "Vercel only" decision for data files only.
+  - Fit, all estimates scaled from the live site's 26.3 MB: core courses with full search (3,572 lectures) about 71 MB; core with full search plus electives keyword-only (6,995, the plan) about 95 MB, at the limit; everything with full search about 139 MB, which does not fit. If the real build goes over, drop duplicate or loosely matched electives first.
+  - Traffic, if all of about 2,600 students load once in a month: keyword about 56 GB, within the limit; hybrid about 151 GB, over it. Keyword must stay the default.
+  - Still open: the data host for after this release; a glance over the new IoT and elective picks.
+  **Next, in order:**
+  1. The user merges PR #5, or asks for changes. Do not merge without being asked.
+  2. Discuss deployment with the user, starting from the points above.
+  3. Write the separate index and release plan; it does not exist yet. The steps below are the spec's checklist and belong in it.
+  4. Coverage: build the per-topic syllabus report, review misses, swap or add courses that fill gaps, up to 95 MB.
+  5. Index, estimated at about 5 hours: add a `--data` option where scripts hardcode `data/processed`; rebuild keyword, discovery and sparse data for everything, and embeddings and questions for core courses; make the small change so lectures without vectors still rank properly; run the benchmark, the syllabus check and the browser checks.
+  6. Release: programme and semester picker remembered on the device, course-code search (CSL303 means Theory of Computation), a syllabus page per course, source label on each result, credit to NPTEL and the lecturer, a link to report a wrong moment.
+  7. Ship: preview deploy, test with 10 IIITN students on phones, fix what they find, deploy to production, share with IIITN students. Deploys are prebuilt locally from `web/` (`vercel build --prod`, then `vercel deploy --prebuilt --prod`), because git-triggered builds are off and the index is gitignored. Before open-sourcing, confirm the NPTEL licence terms.
+  **Risks to carry into that plan:**
+  - The full chunk file has never been through `web/scripts/build-search.ts`; only a small sample has, so step 5 is its first test at full size.
+  - The 95 MB and 5-hour figures are estimates, and the 95 MB option leaves no spare room.
+  - The 8 flagged lectures stay in by user decision, so `115104094`/24 (title trusses, text screw jacks) stays searchable under the wrong title. 14 lectures have under 300 words.
+  **Scraper limits, if it is ever rerun:**
+  - The refusal rule in `src/seek/youtube.py` would refuse the same 80 lectures again.
+  - Commits after `8dd76f5` have tests but no fresh review, and the internet wait has only met simulated outages.
+  - Deferred minors: no requeue command for lectures already marked failed; no minimum-words check; duplicate YouTube IDs share one mismatch row; bandit B608 warnings on `state.py`, where the values are fixed names and placeholders.
+  - Do not run `uv sync` without `--group gpu`, because that removes the GPU packages. Keep `data/goal1/state.sqlite`: it is what lets a run resume.
+
+- 2026-11-05 02:30 — Claude: **Goal 1 scrape done: 6,995 of 6,995 lectures have timed text (Task 9 complete).** Sources: 3,195 human tracks, 2,958 official captions, 448 auto-captions, 240 PDFs, 154 GPU. `seek goal1 chunk`: 394,838 chunks in `data/goal1/processed/` (`chunks_en.jsonl`, 305 MB), 0 quarantined, 1,002 windows over 60 s. The full chunk file has not been through `build-search`. Requeued GPU text read in 7 sampled passages across `106106139`, `107107580` and `112103295`: English; `-b0nkUeVHdQ` not read. Tests: 265 passed, 1 skipped. Spec's time estimates updated. Reports: `reports/goal1-status.json`, `reports/goal1-mismatch.json`.
+  14 lectures have under 300 words, some of them plainly cut short, e.g. `115104094`/10 with 29 words and `106105162`/42 with 205. There is no minimum-words check, so they stay in. The refusal rule still treats a Hindi tag with no human track as not English, so a new run would refuse those 80 again. Hand-made scripts `followup.sh`, `followup_probe.py` and `requeue-gpu.sh` are in the gitignored `data/goal1/`.
+  **Next:** the user decides how to integrate `feat/goal1-scraper` (merge locally, PR, or keep). Then delete `.superpowers/sdd/2026-11-04-goal1-scraper/` and write the separate index and release plan.
+
+- 2026-11-05 01:35 — Claude: **follow-up finished; this replaces the mismatch and refusal notes in the entries below.** Mismatch check complete, not blocked: 167 of 200 sampled lectures compared, median overlap 0.79, threshold 0.3364, 8 flagged. The 37 "temporary" errors are not temporary and repeat on rerun: 32 sampled lectures and 5 known bad lessons have no auto-captions and an empty human track, so they cannot be compared. Only 3 of 8 known bad lessons were measured (0.03 to 0.09).
+  **Flags are candidates, not findings.** Reading each official text against its title: `115104094`/24 is clearly misfiled (title trusses, text screw jacks); `106106126`/10 may be (title hill climbing, text best-first search); `106104135`/44, `108108111`/19, `108105159`/60, `106104128`/15, `106106127`/37 and `106106129`/49 fit their titles in the passage read, about 30 words near the start, so the low score may be a false alarm or a shift to a close lesson. Not checked against the videos. Do not project 4% across the 3,198 official lectures from this.
+  **The 80 `not_english` refusals were wrong:** tracks read from `107107580`, `112103295` and `117106033` are English speech written in Devanagari. All 80 were requeued by hand to the GPU, backup `data/goal1/state.before-requeue.sqlite`, running through `data/goal1/requeue-gpu.sh`, which creates `data/goal1/requeue.done`. The refusal rule in `src/seek/youtube.py` is unchanged, so a new run would refuse them again. If that file never appears, rerun the script.
+  **User decision, 5 Nov: quarantine nothing, and do not compare all 3,198 official lectures.** The 8 flagged lectures stay in, including `115104094`/24, whose text is about screw jacks, so it stays searchable under the wrong title. **Next:** once `data/goal1/requeue.done` exists, the numbered steps in the handoff below from step 2.
+
+- 2026-11-04 23:56 — Claude: **scrape finished at 23:54: 6,915 of 6,995 lectures have text (98.86%, target 95%).** Sources: 3,195 human tracks, 2,958 official captions, 448 auto-captions, 240 PDFs, 74 GPU. No lecture pending. 80 failed, all refused as `not_english`: `107107580` 40 of 40, `112103295` 30 of 35, `117106033` 8 of 57, `111101137` 1, `106106139` 1.
+  **`finished` overstates one step: the mismatch check stopped on a YouTube block after 62 of 200 sampled lectures and 3 of 8 known bad lessons, with 19 temporary errors whose reasons were not saved.** One lecture flagged so far: `115104094` lesson 24, `zzuCOndxub0`, overlap 0.0446 (threshold 0.3364, next lowest 0.5059, known bad 0.03 to 0.09).
+  **Running detached:** `data/goal1/followup.sh`, from 00:56 on 5 Nov. It writes reasons to `data/goal1/followup-probe.jsonl` (the unmeasured known lessons, and one lecture per refused course, for the language check), then reruns `mismatch-check` from saved rows, up to 4 tries an hour apart, then `report`. It creates `data/goal1/followup.done` at the end. If that file never appears after a reboot, rerun the script; its start time has passed, so it begins at once. **The numbered next steps in the handoff below still apply, once that file exists.**
+
+- 2026-11-04 19:33 — Claude: **HANDOFF, written so the chat can be cleared. The scrape is detached and does not need any Claude session, but nothing will announce when it ends: check `data/goal1/full-run.status`.**
+  **State at 19:33:** 5,960 of 6,995 lectures done, 1,034 pending, 1 failed (`not_english`, refused by design). Sources: 2,958 official captions, 2,544 human YouTube tracks, 340 auto-captions, 118 PDFs. Pending: 965 on YouTube, 69 for the GPU. About 275 YouTube videos an hour. One YouTube block all day (16:23), none since the 17:23:57 restart. 32 GB free. GPU packages, `ffmpeg`, `node` and `pdftotext` checked and present.
+  **Estimate:** downloads finish about 23:00; the GPU step (about 170 lectures by then, at 28 s each) and the mismatch check (about 45 min) take the whole script to about 01:00 on 5 Nov, if nothing else blocks. Each further block adds a wait of 1 h, doubling up to 12 h.
+  **Done on the branch (20 commits ahead of `main`, unpushed):** resumable store and source ladder; all lanes; GPU step; mismatch check; pilot; three ECC review agents with fixes in `8dd76f5`; live sessions left out; 13 s YouTube spacing; `002ee93` (empty files, multi-course outages); `ca1014c` (waits out lost internet). Suite at `ca1014c`: 265 passed, 1 skipped, `ruff` and `mypy` clean.
+  **The script does these itself, in order:** `seek goal1 run`, `transcribe`, `mismatch-check --sample 200`, `report`, then writes `finished` to `data/goal1/full-run.status`. If `run` or `transcribe` exits non-zero the script stops there: read that step's log in `data/goal1/`, then rerun.
+  **Check:** `cat data/goal1/full-run.status`, `.venv/bin/seek goal1 status`, `tail data/goal1/run.log`. Each run overwrites `run.log`; the earlier log is `data/goal1/run-until-1724.log`.
+  **Stop:** `pkill -f "[s]eek goal1"`. **Resume, also after a reboot, which does not restart it:** `setsid nohup systemd-inhibit --what=sleep:idle --who=nptel-seek --why="Goal 1 scrape" sh data/goal1/run-full.sh > data/goal1/full-run.console 2>&1 < /dev/null &`. Do not restart within an hour of a YouTube block, because the wait is lost on restart. Do not close the lid: it may suspend the laptop despite the sleep lock. Do not run `uv sync` without `--group gpu`.
+  **Next, once `finished` appears, in order:**
+  1. The user reviews the flags in `reports/goal1-mismatch.json`; exclusions go in `config/goal1-quarantine.json`. Nothing is excluded automatically.
+  2. Run `seek goal1 chunk`.
+  3. Check that at least 95% of lectures have timed text in `reports/goal1-status.json`, and list the rest by reason.
+  4. Append the `Task 9: complete` line to the ledger, `.superpowers/sdd/2026-11-04-goal1-scraper/progress.md`.
+  5. Update the spec's time estimates to 13 s spacing, about 16 h plus blocks and 6,995 lectures: Claude Docs https://claude.ai/artifact/BxcuNqrkYXBNEjYEPWKbRp, doc id `58bf6b84-4a2f-4d0d-b352-1be12d8a4887`.
+  6. Commit `docs(goal1): record full scrape results`, including this uncommitted handoff. Commit messages end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+  7. Finish with `superpowers:finishing-a-development-branch`; merging or opening a PR is the user's decision. Do not push without being asked. The final message must list every `Ruling:` and `minor (deferred)` line from the ledger; delete `.superpowers/sdd/2026-11-04-goal1-scraper/` only after that.
+  8. Write the separate plan for the search index and release.
+  **To check at step 3:** by 19:56, all 40 lectures of course `107107580` (Augmenting Design Thinking with Human-Computer Interaction) were refused as `not_english`, which ends their ladder, so they skip the GPU. Not yet checked whether the course is really not in English or YouTube's tag is wrong, as it was for `TroBN_9WzsQ`. By 22:28, 30 lectures of course `112103295` were refused the same way, plus one each in `106106139` and `111101137`: 72 in total. If English, they need requeuing by hand, because no command does it.
+  **Open limits:** commits after `8dd76f5`, including the two fixes above, have tests but no fresh review. The internet wait is tested with simulated outages only; a real outage has not happened since it went in. Deferred minors are in the ledger; the one most likely to matter is that no command requeues lectures already marked failed.
+
+- 2026-11-04 — Claude: **full scrape running since 07:15 (Task 9), at the user's request, detached from any session.** User decision: leave out the 154 live sessions that reuse a lesson ID (all titled `Live Session`), so the plan is 6,995 lectures: 3,493 official captions, 3,502 starting at the human track. YouTube videos now start 12 to 14 s apart, about 277 an hour, under yt-dlp's documented guest limit of about 300.
+  Launched with `setsid nohup systemd-inhibit --what=sleep:idle ... sh data/goal1/run-full.sh`, which runs `seek goal1 run`, `transcribe`, `mismatch-check --sample 200`, then `report`. Estimate: about 16 h, not counting blocks. To check: `cat data/goal1/full-run.status`, `.venv/bin/seek goal1 status`, `tail data/goal1/run.log`. To stop: `pkill -f "[s]eek goal1"` (the brackets stop it matching its own shell). To resume: rerun the same launch command; every step resumes from `data/goal1/state.sqlite`.
+  Restarts, with no work lost: 07:24:56 for `002ee93` (empty files are permanent; an outage must span more than one course), and 17:23:56 for `ca1014c` (lanes and the GPU step wait while no host accepts a connection, so lost internet uses up no lecture's attempts; tested with simulated outages, not a real one). The 17:23:56 restart was timed to follow the first YouTube block, at 16:23:54. At 16:33: 5,459 of 6,995 done, 0 failed, about 272 YouTube videos an hour. New estimate: downloads finish about 23:00, the whole script about midnight. The log up to that restart is `data/goal1/run-until-1724.log`, because each run overwrites `run.log`. A reboot does not restart the script, and closing the lid may suspend the laptop despite the sleep lock.
+  Do not run `uv sync` without `--group gpu` during the run, because that removes the GPU packages. **Next action after `finished` appears in the status file:** a person reviews `reports/goal1-mismatch.json` flags and writes any exclusions to `config/goal1-quarantine.json`; run `seek goal1 chunk`; check at least 95% of lectures have text in `reports/goal1-status.json`; commit `docs(goal1): record full scrape results`; finish the branch; write the separate index and release plan. If the file ends in a non-zero exit, read the log for that step first.
+
+- 2026-11-04 — Claude: **user decisions: review before the full scrape; human-uploaded YouTube tracks are taken with no language, mismatch or quality checks; ladder is now official captions, human track, PDF,
+  auto-captions, GPU.** Three ECC agents (python-reviewer, silent-failure-hunter, performance-optimizer) reviewed the branch by reading it; `mypy`, `bandit` and `pip-audit` also ran. The main bug, confirmed in `yt-dlp`'s source:
+  `ignore_no_formats_error` plus `no_warnings` hid rate limits as warnings, so a block looked like "no captions" and burned lectures. Fixed with others in `8dd76f5`: warnings are checked; a falsely matching video steps aside and gives up after 3 blocks;
+  5 temporary failures in a row pause a lane; 5xx responses wait and retry; a full disk, missing tool or failing GPU stops work without burning lectures and exits non-zero; lanes that feed each other both finish; subprocess timeouts; lectures with no PDF
+  use auto-captions from the same request. Live check of the new ladder (`data/goal1-pilot2`, YouTube and PDF lanes, 30 lectures, `reports/goal1-ladder-check.json`): 29 done, 21 human tracks (6 of 10 with a PDF, 15 of 20 without), 4 PDFs, 4 auto-captions,
+  1 refused as Hindi, 10.2 s per YouTube lecture, no blocks. `data/goal1/state.sqlite` rebuilt from cache, nothing fetched: 3,493 official captions, 3,656 human stage. Estimate: about 12.7 h of YouTube for all courses, 6.5 h for core alone, not counting blocks; the user was quoted about 11 h before the check.
+  Verification: `.venv/bin/python -m pytest -q` 253 passed, 1 skipped; real model test passed; `ruff` clean; `mypy` clean; `pip-audit` no known vulnerabilities; `bandit` 4 medium SQL-string warnings, all fixed field names and placeholders. Limits: the block-warning path is tested with fakes and yt-dlp's source, not a real block;
+  human tracks compared with official captions on one lecture only, and a misfiled human track would not be caught; mismatch check still not run on real data. **Next action:** the user says go; then Task 9 from the entry below.
+
+- 2026-11-04 — Claude: Goal 1 scraper Tasks 1 to 8 done on `feat/goal1-scraper`, not pushed; stopped for the user's review before the full scrape.
+  `uv sync --group gpu` is needed for the GPU step, and a plain `uv sync` removes those packages. Commands: `seek goal1 plan|run|transcribe|mismatch-check|pdf-timing-check|chunk|report|status`, plus
+  `pilot-pick` and `pilot-report`. `data/goal1/state.sqlite` holds the full plan with nothing fetched: 133 courses, 0 errors, 7,149 rows (6,995 distinct course and
+  lesson pairs plus 154 from reused lesson IDs, mostly live sessions). Pilot in its own store, `data/goal1-pilot`, seed 20261104: 54 of 55 lectures got timed text; the other is
+  a live session refused as Hindi. Report: `reports/goal1-pilot.json`. Speed: YouTube 10.1 s per lecture over 24 (18 s estimated); GPU 28 s per lecture including download over 5 (48 s estimated), about 9,900 s of audio in 141 s;
+  captions lane 90.8 s busy over 22 attempts and PDF lane 71.6 s over 14, overlapping on one shared Drive client. GPU word error against official captions: 5.3% to 17.9%, mean 10.6%, with hotwords on. PDF timing
+  (`reports/goal1-pdf-timing.json`): median error 3.4 s, 90th percentile 14.8 s over 27 lectures; 10 of 50 PDFs had no markers and 12 of 50 captions returned 404. Findings: the pilot exposed a
+  silent bug (VTT-only tracks read as empty), fixed; human-uploaded YouTube tracks now come first, 19 of 24 lectures used one, and one tested against official captions overlapped 1.0 (auto-captions 0.75);
+  YouTube's Hindi tag was wrong on `TroBN_9WzsQ`, so a human English track overrides it; an English lecture with a wrong tag and no human track is still refused. `yt-dlp[default]` adds the JS solver.
+  One YouTube block in 48 attempts, on the first run with bare `yt-dlp`; its reason was not saved. Limits: mismatch check not run on real data, so `reports/goal1-mismatch.json` does not exist and no threshold is set; small samples throughout;
+  a Hindi lecture reaching the MP4 route has no guard. Estimate: about 8 h for YouTube across all courses, not counting blocks. Spec time estimates updated. Verification: `.venv/bin/python -m pytest -q` 220 passed, 1 skipped; ruff clean; real model test passed on the RTX 4050;
+  web `build-search` accepted the pilot's 2,736 chunks in a scratch folder, `web/public/search` untouched. Whole-branch review not done yet. **Next action:** the user reviews the pilot numbers and decides on live sessions; then Task 9 (`seek goal1 run` in the background, update `yt-dlp` first,
+  then `transcribe`, `mismatch-check --sample 200`, a person reviews flags, `chunk`, `report`), then the whole-branch review from the ledger in `.superpowers/sdd/2026-11-04-goal1-scraper/progress.md`.
+
+- 2026-11-04 — Claude: user confirmed keyword-only search for electives for now, and open courses wait. Asked to consider separate data hosts:
+  recorded in the plan doc, first choice Cloudflare Pages for data only, after this release; not set up. Saved `config/goal1-courses.json` (course
+  map), `reports/goal1-model-benchmark.json` and `reports/goal1-benchmark-lectures.json`. Wrote `docs/superpowers/plans/2026-11-04-goal1-scraper.md`.
+  No scraper code yet; nothing committed. The user accepted the plan and will clear the chat first. **Next action:** in the new session, execute that plan natively
+  (`superpowers:executing-plans`), starting at Task 1 on a new branch `feat/goal1-scraper`, and stop after the Task 8 pilot for the user's review.
+
+- 2026-11-04 — Claude: user revised Goal 1 scope: include all electives and open courses, and keep downloads to what college courses need; the
+  core course map is approved. All six programmes' schemes, syllabi and elective lists come from https://iiitn.ac.in/academics/curricula, whose
+  data is public at `https://iiitn.ac.in/api/card/cards` (category `curriculum`). The open-course list is not published there, and is the one gap.
+  Now 163 IIITN course entries map to 133 NPTEL courses and 6,995 lectures: 3,493 official captions listed, 1,251 PDF only, 2,251 YouTube only;
+  1,301 already held; 17 entries have no match. New estimate: about 13 h in one night, official text in the first 3 h. Removed from the first
+  release: YouTube captions for every PDF and official-caption lecture (12.8 of the earlier 17.8 h); PDFs use slide markers, and the mismatch
+  check runs on a 200-lecture sample. Size estimate: 139 MB with full search on everything, about 95 MB with electives keyword-only, not
+  measured. Plan updated. **Next action:** the user confirms keyword-only electives and shares the open-course list; then write the
+  implementation plan and run the 50-lecture pilot.
+
+- 2026-11-04 — Claude: **user decision: Goal 1 is IIITN's syllabus, semesters 1 to 6, CSE and ECE, and `yt-dlp` is allowed.** This
+  replaces the 2 November decision against YouTube and speech-to-text, and the all-CS index waits. No source changed; no code exists yet.
+  Plan: https://claude.ai/artifact/BxcuNqrkYXBNEjYEPWKbRp. Five of six programme schemes found (ECE IoT missing; CSE has no scheme table).
+  80 taught courses; 68 mapped to 100 NPTEL courses and 5,697 lectures, of which the 64 main courses hold 3,572. Listed routes over all
+  100: 3,168 official captions, 1,127 PDF only, 1,402 YouTube only. Benchmark on 5 captioned lectures, RTX 4050, against official
+  captions: `distil-large-v3` batch 16 at 96x, 11.9% word error, 3.7 GB; YouTube auto-captions 12.6%, about 18 s each including an 8 s
+  pause; `large-v3-turbo` 17.7%. Parakeet ran only on CPU and timed out after 2 lectures. Not tested: long YouTube runs, PDF alignment, the
+  `yt-dlp` library form. Topic-match numbers are lower bounds. Mapping and benchmark files are in the session scratchpad, which may not
+  survive; `distil-large-v3` stays in the Hugging Face cache, and other test models were removed. **Next action:** the user answers the plan's
+  open questions (IoT scheme, newer CSE scheme, course map, semester 6 electives) and approves it; then write the implementation plan
+  and start with the 50-lecture pilot.
+
+- 2026-11-04 — Claude: research only, no source changed. User wants all-CS completed, and asked first about lectures without
+  transcripts. Found a source our fetcher never read: NPTEL's downloads tab loads `https://nptel.ac.in/api/downloads/<course_id>`
+  (fields `course_downloads`, `transcripts`, `audio`, `books`, `assignments`; robots.txt allows all). This corrects the earlier note
+  that course pages show no download links. Scanned all 274 CS courses at 3 s per request, 0 errors; the listings are in the session
+  scratchpad, which may not survive, and a rescan takes about 15 minutes. Result over 14,201 distinct lectures: 3,444 have passages
+  now; 2,094 more have an official English PDF transcript (1,518 `english-Verified`, 576 `english-Unverified`); 3,288 more have only an
+  MP4 on `media.dev.nptel.ac.in`; 5,375 have neither, only a YouTube ID. No `audio` URLs in English were listed. Samples: 19 of 20 PDFs
+  downloaded (one returned Drive HTML), median 3,796 words and 16 `(Refer Slide Time: mm:ss)` markers, so PDF timing is coarse; 19 of
+  20 MP4s returned 200 (one 404), mean 170 MB, so about 560 GB for all MP4-only lectures. 2,456 lectures have both captions and a PDF,
+  which allows measuring PDF timing error. `lessons.jsonl` has 14,410 rows but 209 repeated `(course_id, lesson_id)` keys, for
+  example a "Live Session" sharing lecture 1's ID; the effect on passage attribution has not been checked. Not measured: Whisper speed
+  or accuracy on this GPU; `faster-whisper` is not installed. NPTEL's licence terms were not confirmed from an official page.
+  Rough size scaling from the 63 MB all-CS estimate: 101 MB with PDFs, 161 MB with MP4s, 260 MB with everything, against the 95 MB budget.
+  **Next action:** the user chooses the sources and hosting. Any new transcripts should be added before the all-CS index build, because
+  corpus changes require re-embedding and question generation.
+
+- 2026-11-03 — Claude: PR #4 merged into `main` (`632d95d`), and the user deployed it to production from `web/` with
+  `vercel build --prod` and `vercel deploy --prebuilt --prod`, at https://nptel-seek.vercel.app/ (deployment
+  `nptel-seek-iv1w8m8u6`). The first deploy attempt reported "not authorized" (exact text not seen); it worked after `vercel login`.
+  Checked against production: the sparse manifest is identical to the local one and both shard sets match the keyword index
+  fingerprint; `web/qa/search-quality.browser.js` passed 12/12 including hybrid with the real model, in Linux Chromium with the model
+  already cached; keyword searches fetched sparse shards and no model; a hybrid search fetched question vectors; no console warnings.
+  Not checked: a physical phone, or a cold first hybrid search on production. **Next action:** none pending for options C and D. E needs a
+  new condition; F waits for the concept graph; all-CS needs its own question generation and sparse encoding. `feat/v3-phase0` is
+  one `PROGRESS.md` commit ahead of `main`, so merging it later will conflict with this entry at the top of this log; keep both.
 
 - 2026-11-03 — Claude: **user decision: drop the human-written query set; adopt C in hybrid and D in keyword only.** Set
   `SPARSE_WEIGHTS` to keyword form `z` 0.5, hybrid 0; added `npm run sparse:publish` and `search:eval --no-sparse`; published both

@@ -1,0 +1,1246 @@
+{
+ "version": 1,
+ "source": "https://iiitn.ac.in/academics/curricula",
+ "no_match": [
+  "CSL106",
+  "CSL108",
+  "CSL110",
+  "CSL217 Web Analytics",
+  "CSL310",
+  "CSL427",
+  "CSL449",
+  "CSL451",
+  "CSL467",
+  "CSL469",
+  "CSL470",
+  "CSL472",
+  "CSL477",
+  "CSL479",
+  "CSL480",
+  "CSL483",
+  "ASL301"
+ ],
+ "courses": [
+  {
+   "code": "MAL103",
+   "name": "Calculus for Engineers",
+   "tier": "core",
+   "main": "111106146",
+   "backups": [
+    "111105122"
+   ]
+  },
+  {
+   "code": "MAL104",
+   "name": "Matrices, Transforms, Differential Equations",
+   "tier": "core",
+   "main": "111105134",
+   "backups": [
+    "111105123"
+   ]
+  },
+  {
+   "code": "MAL105",
+   "name": "Calculus for Data Science",
+   "tier": "core",
+   "main": "111106146",
+   "backups": [
+    "111105122"
+   ]
+  },
+  {
+   "code": "MAL106",
+   "name": "Probability and Statistics",
+   "tier": "core",
+   "main": "111102160",
+   "backups": []
+  },
+  {
+   "code": "MAL107",
+   "name": "Linear Algebra",
+   "tier": "core",
+   "main": "111104137",
+   "backups": []
+  },
+  {
+   "code": "MAL201",
+   "name": "Numerical Methods and Probability",
+   "tier": "core",
+   "main": "111106101",
+   "backups": [
+    "111102160"
+   ]
+  },
+  {
+   "code": "MAL202",
+   "name": "Advanced Probability and Statistics",
+   "tier": "core",
+   "main": "111104147",
+   "backups": [
+    "110101141"
+   ]
+  },
+  {
+   "code": "MAL301",
+   "name": "Mathematics in Data Science",
+   "tier": "core",
+   "main": "106106179",
+   "backups": []
+  },
+  {
+   "code": "ASL101",
+   "name": "Applied Sciences",
+   "tier": "core",
+   "main": "115104096",
+   "backups": [
+    "108108122"
+   ]
+  },
+  {
+   "code": "BEL101",
+   "name": "Mechanics and Graphics",
+   "tier": "core",
+   "main": "115104094",
+   "backups": [
+    "112105294"
+   ]
+  },
+  {
+   "code": "BEL102",
+   "name": "Elements of Electrical Engineering",
+   "tier": "core",
+   "main": "108108076",
+   "backups": []
+  },
+  {
+   "code": "ECL101",
+   "name": "Electronic Devices and Circuits",
+   "tier": "core",
+   "main": "108106181",
+   "backups": [
+    "108106188"
+   ]
+  },
+  {
+   "code": "ECL102",
+   "name": "Digital Electronics",
+   "tier": "core",
+   "main": "108105132",
+   "backups": []
+  },
+  {
+   "code": "ECL103",
+   "name": "Applied Electronics",
+   "tier": "core",
+   "main": "108101091",
+   "backups": []
+  },
+  {
+   "code": "CSL101",
+   "name": "Computer Programming",
+   "tier": "core",
+   "main": "106104128",
+   "backups": []
+  },
+  {
+   "code": "CSL102",
+   "name": "Data Structures",
+   "tier": "core",
+   "main": "106106127",
+   "backups": [
+    "106102064"
+   ]
+  },
+  {
+   "code": "CSL103",
+   "name": "Application Programming",
+   "tier": "core",
+   "main": "106105084",
+   "backups": [
+    "106106212"
+   ]
+  },
+  {
+   "code": "CSL107",
+   "name": "Introduction to HCI",
+   "tier": "core",
+   "main": "106106575",
+   "backups": []
+  },
+  {
+   "code": "CSL109",
+   "name": "Introduction to Data and Analytics",
+   "tier": "core",
+   "main": "106107220",
+   "backups": []
+  },
+  {
+   "code": "CSL111",
+   "name": "AI, Ethics and Society",
+   "tier": "core",
+   "main": "106106472",
+   "backups": []
+  },
+  {
+   "code": "CSL202",
+   "name": "Object Oriented Programming",
+   "tier": "core",
+   "main": "106107574",
+   "backups": [
+    "106105191"
+   ]
+  },
+  {
+   "code": "CSL203",
+   "name": "Computer System Organization",
+   "tier": "core",
+   "main": "106103180",
+   "backups": [
+    "106106166"
+   ]
+  },
+  {
+   "code": "CSL204",
+   "name": "Discrete Maths and Graph Theory",
+   "tier": "core",
+   "main": "106105192",
+   "backups": [
+    "106103205"
+   ]
+  },
+  {
+   "code": "CSL205",
+   "name": "Design and Analysis of Algorithms",
+   "tier": "core",
+   "main": "106106131",
+   "backups": [
+    "106105164"
+   ]
+  },
+  {
+   "code": "CSL206",
+   "name": "Software Engineering",
+   "tier": "core",
+   "main": "106105182",
+   "backups": [
+    "106101061"
+   ]
+  },
+  {
+   "code": "CSL207",
+   "name": "Operating Systems",
+   "tier": "core",
+   "main": "106106144",
+   "backups": [
+    "106102132"
+   ]
+  },
+  {
+   "code": "CSL208",
+   "name": "Design Principles of Programming Languages",
+   "tier": "core",
+   "main": "106102067",
+   "backups": []
+  },
+  {
+   "code": "CSL214",
+   "name": "Data Handling and Visualization",
+   "tier": "core",
+   "main": "106106212",
+   "backups": []
+  },
+  {
+   "code": "CSL215",
+   "name": "Sensor Data Analytics",
+   "tier": "core",
+   "main": "108108147",
+   "backups": [
+    "108108179"
+   ]
+  },
+  {
+   "code": "CSL216",
+   "name": "Foundations of Computing",
+   "tier": "core",
+   "main": "106106242",
+   "backups": []
+  },
+  {
+   "code": "CSL301",
+   "name": "Database Management Systems",
+   "tier": "core",
+   "main": "106104135",
+   "backups": [
+    "106106220"
+   ]
+  },
+  {
+   "code": "CSL302",
+   "name": "Computer Networks",
+   "tier": "core",
+   "main": "106105183",
+   "backups": [
+    "106105081"
+   ]
+  },
+  {
+   "code": "CSL303",
+   "name": "Theory of Computation",
+   "tier": "core",
+   "main": "106106242",
+   "backups": [
+    "106105196"
+   ]
+  },
+  {
+   "code": "CSL304",
+   "name": "Compilers",
+   "tier": "core",
+   "main": "106105190",
+   "backups": [
+    "106108113"
+   ]
+  },
+  {
+   "code": "CSL305",
+   "name": "Cryptography and Network Security",
+   "tier": "core",
+   "main": "106105162",
+   "backups": [
+    "106106221"
+   ]
+  },
+  {
+   "code": "CSL306",
+   "name": "UI and UX Design",
+   "tier": "core",
+   "main": "106103237",
+   "backups": []
+  },
+  {
+   "code": "CSL307",
+   "name": "AR and VR",
+   "tier": "core",
+   "main": "121106013",
+   "backups": [
+    "106106138"
+   ]
+  },
+  {
+   "code": "CSL308",
+   "name": "Computer Vision",
+   "tier": "core",
+   "main": "108103174",
+   "backups": [
+    "108106189"
+   ]
+  },
+  {
+   "code": "CSL309",
+   "name": "GPU Computing",
+   "tier": "core",
+   "main": "106105220",
+   "backups": []
+  },
+  {
+   "code": "CSL311",
+   "name": "Data Privacy and Security",
+   "tier": "core",
+   "main": "106106129",
+   "backups": []
+  },
+  {
+   "code": "CSL313",
+   "name": "Computer Vision and Deep Learning",
+   "tier": "core",
+   "main": "106106224",
+   "backups": []
+  },
+  {
+   "code": "CSL314",
+   "name": "Design Thinking",
+   "tier": "core",
+   "main": "110106124",
+   "backups": []
+  },
+  {
+   "code": "CSL316",
+   "name": "Reinforcement Learning",
+   "tier": "core",
+   "main": "106106143",
+   "backups": []
+  },
+  {
+   "code": "CSL317",
+   "name": "Parallel and Distributed Computing",
+   "tier": "core",
+   "main": "106102163",
+   "backups": [
+    "106104182"
+   ]
+  },
+  {
+   "code": "CSL318",
+   "name": "Optimization in ML",
+   "tier": "core",
+   "main": "111105100",
+   "backups": []
+  },
+  {
+   "code": "CSL421",
+   "name": "Artificial Intelligence",
+   "tier": "core",
+   "main": "106106126",
+   "backups": [
+    "106106140"
+   ]
+  },
+  {
+   "code": "CSL422",
+   "name": "Machine Learning",
+   "tier": "core",
+   "main": "106105152",
+   "backups": [
+    "106106139"
+   ]
+  },
+  {
+   "code": "CSL431",
+   "name": "Computer Graphics",
+   "tier": "core",
+   "main": "106103224",
+   "backups": [
+    "106102065"
+   ]
+  },
+  {
+   "code": "CSL432",
+   "name": "Human Computer Interaction",
+   "tier": "core",
+   "main": "106106575",
+   "backups": [
+    "106106177"
+   ]
+  },
+  {
+   "code": "CSL433",
+   "name": "Natural Language Processing",
+   "tier": "core",
+   "main": "106101007",
+   "backups": [
+    "106105158"
+   ]
+  },
+  {
+   "code": "CSL436",
+   "name": "Data Mining and Warehousing",
+   "tier": "core",
+   "main": "106105174",
+   "backups": []
+  },
+  {
+   "code": "CSL444",
+   "name": "Big Data Analytics",
+   "tier": "core",
+   "main": "106104189",
+   "backups": []
+  },
+  {
+   "code": "CSL446",
+   "name": "Neural Networks and Deep Learning",
+   "tier": "core",
+   "main": "106105215",
+   "backups": [
+    "106106184"
+   ]
+  },
+  {
+   "code": "ECL201",
+   "name": "Signals and Systems",
+   "tier": "core",
+   "main": "108104100",
+   "backups": []
+  },
+  {
+   "code": "ECL202",
+   "name": "Microprocessors and Interfacing",
+   "tier": "core",
+   "main": "108103157",
+   "backups": [
+    "108105102"
+   ]
+  },
+  {
+   "code": "ECL203",
+   "name": "Analog ICs",
+   "tier": "core",
+   "main": "108108111",
+   "backups": [
+    "117106030"
+   ]
+  },
+  {
+   "code": "ECL204",
+   "name": "Network Theory",
+   "tier": "core",
+   "main": "108105159",
+   "backups": []
+  },
+  {
+   "code": "ECL205",
+   "name": "Digital Signal Processing",
+   "tier": "core",
+   "main": "108106151",
+   "backups": []
+  },
+  {
+   "code": "ECL206",
+   "name": "Analog Communication",
+   "tier": "core",
+   "main": "108104091",
+   "backups": [
+    "117105143"
+   ]
+  },
+  {
+   "code": "ECL207",
+   "name": "Control Systems",
+   "tier": "core",
+   "main": "108106098",
+   "backups": [
+    "107106081"
+   ]
+  },
+  {
+   "code": "ECL208",
+   "name": "Electromagnetics",
+   "tier": "core",
+   "main": "108106073",
+   "backups": [
+    "115104088"
+   ]
+  },
+  {
+   "code": "ECL209",
+   "name": "Computer Architecture and Organisation",
+   "tier": "core",
+   "main": "106103180",
+   "backups": [
+    "106106166"
+   ]
+  },
+  {
+   "code": "ECL303",
+   "name": "Hardware Description Languages",
+   "tier": "core",
+   "main": "106105165",
+   "backups": []
+  },
+  {
+   "code": "ECL307",
+   "name": "Waveguides and Antennas",
+   "tier": "core",
+   "main": "108101092",
+   "backups": [
+    "108101112"
+   ]
+  },
+  {
+   "code": "ECL308",
+   "name": "Embedded Systems",
+   "tier": "core",
+   "main": "106105159",
+   "backups": [
+    "108102169"
+   ]
+  },
+  {
+   "code": "ECL311",
+   "name": "Wireless Communication",
+   "tier": "core",
+   "main": "117102062",
+   "backups": []
+  },
+  {
+   "code": "ECL312",
+   "name": "CMOS Design",
+   "tier": "core",
+   "main": "108107129",
+   "backups": [
+    "108106158"
+   ]
+  },
+  {
+   "code": "ECL320",
+   "name": "Digital Communication",
+   "tier": "core",
+   "main": "108102120",
+   "backups": []
+  },
+  {
+   "code": "CSL217",
+   "name": "Programming Techniques",
+   "tier": "core",
+   "main": "106106212",
+   "backups": []
+  },
+  {
+   "code": "ECL104",
+   "name": "Introduction to IoT",
+   "tier": "core",
+   "main": "106105166",
+   "backups": []
+  },
+  {
+   "code": "ECL105",
+   "name": "Electrical Systems",
+   "tier": "core",
+   "main": "108108076",
+   "backups": []
+  },
+  {
+   "code": "ECL106",
+   "name": "Digital System Design",
+   "tier": "core",
+   "main": "108105132",
+   "backups": []
+  },
+  {
+   "code": "ECL107",
+   "name": "Analog IC and Fabrication",
+   "tier": "core",
+   "main": "117106030",
+   "backups": []
+  },
+  {
+   "code": "ECL109",
+   "name": "Instrumentation",
+   "tier": "core",
+   "main": "108103862",
+   "backups": []
+  },
+  {
+   "code": "ECL110",
+   "name": "",
+   "tier": "core",
+   "main": "108106181",
+   "backups": []
+  },
+  {
+   "code": "ECL212",
+   "name": "Sensors and Transducers",
+   "tier": "core",
+   "main": "108108147",
+   "backups": []
+  },
+  {
+   "code": "ECL213",
+   "name": "Electromagnetic",
+   "tier": "core",
+   "main": "108106073",
+   "backups": []
+  },
+  {
+   "code": "ECL214",
+   "name": "DSP",
+   "tier": "core",
+   "main": "108106151",
+   "backups": []
+  },
+  {
+   "code": "ECL215",
+   "name": "Modelling for IoT",
+   "tier": "core",
+   "main": "108108179",
+   "backups": []
+  },
+  {
+   "code": "ECL216",
+   "name": "Microprocessor",
+   "tier": "core",
+   "main": "108105102",
+   "backups": []
+  },
+  {
+   "code": "ECL217",
+   "name": "Communication Systems",
+   "tier": "core",
+   "main": "108104091",
+   "backups": []
+  },
+  {
+   "code": "ECL315",
+   "name": "Communication Network",
+   "tier": "core",
+   "main": "117105148",
+   "backups": []
+  },
+  {
+   "code": "ECL316",
+   "name": "IoT Security",
+   "tier": "core",
+   "main": "106106129",
+   "backups": []
+  },
+  {
+   "code": "MAL108",
+   "name": "Applied Mathematics",
+   "tier": "core",
+   "main": "111105134",
+   "backups": []
+  },
+  {
+   "code": "ASL103",
+   "name": "Applied Physics for Gaming",
+   "tier": "core",
+   "main": "115104094",
+   "backups": []
+  },
+  {
+   "code": "CSL211",
+   "name": "Gamification",
+   "tier": "core",
+   "main": "127106533",
+   "backups": []
+  },
+  {
+   "code": "CSL213",
+   "name": "SE and Game Testing",
+   "tier": "core",
+   "main": "106101163",
+   "backups": []
+  },
+  {
+   "code": "CSL454",
+   "name": "",
+   "tier": "core",
+   "main": "106106143",
+   "backups": []
+  },
+  {
+   "code": "CSL420",
+   "name": "Soft Computing",
+   "tier": "elective",
+   "main": "106105173",
+   "backups": []
+  },
+  {
+   "code": "CSL423",
+   "name": "Distributed Computing Systems",
+   "tier": "elective",
+   "main": "106106168",
+   "backups": []
+  },
+  {
+   "code": "CSL424",
+   "name": "Real Time Systems",
+   "tier": "elective",
+   "main": "106105036",
+   "backups": []
+  },
+  {
+   "code": "CSL425",
+   "name": "Mobile Computing",
+   "tier": "elective",
+   "main": "106106147",
+   "backups": []
+  },
+  {
+   "code": "CSL426",
+   "name": "Cloud Computing",
+   "tier": "elective",
+   "main": "106105167",
+   "backups": []
+  },
+  {
+   "code": "CSL428",
+   "name": "Software Project Management",
+   "tier": "elective",
+   "main": "106105218",
+   "backups": []
+  },
+  {
+   "code": "CSL429",
+   "name": "Software Testing",
+   "tier": "elective",
+   "main": "106101163",
+   "backups": []
+  },
+  {
+   "code": "CSL430",
+   "name": "Advanced Computer Architecture",
+   "tier": "elective",
+   "main": "106102229",
+   "backups": []
+  },
+  {
+   "code": "CSL435",
+   "name": "Parallel Computing",
+   "tier": "elective",
+   "main": "106102114",
+   "backups": []
+  },
+  {
+   "code": "CSL437",
+   "name": "Bioinformatics",
+   "tier": "elective",
+   "main": "102106065",
+   "backups": []
+  },
+  {
+   "code": "CSL438",
+   "name": "Information Retrieval",
+   "tier": "elective",
+   "main": "106106852",
+   "backups": []
+  },
+  {
+   "code": "CSL439",
+   "name": "Business Intelligence",
+   "tier": "elective",
+   "main": "106106361",
+   "backups": []
+  },
+  {
+   "code": "CSL440",
+   "name": "Advanced Compilers",
+   "tier": "elective",
+   "main": "106108113",
+   "backups": []
+  },
+  {
+   "code": "CSL441",
+   "name": "Paradigms in PL",
+   "tier": "elective",
+   "main": "106102067",
+   "backups": []
+  },
+  {
+   "code": "CSL445",
+   "name": "Data Sciences",
+   "tier": "elective",
+   "main": "106106179",
+   "backups": []
+  },
+  {
+   "code": "CSL448",
+   "name": "Quantum Computing",
+   "tier": "elective",
+   "main": "106106232",
+   "backups": []
+  },
+  {
+   "code": "CSL450",
+   "name": "Computational Genomics",
+   "tier": "elective",
+   "main": "102106339",
+   "backups": []
+  },
+  {
+   "code": "CSL452",
+   "name": "Model-Driven SE",
+   "tier": "elective",
+   "main": "106105224",
+   "backups": []
+  },
+  {
+   "code": "CSL453",
+   "name": "Computational Logic Design",
+   "tier": "elective",
+   "main": "106102013",
+   "backups": []
+  },
+  {
+   "code": "CSL456",
+   "name": "NL Understanding",
+   "tier": "elective",
+   "main": "106106211",
+   "backups": []
+  },
+  {
+   "code": "CSL457",
+   "name": "Parallel Computer Architectures",
+   "tier": "elective",
+   "main": "106103359",
+   "backups": []
+  },
+  {
+   "code": "CSL465",
+   "name": "Cyber Security",
+   "tier": "elective",
+   "main": "106104467",
+   "backups": []
+  },
+  {
+   "code": "CSL466",
+   "name": "Blockchain",
+   "tier": "elective",
+   "main": "106105184",
+   "backups": []
+  },
+  {
+   "code": "CSL468",
+   "name": "Intelligent Systems",
+   "tier": "elective",
+   "main": "108104049",
+   "backups": []
+  },
+  {
+   "code": "CSL471",
+   "name": "Generative AI",
+   "tier": "elective",
+   "main": "106108002",
+   "backups": []
+  },
+  {
+   "code": "CSL473",
+   "name": "Web and Network Data Science",
+   "tier": "elective",
+   "main": "106106239",
+   "backups": []
+  },
+  {
+   "code": "CSL474",
+   "name": "Time Series",
+   "tier": "elective",
+   "main": "106101578",
+   "backups": []
+  },
+  {
+   "code": "CSL475",
+   "name": "Tech for HCI",
+   "tier": "elective",
+   "main": "106103220",
+   "backups": []
+  },
+  {
+   "code": "CSL476",
+   "name": "Interaction Design",
+   "tier": "elective",
+   "main": "107107580",
+   "backups": []
+  },
+  {
+   "code": "CSL478",
+   "name": "",
+   "tier": "elective",
+   "main": "106103237",
+   "backups": []
+  },
+  {
+   "code": "CSL481",
+   "name": "Animation Simulation",
+   "tier": "elective",
+   "main": "106102065",
+   "backups": []
+  },
+  {
+   "code": "CSL482",
+   "name": "Cartography",
+   "tier": "elective",
+   "main": "105107155",
+   "backups": []
+  },
+  {
+   "code": "ECL418",
+   "name": "Neuro Fuzzy",
+   "tier": "elective",
+   "main": "127105006",
+   "backups": []
+  },
+  {
+   "code": "MAL304",
+   "name": "Complex Analysis",
+   "tier": "elective",
+   "main": "111103070",
+   "backups": []
+  },
+  {
+   "code": "MAL305",
+   "name": "Number Theory",
+   "tier": "elective",
+   "main": "111101137",
+   "backups": []
+  },
+  {
+   "code": "ECL420",
+   "name": "Advanced Wireless Networks",
+   "tier": "elective",
+   "main": "106105160",
+   "backups": []
+  },
+  {
+   "code": "ECL413",
+   "name": "RF Circuit",
+   "tier": "elective",
+   "main": "117102012",
+   "backups": []
+  },
+  {
+   "code": "ECL430",
+   "name": "Biomedical Engineering",
+   "tier": "elective",
+   "main": "102106669",
+   "backups": []
+  },
+  {
+   "code": "ECL313",
+   "name": "Electronic System Design",
+   "tier": "elective",
+   "main": "108102481",
+   "backups": []
+  },
+  {
+   "code": "ECL433",
+   "name": "Satellite",
+   "tier": "elective",
+   "main": "117105131",
+   "backups": []
+  },
+  {
+   "code": "ECL434",
+   "name": "Radar",
+   "tier": "elective",
+   "main": "108105154",
+   "backups": []
+  },
+  {
+   "code": "ECL436",
+   "name": "Optical Communication",
+   "tier": "elective",
+   "main": "108104113",
+   "backups": []
+  },
+  {
+   "code": "ECL340",
+   "name": "IC Fabrication",
+   "tier": "elective",
+   "main": "113106062",
+   "backups": []
+  },
+  {
+   "code": "ECL443",
+   "name": "EMI EMC",
+   "tier": "elective",
+   "main": "108105375",
+   "backups": []
+  },
+  {
+   "code": "ECL457",
+   "name": "Process Instrumentation",
+   "tier": "elective",
+   "main": "108105064",
+   "backups": []
+  },
+  {
+   "code": "ECL309",
+   "name": "Electronic Instrumentation",
+   "tier": "elective",
+   "main": "108103862",
+   "backups": []
+  },
+  {
+   "code": "ECL341",
+   "name": "Sensors and Antennas",
+   "tier": "elective",
+   "main": "108101092",
+   "backups": []
+  },
+  {
+   "code": "ECL460",
+   "name": "MEMS",
+   "tier": "elective",
+   "main": "108108113",
+   "backups": []
+  },
+  {
+   "code": "ECL461",
+   "name": "Microwave Devices",
+   "tier": "elective",
+   "main": "108101112",
+   "backups": []
+  },
+  {
+   "code": "ECL415",
+   "name": "Digital Image Processing",
+   "tier": "elective",
+   "main": "117105079",
+   "backups": []
+  },
+  {
+   "code": "ECL421",
+   "name": "Pattern Recognition",
+   "tier": "elective",
+   "main": "106106046",
+   "backups": []
+  },
+  {
+   "code": "ECL416",
+   "name": "Image and Video",
+   "tier": "elective",
+   "main": "108106168",
+   "backups": []
+  },
+  {
+   "code": "ECL411",
+   "name": "Advanced DSP",
+   "tier": "elective",
+   "main": "117101001",
+   "backups": []
+  },
+  {
+   "code": "ECL414",
+   "name": "Adaptive Signal Processing",
+   "tier": "elective",
+   "main": "117105075",
+   "backups": []
+  },
+  {
+   "code": "ECL439",
+   "name": "Coding Techniques",
+   "tier": "elective",
+   "main": "108102117",
+   "backups": []
+  },
+  {
+   "code": "ECL432",
+   "name": "Wireless Sensor Networks",
+   "tier": "elective",
+   "main": "106105160",
+   "backups": []
+  },
+  {
+   "code": "ECL459",
+   "name": "Biomedical Signal",
+   "tier": "elective",
+   "main": "108105101",
+   "backups": []
+  },
+  {
+   "code": "ECL314",
+   "name": "Devices and Modelling",
+   "tier": "elective",
+   "main": "117106033",
+   "backups": []
+  },
+  {
+   "code": "ECL410",
+   "name": "Computer Communication",
+   "tier": "elective",
+   "main": "106105183",
+   "backups": []
+  },
+  {
+   "code": "ECL437",
+   "name": "Statistical Signal Analysis",
+   "tier": "elective",
+   "main": "108103158",
+   "backups": []
+  },
+  {
+   "code": "ECL441",
+   "name": "Computer Vision",
+   "tier": "elective",
+   "main": "108106189",
+   "backups": []
+  },
+  {
+   "code": "BEL403",
+   "name": "Robotics",
+   "tier": "elective",
+   "main": "112101099",
+   "backups": []
+  },
+  {
+   "code": "ECL453",
+   "name": "Estimation Theory",
+   "tier": "elective",
+   "main": "108105059",
+   "backups": []
+  },
+  {
+   "code": "ECL454",
+   "name": "DL for CV",
+   "tier": "elective",
+   "main": "106106224",
+   "backups": []
+  },
+  {
+   "code": "BEL401",
+   "name": "Finite Element",
+   "tier": "elective",
+   "main": "112103295",
+   "backups": []
+  },
+  {
+   "code": "ECL455",
+   "name": "Multirate",
+   "tier": "elective",
+   "main": "117101123",
+   "backups": []
+  },
+  {
+   "code": "ECL458",
+   "name": "RTOS",
+   "tier": "elective",
+   "main": "106105172",
+   "backups": []
+  },
+  {
+   "code": "ECL462",
+   "name": "Fundamentals of ML",
+   "tier": "elective",
+   "main": "106106139",
+   "backups": []
+  },
+  {
+   "code": "ECL422",
+   "name": "Process Control",
+   "tier": "elective",
+   "main": "108105064",
+   "backups": []
+  },
+  {
+   "code": "ECL423",
+   "name": "Cloud",
+   "tier": "elective",
+   "main": "106105167",
+   "backups": []
+  },
+  {
+   "code": "ECL424",
+   "name": "Data Analytics",
+   "tier": "elective",
+   "main": "106107220",
+   "backups": []
+  },
+  {
+   "code": "ECL425",
+   "name": "AI ML in IoT",
+   "tier": "elective",
+   "main": "108108123",
+   "backups": []
+  },
+  {
+   "code": "ECL426",
+   "name": "Industrial IoT",
+   "tier": "elective",
+   "main": "106105195",
+   "backups": []
+  },
+  {
+   "code": "ECL442",
+   "name": "",
+   "tier": "elective",
+   "main": "112101099",
+   "backups": []
+  },
+  {
+   "code": "ECL211",
+   "name": "",
+   "tier": "core",
+   "main": "108104100",
+   "backups": []
+  }
+ ]
+}

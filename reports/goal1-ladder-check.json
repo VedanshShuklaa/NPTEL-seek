@@ -1,0 +1,60 @@
+{
+ "note": "Live check of the ladder: official captions, human track, PDF, auto-captions, GPU. YouTube and PDF lanes only; the caption lane did not run.",
+ "seed": 20261104,
+ "run": {
+  "at": "2026-11-04T01:33:11+00:00",
+  "command": "run",
+  "wall_s": 336.6,
+  "lanes": {
+   "storage": {
+    "done": 4,
+    "failed": 0,
+    "retried": 0,
+    "blocked": false,
+    "transient": 0,
+    "blocks": 0,
+    "block_reason": null,
+    "seconds": 0.1417064666748047,
+    "interrupted": false,
+    "low_disk": false,
+    "crashed": null
+   },
+   "youtube": {
+    "done": 25,
+    "failed": 5,
+    "retried": 0,
+    "blocked": false,
+    "transient": 0,
+    "blocks": 0,
+    "block_reason": null,
+    "seconds": 306.63685607910156,
+    "interrupted": false,
+    "low_disk": false,
+    "crashed": null
+   }
+  }
+ },
+ "groups": {
+  "pdf": {
+   "picked": 10,
+   "sources": {
+    "official_pdf": 4,
+    "youtube_human_captions": 6
+   },
+   "status": {
+    "done": 10
+   }
+  },
+  "youtube": {
+   "picked": 20,
+   "sources": {
+    "youtube_human_captions": 15,
+    "youtube_captions": 4
+   },
+   "status": {
+    "done": 19,
+    "failed": 1
+   }
+  }
+ }
+}

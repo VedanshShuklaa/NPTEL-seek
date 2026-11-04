@@ -1,0 +1,390 @@
+{
+ "message": "Success",
+ "data": {
+  "title": "NOC:BioInformatics:Algorithms and Applications",
+  "course_id": "102106065",
+  "is_public": true,
+  "course_downloads": [
+   {
+    "title": "Concepts and importance of Bioinformatics",
+    "url": "https://media.dev.nptel.ac.in/content/mp4/102/106/102106065/MP4/mod01lec01.mp4",
+    "mimetype": "video/mp4",
+    "lesson_id": "1"
+   },
+   {
+    "title": "Complexities in biological systems",
+    "url": "https://media.dev.nptel.ac.in/content/mp4/102/106/102106065/MP4/mod01lec02.mp4",
+    "mimetype": "video/mp4",
+    "lesson_id": "2"
+   },
+   {
+    "title": "DNA sequence analysis",
+    "url": "https://media.dev.nptel.ac.in/content/mp4/102/106/102106065/MP4/mod01lec03.mp4",
+    "mimetype": "video/mp4",
+    "lesson_id": "3"
+   }
+  ],
+  "transcripts": [
+   {
+    "title": "Concepts and importance of Bioinformatics",
+    "lesson_id": "1",
+    "downloads": [
+     {
+      "language": "english-Verified",
+      "url": "https://drive.google.com/file/d/1t2R0CcKNCqn6EvCkRNkAbQGK1lMeD8In/view"
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": "https://drive.google.com/file/d/1iJgrVuEmtsrX_WOcr7sR224YnvK53GzG/view"
+     },
+     {
+      "language": "hindi",
+      "url": "https://drive.google.com/file/d/12VeKrebdT7dPWew8_at8HcREjW0i7FFF/view"
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": "https://drive.google.com/file/d/1pMjM2v_YPpI-MCZMsIfQRRsuMywHkQh1/view"
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   },
+   {
+    "title": "Complexities in biological systems",
+    "lesson_id": "2",
+    "downloads": [
+     {
+      "language": "english-Verified",
+      "url": "https://drive.google.com/file/d/1a57QWvQlYsMIXa_IDpj3bVNh_NJDmxoW/view"
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": "https://drive.google.com/file/d/1F2ONsioAPQWEu2LuPfea7RYoDu_2DI7F/view"
+     },
+     {
+      "language": "hindi",
+      "url": "https://drive.google.com/file/d/18SFEVF0MB290irBU3YQGyjC-Vrw4vNOW/view"
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": "https://drive.google.com/file/d/1HUrEbFHtGFInMjK2AlupunQfCJsj8Pqo/view"
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   },
+   {
+    "title": "DNA sequence analysis",
+    "lesson_id": "3",
+    "downloads": [
+     {
+      "language": "english-Verified",
+      "url": "https://drive.google.com/file/d/1RDc21vIb53t8gXNqAwVWEAQRpGiaAVEO/view"
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": "https://drive.google.com/file/d/1NujPdNGyALfqfN5U7XSCTTFZ49y0hA9n/view"
+     },
+     {
+      "language": "hindi",
+      "url": "https://drive.google.com/file/d/1dOjaEs46ZeqH7WZngEaFUaoo377-eYFW/view"
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": "https://drive.google.com/file/d/1345Znc6YileWZY7Io4_Uu34ZMOyJ-5KS/view"
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   }
+  ],
+  "audio": [
+   {
+    "title": "Concepts and importance of Bioinformatics",
+    "lesson_id": "1",
+    "downloads": [
+     {
+      "language": "english",
+      "url": null
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": null
+     },
+     {
+      "language": "hindi",
+      "url": null
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": null
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   },
+   {
+    "title": "Complexities in biological systems",
+    "lesson_id": "2",
+    "downloads": [
+     {
+      "language": "english",
+      "url": null
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": null
+     },
+     {
+      "language": "hindi",
+      "url": null
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": null
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   },
+   {
+    "title": "DNA sequence analysis",
+    "lesson_id": "3",
+    "downloads": [
+     {
+      "language": "english",
+      "url": null
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": null
+     },
+     {
+      "language": "hindi",
+      "url": null
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": null
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   }
+  ],
+  "books": [
+   {
+    "title": "english",
+    "url": "https://drive.google.com/file/d/17bTVokxgISe0y5_-E2eXn3zTXhtXO66Z/view",
+    "mimetype": "application/pdf"
+   },
+   {
+    "title": "bengali",
+    "url": null,
+    "mimetype": "application/pdf"
+   },
+   {
+    "title": "gujarati",
+    "url": "https://drive.google.com/file/d/1fS_zbQiCa-VQMBIXYNy3iXRQ8spp1gwN/view",
+    "mimetype": "application/pdf"
+   }
+  ],
+  "assignments": [
+   {
+    "title": "noc20_bt10_assigment_1",
+    "category": "Assignments",
+    "url": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/102106065/noc20_bt10_assigment_1.pdf"
+   },
+   {
+    "title": "noc20_bt10_assigment_10",
+    "category": "Assignments",
+    "url": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/102106065/noc20_bt10_assigment_10.pdf"
+   },
+   {
+    "title": "noc20_bt10_assigment_11",
+    "category": "Assignments",
+    "url": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/102106065/noc20_bt10_assigment_11.pdf"
+   }
+  ]
+ }
+}

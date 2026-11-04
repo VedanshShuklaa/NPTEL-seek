@@ -72,6 +72,10 @@ def subtitle_status(client: PoliteClient, url: str) -> str:
         return "network"
     if result.status != 200:
         return f"http_{result.status}"
+    if not result.body.strip():
+        return (
+            "empty_vtt"  # kept in the cache: the file itself is empty, so asking again won't help
+        )
     if not looks_like_vtt(result.body):
         client.forget(url)
         return "not_vtt"
@@ -89,7 +93,8 @@ def fetch(
     langs: Sequence[str] = ("English", "Hindi"),
 ) -> None:
     """Fetch course JSON and subtitles; on a spent request budget, keep finished courses only."""
-    course_rows, lesson_rows = [], []
+    course_rows: list[dict[str, Any]] = []
+    lesson_rows: list[dict[str, Any]] = []
     try:
         _fetch_courses(client, course_ids, langs, course_rows, lesson_rows)
     except BudgetExhausted:

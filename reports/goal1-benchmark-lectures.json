@@ -1,0 +1,42 @@
+[
+ {
+  "course": "106105242",
+  "lesson": 42,
+  "title": "Lecture 42: Travelling Salesman Problem",
+  "yt": "IOh4aNAO0XE",
+  "mp4": "https://media.dev.nptel.ac.in/content/mp4/106/105/106105242/MP4/mod09lec42.mp4",
+  "dur": 1919.1
+ },
+ {
+  "course": "106106198",
+  "lesson": 66,
+  "title": "Example - Sequence Classification",
+  "yt": "h5ZIw14BWoA",
+  "mp4": "https://media.dev.nptel.ac.in/content/mp4/106/106/106106198/MP4/mod08lec66.mp4",
+  "dur": 1972.24
+ },
+ {
+  "course": "106106127",
+  "lesson": 17,
+  "title": "Introduction to Strings",
+  "yt": "JXiA0G_-haQ",
+  "mp4": "https://media.dev.nptel.ac.in/content/mp4/106/106/106106127/MP4/mod01lec17.mp4",
+  "dur": 1380.149
+ },
+ {
+  "course": "106106136",
+  "lesson": 16,
+  "title": "Module 5: Liveness properties",
+  "yt": "5EeoL6MLRws",
+  "mp4": "https://media.dev.nptel.ac.in/content/mp4/106/106/106106136/MP4/mod03lec16.mp4",
+  "dur": 1477.08
+ },
+ {
+  "course": "106106202",
+  "lesson": 9,
+  "title": "Forms of Representation",
+  "yt": "JfO4DtFfFKs",
+  "mp4": "https://media.dev.nptel.ac.in/content/mp4/106/106/106106202/MP4/mod03lec09.mp4",
+  "dur": 1850.38
+ }
+]

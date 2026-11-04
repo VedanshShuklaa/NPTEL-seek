@@ -1,6 +1,7 @@
 """NPTEL endpoints and the pure parsing of what they return. No network here."""
 
 import random
+from dataclasses import dataclass, field
 from typing import Any
 
 from seek.devalue import page_data
@@ -8,10 +9,40 @@ from seek.devalue import page_data
 CATALOGUE_URL = "https://nptel.ac.in/courses/__data.json"
 DRIVE_DOWNLOAD = "https://drive.google.com/uc?export=download&id={}"
 GCS_PUBLIC = "https://storage.googleapis.com/"
+ENGLISH_LABELS = ("english-Verified", "english", "english-Unverified")  # best first
+
+
+@dataclass(frozen=True)
+class Downloads:
+    """A course's downloads tab: English transcript PDFs and MP4s by lesson ID."""
+
+    transcripts: dict[str, tuple[str, str]] = field(default_factory=dict)
+    mp4: dict[str, str] = field(default_factory=dict)
 
 
 def course_url(course_id: str) -> str:
     return f"https://nptel.ac.in/courses/{course_id}/__data.json"
+
+
+def downloads_url(course_id: str) -> str:
+    return f"https://nptel.ac.in/api/downloads/{course_id}"
+
+
+def parse_downloads(payload: dict[str, Any]) -> Downloads:
+    """Read ``/api/downloads``; a course with no downloads answers with no ``data`` at all."""
+    data = payload.get("data") or {}
+    transcripts: dict[str, tuple[str, str]] = {}
+    for row in data.get("transcripts") or []:
+        lesson_id = str(row["lesson_id"])
+        offered = {d["language"]: d["url"] for d in row.get("downloads") or [] if d.get("url")}
+        label = next((name for name in ENGLISH_LABELS if name in offered), None)
+        if label and lesson_id not in transcripts:
+            transcripts[lesson_id] = (label, offered[label])
+    mp4: dict[str, str] = {}
+    for row in data.get("course_downloads") or []:
+        if row.get("url"):
+            mp4.setdefault(str(row["lesson_id"]), row["url"])
+    return Downloads(transcripts, mp4)
 
 
 def parse_catalogue(payload: dict[str, Any]) -> list[dict[str, Any]]:

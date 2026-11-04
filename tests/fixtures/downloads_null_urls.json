@@ -1,0 +1,374 @@
+{
+ "message": "Success",
+ "data": {
+  "title": "Compiler Design",
+  "course_id": "106106237",
+  "is_public": true,
+  "course_downloads": [
+   {
+    "title": "Lec 01 - Introduction- part 1, Programming languages and compilers",
+    "url": "https://media.dev.nptel.ac.in/content/mp4/106/106/106106237/MP4/mod01lec01.mp4",
+    "mimetype": "video/mp4",
+    "lesson_id": "1"
+   },
+   {
+    "title": "Lec 02 - Introduction- part 2, Language translators",
+    "url": "https://media.dev.nptel.ac.in/content/mp4/106/106/106106237/MP4/mod01lec02.mp4",
+    "mimetype": "video/mp4",
+    "lesson_id": "2"
+   },
+   {
+    "title": "Lec 03 - Introduction- part 3, Phases of a compiler",
+    "url": "https://media.dev.nptel.ac.in/content/mp4/106/106/106106237/MP4/mod01lec03.mp4",
+    "mimetype": "video/mp4",
+    "lesson_id": "3"
+   }
+  ],
+  "transcripts": [
+   {
+    "title": "Lec 01 - Introduction- part 1, Programming languages and compilers",
+    "lesson_id": "1",
+    "downloads": [
+     {
+      "language": "english",
+      "url": null
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": null
+     },
+     {
+      "language": "hindi",
+      "url": null
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": null
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   },
+   {
+    "title": "Lec 02 - Introduction- part 2, Language translators",
+    "lesson_id": "2",
+    "downloads": [
+     {
+      "language": "english",
+      "url": null
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": null
+     },
+     {
+      "language": "hindi",
+      "url": null
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": null
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   },
+   {
+    "title": "Lec 03 - Introduction- part 3, Phases of a compiler",
+    "lesson_id": "3",
+    "downloads": [
+     {
+      "language": "english",
+      "url": null
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": null
+     },
+     {
+      "language": "hindi",
+      "url": null
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": null
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   }
+  ],
+  "audio": [
+   {
+    "title": "Lec 01 - Introduction- part 1, Programming languages and compilers",
+    "lesson_id": "1",
+    "downloads": [
+     {
+      "language": "english",
+      "url": null
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": null
+     },
+     {
+      "language": "hindi",
+      "url": null
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": null
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   },
+   {
+    "title": "Lec 02 - Introduction- part 2, Language translators",
+    "lesson_id": "2",
+    "downloads": [
+     {
+      "language": "english",
+      "url": null
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": null
+     },
+     {
+      "language": "hindi",
+      "url": null
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": null
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   },
+   {
+    "title": "Lec 03 - Introduction- part 3, Phases of a compiler",
+    "lesson_id": "3",
+    "downloads": [
+     {
+      "language": "english",
+      "url": null
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": null
+     },
+     {
+      "language": "hindi",
+      "url": null
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": null
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   }
+  ],
+  "books": [
+   {
+    "title": "english",
+    "url": null,
+    "mimetype": "application/pdf"
+   },
+   {
+    "title": "bengali",
+    "url": null,
+    "mimetype": "application/pdf"
+   },
+   {
+    "title": "gujarati",
+    "url": null,
+    "mimetype": "application/pdf"
+   }
+  ],
+  "assignments": []
+ }
+}

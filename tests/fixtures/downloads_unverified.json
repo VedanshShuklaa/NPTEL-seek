@@ -1,0 +1,380 @@
+{
+ "message": "Success",
+ "data": {
+  "title": "NOC:Matrix Method of Structural Analysis",
+  "course_id": "105105180",
+  "is_public": true,
+  "course_downloads": [
+   {
+    "title": "Lecture 01: Introduction",
+    "url": "https://media.dev.nptel.ac.in/content/mp4/105/105/105105180/MP4/mod01lec01.mp4",
+    "mimetype": "video/mp4",
+    "lesson_id": "1"
+   },
+   {
+    "title": "Lecture 02; Review of Structural Analysis - I",
+    "url": "https://media.dev.nptel.ac.in/content/mp4/105/105/105105180/MP4/mod01lec02.mp4",
+    "mimetype": "video/mp4",
+    "lesson_id": "2"
+   },
+   {
+    "title": "Lecture 03: Review of Structural Analysis - I (Contd.)",
+    "url": "https://media.dev.nptel.ac.in/content/mp4/105/105/105105180/MP4/mod01lec03.mp4",
+    "mimetype": "video/mp4",
+    "lesson_id": "3"
+   }
+  ],
+  "transcripts": [
+   {
+    "title": "Lecture 01: Introduction",
+    "lesson_id": "1",
+    "downloads": [
+     {
+      "language": "english-Unverified",
+      "url": "https://drive.google.com/file/d/1zCOxk1hBpdZf15ZItu044h6q29iLqe92/view"
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": null
+     },
+     {
+      "language": "hindi",
+      "url": null
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": null
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   },
+   {
+    "title": "Lecture 02; Review of Structural Analysis - I",
+    "lesson_id": "2",
+    "downloads": [
+     {
+      "language": "english-Unverified",
+      "url": "https://drive.google.com/file/d/1wSizPrMMcuC-9qOUGkrgCK0mM2ov6Jeb/view"
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": null
+     },
+     {
+      "language": "hindi",
+      "url": null
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": null
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   },
+   {
+    "title": "Lecture 03: Review of Structural Analysis - I (Contd.)",
+    "lesson_id": "3",
+    "downloads": [
+     {
+      "language": "english-Unverified",
+      "url": "https://drive.google.com/file/d/1U4lqzKNtVXgd0fvGjBfI8nTgizibOBvJ/view"
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": null
+     },
+     {
+      "language": "hindi",
+      "url": null
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": null
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   }
+  ],
+  "audio": [
+   {
+    "title": "Lecture 01: Introduction",
+    "lesson_id": "1",
+    "downloads": [
+     {
+      "language": "english",
+      "url": null
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": null
+     },
+     {
+      "language": "hindi",
+      "url": null
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": null
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   },
+   {
+    "title": "Lecture 02; Review of Structural Analysis - I",
+    "lesson_id": "2",
+    "downloads": [
+     {
+      "language": "english",
+      "url": null
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": null
+     },
+     {
+      "language": "hindi",
+      "url": null
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": null
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   },
+   {
+    "title": "Lecture 03: Review of Structural Analysis - I (Contd.)",
+    "lesson_id": "3",
+    "downloads": [
+     {
+      "language": "english",
+      "url": null
+     },
+     {
+      "language": "bengali",
+      "url": null
+     },
+     {
+      "language": "gujarati",
+      "url": null
+     },
+     {
+      "language": "hindi",
+      "url": null
+     },
+     {
+      "language": "kannada",
+      "url": null
+     },
+     {
+      "language": "malayalam",
+      "url": null
+     },
+     {
+      "language": "marathi",
+      "url": null
+     },
+     {
+      "language": "tamil",
+      "url": null
+     },
+     {
+      "language": "telugu",
+      "url": null
+     },
+     {
+      "language": "punjabi",
+      "url": null
+     },
+     {
+      "language": "odiya",
+      "url": null
+     },
+     {
+      "language": "assamese",
+      "url": null
+     }
+    ]
+   }
+  ],
+  "books": [
+   {
+    "title": "english",
+    "url": null,
+    "mimetype": "application/pdf"
+   },
+   {
+    "title": "bengali",
+    "url": null,
+    "mimetype": "application/pdf"
+   },
+   {
+    "title": "gujarati",
+    "url": null,
+    "mimetype": "application/pdf"
+   }
+  ],
+  "assignments": [
+   {
+    "title": "Lecture Notes",
+    "category": "lectures",
+    "url": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/LectureNotes/105105180/105105180.zip"
+   }
+  ]
+ }
+}

@@ -3,9 +3,11 @@ from pathlib import Path
 
 from seek.nptel import (
     course_url,
+    downloads_url,
     looks_like_vtt,
     parse_catalogue,
     parse_course,
+    parse_downloads,
     select_slice,
     subtitle_url,
 )
@@ -104,3 +106,71 @@ def test_looks_like_vtt():
 
 def test_course_url():
     assert course_url("106106145") == "https://nptel.ac.in/courses/106106145/__data.json"
+
+
+def listing(name: str) -> dict:
+    return json.loads((FIXTURES / f"{name}.json").read_text())
+
+
+def test_downloads_url():
+    assert downloads_url("106106145") == "https://nptel.ac.in/api/downloads/106106145"
+
+
+def test_parse_real_verified_listing():
+    parsed = parse_downloads(listing("downloads_verified"))
+    label, url = parsed.transcripts["1"]
+    assert label == "english-Verified"
+    assert url == "https://drive.google.com/file/d/1t2R0CcKNCqn6EvCkRNkAbQGK1lMeD8In/view"
+    assert parsed.mp4["1"].endswith(".mp4")
+
+
+def test_parse_real_unverified_listing_keeps_label():
+    label, url = parse_downloads(listing("downloads_unverified")).transcripts["1"]
+    assert label == "english-Unverified"
+    assert url.startswith("https://drive.google.com/file/d/")
+
+
+def test_parse_downloads_prefers_verified_english():
+    payload = {
+        "data": {
+            "transcripts": [
+                {
+                    "lesson_id": "7",
+                    "downloads": [
+                        {"language": "english-Unverified", "url": "https://x/un"},
+                        {"language": "english-Verified", "url": "https://x/ver"},
+                    ],
+                }
+            ]
+        }
+    }
+    assert parse_downloads(payload).transcripts == {"7": ("english-Verified", "https://x/ver")}
+
+
+def test_parse_downloads_ignores_null_urls_and_other_languages():
+    parsed = parse_downloads(listing("downloads_null_urls"))
+    assert parsed.transcripts == {}
+    payload = {
+        "data": {
+            "transcripts": [
+                {
+                    "lesson_id": 3,
+                    "downloads": [
+                        {"language": "hindi", "url": "https://x/hi"},
+                        {"language": "english", "url": None},
+                    ],
+                }
+            ],
+            "course_downloads": [{"lesson_id": "3", "url": None}],
+        }
+    }
+    parsed = parse_downloads(payload)
+    assert parsed.transcripts == {}
+    assert parsed.mp4 == {}
+
+
+def test_parse_downloads_empty_listing():
+    parsed = parse_downloads(listing("downloads_empty"))
+    assert parsed.transcripts == {}
+    assert parsed.mp4 == {}
+    assert parse_downloads({"message": "Not found"}).transcripts == {}
