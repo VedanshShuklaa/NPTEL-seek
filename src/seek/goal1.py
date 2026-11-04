@@ -21,6 +21,7 @@ from seek.state import (
     OFFICIAL_CAPTIONS,
     OFFICIAL_PDF,
     YOUTUBE_CAPTIONS,
+    YOUTUBE_HUMAN,
     Key,
     Lecture,
     LectureStore,
@@ -31,13 +32,23 @@ log = logging.getLogger(__name__)
 
 _WORD = re.compile(r"[a-z0-9]+")
 _BAD_PAYLOAD = (ValueError, KeyError, TypeError, AttributeError)
-RETRY_LATER = {"not_vtt", "not_pdf", "network", "youtube_error", "http_429", "http_403"}
+RETRY_LATER = {
+    "not_vtt",
+    "not_pdf",
+    "network",
+    "youtube_error",
+    "gpu_error",
+    "http_429",
+    "http_403",
+}
 RETRY_DELAYS = (900.0, 3600.0)  # seconds before the second and third attempts
 
 
 BLOCK_PAUSE_S = 3600.0
 MAX_BLOCK_PAUSE_S = 12 * 3600.0
+BLOCKS_PER_LECTURE = 3
 IDLE_POLL_S = 30.0
+TEMPORARY_STREAK = 5  # this many temporary failures in a row means the host is down, not the file
 PROGRESS_EVERY = 50
 MAX_WINDOW_MS = 60_000
 
@@ -48,11 +59,13 @@ class LaneResult:
     failed: int = 0
     retried: int = 0
     blocked: bool = False
+    transient: int = 0
     blocks: int = 0
     block_reason: str | None = None
     seconds: float = 0.0
     interrupted: bool = False
     low_disk: bool = False
+    crashed: str | None = None
 
     @property
     def handled(self) -> int:
@@ -147,7 +160,12 @@ def plan_lectures(
         for lecture in _lectures(course_id, tier, meta, lessons, listing):
             store.add(lecture)
         store.record_course(
-            course_id, "ok", title=meta.get("title"), tier=tier, lessons=len(lessons)
+            course_id,
+            "ok",
+            title=meta.get("title"),
+            tier=tier,
+            lessons=len(lessons),
+            error=listing_error,
         )
         log.info("[%d/%d] %s: %d lessons", position, len(courses), course_id, len(lessons))
 
@@ -202,13 +220,38 @@ def settle_failure(
     now: float,
 ) -> None:
     """Rate limits and outages say nothing about the file, so those wait; the rest move on."""
-    if status in RETRY_LATER and lecture.attempts < len(RETRY_DELAYS):
+    temporary = status in RETRY_LATER or status.startswith("http_5")
+    if temporary:
+        result.transient += 1
+    if temporary and lecture.attempts < len(RETRY_DELAYS):
         delay = RETRY_DELAYS[lecture.attempts]
         store.record(lecture.key, source, "retry", error=status, retry_at=now + delay)
         result.retried += 1
     else:
         store.record(lecture.key, source, "failed", error=status)
         result.failed += 1
+
+
+def defer_blocked(
+    store: LectureStore,
+    lecture: Lecture,
+    source: str,
+    result: LaneResult,
+    reason: str,
+    now: float,
+) -> None:
+    """Report a block and move this lecture aside until after the lane's pause.
+
+    The next lecture then shows whether the block lifted. A video that keeps matching on its own
+    gives up on YouTube, so one false match cannot stall the lane for good.
+    """
+    result.blocked = True
+    result.block_reason = reason[:200]
+    if lecture.attempts < BLOCKS_PER_LECTURE - 1:
+        delay = BLOCK_PAUSE_S * 2 ** (lecture.attempts + 1)
+        store.record(lecture.key, source, "retry", error="blocked", retry_at=now + delay)
+    else:
+        store.record(lecture.key, source, "unavailable", error="repeated_block")
 
 
 def fetch_captions_lane(
@@ -221,6 +264,7 @@ def fetch_captions_lane(
     """Official captions, the top of the ladder. The cache means held files cost no request."""
     result = LaneResult()
     for lecture in store.next_jobs("nptel", limit, now()):
+        assert lecture.vtt_url  # this lane only sees lectures with one
         status = subtitle_status(client, lecture.vtt_url)
         if status != "ok":
             settle_failure(store, lecture, OFFICIAL_CAPTIONS, status, result, now())
@@ -249,6 +293,10 @@ class _SharedLimit:
             self._left -= 1
             return True
 
+    def exhausted(self) -> bool:
+        with self._lock:
+            return self._left is not None and self._left <= 0
+
     def give_back(self) -> None:
         with self._lock:
             if self._left is not None:
@@ -261,23 +309,23 @@ def _run_lane(
     lane: Lane,
     result: LaneResult,
     limit: _SharedLimit,
-    upstream_done: Callable[[], bool],
+    live_lanes: set[str],
     stop: threading.Event,
     clock: Callable[[], float],
     nap: Callable[[float], None],
 ) -> None:
-    """One lecture at a time. Only this lane pauses on a block; the store keeps all progress."""
+    """One lecture at a time. Only this lane pauses on a block; the store keeps all progress.
+
+    Lanes feed each other, so one with no work waits until no running lane has any.
+    """
     pause = BLOCK_PAUSE_S
+    temporary_streak = 0
     while not stop.is_set():
         jobs = store.next_jobs(name, 1, clock())
         if not jobs:
-            retry_at = store.next_retry_at(name)
-            if retry_at is not None:
-                nap(max(retry_at - clock(), 0.0))
-            elif upstream_done():
+            if limit.exhausted() or store.pending_count(list(live_lanes)) == 0:
                 return
-            else:
-                nap(IDLE_POLL_S)
+            nap(IDLE_POLL_S)
             continue
         if not limit.take():
             return
@@ -285,8 +333,11 @@ def _run_lane(
         started = clock()
         try:
             step = lane(1)
+        except OSError:
+            raise  # a full disk or a missing tool would fail every lecture alike
         except Exception as error:  # one bad lecture must not end a long unattended run
             log.exception("%s: crashed on %s", name, jobs[0].key)
+            assert jobs[0].stage  # pending lectures always have one
             store.record(jobs[0].key, jobs[0].stage, "failed", error=f"crash: {error!r}"[:200])
             result.failed += 1
             continue
@@ -296,20 +347,48 @@ def _run_lane(
         result.done += step.done
         result.failed += step.failed
         result.retried += step.retried
-        if step.blocked:
-            limit.give_back()
+        result.transient += step.transient
+        if step.transient:
+            temporary_streak += 1
+        elif step.handled:
+            temporary_streak = 0
+
+        if step.blocked or temporary_streak >= TEMPORARY_STREAK:
+            if step.blocked:
+                limit.give_back()
+            reason = step.block_reason or f"{temporary_streak} temporary failures in a row"
             result.blocks += 1
-            result.block_reason = step.block_reason
-            log.warning(
-                "%s: blocked (%s), pausing this lane for %.0f s", name, step.block_reason, pause
-            )
+            result.block_reason = reason
+            log.warning("%s: blocked (%s), pausing this lane for %.0f s", name, reason, pause)
             nap(pause)
             pause = min(pause * 2, MAX_BLOCK_PAUSE_S)
+            temporary_streak = 0
             continue
         if step.done:
             pause = BLOCK_PAUSE_S
         if result.handled and result.handled % PROGRESS_EVERY == 0:
             log.info("%s: %d done, %d failed", name, result.done, result.failed)
+
+
+def _run_guarded(
+    store: LectureStore,
+    name: str,
+    lane: Lane,
+    result: LaneResult,
+    limit: _SharedLimit,
+    live_lanes: set[str],
+    stop: threading.Event,
+    clock: Callable[[], float],
+    nap: Callable[[float], None],
+) -> None:
+    """Report whatever ends a lane early, so a thread never dies without a trace."""
+    try:
+        _run_lane(store, name, lane, result, limit, live_lanes, stop, clock, nap)
+    except Exception as error:
+        log.exception("%s: lane stopped", name)
+        result.crashed = repr(error)[:200]
+    finally:
+        live_lanes.discard(name)
 
 
 def run_lanes(
@@ -320,30 +399,26 @@ def run_lanes(
     clock: Callable[[], float] = time.time,
     sleep: Callable[[float], None] | None = None,
 ) -> dict[str, LaneResult]:
-    """Run each lane on its own thread, in ladder order, until nothing is left.
+    """Run each lane on its own thread until no running lane has work left.
 
-    Lectures a lane gives up on move down the ladder, so a lane with no work stays alive until
-    the lanes above it finish. Ctrl-C stops new work; every finished lecture is already saved.
+    Ctrl-C stops new work; every finished lecture is already saved. A lane that stops early says
+    why in ``crashed``, and its lectures stay pending for the next run.
     """
     stop = threading.Event()
     nap = sleep or stop.wait
     results = {name: LaneResult() for name in lanes}
     shared_limit = _SharedLimit(limit)
-    threads: list[threading.Thread] = []
-
-    for name, lane in lanes.items():
-        earlier = list(threads)
-
-        def upstream_done(earlier: list[threading.Thread] = earlier) -> bool:
-            return not any(thread.is_alive() for thread in earlier)
-
-        thread = threading.Thread(
-            target=_run_lane,
-            args=(store, name, lane, results[name], shared_limit, upstream_done, stop, clock, nap),
+    live_lanes = set(lanes)
+    threads = [
+        threading.Thread(
+            target=_run_guarded,
+            args=(store, name, lane, results[name], shared_limit, live_lanes, stop, clock, nap),
             name=f"lane-{name}",
             daemon=True,
         )
-        threads.append(thread)
+        for name, lane in lanes.items()
+    ]
+    for thread in threads:
         thread.start()
 
     try:
@@ -443,6 +518,7 @@ def write_chunks(
     processed = Path(root) / "processed"
     processed.mkdir(parents=True, exist_ok=True)
     excluded: list[dict[str, Any]] = []
+    unusable = set(quarantine)
     windows_over_limit = 0
     chunks = 0
     quarantined = 0
@@ -459,6 +535,7 @@ def write_chunks(
             reference = {"course_id": lecture.course_id, "lesson_id": lecture.lesson_id}
             if any(b.start_ms < a.start_ms for a, b in zip(cues, cues[1:], strict=False)):
                 excluded.append({**reference, "reason": "non_monotonic_timestamps"})
+                unusable.add(lecture.key)
                 continue
             lesson_id = lesson_ids[lecture.key]
             for window in windows(cues):
@@ -484,7 +561,7 @@ def write_chunks(
                 out.write(json.dumps(row, ensure_ascii=False) + "\n")
                 chunks += 1
 
-    _write_listing_files(store, client, processed, lectures, lesson_ids, quarantine)
+    _write_listing_files(store, client, processed, lectures, lesson_ids, unusable)
     return {
         "chunks": chunks,
         "quarantined": quarantined,
@@ -499,7 +576,7 @@ def _write_listing_files(
     processed: Path,
     lectures: list[Lecture],
     lesson_ids: dict[Key, int | str],
-    quarantine: Collection[Key],
+    unusable: Collection[Key],
 ) -> None:
     """``slice``, ``courses`` and ``lessons``: what the web build reads beside the chunks."""
     courses = sorted(store.courses().values(), key=lambda row: row["course_id"])
@@ -515,7 +592,7 @@ def _write_listing_files(
     concepts = {course["course_id"]: _concepts(client, course["course_id"]) for course in courses}
     with (processed / "lessons.jsonl").open("w", encoding="utf-8") as out:
         for lecture in lectures:
-            usable = lecture.status == "done" and lecture.key not in quarantine
+            usable = lecture.status == "done" and lecture.key not in unusable
             row = {
                 "course_id": lecture.course_id,
                 "lesson_id": lesson_ids[lecture.key],
@@ -574,6 +651,11 @@ def build_status_report(store: LectureStore) -> dict[str, Any]:
         "course_errors": {
             course_id: row["error"] for course_id, row in courses.items() if row["status"] != "ok"
         },
+        "listing_errors": {
+            course_id: row["error"]
+            for course_id, row in courses.items()
+            if row["status"] == "ok" and row["error"]
+        },
         "courses": rows,
         "failed_lectures": failed,
     }
@@ -620,7 +702,8 @@ def fill_pilot(target: LectureStore, picks: Mapping[str, list[Lecture]]) -> None
             if name == "gpu_check":
                 row = replace(row, vtt_url=None, pdf_url=None, pdf_label=None)
                 target.add(row)
-                target.record(row.key, YOUTUBE_CAPTIONS, "failed", error="pilot_forced_to_audio")
+                for stage in (YOUTUBE_HUMAN, YOUTUBE_CAPTIONS):
+                    target.record(row.key, stage, "failed", error="pilot_forced_to_audio")
             else:
                 target.add(row)
 

@@ -78,17 +78,32 @@ def _text(cues: list[Cue]) -> str:
 
 def _known_shifted_rows(
     client: PoliteClient, known: Iterable[tuple[str, int]]
-) -> list[dict[str, Any]]:
-    """These lessons sit outside the course map, so their captions come from the shared cache."""
+) -> tuple[list[dict[str, Any]], int]:
+    """These lessons sit outside the course map, so their captions come from the shared cache.
+
+    Returns the lessons found and how many could not be read.
+    """
     rows = []
+    missing = 0
     for course_id, lesson_id in known:
         fetched = client.get(course_url(course_id))
         if fetched.status != 200:
+            missing += 1
             continue
-        _, lessons = parse_course(course_id, json.loads(fetched.body))
+        try:
+            _, lessons = parse_course(course_id, json.loads(fetched.body))
+        except ValueError:
+            missing += 1
+            continue
         lesson = next((row for row in lessons if row["lesson_id"] == lesson_id), None)
-        url = lesson and lesson["subs"].get("English")
-        if not url or not lesson.get("youtube_id") or subtitle_status(client, url) != "ok":
+        url = lesson["subs"].get("English") if lesson else None
+        if (
+            lesson is None
+            or not url
+            or not lesson.get("youtube_id")
+            or subtitle_status(client, url) != "ok"
+        ):
+            missing += 1
             continue
         body = client.get(url).body.decode("utf-8", errors="replace")
         rows.append(
@@ -99,7 +114,7 @@ def _known_shifted_rows(
                 "official": _text(parse_vtt(body)),
             }
         )
-    return rows
+    return rows, missing
 
 
 def _load_done_rows(path: Path) -> dict[tuple[str, str], dict[str, Any]]:
@@ -135,9 +150,9 @@ def mismatch_check(
     saved = _load_done_rows(rows_path)
     blocked = False
 
-    work: list[tuple[str, dict[str, Any]]] = []
-    for known in _known_shifted_rows(client, known_shifted):
-        work.append(("known", known))
+    temporary_errors = 0
+    known_rows, known_missing = _known_shifted_rows(client, known_shifted)
+    work: list[tuple[str, dict[str, Any]]] = [("known", known) for known in known_rows]
     for lecture in picked:
         work.append(
             (
@@ -169,7 +184,8 @@ def mismatch_check(
             except NotEnglish:
                 row["skipped"] = "not_english"
             except YouTubeError:
-                continue  # may pass, so it stays unsaved for the next run
+                temporary_errors += 1  # may pass, so it stays unsaved for the next run
+                continue
             else:
                 if not captions:
                     row["skipped"] = "no_captions"
@@ -182,7 +198,8 @@ def mismatch_check(
             out.write(json.dumps(row) + "\n")
             out.flush()
 
-    return _report(saved.values(), blocked, sample, seed)
+    report = _report(saved.values(), blocked, sample, seed)
+    return {**report, "temporary_errors": temporary_errors, "known_missing": known_missing}
 
 
 def _report(

@@ -1,5 +1,6 @@
 import os
 import re
+import subprocess
 import wave
 from pathlib import Path
 from types import SimpleNamespace
@@ -75,6 +76,7 @@ def audio_store(tmp_path, *lectures) -> LectureStore:
     store = LectureStore(tmp_path / "state.sqlite")
     for lecture in lectures:
         store.add(lecture)
+        store.record(lecture.key, "youtube_human_captions", "failed", error="no_human_track")
         store.record(lecture.key, "youtube_captions", "failed", error="no_english_captions")
     return store
 
@@ -156,11 +158,67 @@ def test_audio_deleted_after_success_and_failure(tmp_path):
     result = run_batch(store, tmp_path, pipeline=Switching())
 
     assert result.done == 1
-    assert result.failed == 1
+    assert result.retried == 1
     assert list((tmp_path / "audio").iterdir()) == []
     failed = store.get(audio_lecture("v2", "2").key)
-    assert failed.stage == "nptel_mp4"
-    assert "out of memory" in failed.error
+    assert failed.stage == "youtube_audio"
+    assert failed.error == "gpu_error"
+
+
+def test_repeated_gpu_failures_stop_the_batch_and_burn_nothing(tmp_path):
+    lectures = [audio_lecture(f"v{n}", str(n)) for n in range(1, 7)]
+    store = audio_store(tmp_path, *lectures)
+    pipeline = FakePipeline(error=RuntimeError("CUDA failed"))
+    result = run_batch(store, tmp_path, pipeline=pipeline)
+
+    assert "CUDA failed" in result.crashed
+    assert len(pipeline.calls) == 3
+    assert store.counts()["failed"] == 0
+    assert store.stage_counts() == {"youtube_audio": 6}
+
+
+def test_transcribe_all_stops_on_a_crash(tmp_path):
+    store = audio_store(tmp_path, *[audio_lecture(f"v{n}", str(n)) for n in range(1, 5)])
+    naps: list[float] = []
+    result = transcribe_all(
+        store,
+        FakeYouTube(),
+        Transcriber(pipeline=FakePipeline(error=RuntimeError("CUDA failed"))),
+        tmp_path,
+        limit=None,
+        sleep=naps.append,
+        free_bytes=lambda: PLENTY,
+        download=write_fake_video,
+        decode=lambda path: [0.0],
+    )
+    assert result.crashed
+    assert naps == []
+
+
+def test_disk_error_while_downloading_stops_the_batch(tmp_path):
+    store = audio_store(tmp_path, audio_lecture("v1", "1"), audio_lecture("v2", "2"))
+    store.record(audio_lecture("v1", "1").key, "youtube_audio", "failed", error="x")
+
+    def full(url, path):
+        raise OSError(28, "No space left on device")
+
+    result = run_batch(store, tmp_path, download=full)
+    assert "No space left" in result.crashed
+    assert store.get(audio_lecture("v1", "1").key).stage == "nptel_mp4"
+    assert store.get(audio_lecture("v1", "1").key).status == "pending"
+
+
+def test_model_that_will_not_load_stops_before_any_lecture(tmp_path):
+    store = audio_store(tmp_path, audio_lecture())
+
+    class Broken(Transcriber):
+        def ensure_loaded(self):
+            raise RuntimeError("no CUDA")
+
+    with pytest.raises(RuntimeError, match="no CUDA"):
+        transcribe_all(store, FakeYouTube(), Broken(), tmp_path, sleep=lambda _: None)
+    assert store.get(audio_lecture().key).stage == "youtube_audio"
+    assert store.counts()["failed"] == 0
 
 
 def test_audio_deleted_when_decode_fails(tmp_path):
@@ -258,11 +316,13 @@ def test_failed_mp4_download_ends_the_ladder(tmp_path):
 
 def test_transcribe_all_backs_off_on_a_block_and_resumes(tmp_path):
     store = audio_store(tmp_path, audio_lecture(mp4_url=None))
+    clock = [1000.0]
     naps: list[float] = []
     youtube = FakeYouTube(YouTubeBlocked("429"))
 
     def nap(seconds):
         naps.append(seconds)
+        clock[0] += seconds
         if len(naps) == 2:
             youtube.outcome = "audio"
 
@@ -276,10 +336,11 @@ def test_transcribe_all_backs_off_on_a_block_and_resumes(tmp_path):
         free_bytes=lambda: PLENTY,
         download=write_fake_video,
         decode=lambda path: [0.0],
+        now=lambda: clock[0],
     )
-    assert naps == [3600.0, 7200.0]
+    assert naps[0] == 3600.0
     assert results.done == 1
-    assert results.blocks == 2
+    assert results.blocks == 1
 
 
 def test_transcribe_all_stops_at_the_limit(tmp_path):
@@ -375,6 +436,17 @@ def test_decode_audio_gives_16khz_mono_floats(tmp_path):
     assert audio.dtype == numpy.float32
     assert audio.ndim == 1
     assert abs(len(audio) - 16_000) < 200
+
+
+def test_decode_audio_gives_up_on_a_hung_tool(tmp_path, monkeypatch):
+    pytest.importorskip("numpy")
+
+    def hang(*args, **kwargs):
+        raise subprocess.TimeoutExpired("ffmpeg", kwargs["timeout"])
+
+    monkeypatch.setattr(subprocess, "run", hang)
+    with pytest.raises(subprocess.TimeoutExpired):
+        decode_audio(tmp_path / "a.webm")
 
 
 def test_decode_audio_failure_raises(tmp_path):

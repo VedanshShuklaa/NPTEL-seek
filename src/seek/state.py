@@ -8,21 +8,30 @@ skipping sources the lecture does not have.
 import json
 import sqlite3
 import threading
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 OFFICIAL_CAPTIONS = "official_captions"
+YOUTUBE_HUMAN = "youtube_human_captions"
 OFFICIAL_PDF = "official_pdf"
 YOUTUBE_CAPTIONS = "youtube_captions"
 YOUTUBE_AUDIO = "youtube_audio"
 NPTEL_MP4 = "nptel_mp4"
 
-LADDER = (OFFICIAL_CAPTIONS, OFFICIAL_PDF, YOUTUBE_CAPTIONS, YOUTUBE_AUDIO, NPTEL_MP4)
+LADDER = (
+    OFFICIAL_CAPTIONS,
+    YOUTUBE_HUMAN,
+    OFFICIAL_PDF,
+    YOUTUBE_CAPTIONS,
+    YOUTUBE_AUDIO,
+    NPTEL_MP4,
+)
 LANE_STAGES = {
     "nptel": (OFFICIAL_CAPTIONS,),
     "storage": (OFFICIAL_PDF,),
-    "youtube": (YOUTUBE_CAPTIONS,),
+    "youtube": (YOUTUBE_HUMAN, YOUTUBE_CAPTIONS),  # one lane, so YouTube sees one worker
     "audio": (YOUTUBE_AUDIO, NPTEL_MP4),
 }
 
@@ -108,6 +117,7 @@ class Lecture:
         return bool(
             {
                 OFFICIAL_CAPTIONS: self.vtt_url,
+                YOUTUBE_HUMAN: self.youtube_id,
                 OFFICIAL_PDF: self.pdf_url,
                 YOUTUBE_CAPTIONS: self.youtube_id,
                 YOUTUBE_AUDIO: self.youtube_id,
@@ -148,7 +158,7 @@ class LectureStore:
         return Lecture(**values)
 
     def add(self, lecture: Lecture) -> None:
-        """Insert a lecture once. A later add never touches progress already recorded."""
+        """Insert a lecture once. A later add fills in new URLs and never touches progress."""
         stage = lecture.next_source()
         values = {
             **{name: getattr(lecture, name) for name in _INSERT_FIELDS},
@@ -161,7 +171,13 @@ class LectureStore:
         marks = ", ".join(f":{name}" for name in _INSERT_FIELDS)
         with self._lock, self._db:
             self._db.execute(
-                f"INSERT INTO lectures ({columns}) VALUES ({marks}) ON CONFLICT DO NOTHING", values
+                f"INSERT INTO lectures ({columns}) VALUES ({marks}) "
+                "ON CONFLICT (course_id, lesson_id, youtube_id) DO UPDATE SET "
+                "vtt_url = COALESCE(excluded.vtt_url, vtt_url), "
+                "pdf_url = COALESCE(excluded.pdf_url, pdf_url), "
+                "pdf_label = COALESCE(excluded.pdf_label, pdf_label), "
+                "mp4_url = COALESCE(excluded.mp4_url, mp4_url)",
+                values,
             )
 
     def get(self, key: Key) -> Lecture | None:
@@ -171,6 +187,12 @@ class LectureStore:
                 (key[0], key[1], key[2] or ""),
             ).fetchone()
         return self._lecture(row) if row else None
+
+    def require(self, key: Key) -> Lecture:
+        lecture = self.get(key)
+        if lecture is None:
+            raise KeyError(key)
+        return lecture
 
     def lectures(self) -> list[Lecture]:
         with self._lock:
@@ -190,6 +212,19 @@ class LectureStore:
         with self._lock:
             rows = self._db.execute(query, (*stages, now, limit)).fetchall()
         return [self._lecture(row) for row in rows]
+
+    def pending_count(self, lanes: Iterable[str]) -> int:
+        """Lectures still waiting on any of these lanes, including those waiting to retry."""
+        stages = [stage for lane in lanes for stage in LANE_STAGES[lane]]
+        if not stages:
+            return 0
+        marks = ", ".join("?" for _ in stages)
+        with self._lock:
+            row = self._db.execute(
+                f"SELECT COUNT(*) FROM lectures WHERE status = 'pending' AND stage IN ({marks})",
+                stages,
+            ).fetchone()
+        return row[0]
 
     def next_retry_at(self, lane: str) -> float | None:
         stages = LANE_STAGES[lane]
@@ -217,9 +252,7 @@ class LectureStore:
         should serve. A result for a source the lecture has already left is ignored, so a late
         worker cannot undo a finished lecture.
         """
-        lecture = self.get(key)
-        if lecture is None:
-            raise KeyError(key)
+        lecture = self.require(key)
         if lecture.status != "pending" or lecture.stage != source:
             return
 
@@ -231,7 +264,9 @@ class LectureStore:
         elif status == "retry":
             updates.update(attempts=lecture.attempts + 1, retry_at=retry_at)
         elif status in ("failed", "unavailable"):
-            skip = (YOUTUBE_CAPTIONS, YOUTUBE_AUDIO) if status == "unavailable" else ()
+            skip = (
+                (YOUTUBE_HUMAN, YOUTUBE_CAPTIONS, YOUTUBE_AUDIO) if status == "unavailable" else ()
+            )
             stage = lecture.next_source(after=source, skip=skip)
             updates.update(stage=stage, status="pending" if stage else "failed")
         elif status == "rejected":

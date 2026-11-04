@@ -1,5 +1,6 @@
 import json
 import signal
+import sqlite3
 import threading
 import time
 from pathlib import Path
@@ -18,6 +19,7 @@ from seek.goal1 import (
     read_transcript,
     record_run,
     run_lanes,
+    settle_failure,
     status_summary,
     transcript_path,
     word_error_rate,
@@ -125,19 +127,16 @@ def test_plan_fills_store_from_course_and_downloads(tmp_path):
 
     assert summary["courses_ok"] == 1
     assert summary["lectures"] == 3
-    assert store.stage_counts() == {
-        "official_captions": 1,
-        "official_pdf": 1,
-        "youtube_captions": 1,
-    }
+    assert store.stage_counts() == {"official_captions": 1, "youtube_human_captions": 2}
     first = store.next_jobs("nptel", 1, now=0)[0]
     assert first.lesson_id == "1"
     assert first.tier == "core"
     assert first.course_title == "Course 1"
     assert first.week == "Week 1"
     assert first.vtt_url.startswith("https://drive.google.com/uc?")
-    assert store.next_jobs("storage", 1, now=0)[0].pdf_label == "english-Verified"
-    assert store.next_jobs("youtube", 1, now=0)[0].mp4_url == "https://m/3.mp4"
+    second, third = store.next_jobs("youtube", 2, now=0)
+    assert second.pdf_label == "english-Verified"
+    assert third.mp4_url == "https://m/3.mp4"
 
 
 def test_plan_continues_after_bad_course(tmp_path):
@@ -170,6 +169,8 @@ def test_plan_keeps_course_when_downloads_listing_fails(tmp_path):
         summary = plan_lectures(store, client, {"1": "core"})
     assert summary["lectures"] == 1
     assert summary["listing_errors"] == {"1": "http_500"}
+    assert "http_500" in store.courses()["1"]["error"]
+    assert store.courses()["1"]["status"] == "ok"
 
 
 def test_plan_gives_no_shared_pdf_to_repeated_lesson_ids(tmp_path):
@@ -189,10 +190,9 @@ def test_plan_gives_no_shared_pdf_to_repeated_lesson_ids(tmp_path):
     with client_for(tmp_path, pages) as client:
         plan_lectures(store, client, {"1": "core"})
 
-    assert [job.lesson_id for job in store.next_jobs("storage", 10, now=0)] == ["2"]
-    repeated = store.next_jobs("youtube", 10, now=0)
-    assert {job.youtube_id for job in repeated} == {"yt1", "yt-live"}
-    assert all(job.pdf_url is None and job.mp4_url is None for job in repeated)
+    jobs = {job.youtube_id: job for job in store.next_jobs("youtube", 10, now=0)}
+    assert jobs["yt2"].pdf_url == "https://d/2"
+    assert all(jobs[v].pdf_url is None and jobs[v].mp4_url is None for v in ("yt1", "yt-live"))
 
 
 def test_plan_is_rerunnable_without_losing_progress(tmp_path):
@@ -283,19 +283,23 @@ def test_http_404_moves_to_next_source(tmp_path):
 
     assert result.failed == 1
     lecture = store.get(caption_lecture().key)
-    assert lecture.stage == "official_pdf"
+    assert lecture.stage == "youtube_human_captions"
     assert lecture.error == "http_404"
     assert not transcript_path(tmp_path, lecture).exists()
 
 
-def test_500_retries_three_times_then_moves_on(tmp_path):
+def test_500_retries_three_times_then_waits_and_finally_moves_on(tmp_path):
     store = caption_store(tmp_path)
     with counting_client(tmp_path, [(500, b"")], retries=3) as client:
-        result = fetch_captions_lane(store, client, tmp_path, limit=10)
+        first = fetch_captions_lane(store, client, tmp_path, limit=10, now=lambda: 1000.0)
         assert len(client.calls) == 4  # first try plus three retries
+        assert first.retried == 1
+        for _ in range(2):
+            due = store.get(caption_lecture().key).retry_at
+            last = fetch_captions_lane(store, client, tmp_path, limit=10, now=lambda d=due: d)
 
-    assert result.failed == 1
-    assert store.get(caption_lecture().key).stage == "official_pdf"
+    assert last.failed == 1
+    assert store.get(caption_lecture().key).stage == "youtube_human_captions"
 
 
 def test_existing_all_cs_caption_is_reused_from_cache(tmp_path):
@@ -329,7 +333,7 @@ def test_drive_html_with_status_200_retries_later_then_moves_on(tmp_path):
 
     assert last.failed == 1
     lecture = store.get(caption_lecture().key)
-    assert lecture.stage == "official_pdf"
+    assert lecture.stage == "youtube_human_captions"
     assert lecture.error == "not_vtt"
 
 
@@ -429,11 +433,18 @@ def scripted_lane(store, name, source, outcomes=None, clock=None):
                 return result
             if outcome == "crash":
                 raise ValueError("bad lecture")
+            if outcome == "disk_full":
+                raise OSError(28, "No space left on device")
+            if outcome == "temporary":
+                result.retried += 1
+                result.transient += 1
+                store.record(job.key, job.stage, "retry", error="network", retry_at=clock() + 1)
+                return result
             if outcome == "failed":
-                store.record(job.key, source, "failed", error="http_404")
+                store.record(job.key, job.stage, "failed", error="http_404")
                 result.failed += 1
             else:
-                store.record(job.key, source, "done")
+                store.record(job.key, job.stage, "done")
                 result.done += 1
         return result
 
@@ -524,7 +535,7 @@ def test_crash_in_one_lecture_is_recorded_and_run_continues(tmp_path):
     assert results["nptel"].done == 1
     assert results["nptel"].failed == 1
     crashed = store.get(lane_lecture("v1").key)
-    assert crashed.stage == "youtube_captions"
+    assert crashed.stage == "youtube_human_captions"
     assert "bad lecture" in crashed.error
 
 
@@ -596,6 +607,122 @@ def test_lane_waits_for_a_retry_that_is_due_later(tmp_path):
     assert clock() >= 1900.0
 
 
+def test_lanes_that_feed_each_other_both_finish(tmp_path):
+    """Human track, then PDF, then auto-captions: YouTube feeds the PDF lane and back."""
+    store = LectureStore(tmp_path / "state.sqlite")
+    store.add(lane_lecture("v1", stage_urls=False, pdf_url="https://d/p"))
+    clock = FakeClock()
+    youtube = scripted_lane(store, "youtube", "", {"v1": ["failed"]}, clock)
+    storage = scripted_lane(store, "storage", "", {"v1": ["failed"]}, clock)
+
+    results = run_lanes(
+        store, {"youtube": youtube, "storage": storage}, limit=None, clock=clock, sleep=clock.sleep
+    )
+
+    assert storage.asked == ["v1"]
+    assert youtube.asked == ["v1", "v1"]
+    assert results["youtube"].done == 1
+    assert store.get(lane_lecture("v1").key).source == "youtube_captions"
+
+
+def test_idle_lane_stops_when_the_limit_is_spent(tmp_path):
+    store = LectureStore(tmp_path / "state.sqlite")
+    store.add(lane_lecture("v1"))
+    store.add(lane_lecture("v2"))
+    clock = FakeClock()
+    nptel = scripted_lane(store, "nptel", "", clock=clock)
+    idle = scripted_lane(store, "storage", "", clock=clock)
+    results = run_lanes(
+        store, {"nptel": nptel, "storage": idle}, limit=1, clock=clock, sleep=clock.sleep
+    )
+    assert results["nptel"].done == 1
+
+
+def test_disk_error_stops_the_lane_and_burns_no_lectures(tmp_path):
+    store = LectureStore(tmp_path / "state.sqlite")
+    for video in ("v1", "v2"):
+        store.add(lane_lecture(video))
+    clock = FakeClock()
+    lane = scripted_lane(store, "nptel", "", {"v1": ["disk_full"]}, clock)
+
+    results = run_lanes(store, {"nptel": lane}, limit=None, clock=clock, sleep=clock.sleep)
+
+    assert "No space left" in results["nptel"].crashed
+    assert lane.asked == ["v1"]
+    assert store.counts()["pending"] == 2
+    assert store.get(lane_lecture("v1").key).stage == "official_captions"
+
+
+def test_a_stopped_lane_does_not_leave_the_others_waiting_forever(tmp_path):
+    store = LectureStore(tmp_path / "state.sqlite")
+    store.add(lane_lecture("v1"))
+    store.add(lane_lecture("v2", stage_urls=False))
+    clock = FakeClock()
+    nptel = scripted_lane(store, "nptel", "", {"v1": ["disk_full"]}, clock)
+    youtube = scripted_lane(store, "youtube", "", clock=clock)
+
+    results = run_lanes(
+        store, {"nptel": nptel, "youtube": youtube}, limit=None, clock=clock, sleep=clock.sleep
+    )
+
+    assert results["nptel"].crashed
+    assert results["youtube"].done == 1
+
+
+def test_error_outside_a_lecture_is_reported_not_swallowed(tmp_path):
+    store = LectureStore(tmp_path / "state.sqlite")
+    store.add(lane_lecture("v1"))
+    clock = FakeClock()
+    lane = scripted_lane(store, "nptel", "", clock=clock)
+
+    def failing_jobs(*args, **kwargs):
+        raise sqlite3.OperationalError("database is locked")
+
+    store.next_jobs = failing_jobs
+    results = run_lanes(store, {"nptel": lane}, limit=None, clock=clock, sleep=clock.sleep)
+    assert "database is locked" in results["nptel"].crashed
+
+
+def test_a_run_of_temporary_failures_pauses_the_lane(tmp_path):
+    """A long Drive outage must not use up every lecture's retries."""
+    store = LectureStore(tmp_path / "state.sqlite")
+    videos = [f"v{n}" for n in range(1, 8)]
+    for video in videos:
+        store.add(lane_lecture(video))
+    clock = FakeClock()
+    outcomes = {video: ["temporary"] for video in videos[:5]}
+    lane = scripted_lane(store, "nptel", "", outcomes, clock)
+
+    results = run_lanes(store, {"nptel": lane}, limit=None, clock=clock, sleep=clock.sleep)
+
+    assert results["nptel"].blocks == 1
+    assert "temporary" in results["nptel"].block_reason
+    assert 3600 in clock.sleeps
+    assert store.counts()["done"] == 7
+
+
+def test_scattered_temporary_failures_do_not_pause_the_lane(tmp_path):
+    store = LectureStore(tmp_path / "state.sqlite")
+    videos = [f"v{n}" for n in range(1, 9)]
+    for video in videos:
+        store.add(lane_lecture(video))
+    clock = FakeClock()
+    lane = scripted_lane(store, "nptel", "", {"v1": ["temporary"], "v3": ["temporary"]}, clock)
+    results = run_lanes(store, {"nptel": lane}, limit=None, clock=clock, sleep=clock.sleep)
+    assert results["nptel"].blocks == 0
+
+
+def test_settle_failure_counts_only_temporary_faults(tmp_path):
+    store = LectureStore(tmp_path / "state.sqlite")
+    store.add(lane_lecture("v1"))
+    store.add(lane_lecture("v2"))
+    result = LaneResult()
+    settle_failure(store, lane_lecture("v1"), "official_captions", "http_503", result, 0.0)
+    assert (result.retried, result.transient) == (1, 1)
+    settle_failure(store, lane_lecture("v2"), "official_captions", "http_404", result, 0.0)
+    assert (result.failed, result.transient) == (1, 1)
+
+
 def test_empty_store_finishes_at_once(tmp_path):
     store = LectureStore(tmp_path / "state.sqlite")
     clock = FakeClock()
@@ -615,7 +742,7 @@ def test_status_summary_counts_sources_and_failure_reasons(tmp_path):
     summary = status_summary(store)
     assert summary["counts"]["done"] == 1
     assert summary["sources"] == {"official_captions": 1}
-    assert summary["stages"] == {"youtube_captions": 1}
+    assert summary["stages"] == {"youtube_human_captions": 1}
     assert summary["failure_reasons"] == {"official_captions: http_404": 1}
 
 
@@ -686,8 +813,7 @@ def test_fill_pilot_sends_gpu_check_lectures_to_the_audio_queue(tmp_path):
     assert target.counts()["lectures"] == 55
     assert len(target.next_jobs("audio", 10, now=0)) == 5
     assert len(target.next_jobs("nptel", 100, now=0)) == 20
-    assert len(target.next_jobs("storage", 100, now=0)) == 10
-    assert len(target.next_jobs("youtube", 100, now=0)) == 20
+    assert len(target.next_jobs("youtube", 100, now=0)) == 30
 
 
 def test_word_error_rate():

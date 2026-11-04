@@ -59,9 +59,10 @@ def test_each_lane_reads_only_rows_its_source_can_serve(tmp_path):
     db.add(lecture("1", "yt1"))
     db.add(lecture("2", "yt2", vtt_url=None))
     db.add(lecture("3", "yt3", vtt_url=None, pdf_url=None, pdf_label=None))
+    db.add(lecture("4", None, vtt_url=None))
     assert [j.lesson_id for j in db.next_jobs("nptel", 10, now=0)] == ["1"]
-    assert [j.lesson_id for j in db.next_jobs("storage", 10, now=0)] == ["2"]
-    assert [j.lesson_id for j in db.next_jobs("youtube", 10, now=0)] == ["3"]
+    assert [j.lesson_id for j in db.next_jobs("youtube", 10, now=0)] == ["2", "3"]
+    assert [j.lesson_id for j in db.next_jobs("storage", 10, now=0)] == ["4"]
 
 
 def test_failed_source_moves_down_the_ladder_and_skips_missing_sources(tmp_path):
@@ -72,8 +73,40 @@ def test_failed_source_moves_down_the_ladder_and_skips_missing_sources(tmp_path)
     assert db.next_jobs("storage", 10, now=0) == []
     job = db.next_jobs("youtube", 10, now=0)[0]
     assert job.status == "pending"
-    assert job.stage == "youtube_captions"
+    assert job.stage == "youtube_human_captions"
     assert job.error == "http_404"
+
+
+def test_ladder_tries_a_human_track_before_the_pdf(tmp_path):
+    db = store(tmp_path)
+    db.add(lecture())
+    key = lecture().key
+    stages = []
+    for source in ("official_captions", "youtube_human_captions", "official_pdf"):
+        db.record(key, source, "failed", error="x")
+        stages.append(db.get(key).stage)
+    assert stages == ["youtube_human_captions", "official_pdf", "youtube_captions"]
+
+
+def test_pending_count_covers_only_the_lanes_asked(tmp_path):
+    db = store(tmp_path)
+    db.add(lecture("1", "yt1"))
+    db.add(lecture("2", "yt2", vtt_url=None))
+    assert db.pending_count(["nptel"]) == 1
+    assert db.pending_count(["nptel", "youtube"]) == 2
+    assert db.pending_count(["storage"]) == 0
+    assert db.pending_count([]) == 0
+
+
+def test_rerunning_add_fills_in_urls_without_touching_progress(tmp_path):
+    db = store(tmp_path)
+    db.add(lecture(pdf_url=None, pdf_label=None))
+    db.record(lecture().key, "official_captions", "failed", error="http_404")
+    db.add(lecture())
+    row = db.get(lecture().key)
+    assert row.pdf_url == "https://drive.google.com/file/d/abc/view"
+    assert row.stage == "youtube_human_captions"
+    assert row.history[0]["error"] == "http_404"
 
 
 def test_exhausted_ladder_marks_failed(tmp_path):
@@ -94,7 +127,7 @@ def test_lecture_with_no_source_is_counted_as_failed(tmp_path):
 def test_unavailable_video_skips_both_youtube_sources(tmp_path):
     db = store(tmp_path)
     db.add(lecture(vtt_url=None, pdf_url=None, pdf_label=None))
-    db.record(lecture().key, "youtube_captions", "unavailable", error="private")
+    db.record(lecture().key, "youtube_human_captions", "unavailable", error="private")
     assert db.next_jobs("youtube", 10, now=0) == []
     assert db.next_jobs("audio", 10, now=0)[0].stage == "nptel_mp4"
 
@@ -102,7 +135,7 @@ def test_unavailable_video_skips_both_youtube_sources(tmp_path):
 def test_rejected_lecture_ends_the_ladder_even_with_sources_left(tmp_path):
     db = store(tmp_path)
     db.add(lecture(vtt_url=None, pdf_url=None, pdf_label=None))
-    db.record(lecture().key, "youtube_captions", "rejected", error="not_english")
+    db.record(lecture().key, "youtube_human_captions", "rejected", error="not_english")
     assert db.counts()["failed"] == 1
     assert db.next_jobs("audio", 10, now=0) == []
     assert db.get(lecture().key).error == "not_english"
@@ -130,11 +163,11 @@ def test_attempt_history_is_kept_per_lecture(tmp_path):
     db = store(tmp_path)
     db.add(lecture())
     db.record(lecture().key, "official_captions", "failed", error="http_404")
-    db.record(lecture().key, "official_pdf", "done")
+    db.record(lecture().key, "youtube_human_captions", "done")
     history = db.get(lecture().key).history
     assert [(h["source"], h["status"]) for h in history] == [
         ("official_captions", "failed"),
-        ("official_pdf", "done"),
+        ("youtube_human_captions", "done"),
     ]
 
 
@@ -149,4 +182,4 @@ def test_counts_by_stage(tmp_path):
     db = store(tmp_path)
     db.add(lecture("1", "yt1"))
     db.add(lecture("2", "yt2", vtt_url=None))
-    assert db.stage_counts() == {"official_captions": 1, "official_pdf": 1}
+    assert db.stage_counts() == {"official_captions": 1, "youtube_human_captions": 1}

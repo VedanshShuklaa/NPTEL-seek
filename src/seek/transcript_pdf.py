@@ -33,6 +33,7 @@ _LECTURE_LINE = re.compile(r"^\s*lecture\b.*\d\s*$", re.IGNORECASE)
 _WORD = re.compile(r"[a-z0-9]+")
 
 CUE_SECONDS = 15
+PDFTOTEXT_TIMEOUT_S = 120
 HEADER_INDENT = 8
 MIN_SPEED_SAMPLE_S = 30
 MIN_SPEED_SAMPLE_WORDS = 30
@@ -48,9 +49,16 @@ def drive_download_url(url: str) -> str:
 
 def extract_text(pdf: bytes) -> str:
     """Text with layout kept, so centred header lines can be told from the body."""
-    done = subprocess.run(
-        ["pdftotext", "-layout", "-", "-"], input=pdf, capture_output=True, check=False
-    )
+    try:
+        done = subprocess.run(
+            ["pdftotext", "-layout", "-", "-"],
+            input=pdf,
+            capture_output=True,
+            check=False,
+            timeout=PDFTOTEXT_TIMEOUT_S,
+        )
+    except subprocess.TimeoutExpired:
+        return ""
     return done.stdout.decode("utf-8", errors="replace") if done.returncode == 0 else ""
 
 
@@ -139,6 +147,7 @@ def parse_transcript(text: str, duration_s: float | None = None) -> list[Cue]:
 
 def _fetch_pdf(client: PoliteClient, lecture: Lecture) -> tuple[bytes, str]:
     """PDF bytes and ``ok``, or empty bytes and the failure. Drive's HTML pages leave the cache."""
+    assert lecture.pdf_url  # only called for lectures with one
     url = drive_download_url(lecture.pdf_url)
     fetched = client.get(url)
     if fetched.status == 0:
@@ -227,6 +236,7 @@ def pdf_timing_check(
         skipped[reason] = skipped.get(reason, 0) + 1
 
     for lecture in picked:
+        assert lecture.vtt_url  # sampled only from lectures with one
         if subtitle_status(client, lecture.vtt_url) != "ok":
             skip("caption_failed")
             continue

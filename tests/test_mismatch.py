@@ -15,7 +15,7 @@ from seek.mismatch import choose_threshold, mismatch_check, overlap
 from seek.nptel import course_url
 from seek.state import Lecture, LectureStore
 from seek.vtt import Cue
-from seek.youtube import NotEnglish, VideoUnavailable, YouTubeBlocked
+from seek.youtube import NotEnglish, VideoUnavailable, YouTubeBlocked, YouTubeError
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -120,7 +120,7 @@ def test_check_flags_a_mismatch_and_reports_threshold(tmp_path):
     for n in range(1, 21):
         done_lecture(tmp_path, store, f"v{n}", str(n), SPOKEN)
     done_lecture(tmp_path, store, "bad", "21", OTHER)
-    done_lecture(tmp_path, store, "yt", "22", SPOKEN, source="youtube_captions")
+    done_lecture(tmp_path, store, "yt", "22", SPOKEN, source="youtube_human_captions")
     outcomes = {f"v{n}": SPOKEN for n in range(1, 21)}
     outcomes.update({"bad": SPOKEN})
     youtube = ScriptedCaptions(outcomes)
@@ -164,6 +164,24 @@ def test_check_skips_gone_and_foreign_videos(tmp_path):
         report = mismatch_check(store, client, youtube, tmp_path, sample=5, known_shifted=())
     assert report["compared"] == 0
     assert report["skipped"] == {"unavailable": 1, "not_english": 1, "no_captions": 1}
+
+
+def test_check_counts_temporary_errors_and_missing_known_lessons(tmp_path):
+    store = LectureStore(tmp_path / "state.sqlite")
+    done_lecture(tmp_path, store, "flaky", "1", SPOKEN)
+    youtube = ScriptedCaptions({"flaky": YouTubeError("timed out")})
+    client = PoliteClient(
+        tmp_path / "raw",
+        min_interval=0,
+        retries=0,
+        transport=httpx.MockTransport(lambda r: httpx.Response(404)),
+    )
+    with client:
+        report = mismatch_check(
+            store, client, youtube, tmp_path, sample=5, known_shifted=(("404", 1),)
+        )
+    assert report["temporary_errors"] == 1
+    assert report["known_missing"] == 1
 
 
 def test_check_compares_known_shifted_lessons_from_cached_course_data(tmp_path):
@@ -311,6 +329,8 @@ def test_non_monotonic_transcript_is_excluded_and_reported(tmp_path):
         summary = write_chunks(store, client, tmp_path)
     assert summary["chunks"] == 0
     assert summary["excluded_lectures"][0]["reason"] == "non_monotonic_timestamps"
+    lessons = read_rows(tmp_path / "processed" / "lessons.jsonl")
+    assert lessons[0]["fetch"] == {}
 
 
 def test_chunk_writes_the_files_the_web_build_reads(tmp_path):
@@ -352,4 +372,6 @@ def test_status_report_lists_each_course_and_what_failed(tmp_path):
     assert course["done"] == 1
     assert course["sources"] == {"official_captions": 1}
     assert report["failed_lectures"][0]["error"] == "http_404"
+    store.record_course("106106145", "ok", title="Algorithms", error="http_500")
+    assert build_status_report(store)["listing_errors"] == {"106106145": "http_500"}
     assert report["coverage"] == 0.5

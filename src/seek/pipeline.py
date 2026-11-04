@@ -89,7 +89,8 @@ def fetch(
     langs: Sequence[str] = ("English", "Hindi"),
 ) -> None:
     """Fetch course JSON and subtitles; on a spent request budget, keep finished courses only."""
-    course_rows, lesson_rows = [], []
+    course_rows: list[dict[str, Any]] = []
+    lesson_rows: list[dict[str, Any]] = []
     try:
         _fetch_courses(client, course_ids, langs, course_rows, lesson_rows)
     except BudgetExhausted:

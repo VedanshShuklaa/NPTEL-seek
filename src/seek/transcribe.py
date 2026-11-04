@@ -25,6 +25,7 @@ from seek.goal1 import (
     BLOCK_PAUSE_S,
     MAX_BLOCK_PAUSE_S,
     LaneResult,
+    defer_blocked,
     settle_failure,
     write_transcript,
 )
@@ -41,6 +42,8 @@ SAMPLE_RATE = 16_000
 MIN_FREE_BYTES = 10 * 1024**3
 LOW_DISK_PAUSE_S = 600.0
 HOTWORD_CHARS = 200
+GPU_FAILURE_LIMIT = 3
+DECODE_TIMEOUT_S = 900
 MP4_RETRIES = 3
 MP4_BACKOFF_S = 5.0
 _TITLE_PREFIX = re.compile(
@@ -77,7 +80,7 @@ def decode_audio(path: Path) -> Any:
 
     command = ["ffmpeg", "-nostdin", "-v", "error", "-i", str(path)]
     command += ["-f", "f32le", "-ac", "1", "-ar", str(SAMPLE_RATE), "-"]
-    done = subprocess.run(command, capture_output=True, check=False)
+    done = subprocess.run(command, capture_output=True, check=False, timeout=DECODE_TIMEOUT_S)
     if done.returncode != 0 or not done.stdout:
         raise RuntimeError(f"ffmpeg failed: {done.stderr.decode(errors='replace')[:200]}")
     return numpy.frombuffer(done.stdout, dtype=numpy.float32)
@@ -93,6 +96,10 @@ def hotwords_for(lecture: Lecture) -> str:
 class Transcriber:
     def __init__(self, pipeline: Any = None):
         self._pipeline = pipeline
+
+    def ensure_loaded(self) -> None:
+        """Load the model now, so one that cannot load stops the run before any lecture."""
+        self._loaded()
 
     def _loaded(self) -> Any:
         if self._pipeline is None:
@@ -200,12 +207,14 @@ class _Batch:
 
     def _fetch_youtube(self, lecture: Lecture) -> tuple[Path | None, str | None]:
         """Audio path, or the source to try instead, or (None, None) once the lecture is settled."""
+        assert lecture.youtube_id  # this stage is only reached with one
         try:
             return self.youtube.audio(lecture.youtube_id, self.audio_dir), None
         except YouTubeBlocked as error:
             if not lecture.mp4_url:
-                self.result.blocked = True
-                self.result.block_reason = str(error)[:200]
+                defer_blocked(
+                    self.store, lecture, YOUTUBE_AUDIO, self.result, str(error), self.now()
+                )
                 return None, None
             self.store.record(lecture.key, YOUTUBE_AUDIO, "failed", error="youtube_blocked")
             return None, NPTEL_MP4
@@ -224,6 +233,7 @@ class _Batch:
 
     def _prepare(self, lecture: Lecture) -> None:
         source = lecture.stage
+        assert source  # pending lectures always have one
         path = None
         if source == YOUTUBE_AUDIO:
             path, instead = self._fetch_youtube(lecture)
@@ -231,22 +241,27 @@ class _Batch:
                 return
             source = instead or YOUTUBE_AUDIO
         if source == NPTEL_MP4:
+            assert lecture.mp4_url  # the ladder only reaches this stage with one
             path = self.audio_dir / f"{lecture.course_id}-{lecture.lesson_id}.mp4"
             try:
                 self.download(lecture.mp4_url, path)
+            except OSError:
+                raise
             except Exception as error:
                 self.store.record(lecture.key, NPTEL_MP4, "failed", error=repr(error)[:200])
                 self.count_failed()
                 return
+        assert path is not None  # the YouTube branch returned early without one
         try:
             audio = self.decode(path)
+        except OSError:
+            raise
         except Exception as error:
             self.store.record(lecture.key, source, "failed", error=repr(error)[:200])
             self.count_failed()
             return
         finally:
-            if path is not None:
-                path.unlink(missing_ok=True)
+            path.unlink(missing_ok=True)
         self.ready.put((lecture, source, audio))
 
     def prepare_all(self, jobs: list[Lecture]) -> None:
@@ -259,8 +274,13 @@ class _Batch:
                     return
                 try:
                     self._prepare(lecture)
+                except OSError as error:  # a full disk or missing tool fails every lecture alike
+                    log.exception("audio: stopped on %s", lecture.key)
+                    self.result.crashed = repr(error)[:200]
+                    return
                 except Exception as error:  # one bad lecture must not end the run
                     log.exception("audio: crashed on %s", lecture.key)
+                    assert lecture.stage  # pending lectures always have one
                     self.store.record(
                         lecture.key, lecture.stage, "failed", error=f"crash: {error!r}"[:200]
                     )
@@ -269,20 +289,33 @@ class _Batch:
             self.ready.put(None)
 
     def transcribe_ready(self, transcriber: Transcriber, root: Path) -> None:
+        """A GPU that keeps failing stops the batch; those lectures only lose a retry."""
+        failures = 0
         while (item := self.ready.get()) is not None:
             lecture, source, audio = item
             try:
                 cues = transcriber.transcribe(audio, hotwords_for(lecture))
-            except Exception as error:  # a GPU error on one file should not end the run
+            except Exception as error:
                 log.exception("audio: transcription failed on %s", lecture.key)
-                self.store.record(lecture.key, source, "failed", error=repr(error)[:200])
-                self.count_failed()
+                with self._count_lock:
+                    settle_failure(
+                        self.store, lecture, source, "gpu_error", self.result, self.now()
+                    )
+                failures += 1
+                if failures >= GPU_FAILURE_LIMIT:
+                    self.result.crashed = f"gpu: {error!r}"[:200]
+                    return
                 continue
+            failures = 0
             if not cues:
                 self.store.record(lecture.key, source, "failed", error="no_speech")
                 self.count_failed()
                 continue
-            write_transcript(root, lecture, cues, source, "segment")
+            try:
+                write_transcript(root, lecture, cues, source, "segment")
+            except OSError as error:
+                self.result.crashed = repr(error)[:200]
+                return
             self.store.record(lecture.key, source, "done")
             with self._count_lock:
                 self.result.done += 1
@@ -341,6 +374,7 @@ def transcribe_all(
     now: Callable[[], float] = time.time,
 ) -> LaneResult:
     """Run until nothing is left: back off on a block, wait while the disk is low."""
+    transcriber.ensure_loaded()
     total = LaneResult()
     pause = BLOCK_PAUSE_S
     batch_size = 25
@@ -368,6 +402,9 @@ def transcribe_all(
         total.failed += step.failed
         total.retried += step.retried
         total.seconds += now() - started
+        if step.crashed:
+            total.crashed = step.crashed
+            break
         if step.blocked:
             total.blocks += 1
             total.block_reason = step.block_reason

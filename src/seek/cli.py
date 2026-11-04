@@ -172,6 +172,8 @@ def goal1_run(
     typer.echo(json.dumps({name: asdict(result) for name, result in results.items()}, indent=1))
     typer.echo(json.dumps(goal1_lib.status_summary(store), indent=1))
     store.close()
+    if any(result.crashed for result in results.values()):
+        raise typer.Exit(1)
 
 
 @goal1.command("transcribe")
@@ -192,6 +194,8 @@ def goal1_transcribe(
     typer.echo(json.dumps(asdict(result), indent=1))
     typer.echo(json.dumps(goal1_lib.status_summary(store), indent=1))
     store.close()
+    if result.crashed:
+        raise typer.Exit(1)
 
 
 @goal1.command("mismatch-check")
@@ -304,8 +308,8 @@ def goal1_pilot_report(
     gpu_rows = []
     with PoliteClient(raw, min_interval=0) as client:
         for key in picks["gpu_check"]:
-            lecture = store.get(tuple(key))
-            original = planned.get(tuple(key))
+            lecture = store.require(tuple(key))
+            original = planned.require(tuple(key))
             official = _official_captions(client, original)
             path = goal1_lib.transcript_path(data, lecture)
             if lecture.status != "done" or official is None or not path.exists():
@@ -325,7 +329,7 @@ def goal1_pilot_report(
             )
     groups = {}
     for name in ("captions", "pdf", "youtube", "known_failing_captions"):
-        lectures = [store.get(tuple(key)) for key in picks[name]]
+        lectures = [store.require(tuple(key)) for key in picks[name]]
         groups[name] = {
             "picked": len(lectures),
             "status": dict(Counter(row.status for row in lectures)),

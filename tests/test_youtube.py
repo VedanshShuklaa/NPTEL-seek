@@ -102,8 +102,9 @@ def test_json3_empty_or_invalid_gives_no_cues():
 class FakeYdl:
     """Plays the part of ``YoutubeDL``; a test scripts what it answers."""
 
-    def __init__(self, options, info=None, error=None, body=b"{}", on_download=None):
+    def __init__(self, options, info=None, error=None, body=b"{}", on_download=None, warnings=()):
         self.options = options
+        self.warnings = warnings
         self.info = info
         self.error = error
         self.body = body
@@ -113,6 +114,8 @@ class FakeYdl:
 
     def extract_info(self, url, download=True):
         self.calls.append((url, download))
+        for message in self.warnings:
+            self.options["logger"].warning(message)
         if self.error:
             raise DownloadError(self.error)
         if download and self.on_download:
@@ -206,34 +209,39 @@ def test_captions_pause_between_videos():
 VTT_BODY = b"WEBVTT\n\n00:01.000 --> 00:02.500\nhuman words\n"
 
 
-def test_best_captions_prefer_a_human_track():
-    info = english_info(human=("en-6UJrWS5jR_I",))
-    client, made = youtube(info=info, body=CAPTION_BODY)
-    cues, kind = client.best_captions("abc")
-    assert kind == "human"
-    assert cues == [Cue(0, 1000, "hello")]
+def test_human_track_is_taken():
+    client, made = youtube(info=english_info(human=("en-6UJrWS5jR_I",)), body=CAPTION_BODY)
+    assert client.tracks("abc").human() == [Cue(0, 1000, "hello")]
     assert made[0].opened == ["https://yt/en-6UJrWS5jR_I.json3"]
 
 
 @pytest.mark.parametrize("name", ["en", "en-IN", "en-GB", "en-LUU0EuDKgKo", "en-IN-6UJrWS5jR_I"])
 def test_human_english_track_names(name):
-    client, made = youtube(info=english_info(tracks=(), human=(name,)), body=CAPTION_BODY)
-    assert client.best_captions("abc")[1] == "human"
+    client, _ = youtube(info=english_info(tracks=(), human=(name,)), body=CAPTION_BODY)
+    assert client.tracks("abc").human()
 
 
 def test_other_human_tracks_are_ignored():
     info = english_info(human=("live_chat", "hi", "fr-abcdefghijk"))
     client, made = youtube(info=info, body=CAPTION_BODY)
-    assert client.best_captions("abc")[1] == "auto"
-    assert made[0].opened == ["https://yt/en-orig.json3"]
+    assert client.tracks("abc").human() == []
+    assert made[0].opened == []
 
 
-def test_human_track_wins_over_a_wrong_language_tag():
+def test_human_track_ignores_the_language_tag():
     """Seen on TroBN_9WzsQ: English speech tagged Hindi, with English human captions."""
     info = english_info(tracks=(), language="hi", human=("en-6UJrWS5jR_I",))
     info["automatic_captions"]["hi-orig"] = track("hi-orig")
     client, _ = youtube(info=info, body=CAPTION_BODY)
-    assert client.best_captions("abc")[1] == "human"
+    assert client.tracks("abc").human()
+
+
+def test_one_request_serves_both_human_and_auto():
+    client, made = youtube(info=english_info(), body=CAPTION_BODY)
+    tracks = client.tracks("abc")
+    assert tracks.human() == []
+    assert tracks.auto() == [Cue(0, 1000, "hello")]
+    assert len(made[0].calls) == 1
 
 
 def test_captions_prefer_speech_recognition_for_the_mismatch_check():
@@ -250,19 +258,65 @@ def test_captions_fall_back_to_a_human_track_without_speech_recognition():
     assert made[0].opened == ["https://yt/en-6UJrWS5jR_I.json3"]
 
 
+def test_captions_use_a_human_track_on_a_video_tagged_another_language():
+    info = english_info(tracks=(), language="hi", human=("en-6UJrWS5jR_I",))
+    client, _ = youtube(info=info, body=CAPTION_BODY)
+    assert client.captions("abc")
+
+
 def test_vtt_only_track_is_read_as_vtt():
     """yt-dlp offered no json3 here, and the old parser silently read this as no captions."""
     info = english_info(tracks=())
     info["automatic_captions"]["en"] = track("en", "vtt")
     client, made = youtube(info=info, body=VTT_BODY)
-    assert client.best_captions("abc") == ([Cue(1000, 2500, "human words")], "auto")
+    assert client.tracks("abc").auto() == [Cue(1000, 2500, "human words")]
     assert made[0].opened == ["https://yt/en.vtt"]
 
 
 def test_track_that_reads_as_empty_is_an_error_not_missing_captions():
     client, _ = youtube(info=english_info(), body=b"<html>not captions</html>")
     with pytest.raises(YouTubeError):
-        client.best_captions("abc")
+        client.tracks("abc").auto()
+
+
+@pytest.mark.parametrize(
+    ("message", "expected"),
+    [
+        ("This content isn't available, try again later. The current session", YouTubeBlocked),
+        ("Sign in to confirm you're not a bot. Use --cookies", YouTubeBlocked),
+        ("Private video. Sign in if you've been granted access", VideoUnavailable),
+        ("Video unavailable. This video has been removed", VideoUnavailable),
+    ],
+)
+def test_warning_hiding_a_failure_is_raised(message, expected):
+    """``ignore_no_formats_error`` turns these into warnings, with an empty result."""
+    client, _ = youtube(info={"id": "abc", "formats": []}, warnings=[message])
+    with pytest.raises(expected):
+        client.tracks("abc")
+
+
+def test_warnings_are_harmless_when_the_video_plays():
+    info = english_info(human=("en-6UJrWS5jR_I",), formats=[{"format_id": "139"}])
+    client, _ = youtube(info=info, body=CAPTION_BODY, warnings=["some rate-limit note"])
+    assert client.tracks("abc").human()
+
+
+def test_warnings_do_not_carry_over_to_the_next_video():
+    outcomes = iter([(["Private video"], {"id": "a"}), ([], english_info())])
+
+    class Sequenced(FakeYdl):
+        def extract_info(self, url, download=True):
+            self.warnings, self.info = next(outcomes)
+            return super().extract_info(url, download)
+
+    client = YouTubeClient(
+        factory=lambda options: Sequenced(options, body=CAPTION_BODY),
+        sleep=lambda _: None,
+        rng=lambda a, b: a,
+    )
+    with pytest.raises(VideoUnavailable):
+        client.tracks("a")
+    assert client.tracks("b").auto()
 
 
 def test_translated_english_on_hindi_lecture_is_refused():
@@ -292,7 +346,7 @@ def test_missing_track_formats_count_as_missing():
     info = english_info(tracks=(), human=())
     info["automatic_captions"]["en"] = []
     client, _ = youtube(info=info)
-    assert client.best_captions("abc") == ([], "none")
+    assert client.tracks("abc").auto() == []
 
 
 def test_missing_english_captions_returns_nothing():
@@ -373,6 +427,19 @@ def test_audio_prefers_139_then_140_then_251(tmp_path):
     assert made[0].calls == [("https://www.youtube.com/watch?v=abc", True)]
 
 
+def test_audio_reuses_one_client(tmp_path):
+    saved = tmp_path / "abc.m4a"
+
+    def download(options):
+        saved.write_bytes(b"audio")
+        return {"id": "abc", "requested_downloads": [{"filepath": str(saved)}]}
+
+    client, made = youtube(on_download=download)
+    client.audio("abc", tmp_path)
+    client.audio("def", tmp_path)
+    assert len(made) == 1
+
+
 def test_audio_block_is_reported(tmp_path):
     client, _ = youtube(error="ERROR: HTTP Error 429: Too Many Requests")
     with pytest.raises(YouTubeBlocked):
@@ -382,19 +449,37 @@ def test_audio_block_is_reported(tmp_path):
 # --- lane ---
 
 
+class ScriptedTracks:
+    def __init__(self, human, auto):
+        self._human = human
+        self._auto = auto
+
+    def human(self):
+        return self._human
+
+    def auto(self):
+        if isinstance(self._auto, Exception):
+            raise self._auto
+        return self._auto
+
+
 class ScriptedYouTube:
+    """Outcomes by video: an exception, a list of auto cues, or ``("human", cues)``."""
+
     def __init__(self, outcomes: dict):
         self.outcomes = outcomes
         self.asked: list[str] = []
 
-    def best_captions(self, video_id: str):
+    def tracks(self, video_id: str):
         self.asked.append(video_id)
         outcome = self.outcomes[video_id]
+        if isinstance(outcome, NotEnglish):
+            return ScriptedTracks([], outcome)
         if isinstance(outcome, Exception):
             raise outcome
         if isinstance(outcome, tuple):
-            return outcome
-        return outcome, "auto" if outcome else "none"
+            return ScriptedTracks(outcome[1], [])
+        return ScriptedTracks([], outcome)
 
 
 def yt_lecture(video: str = "v1", lesson: str = "1", **fields) -> Lecture:
@@ -432,15 +517,53 @@ def test_lane_saves_word_level_transcript(tmp_path):
 
 def test_lane_marks_human_tracks_as_precise(tmp_path):
     store = yt_store(tmp_path, yt_lecture())
-    yt = ScriptedYouTube({"v1": ([Cue(0, 5000, "hello world")], "human")})
+    yt = ScriptedYouTube({"v1": ("human", [Cue(0, 5000, "hello world")])})
     result = fetch_youtube_lane(store, yt, tmp_path, 10)
 
     assert result.done == 1
     lecture = store.get(yt_lecture().key)
-    assert lecture.source == "youtube_captions"
+    assert lecture.source == "youtube_human_captions"
     saved = read_transcript(transcript_path(tmp_path, lecture))
     assert saved["source"] == "youtube_human_captions"
     assert saved["timing"] == "precise"
+
+
+def test_lane_takes_a_human_track_over_the_pdf(tmp_path):
+    store = yt_store(tmp_path, yt_lecture(pdf_url="https://d/p", pdf_label="english-Verified"))
+    yt = ScriptedYouTube({"v1": ("human", [Cue(0, 5000, "hello")])})
+    fetch_youtube_lane(store, yt, tmp_path, 10)
+    assert store.get(yt_lecture().key).source == "youtube_human_captions"
+
+
+def test_no_human_track_sends_a_lecture_with_a_pdf_to_the_pdf(tmp_path):
+    store = yt_store(tmp_path, yt_lecture(pdf_url="https://d/p", pdf_label="english-Verified"))
+    yt = ScriptedYouTube({"v1": [Cue(0, 500, "auto words")]})
+    result = fetch_youtube_lane(store, yt, tmp_path, 10)
+
+    lecture = store.get(yt_lecture().key)
+    assert result.done == 0
+    assert lecture.stage == "official_pdf"
+    assert lecture.error == "no_human_track"
+
+
+def test_no_human_track_and_no_pdf_uses_auto_captions_in_one_request(tmp_path):
+    store = yt_store(tmp_path, yt_lecture())
+    yt = ScriptedYouTube({"v1": [Cue(0, 500, "auto words")]})
+    result = fetch_youtube_lane(store, yt, tmp_path, 10)
+
+    assert yt.asked == ["v1"]
+    assert result.done == 1
+    assert store.get(yt_lecture().key).source == "youtube_captions"
+
+
+def test_failed_pdf_comes_back_for_auto_captions(tmp_path):
+    store = yt_store(tmp_path, yt_lecture(pdf_url="https://d/p", pdf_label="english-Verified"))
+    key = yt_lecture().key
+    store.record(key, "youtube_human_captions", "failed", error="no_human_track")
+    store.record(key, "official_pdf", "failed", error="no_timing")
+    yt = ScriptedYouTube({"v1": [Cue(0, 500, "auto words")]})
+    fetch_youtube_lane(store, yt, tmp_path, 10)
+    assert store.get(key).source == "youtube_captions"
 
 
 def test_block_reason_is_kept(tmp_path):
@@ -468,6 +591,7 @@ def test_unavailable_video_is_permanent_and_never_blocks_the_lane(tmp_path):
     assert result.done == 1
     gone = store.get(yt_lecture("gone", "1").key)
     assert gone.stage == "nptel_mp4"
+    assert yt.asked == ["gone", "v2"]
 
 
 def test_hindi_lecture_is_never_stored_and_never_transcribed(tmp_path):
@@ -490,9 +614,31 @@ def test_block_stops_the_lane_and_leaves_the_lecture_untouched(tmp_path):
     assert result.blocked is True
     assert yt.asked == ["v1"]
     lecture = store.get(yt_lecture("v1", "1").key)
-    assert lecture.stage == "youtube_captions"
-    assert lecture.attempts == 0
-    assert lecture.history == []
+    assert lecture.stage == "youtube_human_captions"
+    assert lecture.status == "pending"
+
+
+def test_blocked_lecture_steps_aside_so_one_false_match_cannot_stall_the_lane(tmp_path):
+    store = yt_store(tmp_path, yt_lecture("v1", "1"), yt_lecture("v2", "2"))
+    yt = ScriptedYouTube({"v1": YouTubeBlocked("content isn't available"), "v2": [Cue(0, 5, "hi")]})
+    fetch_youtube_lane(store, yt, tmp_path, 10, now=lambda: 1000.0)
+    assert store.get(yt_lecture("v1", "1").key).retry_at > 1000.0 + 3600
+
+    after_pause = fetch_youtube_lane(store, yt, tmp_path, 10, now=lambda: 1000.0 + 3600)
+    assert after_pause.done == 1
+    assert yt.asked == ["v1", "v2"]
+
+
+def test_lecture_blocked_three_times_moves_on(tmp_path):
+    store = yt_store(tmp_path, yt_lecture("v1", "1"))
+    yt = ScriptedYouTube({"v1": YouTubeBlocked("content isn't available")})
+    moment = 1000.0
+    for _ in range(3):
+        fetch_youtube_lane(store, yt, tmp_path, 10, now=lambda m=moment: m)
+        moment += 10 * 3600
+    lecture = store.get(yt_lecture("v1", "1").key)
+    assert lecture.stage == "nptel_mp4"
+    assert lecture.error == "repeated_block"
 
 
 def test_general_failure_retries_later_then_moves_on(tmp_path):
@@ -501,5 +647,5 @@ def test_general_failure_retries_later_then_moves_on(tmp_path):
     first = fetch_youtube_lane(store, yt, tmp_path, 10, now=lambda: 100.0)
     assert first.retried == 1
     lecture = store.get(yt_lecture().key)
-    assert lecture.stage == "youtube_captions"
+    assert lecture.stage == "youtube_human_captions"
     assert lecture.retry_at > 100.0

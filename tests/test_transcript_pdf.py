@@ -1,4 +1,5 @@
 import random
+import subprocess
 from pathlib import Path
 
 import httpx
@@ -166,6 +167,14 @@ def test_extract_text_of_garbage_is_empty():
     assert extract_text(b"<html>not a pdf</html>") == ""
 
 
+def test_extract_text_gives_up_on_a_hung_tool(monkeypatch):
+    def hang(*args, **kwargs):
+        raise subprocess.TimeoutExpired("pdftotext", kwargs["timeout"])
+
+    monkeypatch.setattr(subprocess, "run", hang)
+    assert extract_text(b"%PDF") == ""
+
+
 def test_drive_view_url_becomes_download_url():
     assert drive_download_url(PDF_VIEW) == PDF_DOWNLOAD
     other = "https://example.org/a.pdf"
@@ -189,8 +198,10 @@ def pdf_lecture(**fields) -> Lecture:
 
 
 def pdf_store(tmp_path: Path) -> LectureStore:
+    """A lecture with no human track, so the PDF is next."""
     store = LectureStore(tmp_path / "state.sqlite")
     store.add(pdf_lecture())
+    store.record(pdf_lecture().key, "youtube_human_captions", "failed", error="no_human_track")
     return store
 
 
