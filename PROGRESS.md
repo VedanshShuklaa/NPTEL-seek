@@ -1,11 +1,11 @@
 # NPTEL Seek shared progress
 
-Updated: 4 November 2026. This is the continuation record for **all agents, including Claude**.
+Updated: 5 November 2026. This is the continuation record for **all agents, including Claude**.
 Read this file before starting work; update it before handing off or ending a work session.
 
 ## Current objective
 
-**Now: the Goal 1 full scrape is running. Start from the handoff at the top of the latest session log.**
+**Now: the Goal 1 scrape is finished and in PR #5, and deployment is next to discuss. Start from the handoff at the top of the latest session log.**
 
 Preserve the verified Week 2 search-quality fixes, then continue transcript-source
 investigation, relevance evaluation and public release. BST now finds binary search trees;
@@ -30,7 +30,7 @@ checkpoint on `feat/week2-search`; continue the outstanding tasks below.
 
 | Owner | Task | Owned files | State |
 | --- | --- | --- | --- |
-| Claude | Goal 1 scraper plan (user, 4 Nov), branch `feat/goal1-scraper`; Task 9, the full scrape, is running | `src/seek/state.py`, `goal1.py`, `transcript_pdf.py`, `youtube.py`, `transcribe.py`, `mismatch.py`, `nptel.py`, `client.py`, `cli.py`, matching `tests/`, `pyproject.toml`, `uv.lock`, `reports/goal1-*`, `data/goal1/`, `data/goal1-pilot/` | Tasks 1 to 8 done and reviewed, not pushed. Task 9 running detached, with its results steps still to do. See the handoff at the top of the session log |
+| Claude | Goal 1 scraper plan (user, 4 Nov), branch `feat/goal1-scraper` | `src/seek/state.py`, `goal1.py`, `transcript_pdf.py`, `youtube.py`, `transcribe.py`, `mismatch.py`, `nptel.py`, `client.py`, `cli.py`, matching `tests/`, `pyproject.toml`, `uv.lock`, `reports/goal1-*`, `data/goal1/`, `data/goal1-pilot/` | All 9 tasks done, nothing running. In PR #5, open, not merged. See the handoff at the top of the session log |
 | Claude | CS-wide collection: all 274 CS video courses into a separate data root | `data/cs-all/` (raw cache symlinked to `data/raw`); no source files | Fetch done 2026-11-02 09:05 (2 h 45 min). 14,410 lectures; English 3,446 lectures in 117 courses, 169,135 passages (1,638 h); Hindi 1,207 lectures in 37 courses, 60,270 passages. 419 English failures: 396 HTTP 404, 19 not VTT, 4 HTTP 500. Index not rebuilt yet; deployed site still uses the 120-course sample |
 | Claude | Week 2 release: merge `feat/week2-search` to `main`, deploy on Vercel | `vercel.json`, `PROGRESS.md` | Done: PR #1 merged, live at https://nptel-seek.vercel.app/; phone and WebGPU checks need the user's devices |
 | Claude | Week 4 Hindi search, branch `feat/hindi-search` in a separate worktree | `web/lib/` Hindi additions, `web/scripts/` Hindi build/eval, `docs/` Hindi plan | Deferred to a later version (v3 plan, 2 Nov); worktree untouched |
@@ -184,6 +184,31 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
   proposal and acceptance cases; its historical status may be superseded by this file.
 
 ## Latest session log
+
+- 2026-11-05 — Claude: **HANDOFF, written so the chat can be cleared. Goal 1 scrape is finished and in PR #5; nothing is running. The next conversation starts with deployment.**
+  **State:** https://github.com/VedanshShuklaa/NPTEL-seek/pull/5, `feat/goal1-scraper` into `main`, open, not merged, repo private. All 6,995 lectures have timed text; 394,838 chunks are in the gitignored `data/goal1/processed/` (`chunks_en.jsonl`, 305 MB), on this machine only. The live site still searches the 120-course sample. Tests at the PR's code: 265 passed, 1 skipped; `ruff` clean. The Goal 1 ledger was deleted as planned; its four deferred minors are listed below.
+  **What the spec says about deployment** (Claude Docs https://claude.ai/artifact/BxcuNqrkYXBNEjYEPWKbRp, sections "First release" and "Hosting data elsewhere, after this release"). This is the starting point for the discussion, and nothing here has been built:
+  - First release stays on Vercel Hobby: non-commercial use, 100 MB static uploads, 100 GB transfer a month. Cloudflare Pages is only the likely data host for later, once we outgrow 95 MB, and would reverse the "Vercel only" decision for data files only.
+  - Fit, all estimates scaled from the live site's 26.3 MB: core courses with full search (3,572 lectures) about 71 MB; core with full search plus electives keyword-only (6,995, the plan) about 95 MB, at the limit; everything with full search about 139 MB, which does not fit. If the real build goes over, drop duplicate or loosely matched electives first.
+  - Traffic, if all of about 2,600 students load once in a month: keyword about 56 GB, within the limit; hybrid about 151 GB, over it. Keyword must stay the default.
+  - Still open: the data host for after this release; a glance over the new IoT and elective picks.
+  **Next, in order:**
+  1. The user merges PR #5, or asks for changes. Do not merge without being asked.
+  2. Discuss deployment with the user, starting from the points above.
+  3. Write the separate index and release plan; it does not exist yet. The steps below are the spec's checklist and belong in it.
+  4. Coverage: build the per-topic syllabus report, review misses, swap or add courses that fill gaps, up to 95 MB.
+  5. Index, estimated at about 5 hours: add a `--data` option where scripts hardcode `data/processed`; rebuild keyword, discovery and sparse data for everything, and embeddings and questions for core courses; make the small change so lectures without vectors still rank properly; run the benchmark, the syllabus check and the browser checks.
+  6. Release: programme and semester picker remembered on the device, course-code search (CSL303 means Theory of Computation), a syllabus page per course, source label on each result, credit to NPTEL and the lecturer, a link to report a wrong moment.
+  7. Ship: preview deploy, test with 10 IIITN students on phones, fix what they find, deploy to production, share with IIITN students. Deploys are prebuilt locally from `web/` (`vercel build --prod`, then `vercel deploy --prebuilt --prod`), because git-triggered builds are off and the index is gitignored. Before open-sourcing, confirm the NPTEL licence terms.
+  **Risks to carry into that plan:**
+  - The full chunk file has never been through `web/scripts/build-search.ts`; only a small sample has, so step 5 is its first test at full size.
+  - The 95 MB and 5-hour figures are estimates, and the 95 MB option leaves no spare room.
+  - The 8 flagged lectures stay in by user decision, so `115104094`/24 (title trusses, text screw jacks) stays searchable under the wrong title. 14 lectures have under 300 words.
+  **Scraper limits, if it is ever rerun:**
+  - The refusal rule in `src/seek/youtube.py` would refuse the same 80 lectures again.
+  - Commits after `8dd76f5` have tests but no fresh review, and the internet wait has only met simulated outages.
+  - Deferred minors: no requeue command for lectures already marked failed; no minimum-words check; duplicate YouTube IDs share one mismatch row; bandit B608 warnings on `state.py`, where the values are fixed names and placeholders.
+  - Do not run `uv sync` without `--group gpu`, because that removes the GPU packages. Keep `data/goal1/state.sqlite`: it is what lets a run resume.
 
 - 2026-11-05 02:30 — Claude: **Goal 1 scrape done: 6,995 of 6,995 lectures have timed text (Task 9 complete).** Sources: 3,195 human tracks, 2,958 official captions, 448 auto-captions, 240 PDFs, 154 GPU. `seek goal1 chunk`: 394,838 chunks in `data/goal1/processed/` (`chunks_en.jsonl`, 305 MB), 0 quarantined, 1,002 windows over 60 s. The full chunk file has not been through `build-search`. Requeued GPU text read in 7 sampled passages across `106106139`, `107107580` and `112103295`: English; `-b0nkUeVHdQ` not read. Tests: 265 passed, 1 skipped. Spec's time estimates updated. Reports: `reports/goal1-status.json`, `reports/goal1-mismatch.json`.
   14 lectures have under 300 words, some of them plainly cut short, e.g. `115104094`/10 with 29 words and `106105162`/42 with 205. There is no minimum-words check, so they stay in. The refusal rule still treats a Hindi tag with no human track as not English, so a new run would refuse those 80 again. Hand-made scripts `followup.sh`, `followup_probe.py` and `requeue-gpu.sh` are in the gitignored `data/goal1/`.
