@@ -31,6 +31,7 @@ from seek.vtt import Cue, parse_vtt
 log = logging.getLogger(__name__)
 
 _WORD = re.compile(r"[a-z0-9]+")
+_LIVE_SESSION = re.compile(r"\blive session\b", re.IGNORECASE)
 _BAD_PAYLOAD = (ValueError, KeyError, TypeError, AttributeError)
 RETRY_LATER = {
     "not_vtt",
@@ -97,6 +98,17 @@ def _fetch_downloads(client: PoliteClient, course_id: str) -> tuple[Downloads, s
         return Downloads(), repr(error)
 
 
+def _without_live_sessions(lessons: list[dict]) -> list[dict]:
+    """Drop live sessions filed under a lecture's lesson ID, which are often off-syllabus Q&A."""
+    videos = Counter(str(lesson["lesson_id"]) for lesson in lessons)
+    return [
+        lesson
+        for lesson in lessons
+        if videos[str(lesson["lesson_id"])] == 1
+        or not _LIVE_SESSION.search(lesson.get("title") or "")
+    ]
+
+
 def _lectures(
     course_id: str, tier: str, meta: dict, lessons: list[dict], listing: Downloads
 ) -> list[Lecture]:
@@ -136,6 +148,7 @@ def plan_lectures(
     """Fill the store from course data and download listings. One bad course never stops it."""
     course_errors: dict[str, str] = {}
     listing_errors: dict[str, str] = {}
+    live_sessions_left_out = 0
     for position, (course_id, tier) in enumerate(sorted(courses.items()), 1):
         url = course_url(course_id)
         result = client.get(url)
@@ -154,6 +167,9 @@ def plan_lectures(
             log.warning("[%d/%d] %s: %s", position, len(courses), course_id, error)
             continue
 
+        kept = _without_live_sessions(lessons)
+        live_sessions_left_out += len(lessons) - len(kept)
+        lessons = kept
         listing, listing_error = _fetch_downloads(client, course_id)
         if listing_error:
             listing_errors[course_id] = listing_error
@@ -173,6 +189,7 @@ def plan_lectures(
         "courses_ok": len(courses) - len(course_errors),
         "course_errors": course_errors,
         "listing_errors": listing_errors,
+        "live_sessions_left_out": live_sessions_left_out,
         "lectures": store.counts()["lectures"],
         "stages": store.stage_counts(),
     }

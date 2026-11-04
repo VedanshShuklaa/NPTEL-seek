@@ -8,6 +8,7 @@ from seek.goal1 import read_transcript, transcript_path
 from seek.state import Lecture, LectureStore
 from seek.vtt import Cue
 from seek.youtube import (
+    VIDEO_SPACING_S,
     NotEnglish,
     VideoUnavailable,
     YouTubeBlocked,
@@ -194,16 +195,41 @@ def test_captions_accept_plain_en_on_an_english_video():
     assert made[0].opened == ["https://yt/en.json3"]
 
 
-def test_captions_pause_between_videos():
-    pauses = []
-    client = YouTubeClient(
+def paced_client(pauses: list[float], clock: list[float]) -> YouTubeClient:
+    return YouTubeClient(
         factory=lambda options: FakeYdl(options, info=english_info(), body=CAPTION_BODY),
-        sleep=pauses.append,
+        sleep=lambda seconds: (pauses.append(seconds), clock.__setitem__(0, clock[0] + seconds)),
         rng=lambda low, high: (low + high) / 2,
+        clock=lambda: clock[0],
     )
-    client.captions("a")
-    client.captions("b")
-    assert pauses == [7.5]
+
+
+def test_videos_start_far_enough_apart_for_the_guest_limit():
+    """Guests get about 300 videos an hour, so the gap counts from one start to the next."""
+    pauses: list[float] = []
+    clock = [100.0]
+    client = paced_client(pauses, clock)
+    client.tracks("a")
+    assert pauses == []
+    clock[0] += 3.0  # the request itself took 3 s
+    client.tracks("b")
+    assert pauses == [10.0]
+
+
+def test_slow_request_needs_no_extra_pause():
+    pauses: list[float] = []
+    clock = [100.0]
+    client = paced_client(pauses, clock)
+    client.tracks("a")
+    clock[0] += 30.0
+    client.tracks("b")
+    assert pauses == []
+
+
+def test_pacing_stays_under_the_guest_limit():
+    low, high = VIDEO_SPACING_S
+    assert 3600 / ((low + high) / 2) < 300
+    assert 3600 / low < 310
 
 
 VTT_BODY = b"WEBVTT\n\n00:01.000 --> 00:02.500\nhuman words\n"

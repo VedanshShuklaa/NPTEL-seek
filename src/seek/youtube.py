@@ -24,6 +24,7 @@ from seek.vtt import Cue, parse_vtt
 WATCH_URL = "https://www.youtube.com/watch?v={}"
 ENGLISH_TRACKS = ("en-orig", "en")
 SLEEP_RANGE = (5, 10)
+VIDEO_SPACING_S = (12.0, 14.0)  # start to start: about 277 videos an hour; guests get about 300
 _NON_SPEECH = re.compile(r"^\[.*\]$")
 _BLOCKED = re.compile(
     r"\b429\b|too many requests|content isn.t available|not a bot|rate.?limit", re.IGNORECASE
@@ -193,20 +194,27 @@ class YouTubeClient:
         factory: Callable[[dict[str, Any]], Any] = yt_dlp.YoutubeDL,
         sleep: Callable[[float], None] = time.sleep,
         rng: Callable[[float, float], float] = random.uniform,
+        clock: Callable[[], float] = time.monotonic,
     ):
         self._factory = factory
         self._sleep = sleep
         self._rng = rng
+        self._clock = clock
         self._captions_ydl: Any = None
         self._audio_ydl: dict[Path, Any] = {}
         self._log = _WarningLog()
-        self._asked_before = False
+        self._last_start: float | None = None
 
     def _pause(self) -> None:
-        """``sleep_interval`` only covers downloads, and captions never start one."""
-        if self._asked_before:
-            self._sleep(self._rng(*SLEEP_RANGE))
-        self._asked_before = True
+        """Hold the rate under the guest limit, because going over costs up to an hour blocked.
+
+        ``sleep_interval`` only covers downloads, and captions never start one.
+        """
+        if self._last_start is not None:
+            wait = self._rng(*VIDEO_SPACING_S) - (self._clock() - self._last_start)
+            if wait > 0:
+                self._sleep(wait)
+        self._last_start = self._clock()
 
     def _caption_client(self) -> Any:
         if self._captions_ydl is None:

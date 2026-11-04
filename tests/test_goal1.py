@@ -173,26 +173,53 @@ def test_plan_keeps_course_when_downloads_listing_fails(tmp_path):
     assert store.courses()["1"]["status"] == "ok"
 
 
-def test_plan_gives_no_shared_pdf_to_repeated_lesson_ids(tmp_path):
-    """NPTEL reuses a lesson ID for extras such as a live session; the PDF belongs to only one."""
-    pages = {
+def repeated_lesson_pages(extra_title: str) -> dict:
+    return {
         course_url("1"): page(
             devalue_course(
                 "1",
-                [lesson(1, "yt1"), lesson(1, "yt-live", name="Live Session"), lesson(2, "yt2")],
+                [lesson(1, "yt1"), lesson(1, "yt-extra", name=extra_title), lesson(2, "yt2")],
             )
         ),
         downloads_url("1"): page(
             downloads({"1": "https://d/1", "2": "https://d/2"}, {"1": "https://m/1.mp4"})
         ),
     }
+
+
+def test_plan_gives_no_shared_pdf_to_other_repeated_lesson_ids(tmp_path):
+    """The listing cannot say which video a reused ID means, so neither gets its PDF."""
     store = LectureStore(tmp_path / "state.sqlite")
-    with client_for(tmp_path, pages) as client:
+    with client_for(tmp_path, repeated_lesson_pages("Lecture 1 retake")) as client:
         plan_lectures(store, client, {"1": "core"})
 
     jobs = {job.youtube_id: job for job in store.next_jobs("youtube", 10, now=0)}
     assert jobs["yt2"].pdf_url == "https://d/2"
-    assert all(jobs[v].pdf_url is None and jobs[v].mp4_url is None for v in ("yt1", "yt-live"))
+    assert all(jobs[v].pdf_url is None and jobs[v].mp4_url is None for v in ("yt1", "yt-extra"))
+
+
+def test_plan_leaves_out_live_sessions_that_reuse_a_lesson_id(tmp_path):
+    store = LectureStore(tmp_path / "state.sqlite")
+    with client_for(tmp_path, repeated_lesson_pages("Live Session 10-02-2024")) as client:
+        summary = plan_lectures(store, client, {"1": "core"})
+
+    jobs = {job.youtube_id: job for job in store.next_jobs("youtube", 10, now=0)}
+    assert set(jobs) == {"yt1", "yt2"}
+    assert jobs["yt1"].pdf_url == "https://d/1"
+    assert jobs["yt1"].mp4_url == "https://m/1.mp4"
+    assert summary["live_sessions_left_out"] == 1
+
+
+def test_plan_keeps_a_lecture_about_live_sessions_with_its_own_lesson_id(tmp_path):
+    pages = {
+        course_url("1"): page(devalue_course("1", [lesson(1, "yt1", name="Live Session Basics")])),
+        downloads_url("1"): page(downloads({})),
+    }
+    store = LectureStore(tmp_path / "state.sqlite")
+    with client_for(tmp_path, pages) as client:
+        summary = plan_lectures(store, client, {"1": "core"})
+    assert summary["lectures"] == 1
+    assert summary["live_sessions_left_out"] == 0
 
 
 def test_plan_is_rerunnable_without_losing_progress(tmp_path):
