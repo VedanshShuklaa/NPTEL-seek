@@ -183,6 +183,20 @@ artifacts from earlier sessions may no longer exist; inspect before relying on t
 
 ## Latest session log
 
+- 2026-11-04 — Claude: Goal 1 scraper Tasks 1 to 8 done on `feat/goal1-scraper`, not pushed; stopped for the user's review before the full scrape.
+  `uv sync --group gpu` is needed for the GPU step, and a plain `uv sync` removes those packages. Commands: `seek goal1 plan|run|transcribe|mismatch-check|pdf-timing-check|chunk|report|status`, plus
+  `pilot-pick` and `pilot-report`. `data/goal1/state.sqlite` holds the full plan with nothing fetched: 133 courses, 0 errors, 7,149 rows (6,995 distinct course and
+  lesson pairs plus 154 from reused lesson IDs, mostly live sessions). Pilot in its own store, `data/goal1-pilot`, seed 20261104: 54 of 55 lectures got timed text; the other is
+  a live session refused as Hindi. Report: `reports/goal1-pilot.json`. Speed: YouTube 10.1 s per lecture over 24 (18 s estimated); GPU 28 s per lecture including download over 5 (48 s estimated), about 9,900 s of audio in 141 s;
+  captions lane 90.8 s busy over 22 attempts and PDF lane 71.6 s over 14, overlapping on one shared Drive client. GPU word error against official captions: 5.3% to 17.9%, mean 10.6%, with hotwords on. PDF timing
+  (`reports/goal1-pdf-timing.json`): median error 3.4 s, 90th percentile 14.8 s over 27 lectures; 10 of 50 PDFs had no markers and 12 of 50 captions returned 404. Findings: the pilot exposed a
+  silent bug (VTT-only tracks read as empty), fixed; human-uploaded YouTube tracks now come first, 19 of 24 lectures used one, and one tested against official captions overlapped 1.0 (auto-captions 0.75);
+  YouTube's Hindi tag was wrong on `TroBN_9WzsQ`, so a human English track overrides it; an English lecture with a wrong tag and no human track is still refused. `yt-dlp[default]` adds the JS solver.
+  One YouTube block in 48 attempts, on the first run with bare `yt-dlp`; its reason was not saved. Limits: mismatch check not run on real data, so `reports/goal1-mismatch.json` does not exist and no threshold is set; small samples throughout;
+  a Hindi lecture reaching the MP4 route has no guard. Estimate: about 8 h for YouTube across all courses, not counting blocks. Spec time estimates updated. Verification: `.venv/bin/python -m pytest -q` 220 passed, 1 skipped; ruff clean; real model test passed on the RTX 4050;
+  web `build-search` accepted the pilot's 2,736 chunks in a scratch folder, `web/public/search` untouched. Whole-branch review not done yet. **Next action:** the user reviews the pilot numbers and decides on live sessions; then Task 9 (`seek goal1 run` in the background, update `yt-dlp` first,
+  then `transcribe`, `mismatch-check --sample 200`, a person reviews flags, `chunk`, `report`), then the whole-branch review from the ledger in `.superpowers/sdd/2026-11-04-goal1-scraper/progress.md`.
+
 - 2026-11-04 — Claude: user confirmed keyword-only search for electives for now, and open courses wait. Asked to consider separate data hosts:
   recorded in the plan doc, first choice Cloudflare Pages for data only, after this release; not set up. Saved `config/goal1-courses.json` (course
   map), `reports/goal1-model-benchmark.json` and `reports/goal1-benchmark-lectures.json`. Wrote `docs/superpowers/plans/2026-11-04-goal1-scraper.md`.
