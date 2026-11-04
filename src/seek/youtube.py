@@ -1,8 +1,9 @@
-"""YouTube auto-captions and audio through ``yt-dlp``, with no accounts, cookies or proxies.
+"""YouTube captions and audio through ``yt-dlp``, with no accounts, cookies or proxies.
 
-A block pauses the lane and is never worked around. Hindi lectures are refused outright: YouTube
-offers an auto-translated ``en`` track for almost any video, and the local AI model only writes
-English, so either route would store text the lecturer never said.
+A block pauses the lane and is never worked around. Many NPTEL videos carry a human-uploaded
+English track, which comes first. Without one, a lecture YouTube tags as another language is
+refused: an auto-translated ``en`` track exists for almost any video, and the local AI model only
+writes English, so either route would store text the lecturer never said.
 """
 
 import json
@@ -18,11 +19,12 @@ from yt_dlp.utils import DownloadError
 
 from seek.goal1 import LaneResult, settle_failure, write_transcript
 from seek.state import YOUTUBE_CAPTIONS, LectureStore
-from seek.vtt import Cue
+from seek.vtt import Cue, parse_vtt
 
 WATCH_URL = "https://www.youtube.com/watch?v={}"
 ENGLISH_TRACKS = ("en-orig", "en")
 SLEEP_RANGE = (5, 10)
+YOUTUBE_HUMAN_CAPTIONS = "youtube_human_captions"  # transcript source; the ladder stage is shared
 _NON_SPEECH = re.compile(r"^\[.*\]$")
 _BLOCKED = re.compile(
     r"\b429\b|too many requests|content isn.t available|not a bot|rate.?limit", re.IGNORECASE
@@ -71,7 +73,7 @@ def parse_json3(body: bytes) -> list[Cue]:
         start = event.get("tStartMs", 0)
         end = start + event.get("dDurationMs", 0)
         for seg in event.get("segs") or []:
-            text = " ".join(seg.get("utf8", "").split())
+            text = " ".join(seg.get("utf8", "").replace("\ufeff", "").split())
             if text and not _NON_SPEECH.match(text):
                 words.append((start + seg.get("tOffsetMs", 0), end, text))
     words.sort(key=lambda word: word[0])
@@ -95,6 +97,42 @@ def _translate_error(error: Exception) -> YouTubeError:
 
 def _is_english(language: str | None) -> bool:
     return bool(language) and language.lower().split("-")[0] == "en"
+
+
+def _readable_format(formats: list[dict[str, Any]] | None) -> dict[str, Any] | None:
+    by_ext = {entry.get("ext"): entry for entry in formats or []}
+    return by_ext.get("json3") or by_ext.get("vtt")
+
+
+def _parse_track(body: bytes, ext: str) -> list[Cue]:
+    if ext == "vtt":
+        return parse_vtt(body.decode("utf-8", errors="replace"))
+    return parse_json3(body)
+
+
+def _human_track(info: dict[str, Any]) -> dict[str, Any] | None:
+    """An English track someone uploaded, named ``en``, ``en-IN`` or ``en-<id>``."""
+    tracks = info.get("subtitles") or {}
+    for name in sorted(tracks):
+        if name == "en" or name.startswith("en-"):
+            chosen = _readable_format(tracks[name])
+            if chosen:
+                return chosen
+    return None
+
+
+def _auto_track(info: dict[str, Any], video_id: str) -> dict[str, Any] | None:
+    """Speech recognition's English, refusing tracks machine-translated from another language."""
+    tracks = info.get("automatic_captions") or {}
+    original = _readable_format(tracks.get("en-orig"))
+    if original:
+        return original
+    language = info.get("language")
+    if language and not _is_english(language):
+        raise NotEnglish(f"{video_id}: language {language}")
+    if not _is_english(language) and _other_original_track(info):
+        raise NotEnglish(f"{video_id}: only a translated English track")
+    return _readable_format(tracks.get("en"))
 
 
 def _other_original_track(info: dict[str, Any]) -> bool:
@@ -137,8 +175,22 @@ class YouTubeClient:
             )
         return self._captions_ydl
 
+    def best_captions(self, video_id: str) -> tuple[list[Cue], str]:
+        """The best English text for a lecture: ``(cues, "human" | "auto" | "none")``.
+
+        A human-uploaded track comes first: where official captions exist to compare, it matched
+        them exactly. It also wins over the language tag, which YouTube has got wrong.
+        """
+        return self._fetch(video_id, prefer_human=True)
+
     def captions(self, video_id: str) -> list[Cue]:
-        """English auto-captions, or nothing. Raises for blocks, gone videos and other languages."""
+        """Text from the video's own speech when there is any, for checking official text.
+
+        A human track may be a copy of the file under test, so it is only the fallback.
+        """
+        return self._fetch(video_id, prefer_human=False)[0]
+
+    def _fetch(self, video_id: str, *, prefer_human: bool) -> tuple[list[Cue], str]:
         self._pause()
         ydl = self._caption_client()
         try:
@@ -146,21 +198,27 @@ class YouTubeClient:
         except DownloadError as error:
             raise _translate_error(error) from error
 
-        language = info.get("language")
-        if language and not _is_english(language):
-            raise NotEnglish(f"{video_id}: language {language}")
-        requested = info.get("requested_subtitles") or {}
-        track = next((name for name in ENGLISH_TRACKS if name in requested), None)
-        if track is None:
-            return []
-        if track != "en-orig" and not _is_english(language) and _other_original_track(info):
-            raise NotEnglish(f"{video_id}: only a translated English track")
+        human = _human_track(info)
+        chosen, kind = (human, "human") if prefer_human and human else (None, "none")
+        if chosen is None:
+            try:
+                auto = _auto_track(info, video_id)
+            except NotEnglish:
+                if not human:
+                    raise
+                auto = None
+            chosen, kind = (auto, "auto") if auto else (human, "human" if human else "none")
+        if chosen is None:
+            return [], "none"
 
         try:
-            body = ydl.urlopen(requested[track]["url"]).read()
+            body = ydl.urlopen(chosen["url"]).read()
         except Exception as error:  # yt-dlp's network layer has no single error type
             raise _translate_error(error) from error
-        return parse_json3(body)
+        cues = _parse_track(body, chosen["ext"])
+        if not cues:
+            raise YouTubeError(f"{video_id}: {kind} {chosen['ext']} track has no readable text")
+        return cues, kind
 
     def audio(self, video_id: str, out_dir: Path) -> Path:
         """Download the smallest audio stream. The caller deletes the file after use."""
@@ -193,9 +251,10 @@ def fetch_youtube_lane(
     result = LaneResult()
     for lecture in store.next_jobs("youtube", limit, now()):
         try:
-            cues = youtube.captions(lecture.youtube_id)
-        except YouTubeBlocked:
+            cues, kind = youtube.best_captions(lecture.youtube_id)
+        except YouTubeBlocked as error:
             result.blocked = True
+            result.block_reason = str(error)[:200]
             break
         except VideoUnavailable as error:
             store.record(lecture.key, YOUTUBE_CAPTIONS, "unavailable", error=str(error)[:200])
@@ -206,13 +265,16 @@ def fetch_youtube_lane(
             result.failed += 1
             continue
         except YouTubeError:
-            settle_failure(store, lecture, YOUTUBE_CAPTIONS, "network", result, now())
+            settle_failure(store, lecture, YOUTUBE_CAPTIONS, "youtube_error", result, now())
             continue
         if not cues:
             store.record(lecture.key, YOUTUBE_CAPTIONS, "failed", error="no_english_captions")
             result.failed += 1
             continue
-        write_transcript(root, lecture, cues, YOUTUBE_CAPTIONS, "word")
+        if kind == "human":
+            write_transcript(root, lecture, cues, YOUTUBE_HUMAN_CAPTIONS, "precise")
+        else:
+            write_transcript(root, lecture, cues, YOUTUBE_CAPTIONS, "word")
         store.record(lecture.key, YOUTUBE_CAPTIONS, "done")
         result.done += 1
     return result

@@ -202,9 +202,10 @@ class _Batch:
         """Audio path, or the source to try instead, or (None, None) once the lecture is settled."""
         try:
             return self.youtube.audio(lecture.youtube_id, self.audio_dir), None
-        except YouTubeBlocked:
+        except YouTubeBlocked as error:
             if not lecture.mp4_url:
                 self.result.blocked = True
+                self.result.block_reason = str(error)[:200]
                 return None, None
             self.store.record(lecture.key, YOUTUBE_AUDIO, "failed", error="youtube_blocked")
             return None, NPTEL_MP4
@@ -217,7 +218,7 @@ class _Batch:
         except YouTubeError:
             with self._count_lock:
                 settle_failure(
-                    self.store, lecture, YOUTUBE_AUDIO, "network", self.result, self.now()
+                    self.store, lecture, YOUTUBE_AUDIO, "youtube_error", self.result, self.now()
                 )
             return None, None
 
@@ -369,7 +370,8 @@ def transcribe_all(
         total.seconds += now() - started
         if step.blocked:
             total.blocks += 1
-            log.warning("audio: blocked, pausing for %.0f s", pause)
+            total.block_reason = step.block_reason
+            log.warning("audio: blocked (%s), pausing for %.0f s", step.block_reason, pause)
             sleep(pause)
             pause = min(pause * 2, MAX_BLOCK_PAUSE_S)
         elif step.low_disk:

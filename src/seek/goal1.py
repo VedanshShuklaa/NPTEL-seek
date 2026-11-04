@@ -31,7 +31,7 @@ log = logging.getLogger(__name__)
 
 _WORD = re.compile(r"[a-z0-9]+")
 _BAD_PAYLOAD = (ValueError, KeyError, TypeError, AttributeError)
-RETRY_LATER = {"not_vtt", "not_pdf", "network", "http_429", "http_403"}
+RETRY_LATER = {"not_vtt", "not_pdf", "network", "youtube_error", "http_429", "http_403"}
 RETRY_DELAYS = (900.0, 3600.0)  # seconds before the second and third attempts
 
 
@@ -49,6 +49,7 @@ class LaneResult:
     retried: int = 0
     blocked: bool = False
     blocks: int = 0
+    block_reason: str | None = None
     seconds: float = 0.0
     interrupted: bool = False
     low_disk: bool = False
@@ -298,7 +299,10 @@ def _run_lane(
         if step.blocked:
             limit.give_back()
             result.blocks += 1
-            log.warning("%s: blocked, pausing this lane for %.0f s", name, pause)
+            result.block_reason = step.block_reason
+            log.warning(
+                "%s: blocked (%s), pausing this lane for %.0f s", name, step.block_reason, pause
+            )
             nap(pause)
             pause = min(pause * 2, MAX_BLOCK_PAUSE_S)
             continue

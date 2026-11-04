@@ -132,14 +132,16 @@ class _Response:
         return self.body
 
 
-def english_info(tracks=("en-orig", "en"), language="en", **extra) -> dict:
+def track(name: str, ext: str = "json3") -> list[dict]:
+    return [{"ext": ext, "url": f"https://yt/{name}.{ext}"}]
+
+
+def english_info(tracks=("en-orig", "en"), language="en", human=(), **extra) -> dict:
     return {
         "id": "abc",
         "language": language,
-        "automatic_captions": {name: [] for name in [*tracks, "hi", "fr"]},
-        "requested_subtitles": {
-            name: {"ext": "json3", "url": f"https://yt/{name}"} for name in tracks
-        },
+        "automatic_captions": {name: track(name) for name in [*tracks, "hi", "fr"]},
+        "subtitles": {name: track(name) for name in human},
         **extra,
     }
 
@@ -179,14 +181,14 @@ def test_no_accounts_cookies_or_proxies():
 def test_captions_prefer_the_original_track():
     client, made = youtube(info=english_info(), body=CAPTION_BODY)
     assert client.captions("abc") == [Cue(0, 1000, "hello")]
-    assert made[0].opened == ["https://yt/en-orig"]
+    assert made[0].opened == ["https://yt/en-orig.json3"]
     assert made[0].calls == [("https://www.youtube.com/watch?v=abc", False)]
 
 
 def test_captions_accept_plain_en_on_an_english_video():
     client, made = youtube(info=english_info(tracks=("en",)), body=CAPTION_BODY)
     assert client.captions("abc") == [Cue(0, 1000, "hello")]
-    assert made[0].opened == ["https://yt/en"]
+    assert made[0].opened == ["https://yt/en.json3"]
 
 
 def test_captions_pause_between_videos():
@@ -201,10 +203,72 @@ def test_captions_pause_between_videos():
     assert pauses == [7.5]
 
 
+VTT_BODY = b"WEBVTT\n\n00:01.000 --> 00:02.500\nhuman words\n"
+
+
+def test_best_captions_prefer_a_human_track():
+    info = english_info(human=("en-6UJrWS5jR_I",))
+    client, made = youtube(info=info, body=CAPTION_BODY)
+    cues, kind = client.best_captions("abc")
+    assert kind == "human"
+    assert cues == [Cue(0, 1000, "hello")]
+    assert made[0].opened == ["https://yt/en-6UJrWS5jR_I.json3"]
+
+
+@pytest.mark.parametrize("name", ["en", "en-IN", "en-GB", "en-LUU0EuDKgKo", "en-IN-6UJrWS5jR_I"])
+def test_human_english_track_names(name):
+    client, made = youtube(info=english_info(tracks=(), human=(name,)), body=CAPTION_BODY)
+    assert client.best_captions("abc")[1] == "human"
+
+
+def test_other_human_tracks_are_ignored():
+    info = english_info(human=("live_chat", "hi", "fr-abcdefghijk"))
+    client, made = youtube(info=info, body=CAPTION_BODY)
+    assert client.best_captions("abc")[1] == "auto"
+    assert made[0].opened == ["https://yt/en-orig.json3"]
+
+
+def test_human_track_wins_over_a_wrong_language_tag():
+    """Seen on TroBN_9WzsQ: English speech tagged Hindi, with English human captions."""
+    info = english_info(tracks=(), language="hi", human=("en-6UJrWS5jR_I",))
+    info["automatic_captions"]["hi-orig"] = track("hi-orig")
+    client, _ = youtube(info=info, body=CAPTION_BODY)
+    assert client.best_captions("abc")[1] == "human"
+
+
+def test_captions_prefer_speech_recognition_for_the_mismatch_check():
+    """A human track may be the same misfiled file, so the check wants the video's own speech."""
+    client, made = youtube(info=english_info(human=("en-6UJrWS5jR_I",)), body=CAPTION_BODY)
+    client.captions("abc")
+    assert made[0].opened == ["https://yt/en-orig.json3"]
+
+
+def test_captions_fall_back_to_a_human_track_without_speech_recognition():
+    info = english_info(tracks=(), language=None, human=("en-6UJrWS5jR_I",))
+    client, made = youtube(info=info, body=CAPTION_BODY)
+    assert client.captions("abc") == [Cue(0, 1000, "hello")]
+    assert made[0].opened == ["https://yt/en-6UJrWS5jR_I.json3"]
+
+
+def test_vtt_only_track_is_read_as_vtt():
+    """yt-dlp offered no json3 here, and the old parser silently read this as no captions."""
+    info = english_info(tracks=())
+    info["automatic_captions"]["en"] = track("en", "vtt")
+    client, made = youtube(info=info, body=VTT_BODY)
+    assert client.best_captions("abc") == ([Cue(1000, 2500, "human words")], "auto")
+    assert made[0].opened == ["https://yt/en.vtt"]
+
+
+def test_track_that_reads_as_empty_is_an_error_not_missing_captions():
+    client, _ = youtube(info=english_info(), body=b"<html>not captions</html>")
+    with pytest.raises(YouTubeError):
+        client.best_captions("abc")
+
+
 def test_translated_english_on_hindi_lecture_is_refused():
     """YouTube offers auto-translated ``en`` for any video, so Hindi speech must not pass."""
     info = english_info(tracks=("en",), language="hi")
-    info["automatic_captions"]["hi-orig"] = []
+    info["automatic_captions"]["hi-orig"] = track("hi-orig")
     client, made = youtube(info=info, body=CAPTION_BODY)
     with pytest.raises(NotEnglish):
         client.captions("abc")
@@ -213,7 +277,7 @@ def test_translated_english_on_hindi_lecture_is_refused():
 
 def test_translated_english_with_unknown_language_is_refused():
     info = english_info(tracks=("en",), language=None)
-    info["automatic_captions"]["hi-orig"] = []
+    info["automatic_captions"]["hi-orig"] = track("hi-orig")
     client, _ = youtube(info=info, body=CAPTION_BODY)
     with pytest.raises(NotEnglish):
         client.captions("abc")
@@ -224,8 +288,15 @@ def test_regional_english_counts_as_english():
     assert client.captions("abc")
 
 
+def test_missing_track_formats_count_as_missing():
+    info = english_info(tracks=(), human=())
+    info["automatic_captions"]["en"] = []
+    client, _ = youtube(info=info)
+    assert client.best_captions("abc") == ([], "none")
+
+
 def test_missing_english_captions_returns_nothing():
-    info = {"id": "abc", "language": "en", "automatic_captions": {}, "requested_subtitles": None}
+    info = {"id": "abc", "language": "en", "automatic_captions": {}, "subtitles": {}}
     client, _ = youtube(info=info)
     assert client.captions("abc") == []
 
@@ -316,12 +387,14 @@ class ScriptedYouTube:
         self.outcomes = outcomes
         self.asked: list[str] = []
 
-    def captions(self, video_id: str):
+    def best_captions(self, video_id: str):
         self.asked.append(video_id)
         outcome = self.outcomes[video_id]
         if isinstance(outcome, Exception):
             raise outcome
-        return outcome
+        if isinstance(outcome, tuple):
+            return outcome
+        return outcome, "auto" if outcome else "none"
 
 
 def yt_lecture(video: str = "v1", lesson: str = "1", **fields) -> Lecture:
@@ -355,6 +428,26 @@ def test_lane_saves_word_level_transcript(tmp_path):
     assert saved["timing"] == "word"
     assert saved["source"] == "youtube_captions"
     assert len(saved["cues"]) == 2
+
+
+def test_lane_marks_human_tracks_as_precise(tmp_path):
+    store = yt_store(tmp_path, yt_lecture())
+    yt = ScriptedYouTube({"v1": ([Cue(0, 5000, "hello world")], "human")})
+    result = fetch_youtube_lane(store, yt, tmp_path, 10)
+
+    assert result.done == 1
+    lecture = store.get(yt_lecture().key)
+    assert lecture.source == "youtube_captions"
+    saved = read_transcript(transcript_path(tmp_path, lecture))
+    assert saved["source"] == "youtube_human_captions"
+    assert saved["timing"] == "precise"
+
+
+def test_block_reason_is_kept(tmp_path):
+    store = yt_store(tmp_path, yt_lecture())
+    yt = ScriptedYouTube({"v1": YouTubeBlocked("HTTP Error 429: Too Many Requests")})
+    result = fetch_youtube_lane(store, yt, tmp_path, 10)
+    assert "429" in result.block_reason
 
 
 def test_missing_english_captions_goes_to_audio_queue(tmp_path):
