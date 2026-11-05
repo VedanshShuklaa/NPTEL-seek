@@ -20,6 +20,18 @@ export function parseBenchmark(text: string): Query[] {
   });
 }
 
+/**
+ * `eval/benchmark-forum.jsonl`: real question titles from Stack Exchange, verbatim, with gold judged from a pool of
+ * candidates across the whole collection. A lecture outside `judged` counts as wrong, so re-pool after large index changes.
+ */
+export function parseForumBenchmark(text: string): Query[] {
+  return text.split("\n").filter(Boolean).map(line => {
+    const { query, gold } = JSON.parse(line) as { query: string; gold: string[] };
+    const hash = parseInt(createHash("sha256").update("seek-forum-1:" + query).digest("hex").slice(0, 8), 16);
+    return { type: "forum", group: "", query, gold: new Set(gold), split: hash % 2 ? "dev" : "test" };
+  });
+}
+
 export function metrics(lectures: string[], gold: Set<string>) {
   const rank = lectures.slice(0, 10).findIndex(id => gold.has(id));
   let dcg = 0, ideal = 0;

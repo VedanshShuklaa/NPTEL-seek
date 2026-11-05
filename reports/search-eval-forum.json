@@ -1,0 +1,4746 @@
+{
+  "generated": "2026-11-05T14:02:00.615Z",
+  "split": "all",
+  "benchmark": "web/eval/benchmark.txt",
+  "modes": {
+    "keyword": {
+      "dev": {
+        "all": {
+          "n": 67,
+          "mrr": 0.705,
+          "first": 0.552,
+          "top10": 0.985,
+          "ndcg": 0.701
+        },
+        "types": {
+          "exact": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "para": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "acro": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "typo": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "var": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "stop": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "forum": {
+            "n": 67,
+            "mrr": 0.705,
+            "first": 0.552,
+            "top10": 0.985,
+            "ndcg": 0.701
+          }
+        },
+        "latencyMs": {
+          "median": 38,
+          "p95": 71
+        },
+        "agreement": {
+          "pairs": 0,
+          "top1": 0,
+          "top3Jaccard": 0
+        },
+        "weak": {
+          "auroc": null,
+          "fifthPercentileSupport": 0.2444421648979187,
+          "answerableKept": 0.761,
+          "outOfScopeFlagged": 0,
+          "outOfScope": 0
+        }
+      },
+      "test": {
+        "all": {
+          "n": 56,
+          "mrr": 0.695,
+          "first": 0.571,
+          "top10": 0.964,
+          "ndcg": 0.7
+        },
+        "types": {
+          "exact": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "para": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "acro": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "typo": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "var": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "stop": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "forum": {
+            "n": 56,
+            "mrr": 0.695,
+            "first": 0.571,
+            "top10": 0.964,
+            "ndcg": 0.7
+          }
+        },
+        "latencyMs": {
+          "median": 40,
+          "p95": 71
+        },
+        "agreement": {
+          "pairs": 0,
+          "top1": 0,
+          "top3Jaccard": 0
+        },
+        "weak": {
+          "auroc": null,
+          "fifthPercentileSupport": 0.2663666804631551,
+          "answerableKept": 0.839,
+          "outOfScopeFlagged": 0,
+          "outOfScope": 0
+        }
+      }
+    },
+    "hybrid": {
+      "dev": {
+        "all": {
+          "n": 67,
+          "mrr": 0.692,
+          "first": 0.552,
+          "top10": 0.925,
+          "ndcg": 0.644
+        },
+        "types": {
+          "exact": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "para": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "acro": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "typo": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "var": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "stop": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "forum": {
+            "n": 67,
+            "mrr": 0.692,
+            "first": 0.552,
+            "top10": 0.925,
+            "ndcg": 0.644
+          }
+        },
+        "latencyMs": {
+          "median": 207,
+          "p95": 288
+        },
+        "agreement": {
+          "pairs": 0,
+          "top1": 0,
+          "top3Jaccard": 0
+        },
+        "weak": {
+          "auroc": null,
+          "fifthPercentileSupport": 0.8944283326466878,
+          "answerableKept": 0.836,
+          "outOfScopeFlagged": 0,
+          "outOfScope": 0
+        }
+      },
+      "test": {
+        "all": {
+          "n": 56,
+          "mrr": 0.751,
+          "first": 0.625,
+          "top10": 0.964,
+          "ndcg": 0.745
+        },
+        "types": {
+          "exact": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "para": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "acro": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "typo": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "var": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "stop": {
+            "n": 0,
+            "mrr": 0,
+            "first": 0,
+            "top10": 0,
+            "ndcg": 0
+          },
+          "forum": {
+            "n": 56,
+            "mrr": 0.751,
+            "first": 0.625,
+            "top10": 0.964,
+            "ndcg": 0.745
+          }
+        },
+        "latencyMs": {
+          "median": 196,
+          "p95": 271
+        },
+        "agreement": {
+          "pairs": 0,
+          "top1": 0,
+          "top3Jaccard": 0
+        },
+        "weak": {
+          "auroc": null,
+          "fifthPercentileSupport": 0.8625794947147369,
+          "answerableKept": 0.857,
+          "outOfScopeFlagged": 0,
+          "outOfScope": 0
+        }
+      }
+    }
+  },
+  "note": "Lecture-level relevance from Claude-written title labels; not an independent assessment. Weights are fixed; weak-match thresholds come from the dev split only.",
+  "queries": [
+    {
+      "query": "Why is quicksort better than other sorting algorithms in practice?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106131/16",
+        "106106131/15",
+        "106106131/17"
+      ],
+      "support": 0.4186443289120992,
+      "weak": false,
+      "elapsedMs": 84.72664000000032
+    },
+    {
+      "query": "How to convert finite automata to regular expressions?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.2,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.42177340954886444,
+      "top": [
+        "106105190/11",
+        "106106242/3",
+        "106105190/10"
+      ],
+      "support": 0.5111108322938284,
+      "weak": false,
+      "elapsedMs": 61.649507000000085
+    },
+    {
+      "query": "Graph searching: Breadth-first vs. depth-first",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9828920819566879,
+      "top": [
+        "106106131/21",
+        "106106131/20",
+        "106101163/7"
+      ],
+      "support": 0.4651820758978526,
+      "weak": false,
+      "elapsedMs": 49.085629000000154
+    },
+    {
+      "query": "Minimum spanning tree vs Shortest path",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8179809735263114,
+      "top": [
+        "106106131/29",
+        "106106168/14",
+        "106104170/5"
+      ],
+      "support": 0.34991560379664105,
+      "weak": false,
+      "elapsedMs": 40.09620599999971
+    },
+    {
+      "query": "What exactly is polynomial time?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.125,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.31546487678572877,
+      "top": [
+        "106106242/55",
+        "106106242/52",
+        "106106242/56"
+      ],
+      "support": 0.557834267616272,
+      "weak": false,
+      "elapsedMs": 42.773893000000044
+    },
+    {
+      "query": "Why is binary search faster than ternary search?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.5802792108518124,
+      "top": [
+        "106106127/50",
+        "106106127/30",
+        "106105224/12"
+      ],
+      "support": 0.3623852829138438,
+      "weak": false,
+      "elapsedMs": 28.62438800000018
+    },
+    {
+      "query": "What's the difference between a binary search tree and a binary heap?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106131/39",
+        "106106127/50",
+        "106106127/51"
+      ],
+      "support": 0.4662393629550934,
+      "weak": false,
+      "elapsedMs": 34.20040199999994
+    },
+    {
+      "query": "(When) is hash table lookup O(1)?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6509209298071326,
+      "top": [
+        "106105190/44",
+        "106106127/45",
+        "106106852/8"
+      ],
+      "support": 0.3680359919865926,
+      "weak": false,
+      "elapsedMs": 46.67804100000012
+    },
+    {
+      "query": "Hash tables versus binary trees",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.7226387152952866,
+      "top": [
+        "106105190/44",
+        "106105190/43",
+        "106106127/50"
+      ],
+      "support": 0.4014489750067393,
+      "weak": false,
+      "elapsedMs": 28.58647299999984
+    },
+    {
+      "query": "Why is left recursion bad?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.4776237035032179,
+      "top": [
+        "106108113/8",
+        "106105190/19",
+        "106105192/26"
+      ],
+      "support": 0.49261683225631714,
+      "weak": false,
+      "elapsedMs": 30.118426
+    },
+    {
+      "query": "Does an abstract syntax tree have to be a tree?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.16666666666666666,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.3562071871080222,
+      "top": [
+        "106102067/5",
+        "106102067/4",
+        "106102067/6"
+      ],
+      "support": 0.7199483712514242,
+      "weak": false,
+      "elapsedMs": 29.788802999999916
+    },
+    {
+      "query": "What is the difference between user-level threads and kernel-level threads?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6131471927654584,
+      "top": [
+        "106106144/35",
+        "106105220/37",
+        "106105220/36"
+      ],
+      "support": 0.5291345218817393,
+      "weak": false,
+      "elapsedMs": 51.65853700000025
+    },
+    {
+      "query": "Can an interrupt handler be preempted?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106144/16",
+        "106106144/15",
+        "106106144/17"
+      ],
+      "support": 0.5014603435993195,
+      "weak": false,
+      "elapsedMs": 38.77566400000023
+    },
+    {
+      "query": "What guarantees do \"soft\" real-time operating systems actually provide",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.2,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.38685280723454163,
+      "top": [
+        "106105036/30",
+        "106105229/8",
+        "106105036/3"
+      ],
+      "support": 0.3876203695933024,
+      "weak": false,
+      "elapsedMs": 65.85613400000011
+    },
+    {
+      "query": "Performance of microkernel vs monolithic kernel",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0,
+      "first": 0,
+      "top10": 0,
+      "ndcg": 0,
+      "top": [
+        "106105036/28",
+        "106105036/23",
+        "106105036/25"
+      ],
+      "support": 0.39316224058469135,
+      "weak": false,
+      "elapsedMs": 28.859572999999727
+    },
+    {
+      "query": "Why unsafe state not always cause deadlock?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106144/33",
+        "106106144/32",
+        "106106168/12"
+      ],
+      "support": 0.45425650477409363,
+      "weak": false,
+      "elapsedMs": 43.448541000000205
+    },
+    {
+      "query": "Swap space management during pure demand paging",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106144/7",
+        "106103359/18",
+        "106103180/30"
+      ],
+      "support": 0.30486932396888733,
+      "weak": true,
+      "elapsedMs": 22.30631399999993
+    },
+    {
+      "query": "Why would anyone want CISC?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106105163/8",
+        "106106134/5",
+        "106105220/1"
+      ],
+      "support": 0.37256601452827454,
+      "weak": false,
+      "elapsedMs": 80.88825199999974
+    },
+    {
+      "query": "How to calculate the number of tag, index and offset bits of different caches?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9669850519151657,
+      "top": [
+        "106103180/32",
+        "106103180/27",
+        "106103206/18"
+      ],
+      "support": 0.4886871377627055,
+      "weak": false,
+      "elapsedMs": 40.200108
+    },
+    {
+      "query": "Link utilization of sliding window protocol",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9325210919548239,
+      "top": [
+        "106105183/15",
+        "106105183/16",
+        "106105183/19"
+      ],
+      "support": 0.4400504728158315,
+      "weak": false,
+      "elapsedMs": 48.908138000000235
+    },
+    {
+      "query": "Why is the throughput (performance) of the Slotted Aloha protocol ≈ 0.36",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9674679834891693,
+      "top": [
+        "117105148/37",
+        "117105148/35",
+        "117105148/39"
+      ],
+      "support": 0.38451237479845685,
+      "weak": false,
+      "elapsedMs": 53.07028299999956
+    },
+    {
+      "query": "How to show that a \"reversed\" regular language is regular",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.7122630665145961,
+      "top": [
+        "106106242/16",
+        "106106242/6",
+        "106106242/11"
+      ],
+      "support": 0.5408982833226522,
+      "weak": false,
+      "elapsedMs": 24.69463500000029
+    },
+    {
+      "query": "Is there a \"natural\" undecidable language?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8179809735263114,
+      "top": [
+        "106106242/41",
+        "106101007/22",
+        "106102576/2"
+      ],
+      "support": 0.5458547274271647,
+      "weak": false,
+      "elapsedMs": 49.254269999999906
+    },
+    {
+      "query": "What is the difference between finite automata and finite state machines?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.7328286204777911,
+      "top": [
+        "106101163/19",
+        "106106242/3",
+        "106105165/24"
+      ],
+      "support": 0.5302867293357849,
+      "weak": false,
+      "elapsedMs": 44.25683600000002
+    },
+    {
+      "query": "How to prove that a language is not context-free?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6240505200038379,
+      "top": [
+        "106106242/24",
+        "106106242/30",
+        "106106242/20"
+      ],
+      "support": 0.616073211034139,
+      "weak": false,
+      "elapsedMs": 23.63319300000012
+    },
+    {
+      "query": "Language theoretic comparison of LL and LR grammars",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.7606395682357036,
+      "top": [
+        "106105190/36",
+        "106105190/27",
+        "106108113/7"
+      ],
+      "support": 0.25102326770623523,
+      "weak": true,
+      "elapsedMs": 33.97308100000009
+    },
+    {
+      "query": "Recursive and recursively enumerable language definition for a layman",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.2,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.38685280723454163,
+      "top": [
+        "106105192/28",
+        "106105192/26",
+        "106105192/27"
+      ],
+      "support": 0.32901325821876526,
+      "weak": true,
+      "elapsedMs": 24.76328700000022
+    },
+    {
+      "query": "Why polynomial time is called \"efficient\"?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.7928654229965442,
+      "top": [
+        "106106242/50",
+        "106106242/55",
+        "106104356/2"
+      ],
+      "support": 0.4801981548468272,
+      "weak": false,
+      "elapsedMs": 45.30186300000014
+    },
+    {
+      "query": "Are there NP problems, not in P and not NP Complete?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106131/56",
+        "106106242/57",
+        "106106242/60"
+      ],
+      "support": 0.5545810461044312,
+      "weak": false,
+      "elapsedMs": 39.866295000000264
+    },
+    {
+      "query": "Why is linear programming in P but integer programming NP-hard?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106242/64",
+        "111105100/22",
+        "106106131/56"
+      ],
+      "support": 0.3760330180327098,
+      "weak": false,
+      "elapsedMs": 71.35998300000028
+    },
+    {
+      "query": "What is the difference between \"strict schedule\" and \"cascadeless schedule\"?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106104135/37",
+        "106104135/35",
+        "106105229/9"
+      ],
+      "support": 0.5345102846622467,
+      "weak": false,
+      "elapsedMs": 44.381452999999965
+    },
+    {
+      "query": "Time Complexity of Sort-Merge Join",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106104135/22",
+        "106102114/30",
+        "106106131/14"
+      ],
+      "support": 0.5171413421630859,
+      "weak": false,
+      "elapsedMs": 38.900710999999774
+    },
+    {
+      "query": "Difference between the Cartesian product in set theory and in relational algebra",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.5,
+      "top": [
+        "106105175/5",
+        "106105175/12",
+        "106104135/3"
+      ],
+      "support": 0.3555415670077006,
+      "weak": false,
+      "elapsedMs": 64.63949599999978
+    },
+    {
+      "query": "What exactly is the difference between supervised and unsupervised learning?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.49820370960044086,
+      "top": [
+        "106105195/37",
+        "106106139/3",
+        "106106202/8"
+      ],
+      "support": 0.4950276513894399,
+      "weak": false,
+      "elapsedMs": 71.0766679999997
+    },
+    {
+      "query": "Must Neural Networks always converge?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.1,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.2890648263178879,
+      "top": [
+        "108104049/2",
+        "106106224/15",
+        "108104049/8"
+      ],
+      "support": 0.38542628288269043,
+      "weak": false,
+      "elapsedMs": 30.794976000000133
+    },
+    {
+      "query": "How is the key in a private key encryption protocol exchanged?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.5640920940185894,
+      "top": [
+        "106106168/25",
+        "108102117/37",
+        "106105084/33"
+      ],
+      "support": 0.45361092686653137,
+      "weak": false,
+      "elapsedMs": 64.9997830000002
+    },
+    {
+      "query": "Why does Dijkstra's algorithm fail on a negative weighted graphs?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106131/27",
+        "106106131/26",
+        "106106127/58"
+      ],
+      "support": 0.3572331666946411,
+      "weak": false,
+      "elapsedMs": 34.068125999999666
+    },
+    {
+      "query": "Is Dijkstra's algorithm just BFS with a priority queue?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8529278650606567,
+      "top": [
+        "106106127/58",
+        "106106131/34",
+        "106106144/20"
+      ],
+      "support": 0.41070519884427387,
+      "weak": false,
+      "elapsedMs": 58.75372800000014
+    },
+    {
+      "query": "Why can't DFS be used to find shortest paths in unweighted graphs?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.25,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.2640681225725909,
+      "top": [
+        "106101163/7",
+        "106105219/24",
+        "106106131/28"
+      ],
+      "support": 0.2989874978860219,
+      "weak": true,
+      "elapsedMs": 94.06693399999995
+    },
+    {
+      "query": "Is the k-clique problem NP-complete?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106242/60",
+        "106106242/57",
+        "106106242/56"
+      ],
+      "support": 0.5020437439282736,
+      "weak": false,
+      "elapsedMs": 50.761522000000696
+    },
+    {
+      "query": "Finding the minimum cut of an undirected graph",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.125,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.19342640361727081,
+      "top": [
+        "106104170/13",
+        "106106131/19",
+        "106106139/55"
+      ],
+      "support": 0.33943699796994525,
+      "weak": false,
+      "elapsedMs": 22.79312899999968
+    },
+    {
+      "query": "What is dynamic programming about?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.7328286204777911,
+      "top": [
+        "106106143/26",
+        "111105100/58",
+        "106106127/56"
+      ],
+      "support": 0.6257250507672628,
+      "weak": false,
+      "elapsedMs": 35.79504300000008
+    },
+    {
+      "query": "How is Dynamic programming different from Brute force",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6509209298071326,
+      "top": [
+        "111105100/58",
+        "106106127/56",
+        "106106143/26"
+      ],
+      "support": 0.3295896649360657,
+      "weak": true,
+      "elapsedMs": 39.71339700000044
+    },
+    {
+      "query": "Dynamic Programming vs Memoization",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106131/45",
+        "106106131/44",
+        "106106131/46"
+      ],
+      "support": 0.4001781145731608,
+      "weak": false,
+      "elapsedMs": 24.7794559999993
+    },
+    {
+      "query": "Matrix chain multiplication and exponentiation",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8315546295836225,
+      "top": [
+        "106106127/57",
+        "111104137/3",
+        "108105375/39"
+      ],
+      "support": 0.4128396411736806,
+      "weak": false,
+      "elapsedMs": 45.2536769999997
+    },
+    {
+      "query": "Variant of the knapsack problem",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106242/63",
+        "106105173/16",
+        "111105100/33"
+      ],
+      "support": 0.44163550933202106,
+      "weak": false,
+      "elapsedMs": 46.14161199999944
+    },
+    {
+      "query": "MOSFET: Why the drain and source are different?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.16666666666666666,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.13905617951077562,
+      "top": [
+        "108108111/12",
+        "117102012/13",
+        "117106033/40"
+      ],
+      "support": 0.43640544017155963,
+      "weak": false,
+      "elapsedMs": 88.23446599999988
+    },
+    {
+      "query": "In an NMOS, does current flow from source to drain or vice-versa?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.7349468987069968,
+      "top": [
+        "108107129/1",
+        "117106033/40",
+        "117106030/21"
+      ],
+      "support": 0.32925380269686383,
+      "weak": true,
+      "elapsedMs": 50.80279900000005
+    },
+    {
+      "query": "MOSFET as a voltage controlled resistor",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0,
+      "first": 0,
+      "top10": 0,
+      "ndcg": 0,
+      "top": [
+        "108106181/61",
+        "108101091/2",
+        "117102012/13"
+      ],
+      "support": 0.37806620200475055,
+      "weak": false,
+      "elapsedMs": 45.35699399999976
+    },
+    {
+      "query": "Why are NAND gates used to make AND gates in computers?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6934264036172708,
+      "top": [
+        "106103180/2",
+        "108105132/6",
+        "108101091/55"
+      ],
+      "support": 0.3924442529678345,
+      "weak": false,
+      "elapsedMs": 54.113132000000405
+    },
+    {
+      "query": "Why are op amps used so frequently in analog electronics?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "108101091/32",
+        "108108111/49",
+        "108108111/50"
+      ],
+      "support": 0.4092293679714203,
+      "weak": false,
+      "elapsedMs": 28.884479999999712
+    },
+    {
+      "query": "What's input bias current in opamps?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8503449055347546,
+      "top": [
+        "108108111/41",
+        "108108111/42",
+        "117106030/37"
+      ],
+      "support": 0.5814786553382874,
+      "weak": false,
+      "elapsedMs": 38.951092000000244
+    },
+    {
+      "query": "How can an FPGA outperform a CPU?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8072467605676945,
+      "top": [
+        "106105159/7",
+        "106105159/5",
+        "106105165/5"
+      ],
+      "support": 0.2500093827644984,
+      "weak": true,
+      "elapsedMs": 35.91255199999978
+    },
+    {
+      "query": "How is ASIC design different from FPGA HDL synthesis?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.14285714285714285,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.15642624200758548,
+      "top": [
+        "106105159/9",
+        "108102481/22",
+        "106105165/3"
+      ],
+      "support": 0.3341004451115926,
+      "weak": false,
+      "elapsedMs": 42.9969030000002
+    },
+    {
+      "query": "FPGA's vs Microcontrollers",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.5437713091520254,
+      "top": [
+        "106105159/7",
+        "108105102/23",
+        "108105132/60"
+      ],
+      "support": 0.3424833416938782,
+      "weak": false,
+      "elapsedMs": 24.625856999999996
+    },
+    {
+      "query": "RTL vs HDL? Whats the difference",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.16666666666666666,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.21840743681816419,
+      "top": [
+        "106105166/43",
+        "108101091/4",
+        "106105160/19"
+      ],
+      "support": 0.2444421648979187,
+      "weak": true,
+      "elapsedMs": 60.713957000000846
+    },
+    {
+      "query": "VHDL vs. Verilog",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9197207891481876,
+      "top": [
+        "106105159/9",
+        "106105165/6",
+        "106105165/1"
+      ],
+      "support": 0.38853080073992413,
+      "weak": false,
+      "elapsedMs": 20.743029999999635
+    },
+    {
+      "query": "Why are inferred latches bad?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.5,
+      "top": [
+        "108101091/62",
+        "117102012/9",
+        "106105165/15"
+      ],
+      "support": 0.33168219526608783,
+      "weak": false,
+      "elapsedMs": 17.35580200000004
+    },
+    {
+      "query": "What's the difference between a microcontroller and a microprocessor?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6713860725233041,
+      "top": [
+        "106105193/3",
+        "108105102/7",
+        "108105102/23"
+      ],
+      "support": 0.5044158597787222,
+      "weak": false,
+      "elapsedMs": 31.33619699999963
+    },
+    {
+      "query": "Is a capacitor a high-pass filter or a band-pass filter?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.5912352048230277,
+      "top": [
+        "108108111/26",
+        "108108111/54",
+        "108108111/55"
+      ],
+      "support": 0.6314399043718973,
+      "weak": false,
+      "elapsedMs": 23.704289999999673
+    },
+    {
+      "query": "How does current get into a diode?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.14285714285714285,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.20438239758848611,
+      "top": [
+        "108101091/16",
+        "108101091/13",
+        "108101091/19"
+      ],
+      "support": 0.642401377360026,
+      "weak": false,
+      "elapsedMs": 27.387722999999824
+    },
+    {
+      "query": "Where are the depletion PMOS transistors?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.125,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.31546487678572877,
+      "top": [
+        "108107129/1",
+        "108106181/48",
+        "108106181/43"
+      ],
+      "support": 0.5598299105962118,
+      "weak": false,
+      "elapsedMs": 24.00769599999967
+    },
+    {
+      "query": "Why is silicon necessary in making semiconductors?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.5307212739772434,
+      "top": [
+        "108106181/8",
+        "108106181/1",
+        "108108113/4"
+      ],
+      "support": 0.35607394576072693,
+      "weak": false,
+      "elapsedMs": 34.75495099999989
+    },
+    {
+      "query": "Which time-frequency coefficients does the Wavelet transform compute?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8503449055347546,
+      "top": [
+        "117101001/21",
+        "108103174/13",
+        "117101001/31"
+      ],
+      "support": 0.4120970070362091,
+      "weak": false,
+      "elapsedMs": 43.72043200000007
+    },
+    {
+      "query": "What is the difference between PSD and squared magnitude of frequency spectrum?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.25,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.20210734650054757,
+      "top": [
+        "108104091/3",
+        "117106030/24",
+        "108104100/35"
+      ],
+      "support": 0.3713214894135793,
+      "weak": false,
+      "elapsedMs": 64.9407339999998
+    },
+    {
+      "query": "What effect does a delay in the time domain have in the frequency domain?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0,
+      "first": 0,
+      "top10": 0,
+      "ndcg": 0,
+      "top": [
+        "106101578/41",
+        "108105101/34",
+        "117102062/18"
+      ],
+      "support": 0.46136178572972614,
+      "weak": false,
+      "elapsedMs": 39.79185499999949
+    },
+    {
+      "query": "What is the difference between phase delay and group delay?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "108106151/59",
+        "108104100/69",
+        "108106151/60"
+      ],
+      "support": 0.5421891013781229,
+      "weak": false,
+      "elapsedMs": 27.956966999999167
+    },
+    {
+      "query": "Understanding the Matched Filter",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6182885020492784,
+      "top": [
+        "108102120/25",
+        "108105101/23",
+        "108105154/33"
+      ],
+      "support": 0.5827090938886007,
+      "weak": false,
+      "elapsedMs": 31.553342999999586
+    },
+    {
+      "query": "What is the true meaning of a minimum phase system?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9674679834891693,
+      "top": [
+        "108106098/40",
+        "108106098/41",
+        "108105059/10"
+      ],
+      "support": 0.5216406484444936,
+      "weak": false,
+      "elapsedMs": 45.15941699999985
+    },
+    {
+      "query": "What should be considered when selecting a windowing function when smoothing a time series?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6309297535714575,
+      "top": [
+        "106101578/44",
+        "106101578/23",
+        "106101578/25"
+      ],
+      "support": 0.30041452248891193,
+      "weak": true,
+      "elapsedMs": 39.63307200000054
+    },
+    {
+      "query": "FIR filter with linear phase, 4 types",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "108106151/67",
+        "108106151/62",
+        "108106151/66"
+      ],
+      "support": 0.4187399943669637,
+      "weak": false,
+      "elapsedMs": 48.57384000000002
+    },
+    {
+      "query": "Intuitive interpretation of Laplace transform",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.7757386182436072,
+      "top": [
+        "108104100/17",
+        "108106098/6",
+        "111105134/53"
+      ],
+      "support": 0.39595718185106915,
+      "weak": false,
+      "elapsedMs": 18.40292700000009
+    },
+    {
+      "query": "Why eigen values and poles of a system are equivalent?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.16666666666666666,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.21840743681816419,
+      "top": [
+        "108105059/13",
+        "106106046/6",
+        "115104096/27"
+      ],
+      "support": 0.3898565173149109,
+      "weak": false,
+      "elapsedMs": 48.02123399999982
+    },
+    {
+      "query": "When is aliasing a good thing?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.16666666666666666,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.3562071871080222,
+      "top": [
+        "106103224/28",
+        "117101001/11",
+        "108104091/36"
+      ],
+      "support": 0.49307451645533246,
+      "weak": false,
+      "elapsedMs": 38.77103799999986
+    },
+    {
+      "query": "Can we have a Digital Anti Aliasing filter?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6182885020492784,
+      "top": [
+        "106103224/28",
+        "102106669/63",
+        "108106151/69"
+      ],
+      "support": 0.5341584781805674,
+      "weak": false,
+      "elapsedMs": 18.14812299999994
+    },
+    {
+      "query": "Why does DHCP use UDP and not TCP?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6131471927654584,
+      "top": [
+        "106105183/52",
+        "106105183/23",
+        "106105084/3"
+      ],
+      "support": 0.3413946032524109,
+      "weak": false,
+      "elapsedMs": 46.19667599999957
+    },
+    {
+      "query": "How NAT / PortForwarding / TCP/IP works?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.7977228895450266,
+      "top": [
+        "106105183/29",
+        "106105183/19",
+        "106105084/3"
+      ],
+      "support": 0.24732588231563568,
+      "weak": true,
+      "elapsedMs": 36.19982400000026
+    },
+    {
+      "query": "Is a TCP three-way handshake required for an HTTP POST?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6934264036172708,
+      "top": [
+        "106105183/23",
+        "106105183/8",
+        "106105183/20"
+      ],
+      "support": 0.2967500189940135,
+      "weak": true,
+      "elapsedMs": 44.923751000000266
+    },
+    {
+      "query": "Does CIDR really \"do away\" with IP address classes?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8772153153380493,
+      "top": [
+        "106105183/27",
+        "106105084/6",
+        "106105084/7"
+      ],
+      "support": 0.3557025194168091,
+      "weak": false,
+      "elapsedMs": 38.20149600000059
+    },
+    {
+      "query": "RIB vs FIB differences?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106105183/41",
+        "106106127/10",
+        "106106131/45"
+      ],
+      "support": 0.33069512744744617,
+      "weak": true,
+      "elapsedMs": 28.217674999999872
+    },
+    {
+      "query": "What is the advantage of an \"area\" in OSPF configuration?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.14285714285714285,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.20438239758848611,
+      "top": [
+        "106105183/39",
+        "106105183/40",
+        "106105084/18"
+      ],
+      "support": 0.2663666804631551,
+      "weak": true,
+      "elapsedMs": 58.63224900000023
+    },
+    {
+      "query": "BGP - how does IGP know the right route?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106105183/40",
+        "106105183/39",
+        "106105084/7"
+      ],
+      "support": 0.43858425815900165,
+      "weak": false,
+      "elapsedMs": 58.306235000000015
+    },
+    {
+      "query": "Why is elliptic curve cryptography not widely used, compared to RSA?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.16666666666666666,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.3152014104491349,
+      "top": [
+        "108102117/37",
+        "106105184/6",
+        "106105235/7"
+      ],
+      "support": 0.29124797383944195,
+      "weak": true,
+      "elapsedMs": 66.99837800000023
+    },
+    {
+      "query": "How are primes generated for RSA?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.3065735963827292,
+      "top": [
+        "106107155/11",
+        "106105235/5",
+        "106105162/26"
+      ],
+      "support": 0.3990320066610972,
+      "weak": false,
+      "elapsedMs": 28.467489999999998
+    },
+    {
+      "query": "Why hash the message before signing it with RSA?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8772153153380493,
+      "top": [
+        "106105184/6",
+        "106105235/40",
+        "106106141/36"
+      ],
+      "support": 0.2642950862646103,
+      "weak": true,
+      "elapsedMs": 37.80541699999958
+    },
+    {
+      "query": "What's the fundamental difference between Diffie-Hellman and RSA?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6934264036172708,
+      "top": [
+        "106107155/11",
+        "106105084/33",
+        "108102117/37"
+      ],
+      "support": 0.3518898089726766,
+      "weak": false,
+      "elapsedMs": 60.63340199999948
+    },
+    {
+      "query": "AES CBC mode or AES CTR mode recommended?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.4911492931622974,
+      "top": [
+        "106105162/21",
+        "106105162/22",
+        "106105162/8"
+      ],
+      "support": 0.18589687844117483,
+      "weak": true,
+      "elapsedMs": 21.982762999999977
+    },
+    {
+      "query": "Why can't we reverse hashes?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.16666666666666666,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.21840743681816419,
+      "top": [
+        "106105084/24",
+        "106106141/36",
+        "106108002/47"
+      ],
+      "support": 0.42992499470710754,
+      "weak": false,
+      "elapsedMs": 26.2510199999997
+    },
+    {
+      "query": "What is the difference between a digest and a hash function?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.7227265726449519,
+      "top": [
+        "106105184/5",
+        "106107155/16",
+        "106105235/3"
+      ],
+      "support": 0.5222539007663727,
+      "weak": false,
+      "elapsedMs": 30.26626600000054
+    },
+    {
+      "query": "Why is SHA-1 considered broken?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106105162/43",
+        "106106141/36",
+        "106105184/5"
+      ],
+      "support": 0.3376806477705638,
+      "weak": false,
+      "elapsedMs": 45.69500700000026
+    },
+    {
+      "query": "What is MVC, really?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8315546295836225,
+      "top": [
+        "106105224/37",
+        "106102067/23",
+        "106105224/2"
+      ],
+      "support": 0.4147595862547557,
+      "weak": false,
+      "elapsedMs": 44.45153699999992
+    },
+    {
+      "query": "UML class diagram notations: Differences between Association, Aggregation and Composition",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.75369761125927,
+      "top": [
+        "106103237/25",
+        "106105224/15",
+        "106105224/7"
+      ],
+      "support": 0.38935746749242145,
+      "weak": false,
+      "elapsedMs": 59.67022400000042
+    },
+    {
+      "query": "Which UML diagrams are still being widely used?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106103237/25",
+        "106105224/2",
+        "106105224/3"
+      ],
+      "support": 0.312686949968338,
+      "weak": true,
+      "elapsedMs": 45.03422899999987
+    },
+    {
+      "query": "What should you test with unit tests?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9197207891481876,
+      "top": [
+        "106105182/47",
+        "106103237/36",
+        "106101163/2"
+      ],
+      "support": 0.5798316796620687,
+      "weak": false,
+      "elapsedMs": 39.76315700000032
+    },
+    {
+      "query": "Why does TDD work?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6934264036172708,
+      "top": [
+        "117102062/3",
+        "106105182/13",
+        "106105218/9"
+      ],
+      "support": 0.6388260920842489,
+      "weak": false,
+      "elapsedMs": 20.568686999999954
+    },
+    {
+      "query": "How far should you go with normalization?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106361/10",
+        "106105215/49",
+        "106105215/46"
+      ],
+      "support": 0.4501172602176666,
+      "weak": false,
+      "elapsedMs": 47.22539700000016
+    },
+    {
+      "query": "Explaining 2NF vs 3NF with an example",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8519590445170673,
+      "top": [
+        "106106361/10",
+        "106106361/9",
+        "106104135/14"
+      ],
+      "support": 0.31775201857089996,
+      "weak": true,
+      "elapsedMs": 24.003122000000076
+    },
+    {
+      "query": "What is the Bellman operator in reinforcement learning?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.1111111111111111,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.14126697285982898,
+      "top": [
+        "106106202/26",
+        "106106139/4",
+        "106106143/50"
+      ],
+      "support": 0.3459831972916921,
+      "weak": false,
+      "elapsedMs": 23.376414000000295
+    },
+    {
+      "query": "What is the difference between First-Visit Monte-Carlo and Every-Visit Monte-Carlo Policy Evaluation?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106143/27",
+        "106106202/27",
+        "106106143/31"
+      ],
+      "support": 0.3795720934867859,
+      "weak": false,
+      "elapsedMs": 34.90150100000028
+    },
+    {
+      "query": "Why does DQN require two different networks?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106143/45",
+        "106105183/1",
+        "106104182/5"
+      ],
+      "support": 0.31000567475954693,
+      "weak": true,
+      "elapsedMs": 33.69668600000023
+    },
+    {
+      "query": "What is the difference between a convolutional neural network and a regular neural network?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9469024295259745,
+      "top": [
+        "106106224/26",
+        "106106224/25",
+        "106106202/40"
+      ],
+      "support": 0.4471363127231598,
+      "weak": false,
+      "elapsedMs": 41.06827299999986
+    },
+    {
+      "query": "How is a deep neural network different from other neural networks?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8065735963827293,
+      "top": [
+        "106105152/33",
+        "106105215/19",
+        "106105215/55"
+      ],
+      "support": 0.5670421719551086,
+      "weak": false,
+      "elapsedMs": 30.36442199999965
+    },
+    {
+      "query": "How is BERT different from the original transformer architecture?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106108002/60",
+        "106108002/57",
+        "106108002/59"
+      ],
+      "support": 0.3487284580866496,
+      "weak": false,
+      "elapsedMs": 36.56771300000037
+    },
+    {
+      "query": "What is the intuition behind the attention mechanism?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6713860725233041,
+      "top": [
+        "106106224/44",
+        "106108002/56",
+        "106108002/57"
+      ],
+      "support": 0.32813751697540283,
+      "weak": true,
+      "elapsedMs": 32.448866000000635
+    },
+    {
+      "query": "Why L1 norm for sparse models",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6131471927654584,
+      "top": [
+        "106106139/12",
+        "106108002/17",
+        "106106224/21"
+      ],
+      "support": 0.33231502771377563,
+      "weak": false,
+      "elapsedMs": 22.00534299999981
+    },
+    {
+      "query": "What is the difference between linear regression and logistic regression?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106107220/40",
+        "106107220/38",
+        "106105152/23"
+      ],
+      "support": 0.6956449747085571,
+      "weak": false,
+      "elapsedMs": 41.201844000000165
+    },
+    {
+      "query": "Why use gradient descent for linear regression, when a closed-form math solution is available?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106105152/6",
+        "106106224/20",
+        "108106189/12"
+      ],
+      "support": 0.22425187130769095,
+      "weak": true,
+      "elapsedMs": 39.7464659999996
+    },
+    {
+      "query": "What is the difference in Bayesian estimate and maximum likelihood estimate?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.39106560501896365,
+      "top": [
+        "106107220/36",
+        "106107220/37",
+        "106106139/31"
+      ],
+      "support": 0.6405999461809794,
+      "weak": false,
+      "elapsedMs": 27.40292700000009
+    },
+    {
+      "query": "What are the values p, d, q, in ARIMA?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6934264036172708,
+      "top": [
+        "115104096/37",
+        "106101578/11",
+        "106101578/14"
+      ],
+      "support": 0.44795719782511395,
+      "weak": false,
+      "elapsedMs": 73.37512200000037
+    },
+    {
+      "query": "Why are MA(q) time series models called \"moving averages\"?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106101578/7",
+        "106106361/42",
+        "106101578/33"
+      ],
+      "support": 0.42807907859484357,
+      "weak": false,
+      "elapsedMs": 39.291314999999486
+    },
+    {
+      "query": "Choosing a learning rate",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "108104049/8",
+        "106106224/20",
+        "106105215/42"
+      ],
+      "support": 0.637626588344574,
+      "weak": false,
+      "elapsedMs": 23.806972000000314
+    },
+    {
+      "query": "What is the difference between Gradient Descent and Stochastic Gradient Descent?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9066276098484507,
+      "top": [
+        "106106224/20",
+        "106105215/16",
+        "106105152/35"
+      ],
+      "support": 0.6008126338322958,
+      "weak": false,
+      "elapsedMs": 27.494340000000193
+    },
+    {
+      "query": "Why mini batch size is better than one single \"batch\" with all training data?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.7977228895450266,
+      "top": [
+        "106105215/16",
+        "106105152/35",
+        "106106224/59"
+      ],
+      "support": 0.408840537071228,
+      "weak": false,
+      "elapsedMs": 50.68505599999935
+    },
+    {
+      "query": "Why is ReLU used as an activation function?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8687949224876582,
+      "top": [
+        "106106211/36",
+        "106108002/2",
+        "108106189/13"
+      ],
+      "support": 0.5228943725426992,
+      "weak": false,
+      "elapsedMs": 50.21705100000054
+    },
+    {
+      "query": "Word2Vec vs. Sentence2Vec vs. Doc2Vec",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8175295903539445,
+      "top": [
+        "106106211/39",
+        "106106239/67",
+        "106106852/69"
+      ],
+      "support": 0.15856684744358063,
+      "weak": true,
+      "elapsedMs": 17.13451200000054
+    },
+    {
+      "query": "K-means: What are some good ways to choose an efficient set of initial centroids?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.3065735963827292,
+      "top": [
+        "106104189/25",
+        "106107220/54",
+        "106106139/60"
+      ],
+      "support": 0.3482229212919871,
+      "weak": false,
+      "elapsedMs": 41.514048
+    },
+    {
+      "query": "How does XSS work?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106129/63",
+        "106106129/64",
+        "106105084/19"
+      ],
+      "support": 0.5993797580401102,
+      "weak": false,
+      "elapsedMs": 18.82094599999982
+    },
+    {
+      "query": "Difference between XSS and CSRF?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.5,
+      "top": [
+        "106106129/64",
+        "106102013/22",
+        "106106129/63"
+      ],
+      "support": 0.33491291602452594,
+      "weak": false,
+      "elapsedMs": 38.4589960000003
+    },
+    {
+      "query": "Why are programs written in C and C++ so frequently vulnerable to overflow attacks?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.7122630665145961,
+      "top": [
+        "106106129/53",
+        "106106144/39",
+        "106106144/38"
+      ],
+      "support": 0.30409275492032367,
+      "weak": true,
+      "elapsedMs": 24.74797099999978
+    },
+    {
+      "query": "How is printf() in C/C++ a Buffer overflow vulnerability?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8315546295836225,
+      "top": [
+        "106106144/38",
+        "106106144/39",
+        "106106129/53"
+      ],
+      "support": 0.3303964634736379,
+      "weak": true,
+      "elapsedMs": 22.15891399999964
+    },
+    {
+      "query": "What's an intuitive way to think about the determinant?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "111104137/18",
+        "111104137/19",
+        "111104137/54"
+      ],
+      "support": 0.3539285610119502,
+      "weak": false,
+      "elapsedMs": 47.02016300000014
+    },
+    {
+      "query": "What is the importance of eigenvalues/eigenvectors?",
+      "type": "forum",
+      "split": "test",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8179809735263114,
+      "top": [
+        "111104137/52",
+        "106106179/18",
+        "111104137/55"
+      ],
+      "support": 0.647208551565806,
+      "weak": false,
+      "elapsedMs": 31.03998800000045
+    },
+    {
+      "query": "Intuitively, what is the difference between Eigendecomposition and Singular Value Decomposition?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "keyword",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "111104137/66",
+        "117105075/40",
+        "117105075/39"
+      ],
+      "support": 0.23653547962506613,
+      "weak": true,
+      "elapsedMs": 32.16789299999982
+    },
+    {
+      "query": "Why is quicksort better than other sorting algorithms in practice?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106131/16",
+        "106106131/17",
+        "106106131/15"
+      ],
+      "support": 1.156550367673238,
+      "weak": false,
+      "elapsedMs": 1992.4730640000007
+    },
+    {
+      "query": "How to convert finite automata to regular expressions?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.5706417189553201,
+      "top": [
+        "106106242/3",
+        "106106242/4",
+        "106106242/13"
+      ],
+      "support": 1.4384480950695508,
+      "weak": false,
+      "elapsedMs": 195.33527499999946
+    },
+    {
+      "query": "Graph searching: Breadth-first vs. depth-first",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106131/20",
+        "106106131/21",
+        "106101163/7"
+      ],
+      "support": 1.2114914953708649,
+      "weak": false,
+      "elapsedMs": 209.83717700000125
+    },
+    {
+      "query": "Minimum spanning tree vs Shortest path",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8529278650606567,
+      "top": [
+        "106106131/29",
+        "117105148/52",
+        "106104170/6"
+      ],
+      "support": 1.0508595903714497,
+      "weak": false,
+      "elapsedMs": 196.3424989999985
+    },
+    {
+      "query": "What exactly is polynomial time?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.25,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.43067655807339306,
+      "top": [
+        "106106242/52",
+        "106106242/55",
+        "106106242/53"
+      ],
+      "support": 1.3360392757713013,
+      "weak": false,
+      "elapsedMs": 236.8043259999995
+    },
+    {
+      "query": "Why is binary search faster than ternary search?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8772153153380493,
+      "top": [
+        "106106127/30",
+        "106106127/50",
+        "106106131/39"
+      ],
+      "support": 0.9741344917396764,
+      "weak": false,
+      "elapsedMs": 362.3903879999998
+    },
+    {
+      "query": "What's the difference between a binary search tree and a binary heap?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106131/39",
+        "106106127/50",
+        "106106131/35"
+      ],
+      "support": 1.2022293706734974,
+      "weak": false,
+      "elapsedMs": 194.87219599999844
+    },
+    {
+      "query": "(When) is hash table lookup O(1)?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6131471927654584,
+      "top": [
+        "106106127/45",
+        "106104182/4",
+        "106104135/23"
+      ],
+      "support": 1.0575458483933682,
+      "weak": false,
+      "elapsedMs": 198.38730300000134
+    },
+    {
+      "query": "Hash tables versus binary trees",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9828920819566879,
+      "top": [
+        "106106127/50",
+        "106105190/43",
+        "106106131/39"
+      ],
+      "support": 1.0496640503406525,
+      "weak": false,
+      "elapsedMs": 172.2961239999986
+    },
+    {
+      "query": "Why is left recursion bad?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.7328286204777911,
+      "top": [
+        "106105192/29",
+        "106105190/20",
+        "106105190/19"
+      ],
+      "support": 1.436178982257843,
+      "weak": false,
+      "elapsedMs": 200.44270000000142
+    },
+    {
+      "query": "Does an abstract syntax tree have to be a tree?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.5,
+      "top": [
+        "106102067/5",
+        "106102067/4",
+        "106105190/50"
+      ],
+      "support": 2.0639796034326965,
+      "weak": false,
+      "elapsedMs": 181.036247
+    },
+    {
+      "query": "What is the difference between user-level threads and kernel-level threads?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8065735963827293,
+      "top": [
+        "106106144/35",
+        "106105220/37",
+        "106105220/36"
+      ],
+      "support": 1.291435529788335,
+      "weak": false,
+      "elapsedMs": 208.23862999999983
+    },
+    {
+      "query": "Can an interrupt handler be preempted?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106144/16",
+        "106106144/15",
+        "106105193/11"
+      ],
+      "support": 1.1481701036294303,
+      "weak": false,
+      "elapsedMs": 191.1977969999989
+    },
+    {
+      "query": "What guarantees do \"soft\" real-time operating systems actually provide",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.25,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.43067655807339306,
+      "top": [
+        "106105229/8",
+        "106105229/6",
+        "106105159/26"
+      ],
+      "support": 1.0688492059707642,
+      "weak": false,
+      "elapsedMs": 246.29220899999927
+    },
+    {
+      "query": "Performance of microkernel vs monolithic kernel",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.16666666666666666,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.3562071871080222,
+      "top": [
+        "106106144/4",
+        "106106129/53",
+        "106105220/36"
+      ],
+      "support": 1.1462282844840699,
+      "weak": false,
+      "elapsedMs": 173.81698200000028
+    },
+    {
+      "query": "Why unsafe state not always cause deadlock?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9197207891481876,
+      "top": [
+        "106106144/33",
+        "106107574/52",
+        "106106144/32"
+      ],
+      "support": 1.1882565120855966,
+      "weak": false,
+      "elapsedMs": 182.43685899999946
+    },
+    {
+      "query": "Swap space management during pure demand paging",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6309297535714575,
+      "top": [
+        "106103180/32",
+        "106106144/7",
+        "106106141/14"
+      ],
+      "support": 0.8770665212760399,
+      "weak": true,
+      "elapsedMs": 178.60847599999943
+    },
+    {
+      "query": "Why would anyone want CISC?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6309297535714575,
+      "top": [
+        "106106134/5",
+        "106105163/8",
+        "106106141/9"
+      ],
+      "support": 1.0861818852561478,
+      "weak": false,
+      "elapsedMs": 222.7869640000008
+    },
+    {
+      "query": "How to calculate the number of tag, index and offset bits of different caches?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9747429528567879,
+      "top": [
+        "106103180/32",
+        "106103180/27",
+        "106103206/18"
+      ],
+      "support": 1.2533572912216187,
+      "weak": false,
+      "elapsedMs": 210.75820700000077
+    },
+    {
+      "query": "Link utilization of sliding window protocol",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9060254355346823,
+      "top": [
+        "106105183/15",
+        "106104189/21",
+        "106105183/16"
+      ],
+      "support": 1.1439842482407887,
+      "weak": false,
+      "elapsedMs": 175.14178399999946
+    },
+    {
+      "query": "Why is the throughput (performance) of the Slotted Aloha protocol ≈ 0.36",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8854598815714874,
+      "top": [
+        "117105148/37",
+        "117105148/39",
+        "117105148/35"
+      ],
+      "support": 1.1007458865642548,
+      "weak": false,
+      "elapsedMs": 194.39900000000125
+    },
+    {
+      "query": "How to show that a \"reversed\" regular language is regular",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.5430667908374095,
+      "top": [
+        "106106242/16",
+        "106106242/15",
+        "106106242/11"
+      ],
+      "support": 1.2439634998639426,
+      "weak": false,
+      "elapsedMs": 182.32582600000023
+    },
+    {
+      "query": "Is there a \"natural\" undecidable language?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8529278650606567,
+      "top": [
+        "106106242/41",
+        "106101007/22",
+        "106102576/2"
+      ],
+      "support": 1.208718548218409,
+      "weak": false,
+      "elapsedMs": 195.59031199999845
+    },
+    {
+      "query": "What is the difference between finite automata and finite state machines?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.7328286204777911,
+      "top": [
+        "106101163/19",
+        "106106242/3",
+        "106105165/23"
+      ],
+      "support": 1.5460020960997958,
+      "weak": false,
+      "elapsedMs": 223.01908100000037
+    },
+    {
+      "query": "How to prove that a language is not context-free?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.25,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.48247555939075504,
+      "top": [
+        "106106242/24",
+        "106106242/20",
+        "106106242/39"
+      ],
+      "support": 1.5846609457021752,
+      "weak": false,
+      "elapsedMs": 176.43999199999962
+    },
+    {
+      "query": "Language theoretic comparison of LL and LR grammars",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.1,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.11284514134893527,
+      "top": [
+        "106102576/3",
+        "106102576/1",
+        "106102576/2"
+      ],
+      "support": 0.9019319911797842,
+      "weak": true,
+      "elapsedMs": 180.0901389999999
+    },
+    {
+      "query": "Recursive and recursively enumerable language definition for a layman",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106242/33",
+        "106105192/27",
+        "106105192/26"
+      ],
+      "support": 1.0238791207472482,
+      "weak": false,
+      "elapsedMs": 173.42353000000003
+    },
+    {
+      "query": "Why polynomial time is called \"efficient\"?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6364391809889587,
+      "top": [
+        "106106242/50",
+        "106106242/55",
+        "106106242/52"
+      ],
+      "support": 1.1858390470345814,
+      "weak": false,
+      "elapsedMs": 207.52331199999935
+    },
+    {
+      "query": "Are there NP problems, not in P and not NP Complete?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106131/56",
+        "106106242/57",
+        "106106242/52"
+      ],
+      "support": 1.276650289694468,
+      "weak": false,
+      "elapsedMs": 220.0991789999989
+    },
+    {
+      "query": "Why is linear programming in P but integer programming NP-hard?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.812653045383133,
+      "top": [
+        "106106242/64",
+        "106106242/52",
+        "106106242/53"
+      ],
+      "support": 1.068093051513036,
+      "weak": false,
+      "elapsedMs": 225.73010000000068
+    },
+    {
+      "query": "What is the difference between \"strict schedule\" and \"cascadeless schedule\"?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106104135/37",
+        "106104135/39",
+        "106105229/10"
+      ],
+      "support": 1.2191738784313202,
+      "weak": false,
+      "elapsedMs": 227.72894500000075
+    },
+    {
+      "query": "Time Complexity of Sort-Merge Join",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106104135/22",
+        "106106131/14",
+        "106106127/32"
+      ],
+      "support": 1.1649262507756553,
+      "weak": false,
+      "elapsedMs": 211.04064599999947
+    },
+    {
+      "query": "Difference between the Cartesian product in set theory and in relational algebra",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106104135/3",
+        "106104135/5",
+        "106105175/5"
+      ],
+      "support": 1.0605452259381611,
+      "weak": false,
+      "elapsedMs": 232.36998199999834
+    },
+    {
+      "query": "What exactly is the difference between supervised and unsupervised learning?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6366824387328317,
+      "top": [
+        "106105152/2",
+        "106105152/5",
+        "106106202/8"
+      ],
+      "support": 1.4432075032954967,
+      "weak": false,
+      "elapsedMs": 212.44010700000035
+    },
+    {
+      "query": "Must Neural Networks always converge?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106105152/31",
+        "106106224/37",
+        "106106224/21"
+      ],
+      "support": 1.1236748126338254,
+      "weak": false,
+      "elapsedMs": 191.34765999999945
+    },
+    {
+      "query": "How is the key in a private key encryption protocol exchanged?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6131471927654584,
+      "top": [
+        "106105162/45",
+        "106105084/33",
+        "106106141/36"
+      ],
+      "support": 1.2551649012354325,
+      "weak": false,
+      "elapsedMs": 169.88081700000112
+    },
+    {
+      "query": "Why does Dijkstra's algorithm fail on a negative weighted graphs?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106131/27",
+        "106106131/26",
+        "106106127/58"
+      ],
+      "support": 1.120285669962565,
+      "weak": false,
+      "elapsedMs": 183.16216800000257
+    },
+    {
+      "query": "Is Dijkstra's algorithm just BFS with a priority queue?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9060254355346823,
+      "top": [
+        "106106127/58",
+        "106106131/34",
+        "106106131/20"
+      ],
+      "support": 1.2039982775847118,
+      "weak": false,
+      "elapsedMs": 221.77731100000165
+    },
+    {
+      "query": "Why can't DFS be used to find shortest paths in unweighted graphs?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6052602440527057,
+      "top": [
+        "106106131/21",
+        "106106131/20",
+        "106106131/28"
+      ],
+      "support": 1.009019543727239,
+      "weak": false,
+      "elapsedMs": 287.7250410000015
+    },
+    {
+      "query": "Is the k-clique problem NP-complete?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106242/60",
+        "106106242/57",
+        "106106242/56"
+      ],
+      "support": 1.2527490091347862,
+      "weak": false,
+      "elapsedMs": 219.44618300000002
+    },
+    {
+      "query": "Finding the minimum cut of an undirected graph",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6240505200038379,
+      "top": [
+        "106104170/13",
+        "106104170/15",
+        "106106131/19"
+      ],
+      "support": 1.0059045255184174,
+      "weak": false,
+      "elapsedMs": 189.93259699999908
+    },
+    {
+      "query": "What is dynamic programming about?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9060254355346823,
+      "top": [
+        "106106127/56",
+        "106106143/26",
+        "111105100/58"
+      ],
+      "support": 1.5740065881372816,
+      "weak": false,
+      "elapsedMs": 241.92047900000034
+    },
+    {
+      "query": "How is Dynamic programming different from Brute force",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6509209298071326,
+      "top": [
+        "111105100/58",
+        "106106127/56",
+        "106106143/26"
+      ],
+      "support": 0.9608882980764452,
+      "weak": true,
+      "elapsedMs": 222.77078099999926
+    },
+    {
+      "query": "Dynamic Programming vs Memoization",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106131/45",
+        "106106131/44",
+        "106106131/46"
+      ],
+      "support": 1.1182954013347626,
+      "weak": false,
+      "elapsedMs": 194.87820699999793
+    },
+    {
+      "query": "Matrix chain multiplication and exponentiation",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8772153153380493,
+      "top": [
+        "106106127/57",
+        "111104137/3",
+        "108106151/29"
+      ],
+      "support": 1.1478485961755116,
+      "weak": false,
+      "elapsedMs": 179.86160100000052
+    },
+    {
+      "query": "Variant of the knapsack problem",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106242/63",
+        "111105100/33",
+        "106105162/24"
+      ],
+      "support": 1.2875476329468287,
+      "weak": false,
+      "elapsedMs": 187.7848219999978
+    },
+    {
+      "query": "MOSFET: Why the drain and source are different?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8927537907700456,
+      "top": [
+        "108106181/57",
+        "108108111/12",
+        "108107129/1"
+      ],
+      "support": 1.2233225999762043,
+      "weak": false,
+      "elapsedMs": 217.85407599999962
+    },
+    {
+      "query": "In an NMOS, does current flow from source to drain or vice-versa?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.7899917627398735,
+      "top": [
+        "117106030/21",
+        "108107129/1",
+        "108108111/12"
+      ],
+      "support": 1.0796941618124645,
+      "weak": false,
+      "elapsedMs": 192.09977300000173
+    },
+    {
+      "query": "MOSFET as a voltage controlled resistor",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6509209298071326,
+      "top": [
+        "108106181/66",
+        "108106181/57",
+        "108106181/55"
+      ],
+      "support": 1.1022171750289556,
+      "weak": false,
+      "elapsedMs": 201.39526000000114
+    },
+    {
+      "query": "Why are NAND gates used to make AND gates in computers?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8315546295836225,
+      "top": [
+        "108105132/6",
+        "108101091/58",
+        "108107129/12"
+      ],
+      "support": 1.1437128211136192,
+      "weak": false,
+      "elapsedMs": 214.04575900000054
+    },
+    {
+      "query": "Why are op amps used so frequently in analog electronics?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "108101091/32",
+        "108108111/49",
+        "108101091/35"
+      ],
+      "support": 1.1543202698230743,
+      "weak": false,
+      "elapsedMs": 196.38364400000137
+    },
+    {
+      "query": "What's input bias current in opamps?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8772153153380493,
+      "top": [
+        "108108111/41",
+        "108108111/42",
+        "117106030/53"
+      ],
+      "support": 1.3348069147761135,
+      "weak": false,
+      "elapsedMs": 195.70934800000032
+    },
+    {
+      "query": "How can an FPGA outperform a CPU?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6257049680303419,
+      "top": [
+        "106105159/6",
+        "106103180/7",
+        "106105159/5"
+      ],
+      "support": 0.7828463117281595,
+      "weak": true,
+      "elapsedMs": 197.41472599999906
+    },
+    {
+      "query": "How is ASIC design different from FPGA HDL synthesis?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.7122630665145961,
+      "top": [
+        "106105165/3",
+        "106105165/4",
+        "106105165/5"
+      ],
+      "support": 0.9860268036524455,
+      "weak": false,
+      "elapsedMs": 214.29345900000044
+    },
+    {
+      "query": "FPGA's vs Microcontrollers",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.3065735963827292,
+      "top": [
+        "108105102/23",
+        "108105102/31",
+        "106105193/3"
+      ],
+      "support": 0.936035176118215,
+      "weak": true,
+      "elapsedMs": 173.07167499999923
+    },
+    {
+      "query": "RTL vs HDL? Whats the difference",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.25,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.2640681225725909,
+      "top": [
+        "106105190/2",
+        "106105165/1",
+        "108105102/45"
+      ],
+      "support": 0.8009687513113022,
+      "weak": true,
+      "elapsedMs": 210.29476599999907
+    },
+    {
+      "query": "VHDL vs. Verilog",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6509209298071326,
+      "top": [
+        "106105165/6",
+        "106105159/9",
+        "106105165/12"
+      ],
+      "support": 1.1002099613348644,
+      "weak": false,
+      "elapsedMs": 163.96058999999877
+    },
+    {
+      "query": "Why are inferred latches bad?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0,
+      "first": 0,
+      "top10": 0,
+      "ndcg": 0,
+      "top": [
+        "108101091/62",
+        "108108147/49",
+        "108103157/4"
+      ],
+      "support": 0.8696919625619386,
+      "weak": true,
+      "elapsedMs": 181.2103360000001
+    },
+    {
+      "query": "What's the difference between a microcontroller and a microprocessor?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8194270280062366,
+      "top": [
+        "106105193/3",
+        "108105102/7",
+        "108105102/23"
+      ],
+      "support": 1.25588003032037,
+      "weak": false,
+      "elapsedMs": 180.3537740000029
+    },
+    {
+      "query": "Is a capacitor a high-pass filter or a band-pass filter?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6240505200038379,
+      "top": [
+        "108108111/55",
+        "108108111/54",
+        "108108111/26"
+      ],
+      "support": 1.7920649465837506,
+      "weak": false,
+      "elapsedMs": 174.3329240000021
+    },
+    {
+      "query": "How does current get into a diode?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.16666666666666666,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.21840743681816419,
+      "top": [
+        "108101091/16",
+        "108101091/21",
+        "108101091/13"
+      ],
+      "support": 1.8430766577326878,
+      "weak": false,
+      "elapsedMs": 188.1667269999998
+    },
+    {
+      "query": "Where are the depletion PMOS transistors?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.5,
+      "top": [
+        "108107129/1",
+        "108107129/3",
+        "108108111/13"
+      ],
+      "support": 1.322443424184757,
+      "weak": false,
+      "elapsedMs": 193.06323500000144
+    },
+    {
+      "query": "Why is silicon necessary in making semiconductors?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.23463936301137822,
+      "top": [
+        "108106181/8",
+        "108106181/25",
+        "108106181/1"
+      ],
+      "support": 1.0611273845036826,
+      "weak": false,
+      "elapsedMs": 251.04337400000077
+    },
+    {
+      "query": "Which time-frequency coefficients does the Wavelet transform compute?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.16666666666666666,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.21840743681816419,
+      "top": [
+        "108103174/13",
+        "108103174/14",
+        "106105215/3"
+      ],
+      "support": 1.1917401745180107,
+      "weak": false,
+      "elapsedMs": 236.25252399999954
+    },
+    {
+      "query": "What is the difference between PSD and squared magnitude of frequency spectrum?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6364391809889587,
+      "top": [
+        "108104091/71",
+        "108102120/22",
+        "108104091/73"
+      ],
+      "support": 1.0041572848955789,
+      "weak": false,
+      "elapsedMs": 236.5361899999989
+    },
+    {
+      "query": "What effect does a delay in the time domain have in the frequency domain?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.16666666666666666,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.21840743681816419,
+      "top": [
+        "108106098/36",
+        "108106151/59",
+        "117102062/19"
+      ],
+      "support": 1.3450577741063012,
+      "weak": false,
+      "elapsedMs": 217.5367839999999
+    },
+    {
+      "query": "What is the difference between phase delay and group delay?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "108106151/59",
+        "108106151/60",
+        "108104100/70"
+      ],
+      "support": 1.384844171316602,
+      "weak": false,
+      "elapsedMs": 193.33414400000038
+    },
+    {
+      "query": "Understanding the Matched Filter",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0,
+      "first": 0,
+      "top10": 0,
+      "ndcg": 0,
+      "top": [
+        "108102120/25",
+        "108102120/34",
+        "108102120/4"
+      ],
+      "support": 1.6474097288867375,
+      "weak": false,
+      "elapsedMs": 172.5527809999985
+    },
+    {
+      "query": "What is the true meaning of a minimum phase system?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "108106098/40",
+        "108106098/27",
+        "108106098/41"
+      ],
+      "support": 1.2174150811401379,
+      "weak": false,
+      "elapsedMs": 194.56991800000105
+    },
+    {
+      "query": "What should be considered when selecting a windowing function when smoothing a time series?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0,
+      "first": 0,
+      "top10": 0,
+      "ndcg": 0,
+      "top": [
+        "108103174/13",
+        "108103174/38",
+        "106104189/21"
+      ],
+      "support": 0.8944283326466878,
+      "weak": true,
+      "elapsedMs": 225.15348299999823
+    },
+    {
+      "query": "FIR filter with linear phase, 4 types",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9705437052559006,
+      "top": [
+        "108106151/67",
+        "108106151/66",
+        "108106151/63"
+      ],
+      "support": 1.1354015452444013,
+      "weak": false,
+      "elapsedMs": 206.1811979999984
+    },
+    {
+      "query": "Intuitive interpretation of Laplace transform",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.715696758318853,
+      "top": [
+        "108104100/17",
+        "108104100/18",
+        "108106098/6"
+      ],
+      "support": 1.1005306243896484,
+      "weak": false,
+      "elapsedMs": 188.04120799999873
+    },
+    {
+      "query": "Why eigen values and poles of a system are equivalent?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6509209298071326,
+      "top": [
+        "115104096/27",
+        "108106098/45",
+        "108104100/11"
+      ],
+      "support": 1.1365907528969457,
+      "weak": false,
+      "elapsedMs": 217.73725999999806
+    },
+    {
+      "query": "When is aliasing a good thing?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6309297535714575,
+      "top": [
+        "106103224/28",
+        "108106151/69",
+        "108104091/37"
+      ],
+      "support": 1.4375133183667546,
+      "weak": false,
+      "elapsedMs": 188.772396999997
+    },
+    {
+      "query": "Can we have a Digital Anti Aliasing filter?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.7122630665145961,
+      "top": [
+        "106103224/28",
+        "108106151/69",
+        "108106151/71"
+      ],
+      "support": 1.5572898230944032,
+      "weak": false,
+      "elapsedMs": 169.90049700000236
+    },
+    {
+      "query": "Why does DHCP use UDP and not TCP?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.5249810332008933,
+      "top": [
+        "106105183/23",
+        "106105084/3",
+        "106105183/52"
+      ],
+      "support": 1.0706764459609985,
+      "weak": false,
+      "elapsedMs": 220.4903669999985
+    },
+    {
+      "query": "How NAT / PortForwarding / TCP/IP works?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8772153153380493,
+      "top": [
+        "106105183/29",
+        "106105183/19",
+        "106105084/3"
+      ],
+      "support": 1.043881500760714,
+      "weak": false,
+      "elapsedMs": 183.25932499999908
+    },
+    {
+      "query": "Is a TCP three-way handshake required for an HTTP POST?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106105183/20",
+        "106105183/8",
+        "106105183/23"
+      ],
+      "support": 0.9408705929915111,
+      "weak": true,
+      "elapsedMs": 213.93982099999994
+    },
+    {
+      "query": "Does CIDR really \"do away\" with IP address classes?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8772153153380493,
+      "top": [
+        "106105183/27",
+        "106105084/6",
+        "106105084/8"
+      ],
+      "support": 1.0692683657010398,
+      "weak": false,
+      "elapsedMs": 192.33629999999903
+    },
+    {
+      "query": "RIB vs FIB differences?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106105183/41",
+        "106103224/40",
+        "106106131/45"
+      ],
+      "support": 0.9224659353494644,
+      "weak": true,
+      "elapsedMs": 176.9540420000012
+    },
+    {
+      "query": "What is the advantage of an \"area\" in OSPF configuration?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8315546295836225,
+      "top": [
+        "106105084/7",
+        "106105183/39",
+        "106105161/15"
+      ],
+      "support": 0.8526824166377386,
+      "weak": true,
+      "elapsedMs": 196.93945299999905
+    },
+    {
+      "query": "BGP - how does IGP know the right route?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106105183/40",
+        "106105183/39",
+        "106105084/7"
+      ],
+      "support": 1.1890808244546254,
+      "weak": false,
+      "elapsedMs": 271.44464300000254
+    },
+    {
+      "query": "Why is elliptic curve cryptography not widely used, compared to RSA?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.41618115554873086,
+      "top": [
+        "106105235/7",
+        "106107155/11",
+        "106105162/29"
+      ],
+      "support": 0.8625794947147369,
+      "weak": true,
+      "elapsedMs": 276.78190800000084
+    },
+    {
+      "query": "How are primes generated for RSA?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.48381288316677695,
+      "top": [
+        "106107155/11",
+        "106105235/7",
+        "106107155/13"
+      ],
+      "support": 1.0685233771800995,
+      "weak": false,
+      "elapsedMs": 184.32243999999992
+    },
+    {
+      "query": "Why hash the message before signing it with RSA?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.25,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.2640681225725909,
+      "top": [
+        "106106141/36",
+        "106107155/16",
+        "106105235/40"
+      ],
+      "support": 0.9160583863655726,
+      "weak": true,
+      "elapsedMs": 197.35177000000112
+    },
+    {
+      "query": "What's the fundamental difference between Diffie-Hellman and RSA?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.38685280723454163,
+      "top": [
+        "106107155/11",
+        "106105084/33",
+        "106105162/23"
+      ],
+      "support": 0.9781480232874553,
+      "weak": false,
+      "elapsedMs": 243.59566500000074
+    },
+    {
+      "query": "AES CBC mode or AES CTR mode recommended?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.5249810332008933,
+      "top": [
+        "106105162/21",
+        "106105162/22",
+        "106105162/8"
+      ],
+      "support": 0.7873764882485073,
+      "weak": true,
+      "elapsedMs": 186.38621599999897
+    },
+    {
+      "query": "Why can't we reverse hashes?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.5706417189553201,
+      "top": [
+        "106105084/24",
+        "106106141/36",
+        "106107155/19"
+      ],
+      "support": 1.0913041333357492,
+      "weak": false,
+      "elapsedMs": 193.62010999999984
+    },
+    {
+      "query": "What is the difference between a digest and a hash function?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6511857558395008,
+      "top": [
+        "106107155/16",
+        "106105235/3",
+        "106107155/19"
+      ],
+      "support": 1.5225831245907844,
+      "weak": false,
+      "elapsedMs": 207.34148999999888
+    },
+    {
+      "query": "Why is SHA-1 considered broken?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106105162/43",
+        "106107155/17",
+        "106106141/36"
+      ],
+      "support": 1.0610651274522145,
+      "weak": false,
+      "elapsedMs": 237.01408599999922
+    },
+    {
+      "query": "What is MVC, really?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0,
+      "first": 0,
+      "top10": 0,
+      "ndcg": 0,
+      "top": [
+        "121106013/7",
+        "106105175/9",
+        "121106013/19"
+      ],
+      "support": 1.1669947735192432,
+      "weak": false,
+      "elapsedMs": 287.74127099999896
+    },
+    {
+      "query": "UML class diagram notations: Differences between Association, Aggregation and Composition",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6366824387328317,
+      "top": [
+        "106103237/25",
+        "106105182/36",
+        "106103237/26"
+      ],
+      "support": 1.1430500149726868,
+      "weak": false,
+      "elapsedMs": 297.38964599999963
+    },
+    {
+      "query": "Which UML diagrams are still being widely used?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6131471927654584,
+      "top": [
+        "106103237/25",
+        "106101163/19",
+        "106103237/12"
+      ],
+      "support": 0.9975375036398569,
+      "weak": false,
+      "elapsedMs": 238.45629299999928
+    },
+    {
+      "query": "What should you test with unit tests?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8772153153380493,
+      "top": [
+        "106105182/47",
+        "106103237/36",
+        "106101163/46"
+      ],
+      "support": 1.4410856910882759,
+      "weak": false,
+      "elapsedMs": 179.37431699999797
+    },
+    {
+      "query": "Why does TDD work?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6131471927654584,
+      "top": [
+        "106105182/13",
+        "106101235/6",
+        "106103237/43"
+      ],
+      "support": 1.8341813346770595,
+      "weak": false,
+      "elapsedMs": 165.97622499999852
+    },
+    {
+      "query": "How far should you go with normalization?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0,
+      "first": 0,
+      "top10": 0,
+      "ndcg": 0,
+      "top": [
+        "106105215/46",
+        "106105215/49",
+        "106105215/48"
+      ],
+      "support": 1.3122753961028648,
+      "weak": false,
+      "elapsedMs": 202.14229099999648
+    },
+    {
+      "query": "Explaining 2NF vs 3NF with an example",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106104135/13",
+        "106104135/14",
+        "106106361/10"
+      ],
+      "support": 0.9263767308789077,
+      "weak": true,
+      "elapsedMs": 181.15310099999988
+    },
+    {
+      "query": "What is the Bellman operator in reinforcement learning?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6797310500037655,
+      "top": [
+        "106106202/26",
+        "106106143/19",
+        "106106143/43"
+      ],
+      "support": 1.0070776376659416,
+      "weak": false,
+      "elapsedMs": 177.83836399999927
+    },
+    {
+      "query": "What is the difference between First-Visit Monte-Carlo and Every-Visit Monte-Carlo Policy Evaluation?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106143/27",
+        "106106143/29",
+        "106106202/27"
+      ],
+      "support": 0.9939166108767192,
+      "weak": false,
+      "elapsedMs": 207.14904300000126
+    },
+    {
+      "query": "Why does DQN require two different networks?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106143/45",
+        "108105159/71",
+        "108105159/72"
+      ],
+      "support": 0.933245986700058,
+      "weak": true,
+      "elapsedMs": 253.06092799999897
+    },
+    {
+      "query": "What is the difference between a convolutional neural network and a regular neural network?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6871475159848289,
+      "top": [
+        "106106224/21",
+        "106106224/26",
+        "106106202/39"
+      ],
+      "support": 1.104576120773951,
+      "weak": false,
+      "elapsedMs": 231.0147500000021
+    },
+    {
+      "query": "How is a deep neural network different from other neural networks?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9197207891481876,
+      "top": [
+        "106105152/33",
+        "106105215/19",
+        "106105215/20"
+      ],
+      "support": 1.6531592022256187,
+      "weak": false,
+      "elapsedMs": 193.1773229999999
+    },
+    {
+      "query": "How is BERT different from the original transformer architecture?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106108002/60",
+        "106106224/44",
+        "106106472/13"
+      ],
+      "support": 1.0166856859625886,
+      "weak": false,
+      "elapsedMs": 208.82418099999995
+    },
+    {
+      "query": "What is the intuition behind the attention mechanism?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9674679834891693,
+      "top": [
+        "106106224/41",
+        "106106224/44",
+        "106106472/13"
+      ],
+      "support": 0.9743186434110005,
+      "weak": false,
+      "elapsedMs": 207.9008040000008
+    },
+    {
+      "query": "Why L1 norm for sparse models",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.2,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.23719771276929622,
+      "top": [
+        "106106224/21",
+        "106106472/38",
+        "108103174/29"
+      ],
+      "support": 0.9741670986016591,
+      "weak": false,
+      "elapsedMs": 181.97023500000068
+    },
+    {
+      "query": "What is the difference between linear regression and logistic regression?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106107220/40",
+        "106107220/38",
+        "106105152/23"
+      ],
+      "support": 1.5498182972272239,
+      "weak": false,
+      "elapsedMs": 191.14755399999922
+    },
+    {
+      "query": "Why use gradient descent for linear regression, when a closed-form math solution is available?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.3333333333333333,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.5,
+      "top": [
+        "106106224/20",
+        "106106224/19",
+        "106105152/6"
+      ],
+      "support": 0.964411402742068,
+      "weak": true,
+      "elapsedMs": 214.48847500000193
+    },
+    {
+      "query": "What is the difference in Bayesian estimate and maximum likelihood estimate?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.2,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.4967432029864875,
+      "top": [
+        "106107220/36",
+        "106107220/37",
+        "111104147/43"
+      ],
+      "support": 1.3728396354425108,
+      "weak": false,
+      "elapsedMs": 183.74482299999727
+    },
+    {
+      "query": "What are the values p, d, q, in ARIMA?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0,
+      "first": 0,
+      "top10": 0,
+      "ndcg": 0,
+      "top": [
+        "115104096/37",
+        "115104096/34",
+        "108106181/24"
+      ],
+      "support": 1.3059779332363592,
+      "weak": false,
+      "elapsedMs": 233.9542160000019
+    },
+    {
+      "query": "Why are MA(q) time series models called \"moving averages\"?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106101578/7",
+        "106105238/3",
+        "106106361/42"
+      ],
+      "support": 1.2480251082901028,
+      "weak": false,
+      "elapsedMs": 307.93852900000275
+    },
+    {
+      "query": "Choosing a learning rate",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9197207891481876,
+      "top": [
+        "106106224/20",
+        "106105215/42",
+        "108104049/8"
+      ],
+      "support": 1.5139761179955704,
+      "weak": false,
+      "elapsedMs": 187.3203059999978
+    },
+    {
+      "query": "What is the difference between Gradient Descent and Stochastic Gradient Descent?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.9060254355346823,
+      "top": [
+        "106106224/20",
+        "106105152/35",
+        "106105215/16"
+      ],
+      "support": 1.7135583583081717,
+      "weak": false,
+      "elapsedMs": 188.40277699999933
+    },
+    {
+      "query": "Why mini batch size is better than one single \"batch\" with all training data?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.8503449055347546,
+      "top": [
+        "106105215/16",
+        "106105215/47",
+        "106106224/59"
+      ],
+      "support": 1.1289830207824707,
+      "weak": false,
+      "elapsedMs": 243.9993800000011
+    },
+    {
+      "query": "Why is ReLU used as an activation function?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.32097939710179135,
+      "top": [
+        "106106202/39",
+        "106106224/16",
+        "106105215/46"
+      ],
+      "support": 1.5244503610383828,
+      "weak": false,
+      "elapsedMs": 264.0685639999974
+    },
+    {
+      "query": "Word2Vec vs. Sentence2Vec vs. Doc2Vec",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0,
+      "first": 0,
+      "top10": 0,
+      "ndcg": 0,
+      "top": [
+        "106101007/24",
+        "106101007/29",
+        "106101007/7"
+      ],
+      "support": 0.6451868017514547,
+      "weak": true,
+      "elapsedMs": 165.207150000002
+    },
+    {
+      "query": "K-means: What are some good ways to choose an efficient set of initial centroids?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.38685280723454163,
+      "top": [
+        "106104189/25",
+        "106105152/42",
+        "106105152/45"
+      ],
+      "support": 1.0125814775625865,
+      "weak": false,
+      "elapsedMs": 221.97710899999947
+    },
+    {
+      "query": "How does XSS work?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "106106129/63",
+        "106105084/19",
+        "106106129/58"
+      ],
+      "support": 1.207450230916341,
+      "weak": false,
+      "elapsedMs": 169.22871699999814
+    },
+    {
+      "query": "Difference between XSS and CSRF?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 0.5,
+      "first": 0,
+      "top10": 1,
+      "ndcg": 0.6309297535714575,
+      "top": [
+        "106106129/64",
+        "106106129/63",
+        "106105084/19"
+      ],
+      "support": 0.9680188496907551,
+      "weak": false,
+      "elapsedMs": 216.16561600000568
+    },
+    {
+      "query": "Why are programs written in C and C++ so frequently vulnerable to overflow attacks?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.7039180890341347,
+      "top": [
+        "106106144/39",
+        "106106129/53",
+        "106106144/38"
+      ],
+      "support": 1.043992151816686,
+      "weak": false,
+      "elapsedMs": 223.40768099999696
+    },
+    {
+      "query": "How is printf() in C/C++ a Buffer overflow vulnerability?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6131471927654584,
+      "top": [
+        "106106144/38",
+        "106106144/39",
+        "106106129/53"
+      ],
+      "support": 1.032043029864629,
+      "weak": false,
+      "elapsedMs": 218.30795500000386
+    },
+    {
+      "query": "What's an intuitive way to think about the determinant?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 1,
+      "top": [
+        "111104137/18",
+        "106102067/24",
+        "117106030/1"
+      ],
+      "support": 0.9743571778138478,
+      "weak": false,
+      "elapsedMs": 229.10608499999944
+    },
+    {
+      "query": "What is the importance of eigenvalues/eigenvectors?",
+      "type": "forum",
+      "split": "test",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.6713860725233041,
+      "top": [
+        "111104137/52",
+        "106106179/18",
+        "111104137/53"
+      ],
+      "support": 1.7776619247559455,
+      "weak": false,
+      "elapsedMs": 191.55085800000234
+    },
+    {
+      "query": "Intuitively, what is the difference between Eigendecomposition and Singular Value Decomposition?",
+      "type": "forum",
+      "split": "dev",
+      "mode": "hybrid",
+      "rr": 1,
+      "first": 1,
+      "top10": 1,
+      "ndcg": 0.3936948167222715,
+      "top": [
+        "111104137/66",
+        "108103174/7",
+        "106101007/27"
+      ],
+      "support": 0.9325869232416153,
+      "weak": true,
+      "elapsedMs": 222.83203199999843
+    }
+  ]
+}

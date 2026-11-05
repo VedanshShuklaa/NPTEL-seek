@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { createEmbedder } from "../lib/embedding.ts";
 import { SearchRuntime } from "../lib/search-runtime.ts";
-import { mean, metrics, parseBenchmark, round } from "./benchmark.ts";
+import { mean, metrics, parseBenchmark, parseForumBenchmark, round } from "./benchmark.ts";
 import { writeAtomic } from "./search-artifacts.ts";
 
 const { values: args } = parseArgs({ options: {
@@ -14,6 +14,10 @@ const { values: args } = parseArgs({ options: {
   out: { type: "string", default: "../reports/search-eval.json" },
   "no-questions": { type: "boolean", default: false },
   "no-sparse": { type: "boolean", default: false },
+  source: { type: "string", default: "../data/processed/chunks_en.jsonl" },
+  search: { type: "string", default: "public/search" },
+  "partial-gold": { type: "boolean", default: false },
+  forum: { type: "boolean", default: false },
 } });
 if (!["dev", "test", "all"].includes(args.split!)) throw new Error("--split must be dev, test or all");
 
@@ -23,19 +27,31 @@ function auroc(positive: number[], negative: number[]) {
   return positive.length && negative.length ? wins / (positive.length * negative.length) : null;
 }
 
-const queries = parseBenchmark(await readFile(resolve("eval/benchmark.txt"), "utf8"));
+const queries = args.forum
+  ? parseForumBenchmark(await readFile(resolve("eval/benchmark-forum.jsonl"), "utf8"))
+  : parseBenchmark(await readFile(resolve("eval/benchmark.txt"), "utf8"));
 const known = new Set<string>();
-for (const line of (await readFile(resolve("../data/processed/chunks_en.jsonl"), "utf8")).split("\n")) {
+for (const line of (await readFile(resolve(args.source!), "utf8")).split("\n")) {
   if (line) { const row = JSON.parse(line); known.add(`${row.course_id}/${row.lesson_id}`); }
 }
-for (const query of queries) for (const id of query.gold) if (!known.has(id)) throw new Error(`Unknown gold lecture ${id} for "${query.query}"`);
-const selected = queries.filter(query => args.split === "all" || query.split === args.split);
+// A corpus without some benchmark courses keeps the queries it can still answer. Gold it no longer holds
+// is removed, and a query left with none is skipped: it is not out of scope, its course is just absent.
+let skipped = 0;
+const inCorpus = queries.filter(query => {
+  const missing = [...query.gold].filter(id => !known.has(id));
+  if (missing.length && !args["partial-gold"]) throw new Error(`Unknown gold lecture ${missing[0]} for "${query.query}"`);
+  for (const id of missing) query.gold.delete(id);
+  if (missing.length && !query.gold.size) { skipped++; return false; }
+  return true;
+});
+if (skipped) console.log(`Skipped ${skipped}/${queries.length} queries whose gold courses are not in this corpus`);
+const selected = inCorpus.filter(query => args.split === "all" || query.split === args.split);
 
 let encoder: Awaited<ReturnType<typeof createEmbedder>> | undefined;
 const runtime = new SearchRuntime(async url => {
   if (args["no-questions"] && String(url).endsWith("questions-manifest.json")) return new Response("missing", {status: 404});
   if (args["no-sparse"] && String(url).endsWith("sparse-manifest.json")) return new Response("missing", {status: 404});
-  try { return new Response(await readFile(join(resolve("public/search"), String(url).split("/").at(-1)!))); }
+  try { return new Response(await readFile(join(resolve(args.search!), String(url).split("/").at(-1)!))); }
   catch (error) { if (error instanceof Error && "code" in error && error.code === "ENOENT") return new Response("missing", {status: 404}); throw error; }
 }, () => {}, async () => encoder ??= await createEmbedder({ device: "cpu", cacheDir: resolve(".cache/models"), localFilesOnly: true }));
 
@@ -56,7 +72,7 @@ try {
 function summarize(subset: Row[]) {
   const answerable = subset.filter(row => row.type !== "oos");
   const by = (items: Row[]) => ({ n: items.length, mrr: round(mean(items.map(r => r.rr))), first: round(mean(items.map(r => r.first))), top10: round(mean(items.map(r => r.top10))), ndcg: round(mean(items.map(r => r.ndcg))) });
-  const types = Object.fromEntries(["exact", "para", "acro", "typo", "var", "stop"].map(type => [type, by(answerable.filter(r => r.type === type))]));
+  const types = Object.fromEntries(["exact", "para", "acro", "typo", "var", "stop", "forum"].map(type => [type, by(answerable.filter(r => r.type === type))]));
   const groups = new Map<string, Row[]>();
   for (const row of answerable) {
     const group = queries.find(query => query.query === row.query)!.group;
