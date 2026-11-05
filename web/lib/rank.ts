@@ -69,12 +69,13 @@ export function catalog(index: KeywordIndex, meta: SearchMeta): Catalog {
 
 const idf = (count: number, df: number) => Math.log(1 + (count - df + 0.5) / (df + 0.5));
 
+/** NaN marks a row with no vector (a keyword-only course); it counts for nothing here. */
 function standardize(values: Float32Array): (value: number) => number {
-  let mean = 0, variance = 0;
-  for (const value of values) mean += value;
-  mean /= values.length || 1;
-  for (const value of values) variance += (value - mean) ** 2;
-  const deviation = Math.sqrt(variance / (values.length || 1)) || 1;
+  let mean = 0, variance = 0, count = 0;
+  for (const value of values) if (value === value) { mean += value; count++; }
+  mean /= count || 1;
+  for (const value of values) if (value === value) variance += (value - mean) ** 2;
+  const deviation = Math.sqrt(variance / (count || 1)) || 1;
   return value => (value - mean) / deviation;
 }
 
@@ -128,7 +129,8 @@ export function rankLectures(catalog: Catalog, variants: Variant[], semantic?: S
   const passageZ = semantic ? standardize(semantic.passages) : null;
   const titleZ = semantic ? standardize(semantic.titles) : null;
   // A similarity earns credit only once it stands two deviations above this query's corpus average.
-  const lift = (z: number) => Math.max(0, z - W.z0) / 10;
+  // Written so a NaN, a row with no vector, earns nothing.
+  const lift = (z: number) => z > W.z0 ? (z - W.z0) / 10 : 0;
   // Credit a question earned goes to its anchor too, so its lecture opens at a real, related caption.
   const anchorCredit = new Map<number, number>();
   const windowScore = (id: number) => text[id] + (passageZ ? W.cos * lift(passageZ(semantic!.passages[id])) : 0) + (anchorCredit.get(id) ?? 0);
@@ -151,7 +153,9 @@ export function rankLectures(catalog: Catalog, variants: Variant[], semantic?: S
     let lectureSupport = top3;
     if (semantic) {
       score += W.cos * lift(passageZ!(cosMax)) + W.titleCos * lift(titleZ!(semantic.titles[l]));
-      lectureSupport += [ca, cb, cc].map(value => Number.isFinite(value) ? value : 0).reduce((sum, value) => sum + value, 0) / 3;
+      // A lecture with no vectors can only show words, so it is held to the keyword threshold.
+      if (ca === -Infinity) lectureSupport *= WEAK_SUPPORT.hybrid / WEAK_SUPPORT.keyword;
+      else lectureSupport += [ca, cb, cc].map(value => Number.isFinite(value) ? value : 0).reduce((sum, value) => sum + value, 0) / 3;
     }
     scores[l] = score;
     support = Math.max(support, lectureSupport);

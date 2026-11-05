@@ -15,15 +15,22 @@ export function embeddingText(text: string, query: boolean): string {
   return query ? EMBEDDING_CONFIG.queryPrefix + text : text;
 }
 
-export async function browserDevice(gpu?: {requestAdapter(): Promise<unknown>}): Promise<"wasm" | "webgpu"> {
-  try { return await gpu?.requestAdapter() ? "webgpu" : "wasm"; }
-  catch { return "wasm"; }
+/**
+ * The plain CPU build of ONNX Runtime Web, from the same release as the bundled JavaScript. Transformers.js
+ * otherwise loads the asyncify build, which is twice the download and three times slower per query. Both
+ * gave bit-identical embeddings; the plain build has no WebGPU, which one short query does not need.
+ */
+export function plainWasmPaths(version: string) {
+  const base = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${version}/dist/ort-wasm-simd-threaded`;
+  return { mjs: `${base}.mjs`, wasm: `${base}.wasm` };
 }
 
-export async function createEmbedder(options: { device?: "cpu" | "wasm" | "webgpu"; cacheDir?: string; localFilesOnly?: boolean } = {}) {
+export async function createEmbedder(options: { device?: "cpu" | "wasm"; cacheDir?: string; localFilesOnly?: boolean } = {}) {
   const { pipeline, env } = await import("@huggingface/transformers");
   if (options.cacheDir) env.cacheDir = options.cacheDir;
   if (env.backends.onnx.wasm) env.backends.onnx.wasm.numThreads = 1;
+  const version = env.backends.onnx.versions?.web;
+  if ((options.device ?? "wasm") === "wasm" && env.backends.onnx.wasm && version) env.backends.onnx.wasm.wasmPaths = plainWasmPaths(version);
   if (options.localFilesOnly && !options.cacheDir) throw new Error("Offline model loading requires an absolute cache directory");
   // v4's tokenizer discovery probes the Hub even with local_files_only. Loading the
   // revision's absolute cache directory keeps offline discovery on the filesystem.
@@ -35,12 +42,7 @@ export async function createEmbedder(options: { device?: "cpu" | "wasm" | "webgp
     dtype: EMBEDDING_CONFIG.dtype,
     device: options.device ?? "wasm",
     local_files_only: options.localFilesOnly ?? false,
-    session_options: {
-      intraOpNumThreads: 4, interOpNumThreads: 1,
-      // Keep fallback inside one ORT initialization: Transformers.js serializes
-      // initialization promises, so a rejected GPU session poisons later retries.
-      ...(options.device === "webgpu" ? {executionProviders: ["webgpu", "wasm"]} : {}),
-    },
+    session_options: { intraOpNumThreads: 4, interOpNumThreads: 1 },
   });
   let disposed = false;
   return {

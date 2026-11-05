@@ -16,6 +16,12 @@ scope.onmessage = async (event: MessageEvent<
       scope.postMessage({type: "ready", ...await ready as object});
     } else if (message.type === "search") {
       await ready;
+      // Hybrid data can take a while on a slow link. Answer with keyword results at once, then replace
+      // them under the same ID. The final ranking is the same as if the search had waited.
+      if (message.mode === "hybrid" && runtime.semanticPending) {
+        const quick = await runtime.search(message.query, "keyword", message.options);
+        scope.postMessage({type: "results", id: message.id, ...quick, upgrading: true});
+      }
       const result = await runtime.search(message.query, message.mode, message.options);
       scope.postMessage({type: "results", id: message.id, ...result});
     }

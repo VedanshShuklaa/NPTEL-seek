@@ -432,6 +432,13 @@
    ]
   },
   {
+   "code": "CSL433-extra",
+   "name": "Natural Language Processing",
+   "tier": "elective",
+   "main": "106105158",
+   "backups": []
+  },
+  {
    "code": "CSL436",
    "name": "Data Mining and Warehousing",
    "tier": "core",

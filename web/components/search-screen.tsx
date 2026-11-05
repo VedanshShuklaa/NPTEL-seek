@@ -9,7 +9,8 @@ import { readSearchState, searchQueryString } from "../lib/url-state.ts";
 import { ThemeToggle } from "./theme-toggle.tsx";
 
 type SearchRequest = { type: "search"; id: number; query: string; mode: SearchMode; options: QueryOptions };
-type SearchResponse = RuntimeResponse & { type: "results"; id: number };
+/** `upgrading`: keyword results shown while hybrid data loads; a hybrid reply with the same ID replaces them. */
+type SearchResponse = RuntimeResponse & { type: "results"; id: number; upgrading?: boolean };
 type Course = { id: string; title: string };
 type Corpus = { documents: number; lectures: number; denseAvailable: boolean; courses?: Course[]; coverage?: {sampledCourses:number;searchableCourses:number;metadataOnlyLectures:number} };
 type WorkerResponse =
@@ -199,7 +200,8 @@ export function SearchScreen() {
         fail("The search engine could not finish loading. Check your connection and try again.");
       };
       worker.onmessageerror = () => fail("The search engine returned an unreadable response. Please retry.");
-      worker.postMessage({ type: "init", basePath: process.env.NEXT_PUBLIC_BASE_PATH || "" });
+      // The index can live on another host; it is served there under /search/ with CORS allowed.
+      worker.postMessage({ type: "init", basePath: process.env.NEXT_PUBLIC_SEARCH_DATA_URL || process.env.NEXT_PUBLIC_BASE_PATH || "" });
     } catch {
       fail("The search engine could not start in this browser. Please retry or use another browser.");
     }
@@ -482,6 +484,7 @@ export function SearchScreen() {
           <div className="entry-body">
             {error && <div className="error-state" role="alert"><h3>Search couldn’t load</h3><p>Check your connection, then try again.</p><button type="button" className="retry-button" onClick={() => search(query,true)}>Retry search</button></div>}
             {response?.notice && response.results.length > 0 && !working && !error && <p className="search-notice">Hybrid search couldn’t load, so these are keyword matches.</p>}
+            {response?.upgrading && !working && !error && <p className="search-notice" role="status">Showing keyword matches while Hybrid search loads. They will update on their own.</p>}
 
             {response && weak && !working && !error && lectureSuggestions}
             {response && weak && !working && !error && <p className="search-notice weak-notice">Closest matches only: the transcripts may not cover “{response.query}” directly.</p>}

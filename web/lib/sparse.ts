@@ -13,44 +13,74 @@ export type SparseIndex = {
   starts: Uint32Array; lecture: Uint16Array; offset: Uint16Array; weight: Uint8Array;
 };
 
-/** Layout: Uint32 start per vocabulary entry plus one, then per posting Uint16 lecture, Uint16 passage offset, Uint8 weight. */
+/** Weight steps per posting. On the dev split 15 steps ranked as well as 255, and gzip shrinks them far better. */
+const WEIGHT_LEVELS = 15;
+
+function pushVarint(output: number[], value: number) {
+  while (value >= 128) { output.push((value & 127) | 128); value >>>= 7; }
+  output.push(value);
+}
+
+/**
+ * Layout, varints unless noted: postings per vocabulary entry; then per posting, in token and lecture order, the
+ * lecture's distance from the previous one in that token; then its passage offset; then one byte per posting, its weight step.
+ */
 export function encodeSparse(rows: readonly SparseRow[], vocabulary: string[], idf: readonly number[]): { meta: SparseMeta; bytes: Uint8Array } {
   const sorted = [...rows].sort((a, b) => a.token - b.token || a.lecture - b.lecture);
   let largest = 0;
   for (const row of sorted) if (row.weight > largest) largest = row.weight;
-  const scale = largest / 255 || 1;
-  const size = vocabulary.length, count = sorted.length, head = (size + 1) * 4;
-  const bytes = new Uint8Array(head + count * 5), view = new DataView(bytes.buffer);
-  const starts = new Uint32Array(size + 1);
+  const scale = largest / WEIGHT_LEVELS || 1;
+  const size = vocabulary.length, counts = new Uint32Array(size);
   for (const row of sorted) {
     if (row.token >= size) throw new Error("Sparse token outside the vocabulary");
-    starts[row.token + 1]++;
+    counts[row.token]++;
   }
-  for (let token = 0; token < size; token++) starts[token + 1] += starts[token];
-  starts.forEach((start, token) => view.setUint32(token * 4, start, true));
-  sorted.forEach((row, i) => {
-    view.setUint16(head + i * 2, row.lecture, true);
-    view.setUint16(head + count * 2 + i * 2, row.offset, true);
-    bytes[head + count * 4 + i] = Math.round(row.weight / scale);
-  });
-  return { meta: { vocabulary, idf: [...idf], scale, count }, bytes };
+  const output: number[] = [];
+  for (const count of counts) pushVarint(output, count);
+  let previous = -1, last = 0;
+  for (const row of sorted) {
+    if (row.token !== previous) { previous = row.token; last = 0; }
+    pushVarint(output, row.lecture - last);
+    last = row.lecture;
+  }
+  for (const row of sorted) pushVarint(output, row.offset);
+  // A posting never rounds to nothing: it was chosen as one of the lecture's strongest tokens.
+  for (const row of sorted) output.push(Math.max(1, Math.round(row.weight / scale)));
+  return { meta: { vocabulary, idf: [...idf], scale, count: sorted.length }, bytes: Uint8Array.from(output) };
 }
 
 export function decodeSparse(meta: SparseMeta, bytes: Uint8Array, lectures: readonly { first: number; windows: number }[]): SparseIndex {
-  const size = meta.vocabulary.length, count = meta.count, head = (size + 1) * 4;
-  if (meta.idf.length !== size || bytes.length !== head + count * 5) throw new Error("Sparse index size integrity failed");
-  const starts = new Uint32Array(bytes.slice(0, head).buffer);
-  const lecture = new Uint16Array(bytes.slice(head, head + count * 2).buffer);
-  const offset = new Uint16Array(bytes.slice(head + count * 2, head + count * 4).buffer);
+  const size = meta.vocabulary.length, count = meta.count;
+  if (meta.idf.length !== size) throw new Error("Sparse index size integrity failed");
+  let at = 0;
+  const read = () => {
+    let value = 0, shift = 0, byte: number;
+    do {
+      if (at >= bytes.length) throw new Error("Sparse index size integrity failed");
+      byte = bytes[at++];
+      value += (byte & 127) * 2 ** shift;
+      shift += 7;
+    } while (byte >= 128);
+    return value;
+  };
+  const starts = new Uint32Array(size + 1);
+  for (let token = 0; token < size; token++) starts[token + 1] = starts[token] + read();
   if (starts[size] !== count) throw new Error("Sparse index count integrity failed");
+  const lecture = new Uint16Array(count), offset = new Uint16Array(count);
+  for (let token = 0; token < size; token++) {
+    let last = 0;
+    for (let i = starts[token]; i < starts[token + 1]; i++) lecture[i] = last += read();
+  }
   for (let i = 0; i < count; i++) {
+    offset[i] = read();
     const owner = lectures[lecture[i]];
     if (!owner) throw new Error("Sparse lecture integrity failed");
     if (offset[i] >= owner.windows) throw new Error("Sparse passage offset integrity failed");
   }
+  if (bytes.length - at !== count) throw new Error("Sparse index size integrity failed");
   return {
     vocab: new Map(meta.vocabulary.map((word, id) => [word, id])), idf: Float32Array.from(meta.idf), scale: meta.scale,
-    starts, lecture, offset, weight: bytes.subarray(head + count * 4),
+    starts, lecture, offset, weight: bytes.subarray(at),
   };
 }
 

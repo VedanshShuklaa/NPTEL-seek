@@ -128,6 +128,12 @@ def _parse_track(body: bytes, ext: str) -> list[Cue]:
     return parse_json3(body)
 
 
+def _mostly_non_latin(cues: list[Cue]) -> bool:
+    """Across the 6,995 Goal 1 lectures this share is over 50% or under 20%, nothing between."""
+    letters = [char for cue in cues for char in cue.text if char.isalpha()]
+    return sum(ord(char) > 0x2FF for char in letters) > 0.2 * len(letters)
+
+
 def _human_track(info: dict[str, Any]) -> dict[str, Any] | None:
     """An English track someone uploaded, named ``en``, ``en-IN`` or ``en-<id>``."""
     tracks = info.get("subtitles") or {}
@@ -180,8 +186,12 @@ class VideoTracks:
         return cues
 
     def human(self) -> list[Cue]:
-        """A human-uploaded English track, with no further questions. Empty when there is none."""
-        return self._read(_human_track(self._info))
+        """A human-uploaded English track. Empty when there is none, or when it is not in English.
+
+        Some tracks named ``en`` hold Gujarati, Hindi, Tamil, Kannada or Telugu translations.
+        """
+        cues = self._read(_human_track(self._info))
+        return [] if _mostly_non_latin(cues) else cues
 
     def auto(self) -> list[Cue]:
         """Speech recognition's English. Raises ``NotEnglish`` rather than store a translation."""

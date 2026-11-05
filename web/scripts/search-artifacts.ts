@@ -11,12 +11,15 @@ export const MAX_SHARD_BYTES = 25 * 1024 * 1024;
 export type Passage = {
   id: string; lang: string; course_id: string; lesson_id: number | string; course_title: string | null;
   title: string; youtube_id: string; start_s: number; end_s: number; text: string;
+  /** Goal 1 only: core courses get full search, electives keyword only. */
+  tier?: string;
 };
 /**
  * `bytes` and `sha256` describe the stored file. A gzip shard also records its decoded
  * `size`; it is stored as `.bin` so no host adds or strips a Content-Encoding.
  */
 export type Shard = { file: string; bytes: number; sha256: string; start: number; count: number; encoding?: "gzip"; size?: number };
+export type Range = { start: number; count: number };
 export type Manifest = {
   version: 2; fingerprint: string; documents: number; lectures: number; averageLength: number; attribution: string;
   meta: Shard; index: Shard;
@@ -27,6 +30,10 @@ export type Manifest = {
 export type DenseManifest = {
   version: 3; fingerprint: string; documents: number; lectures: number; dimensions: number;
   format: "int4"; range: Int4Range; config: typeof EMBEDDING_CONFIG; shards: Shard[]; titles: Shard;
+  /** Passage ranges that have vectors, in order. Absent means every passage. Shard rows count covered passages only. */
+  covered?: Range[];
+  /** The same for title vectors, by lecture slot. */
+  coveredLectures?: Range[];
 };
 
 /** Optional generated-question shards: ranking signal only, so no question text is stored. */
@@ -37,7 +44,7 @@ export type QuestionManifest = {
   meta: Shard; index: Shard; vectors: Shard;
 };
 export type SparseManifest = {
-  version: 1; fingerprint: string; lectures: number; input: string; pooling: "max" | "top3"; topK: number; postings: number;
+  version: 2; fingerprint: string; lectures: number; input: string; pooling: "max" | "top3"; topK: number; postings: number;
   model: string; revision: string; meta: Shard; index: Shard;
 };
 

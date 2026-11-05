@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { EMBEDDING_CONFIG, embeddingText, browserDevice } from "../lib/embedding.ts";
+import { EMBEDDING_CONFIG, embeddingText, plainWasmPaths } from "../lib/embedding.ts";
 import { openCache, readBatch, saveBatch } from "../scripts/embedding-cache.ts";
 
 test("passages stay unprefixed while retrieval queries use the BGE instruction", () => {
@@ -33,9 +33,9 @@ test("embedding cache resumes verified batches and rejects stale identities or d
   } finally { await rm(folder, { recursive: true, force: true }); }
 });
 
-test("browser without a usable GPU adapter selects WASM before model initialization", async () => {
-  assert.equal(await browserDevice(), "wasm");
-  assert.equal(await browserDevice({requestAdapter:async()=>null}), "wasm");
-  assert.equal(await browserDevice({requestAdapter:async()=>{throw new Error("unavailable");}}), "wasm");
-  assert.equal(await browserDevice({requestAdapter:async()=>({})}), "webgpu");
+test("browsers load the plain ONNX Runtime build of the bundled release", () => {
+  const paths = plainWasmPaths("1.31.0-dev.20260914-8d85527a0");
+  assert.equal(paths.wasm, "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.wasm");
+  assert.equal(paths.mjs, "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.mjs");
+  assert.doesNotMatch(paths.wasm + paths.mjs, /asyncify|jsep|jspi/);
 });

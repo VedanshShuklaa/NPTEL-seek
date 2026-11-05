@@ -35,6 +35,17 @@ test("Indian syllabus short forms expand to subject names, plural forms included
   assert.ok(planQuery("DIP").interpretations[0].alternatives.includes("dependency inversion principle"));
 });
 
+test("short forms added for the full collection expand, and plain words stay untouched", () => {
+  const meaning = (query: string) => planQuery(query).interpretations.map(item => item.meaning);
+  assert.deepEqual(meaning("AVL"), ["avl balanced search tree"]);
+  assert.deepEqual(meaning("dns"), ["domain name system"]);
+  assert.deepEqual(meaning("BCNF decomposition"), ["boyce codd normal form"]);
+  assert.deepEqual(meaning("SJF"), ["shortest job first cpu scheduling"]);
+  assert.ok(planQuery("PCB").interpretations[0].alternatives.includes("printed circuit board"));
+  assert.ok(planQuery("MAC").interpretations[0].alternatives.includes("message authentication code"));
+  for (const word of ["and", "get", "map", "arm", "post", "add"]) assert.deepEqual(meaning(word), [], word);
+});
+
 test("question wording is stripped around the topic but never to nothing", () => {
   assert.equal(stripQuestion("what is a binary search tree?"), "binary search tree");
   assert.equal(stripQuestion("how does quicksort work"), "quicksort");
