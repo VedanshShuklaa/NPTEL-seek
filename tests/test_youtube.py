@@ -262,6 +262,15 @@ def test_human_track_ignores_the_language_tag():
     assert client.tracks("abc").human()
 
 
+def test_human_track_named_en_but_written_in_another_script_is_ignored():
+    """Seen on SbwYmk18tJo: a track named ``en`` holding a Gujarati translation."""
+    body = "WEBVTT\n\n00:01.000 --> 00:02.500\nઆપણે સ્યુડોરેન્ડમ સિક્વન્સ (Pseudorandom)\n".encode()
+    info = english_info(tracks=(), human=("en",))
+    info["subtitles"]["en"] = [{"ext": "vtt", "url": "https://yt/en.vtt"}]
+    client, _ = youtube(info=info, body=body)
+    assert client.tracks("abc").human() == []
+
+
 def test_one_request_serves_both_human_and_auto():
     client, made = youtube(info=english_info(), body=CAPTION_BODY)
     tracks = client.tracks("abc")
