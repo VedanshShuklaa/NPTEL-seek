@@ -1,15 +1,18 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
+import { parseArgs } from "node:util";
 import { SearchRuntime } from "../lib/search-runtime.ts";
 import { createEmbedder } from "../lib/embedding.ts";
 import type { QueryOptions } from "../lib/query.ts";
 import { writeAtomic } from "./search-artifacts.ts";
 
+const { values: args } = parseArgs({ options: { search: { type: "string", default: "public/search" } } });
+
 // Real-corpus acceptance cases from the reported failures and the ranker v2 design.
 let encoder: Awaited<ReturnType<typeof createEmbedder>> | undefined;
 const runtime = new SearchRuntime(async url => {
-  try { return new Response(await readFile(join(resolve("public/search"), String(url).split("/").at(-1)!))); }
+  try { return new Response(await readFile(join(resolve(args.search!), String(url).split("/").at(-1)!))); }
   catch (error) { if (error instanceof Error && "code" in error && error.code === "ENOENT") return new Response("missing", {status: 404}); throw error; }
 }, () => {}, async () => encoder ??= await createEmbedder({device: "cpu", cacheDir: resolve(".cache/models"), localFilesOnly: true}));
 try {
