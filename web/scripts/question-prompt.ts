@@ -11,6 +11,8 @@ import type { Passage } from "./search-artifacts.ts";
 export const PROMPT_VERSION = "q2";
 export const IDEAS_PER_LECTURE = 5;
 export const MAX_EXCERPT_CHARS = 5200;
+/** Longer text is a pasted course advert, not this lecture's topics. In one course it overflowed the model's context. */
+export const MAX_CONCEPT_CHARS = 1000;
 const MAX_EXCERPTS = 6;
 const MIN_WORDS = 3, MAX_WORDS = 20;
 /** Share of a window's terms it may repeat from a window already chosen. */
@@ -64,7 +66,7 @@ export function lectureInputs(rows: readonly Passage[], concepts: ReadonlyMap<st
       key, course: fixText(first.course_title ?? ""), title: cleanTitle(first.title) || fixText(first.title),
       excerpts: selectPassages(windows, idf).map(row => row.text.replace(/\s+/g, " ").trim()),
     };
-    if (listed) input.concepts = listed;
+    if (listed && listed.length <= MAX_CONCEPT_CHARS) input.concepts = listed;
     return input;
   });
 }

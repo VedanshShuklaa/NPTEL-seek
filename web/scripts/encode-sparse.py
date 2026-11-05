@@ -46,6 +46,12 @@ HAND_CASES = [
 ]
 
 
+def root_folder(path: Path) -> None:
+    """A corpus gets its own root, because encoding overwrites what the root held."""
+    global ROOT
+    ROOT = path
+
+
 def tokenizer():
     return AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
 
@@ -203,7 +209,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["golden", "encode"])
     parser.add_argument("--input", choices=["passage", "titled"])
+    parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
+    root_folder(args.root)
     if args.command == "golden":
         golden()
     else:

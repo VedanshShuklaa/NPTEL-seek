@@ -16,12 +16,16 @@ const { values: args } = parseArgs({ options: {
   source: { type: "string", default: "../data/processed/chunks_en.jsonl" },
   cache: { type: "string", default: "../data/search-embeddings" },
   "batch-size": { type: "string", default: "32" },
+  tier: { type: "string" },
 } });
 if (!args.folder) throw new Error("--folder is required");
 const folder = resolve(args.folder), batchSize = Number(args["batch-size"]), dimensions = EMBEDDING_CONFIG.dimensions;
 
-const rows = prepareCorpus(await readPassages(resolve(args.source!))).rows;
-const hash = fingerprint(rows);
+const corpus = prepareCorpus(await readPassages(resolve(args.source!))).rows;
+// With a tier, vectors and ranks cover that tier only; anchors still point into the whole corpus.
+const rows = args.tier ? corpus.filter(row => row.tier === args.tier) : corpus;
+const corpusIds = new Map(corpus.map((row, id) => [row.id, id]));
+const hash = fingerprint(corpus);
 const lectures = new Map<string, { first: number; windows: number; title: string }>();
 rows.forEach((row, id) => {
   const key = lectureKey(row), lecture = lectures.get(key);
@@ -43,10 +47,10 @@ const missing = [...lectures.keys()].filter(key => !generated.has(key)).length;
 console.log(`${texts.length} questions from ${lectures.size - missing}/${lectures.size} lectures; ${missing} lectures have none; ${failures} failed lines`);
 
 // The passage export must be the build of this exact corpus, as in publish-current.ts.
-const identity = { fingerprint: hash, documents: rows.length, config: EMBEDDING_CONFIG, batchSize: 16 };
+const identity = { fingerprint: fingerprint(rows), documents: rows.length, config: EMBEDDING_CONFIG, batchSize: 16 };
 const exportFolder = resolve(args.cache!, sha256(JSON.stringify(identity)).slice(0, 24), "export");
 const build = JSON.parse(await readFile(join(exportFolder, "dense-manifest.json"), "utf8"));
-if (build.fingerprint !== hash) throw new Error("Passage embeddings do not match the corpus");
+if (build.fingerprint !== identity.fingerprint) throw new Error("Passage embeddings do not match the corpus");
 const passages = new Float32Array(rows.length * dimensions);
 let at = 0;
 for (const shard of build.formats.find((item: { format: string }) => item.format === "fp32").shards) {
@@ -79,7 +83,7 @@ try {
     const { first, windows } = lectures.get(item.lecture)!;
     const { rank, anchor } = ownRank(forms.query.subarray(i * dimensions, (i + 1) * dimensions), passages, dimensions, first, windows);
     if (i && i % 2000 === 0) console.log(`Filter pass ${i}/${texts.length}, ${((performance.now() - started) / 1000).toFixed(0)} s`);
-    return { lecture: item.lecture, text: item.text, rank, anchor };
+    return { lecture: item.lecture, text: item.text, rank, anchor: corpusIds.get(rows[anchor].id)! };
   });
   const generator = JSON.parse(await readFile(join(folder, "identity.json"), "utf8"));
   await writeAtomic(join(output, "questions.json"), JSON.stringify({ fingerprint: hash, generator: { model: generator.model, prompt: generator.prompt }, questions }));

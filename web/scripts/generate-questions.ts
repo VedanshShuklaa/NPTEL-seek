@@ -17,6 +17,7 @@ const { values: args } = parseArgs({ options: {
   model: { type: "string", default: "qwen3:4b-instruct-2507-q4_K_M" },
   host: { type: "string", default: "http://127.0.0.1:11434" },
   limit: { type: "string" },
+  tier: { type: "string" },
   parallel: { type: "string", default: "1" },
 } });
 const parallel = Number(args.parallel);
@@ -31,7 +32,8 @@ for (const line of (await readFile(resolve(args.lessons!), "utf8")).split("\n"))
   const lesson = JSON.parse(line) as { course_id: string; lesson_id: number | string; concepts_covered?: string | null };
   if (lesson.concepts_covered) concepts.set(`${lesson.course_id}/${lesson.lesson_id}`, lesson.concepts_covered);
 }
-const all = lectureInputs(prepareCorpus(await readPassages(resolve(args.source!))).rows, concepts);
+const prepared = prepareCorpus(await readPassages(resolve(args.source!))).rows;
+const all = lectureInputs(args.tier ? prepared.filter(row => row.tier === args.tier) : prepared, concepts);
 const chosen = args.limit ? new Set(sampleByHash(all.map(input => input.key), Number(args.limit))) : null;
 const inputs = chosen ? all.filter(input => chosen.has(input.key)) : all;
 
@@ -62,6 +64,8 @@ async function generate(input: LectureInput, attempt: number) {
     messages: [{ role: "user", content: buildPrompt(input) }],
     options: { ...OPTIONS, seed: seed(input, attempt) },
   }) });
+  // A 400 is about this one prompt, so the lecture is recorded as failed and the run goes on; a rerun retries it.
+  if (response.status === 400) return { message: { content: `rejected: ${await response.text()}` } } as { message: { content: string }; prompt_eval_count?: number; eval_count?: number; total_duration?: number; done_reason?: string };
   if (!response.ok) throw new Error(`Ollama returned ${response.status}: ${await response.text()}`);
   return await response.json() as { message: { content: string }; prompt_eval_count?: number; eval_count?: number; total_duration?: number; done_reason?: string };
 }

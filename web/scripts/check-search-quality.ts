@@ -14,13 +14,14 @@ const runtime = new SearchRuntime(async url => {
 }, () => {}, async () => encoder ??= await createEmbedder({device: "cpu", cacheDir: resolve(".cache/models"), localFilesOnly: true}));
 try {
   const ready = await runtime.initialize("");
-  const cases: {query: string; options?: QueryOptions; expect: "binary" | "skew" | "metadata" | "none"}[] = [
+  const cases: {query: string; options?: QueryOptions; expect: "binary" | "skew" | "transcript" | "avl" | "none"}[] = [
     {query: "BST", expect: "binary"}, {query: "bst", expect: "binary"}, {query: "Bst", expect: "binary"},
     {query: "binary search tree", expect: "binary"}, {query: "binary search trees", expect: "binary"},
     {query: "what is a binary search tree?", expect: "binary"},
     {query: "BST clock synthesis", expect: "skew"}, {query: "BST", options: {literal: true}, expect: "skew"},
     {query: "BST", options: {meaning: "bounded skew tree"}, expect: "skew"},
-    {query: "Undecidability", expect: "metadata"},
+    {query: "Undecidability", expect: "transcript"},
+    {query: "AVL", expect: "avl"}, {query: "avl tree", expect: "avl"},
     {query: "XQZ", expect: "none"}, {query: "bstar", expect: "none"},
   ];
   const outcomes = [];
@@ -29,11 +30,11 @@ try {
     const top = result.results.slice(0, 5);
     if (item.expect === "binary") assert.ok(top.some(row => row.title === "Binary Search Trees"), `${mode}/${item.query} misses the intended lecture`);
     if (item.expect === "skew") assert.ok(top.some(row => row.course === "VLSI Physical Design"), `${mode}/${item.query} loses alternate meaning`);
-    if (item.expect === "metadata") {
-      assert.ok(result.weak, `${mode}/${item.query} must be flagged weak`);
-      assert.equal(result.suggestions[0]?.youtube, "4EsJDKLt7yg");
-      assert.ok(result.suggestions.every(row => !("start" in row) && !("snippet" in row)));
-    }
+    // Goal 1 added the Theory of Computation transcripts this query once had to fall back from.
+    if (item.expect === "transcript") assert.ok(top.some(row => /theory of computation/i.test(row.course)), `${mode}/${item.query} misses Theory of Computation`);
+    // "AVL" is also an ECG lead, and a user reported that lecture ranking first.
+    if (item.expect === "avl") assert.ok(top.some(row => row.title === "Balanced search trees") && !/biomedical/i.test(top[0].course), `${mode}/${item.query} misses AVL trees`);
+    assert.ok(result.suggestions.every(row => !("start" in row) && !("snippet" in row)));
     if (item.expect === "none") assert.deepEqual(result.interpretations, [], `${mode}/${item.query} invented an expansion`);
     assert.equal(new Set(result.results.map(row => row.lecture)).size, result.results.length);
     outcomes.push({query: item.query, requestedMode: mode, options: item.options, actualMode: result.mode, weak: result.weak, interpretations: result.interpretations, corrections: result.corrections,

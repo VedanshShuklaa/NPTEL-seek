@@ -43,6 +43,12 @@ test("lectureInputs groups rows per lecture and attaches concepts only when pres
   assert.equal(inputs[1].title, "Hashing");
 });
 
+test("lectureInputs ignores concepts too long to be one lecture's topics", () => {
+  const rows = [row(1, 0, "alpha beta gamma delta epsilon zeta eta theta")];
+  const inputs = lectureInputs(rows, new Map([["1/1", "Check out our program! ".repeat(100)]]));
+  assert.equal(inputs[0].concepts, undefined);
+});
+
 test("buildPrompt carries course, title, concepts and excerpts", () => {
   const prompt = buildPrompt({ key: "1/2", course: "Algorithms", title: "Hashing", concepts: "Hash tables", excerpts: ["iota kappa"] });
   for (const part of ["Algorithms", "Hashing", "Hash tables", "iota kappa"]) assert.ok(prompt.includes(part), part);

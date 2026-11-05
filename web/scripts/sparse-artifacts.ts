@@ -45,7 +45,7 @@ export async function publishSparse(encoded: EncodedCorpus, searchFolder: string
   const rows = poolLectures(encoded, catalog(index, meta).lectures, options);
   const sparse = encodeSparse(rows, encoded.vocabulary, encoded.idf);
   const output: SparseManifest = {
-    version: 1, fingerprint: manifest.fingerprint, lectures: manifest.lectures, input: encoded.input, pooling: options.pooling, topK: options.topK, postings: rows.length,
+    version: 2, fingerprint: manifest.fingerprint, lectures: manifest.lectures, input: encoded.input, pooling: options.pooling, topK: options.topK, postings: rows.length,
     model: encoded.model, revision: encoded.revision,
     meta: await writeShard(outputFolder, "sparse-meta", new TextEncoder().encode(JSON.stringify(sparse.meta)), 0, rows.length),
     index: await writeShard(outputFolder, "sparse-index", sparse.bytes, 0, rows.length),

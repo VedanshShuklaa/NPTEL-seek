@@ -11,12 +11,15 @@ const { values: args } = parseArgs({ options: {
   source: { type: "string", default: "../data/processed/chunks_en.jsonl" },
   cache: { type: "string", default: "../data/search-embeddings" },
   limit: { type: "string" },
+  tier: { type: "string" },
   "batch-size": { type: "string", default: "16" },
   offline: { type: "boolean", default: false },
 } });
 const batchSize = Number(args["batch-size"]);
 if (!Number.isInteger(batchSize) || batchSize < 1) throw new Error("Batch size must be a positive integer");
-const allRows = prepareCorpus(await readPassages(resolve(args.source))).rows;
+const corpus = prepareCorpus(await readPassages(resolve(args.source))).rows;
+const allRows = args.tier ? corpus.filter(row => row.tier === args.tier) : corpus;
+if (!allRows.length) throw new Error(`No passages in tier ${args.tier}`);
 const limit = args.limit === undefined ? allRows.length : Number(args.limit);
 if (!Number.isInteger(limit) || limit < 1 || limit > allRows.length) throw new Error("Limit must be a positive integer no larger than the prepared corpus");
 // An explicit limited run samples across the corpus, rather than only one lecture.
@@ -83,7 +86,8 @@ try {
   const titleBytes = new Uint8Array(toInt8(titleVectors, dimensions).buffer);
   await writeAtomic(join(output, "titles-int8.bin"), titleBytes);
   const report = {
-    ...identity, sourceDocuments: allRows.length, sample: rows.length !== allRows.length,
+    ...identity, ...(args.tier ? { tier: args.tier, corpusFingerprint: fingerprint(corpus) } : {}),
+    sourceDocuments: allRows.length, sample: rows.length !== allRows.length,
     passageIds: rows.map(row => row.id), lectureKeys: titleRows.map(lectureKey),
     elapsedSeconds: (performance.now() - started) / 1000, resumed, reloadCosine, singletonBatchCosine,
     formats: [{ format: "fp32", shards }], titles: { file: "titles-int8.bin", start: 0, count: titleRows.length, bytes: titleBytes.byteLength, sha256: sha256(titleBytes) },

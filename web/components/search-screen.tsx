@@ -199,7 +199,8 @@ export function SearchScreen() {
         fail("The search engine could not finish loading. Check your connection and try again.");
       };
       worker.onmessageerror = () => fail("The search engine returned an unreadable response. Please retry.");
-      worker.postMessage({ type: "init", basePath: process.env.NEXT_PUBLIC_BASE_PATH || "" });
+      // The index can live on another host; it is served there under /search/ with CORS allowed.
+      worker.postMessage({ type: "init", basePath: process.env.NEXT_PUBLIC_SEARCH_DATA_URL || process.env.NEXT_PUBLIC_BASE_PATH || "" });
     } catch {
       fail("The search engine could not start in this browser. Please retry or use another browser.");
     }

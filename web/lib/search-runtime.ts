@@ -12,7 +12,7 @@ import type { SparseMeta } from "./sparse.ts";
 import type { SearchMeta, SnippetRecord } from "./search.ts";
 import { findLectures } from "./discovery.ts";
 import type { DiscoveryData, DiscoveryManifest, LectureSuggestion } from "./discovery.ts";
-import type { DenseManifest, Manifest, QuestionManifest, Shard, SparseManifest } from "../scripts/search-artifacts.ts";
+import type { DenseManifest, Manifest, QuestionManifest, Range, Shard, SparseManifest } from "../scripts/search-artifacts.ts";
 
 type Fetcher = (url: string | URL | Request) => Promise<Response>;
 type Embedder = { embed(texts: string[], query?: boolean): Promise<Float32Array>; dispose(): Promise<void> };
@@ -37,6 +37,17 @@ async function browserEmbedder(): Promise<Embedder> {
   const gpu = typeof navigator !== "undefined" && "gpu" in navigator
     ? navigator.gpu as {requestAdapter(): Promise<unknown>} : undefined;
   return createEmbedder({device: await browserDevice(gpu)});
+}
+
+const rowsIn = (ranges: Range[] | undefined, total: number) => ranges ? ranges.reduce((sum, range) => sum + range.count, 0) : total;
+
+/** Puts similarities over covered rows at their corpus positions. NaN means this row has no vector. */
+function spread(values: Float32Array, ranges: Range[] | undefined, total: number): Float32Array {
+  if (!ranges) return values;
+  const all = new Float32Array(total).fill(NaN);
+  let at = 0;
+  for (const { start, count } of ranges) { all.set(values.subarray(at, at + count), start); at += count; }
+  return all;
 }
 
 /** Browser and Node use this same loading/scoring path. Snippets load lazily per course shown. */
@@ -129,7 +140,7 @@ export class SearchRuntime {
       const response = await this.fetcher(`${this.basePath}/search/sparse-manifest.json`);
       if (response.ok) {
         const sparse = await response.json() as SparseManifest;
-        if (sparse.version === 1 && sparse.fingerprint === manifest.fingerprint && sparse.lectures === manifest.lectures) {
+        if (sparse.version === 2 && sparse.fingerprint === manifest.fingerprint && sparse.lectures === manifest.lectures) {
           const [sparseMeta, sparseBytes] = await Promise.all([this.json<SparseMeta>(sparse.meta), this.bytes(sparse.index)]);
           this.catalog.sparse = decodeSparse(sparseMeta, new Uint8Array(sparseBytes), this.catalog.lectures);
         }
@@ -159,7 +170,8 @@ export class SearchRuntime {
       this.densePromise = (async () => {
         const manifest = this.denseManifest!, dimensions = manifest.dimensions;
         this.status("Downloading semantic search data and the language model. This may take a moment…");
-        const passages = new Int8Array(manifest.documents * dimensions);
+        const vectorRows = rowsIn(manifest.covered, manifest.documents), titleRows = rowsIn(manifest.coveredLectures, manifest.lectures);
+        const passages = new Int8Array(vectorRows * dimensions);
         let expectedStart = 0;
         for (const shard of manifest.shards) {
           const packed = new Uint8Array(await this.bytes(shard));
@@ -168,7 +180,7 @@ export class SearchRuntime {
           expectedStart += shard.count;
         }
         const titles = new Int8Array(await this.bytes(manifest.titles));
-        if (expectedStart !== manifest.documents || titles.length !== manifest.lectures * dimensions) throw new Error("Semantic document count integrity failed");
+        if (expectedStart !== vectorRows || titles.length !== titleRows * dimensions) throw new Error("Semantic document count integrity failed");
         return {passages, titles, questions: await this.questionVectors(), embedder: await this.embeddingFactory()};
       })().catch(error => { this.densePromise = null; throw error; });
     }
@@ -209,9 +221,10 @@ export class SearchRuntime {
           new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error("Semantic search load deadline exceeded")), this.modelTimeoutMs); }),
         ]).finally(() => clearTimeout(timer));
         const embedded = await loaded.embedder.embed([plan.denseQuery], true);
-        const dimensions = this.denseManifest!.dimensions;
+        const { dimensions, covered, coveredLectures, documents, lectures } = this.denseManifest!;
         ranked = rankLectures(this.catalog, plan.variants, {
-          passages: cosines(embedded, loaded.passages, dimensions), titles: cosines(embedded, loaded.titles, dimensions),
+          passages: spread(cosines(embedded, loaded.passages, dimensions), covered, documents),
+          titles: spread(cosines(embedded, loaded.titles, dimensions), coveredLectures, lectures),
           questions: loaded.questions ? cosines(embedded, loaded.questions, dimensions) : undefined,
         }, 10, this.questionWeights, this.sparseWeights);
       } catch (error) {
