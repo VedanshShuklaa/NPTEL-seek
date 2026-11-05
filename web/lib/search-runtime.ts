@@ -33,10 +33,8 @@ export type SearchResponse = {
 };
 
 async function browserEmbedder(): Promise<Embedder> {
-  const { createEmbedder, browserDevice } = await import("./embedding.ts");
-  const gpu = typeof navigator !== "undefined" && "gpu" in navigator
-    ? navigator.gpu as {requestAdapter(): Promise<unknown>} : undefined;
-  return createEmbedder({device: await browserDevice(gpu)});
+  const { createEmbedder } = await import("./embedding.ts");
+  return createEmbedder({device: "wasm"});
 }
 
 const rowsIn = (ranges: Range[] | undefined, total: number) => ranges ? ranges.reduce((sum, range) => sum + range.count, 0) : total;
@@ -65,11 +63,16 @@ export class SearchRuntime {
   private snippetCache = new Map<string, Promise<SnippetRecord[]>>();
   private densePromise: Promise<{passages: Int8Array; titles: Int8Array; questions: Int8Array | null; embedder: Embedder}> | null = null;
   private questionManifest: QuestionManifest | null = null;
+  private semanticLoaded = false;
   private modelTimeoutMs: number;
   questionWeights = QUESTION_WEIGHTS;
   sparseWeights = SPARSE_WEIGHTS;
 
-  constructor(fetcher: Fetcher = fetch, status: (message: string) => void = () => {}, embeddingFactory = browserEmbedder, modelTimeoutMs = 60_000) {
+  /**
+   * `modelTimeoutMs` only decides when a hybrid search gives up and reports keyword results. The browser shows
+   * keyword results at once while semantic data loads (see `semanticPending`), so nobody waits on this deadline.
+   */
+  constructor(fetcher: Fetcher = fetch, status: (message: string) => void = () => {}, embeddingFactory = browserEmbedder, modelTimeoutMs = 300_000) {
     this.fetcher = fetcher.bind(globalThis); this.status = status; this.embeddingFactory = embeddingFactory;
     this.modelTimeoutMs = modelTimeoutMs;
   }
@@ -100,6 +103,32 @@ export class SearchRuntime {
     this.status("Downloading the keyword index for this device…");
     const manifest = await (await this.download("manifest.json")).json() as Manifest;
     if (manifest.version !== 2 || !manifest.documents || manifest.snippets?.length === undefined) throw new Error("Unsupported or empty search index. Please reload.");
+    // Optional parts download alongside the keyword index instead of after it. Each settles on its own,
+    // so a failure costs only that feature, never keyword search.
+    const optional = async <T>(file: string): Promise<T | null> => {
+      const response = await this.fetcher(`${this.basePath}/search/${file}`);
+      return response.ok ? await response.json() as T : null;
+    };
+    const settle = <T>(load: Promise<T>): Promise<{value: T} | {error: unknown}> => load.then(value => ({value}), (error: unknown) => ({error}));
+    const denseLoad = settle(optional<DenseManifest>("dense-manifest.json"));
+    const discoveryLoad = settle((async () => {
+      const descriptor = await optional<DiscoveryManifest>("discovery-manifest.json");
+      if (descriptor?.version !== 1 || descriptor.fingerprint !== manifest.fingerprint) return null;
+      const data = await this.json<DiscoveryData>(descriptor.data);
+      return data.version === 1 && data.corpusFingerprint === manifest.fingerprint && data.lectures.length === descriptor.data.count ? data : null;
+    })());
+    const questionsLoad = settle((async () => {
+      const questions = await optional<QuestionManifest>("questions-manifest.json");
+      if (questions?.version !== 1 || questions.fingerprint !== manifest.fingerprint || questions.lectures !== manifest.lectures) return null;
+      const [questionMeta, questionBytes] = await Promise.all([this.json<QuestionMeta>(questions.meta), this.bytes(questions.index)]);
+      return {questions, questionMeta, questionBytes};
+    })());
+    const sparseLoad = settle((async () => {
+      const sparse = await optional<SparseManifest>("sparse-manifest.json");
+      if (sparse?.version !== 2 || sparse.fingerprint !== manifest.fingerprint || sparse.lectures !== manifest.lectures) return null;
+      const [sparseMeta, sparseBytes] = await Promise.all([this.json<SparseMeta>(sparse.meta), this.bytes(sparse.index)]);
+      return {sparseMeta, sparseBytes};
+    })());
     const [meta, bytes] = await Promise.all([this.json<SearchMeta>(manifest.meta), this.bytes(manifest.index)]);
     if (meta.lectures.length !== manifest.lectures || meta.courses.length !== manifest.snippets.length) throw new Error("Search index count integrity failed");
     const index = keywordIndex(meta, new Uint8Array(bytes), manifest.documents, manifest.averageLength);
@@ -107,44 +136,29 @@ export class SearchRuntime {
     this.speller = new Speller(meta.vocabulary, term => index.df(term));
     this.meta = meta;
     this.manifest = manifest;
+    // Keyword search remains usable when optional semantic metadata fails.
+    const dense = await denseLoad;
+    if ("value" in dense && dense.value) {
+      const found = dense.value;
+      if (found.version === 3 && found.fingerprint === manifest.fingerprint && found.documents === manifest.documents && found.lectures === manifest.lectures && found.dimensions === EMBEDDING_CONFIG.dimensions && found.format === "int4" && JSON.stringify(found.config) === JSON.stringify(EMBEDDING_CONFIG)) this.denseManifest = found;
+    }
+    // Optional title discovery must not break passage search.
+    const discovery = await discoveryLoad;
+    if ("value" in discovery && discovery.value) this.discovery = discovery.value;
+    const questions = await questionsLoad;
     try {
-      const response = await this.fetcher(`${this.basePath}/search/dense-manifest.json`);
-      if (response.ok) {
-        const dense = await response.json() as DenseManifest;
-        if (dense.version === 3 && dense.fingerprint === manifest.fingerprint && dense.documents === manifest.documents && dense.lectures === manifest.lectures && dense.dimensions === EMBEDDING_CONFIG.dimensions && dense.format === "int4" && JSON.stringify(dense.config) === JSON.stringify(EMBEDDING_CONFIG)) this.denseManifest = dense;
-      }
-    } catch { /* Keyword search remains usable when optional semantic metadata fails. */ }
-    try {
-      const response = await this.fetcher(`${this.basePath}/search/discovery-manifest.json`);
-      if (response.ok) {
-        const descriptor = await response.json() as DiscoveryManifest;
-        if (descriptor.version === 1 && descriptor.fingerprint === manifest.fingerprint) {
-          const data = await this.json<DiscoveryData>(descriptor.data);
-          if (data.version === 1 && data.corpusFingerprint === manifest.fingerprint && data.lectures.length === descriptor.data.count) this.discovery = data;
-        }
-      }
-    } catch { /* Optional title discovery must not break passage search. */ }
-    try {
-      const response = await this.fetcher(`${this.basePath}/search/questions-manifest.json`);
-      if (response.ok) {
-        const questions = await response.json() as QuestionManifest;
-        if (questions.version === 1 && questions.fingerprint === manifest.fingerprint && questions.lectures === manifest.lectures) {
-          const [questionMeta, questionBytes] = await Promise.all([this.json<QuestionMeta>(questions.meta), this.bytes(questions.index)]);
-          if (questionMeta.count !== questions.questions) throw new Error("Question index count integrity failed");
-          this.catalog.questions = decodeQuestions(questionMeta, new Uint8Array(questionBytes), this.catalog.lectures);
-          this.questionManifest = questions;
-        }
+      if ("error" in questions) throw questions.error;
+      if (questions.value) {
+        const { questions: published, questionMeta, questionBytes } = questions.value;
+        if (questionMeta.count !== published.questions) throw new Error("Question index count integrity failed");
+        this.catalog.questions = decodeQuestions(questionMeta, new Uint8Array(questionBytes), this.catalog.lectures);
+        this.questionManifest = published;
       }
     } catch (error) { console.warn("Generated question index unavailable:", error); /* Optional ranking signal. */ }
+    const sparse = await sparseLoad;
     try {
-      const response = await this.fetcher(`${this.basePath}/search/sparse-manifest.json`);
-      if (response.ok) {
-        const sparse = await response.json() as SparseManifest;
-        if (sparse.version === 2 && sparse.fingerprint === manifest.fingerprint && sparse.lectures === manifest.lectures) {
-          const [sparseMeta, sparseBytes] = await Promise.all([this.json<SparseMeta>(sparse.meta), this.bytes(sparse.index)]);
-          this.catalog.sparse = decodeSparse(sparseMeta, new Uint8Array(sparseBytes), this.catalog.lectures);
-        }
-      }
+      if ("error" in sparse) throw sparse.error;
+      if (sparse.value) this.catalog.sparse = decodeSparse(sparse.value.sparseMeta, new Uint8Array(sparse.value.sparseBytes), this.catalog.lectures);
     } catch (error) { console.warn("Sparse expansion index unavailable:", error); /* Optional ranking signal. */ }
     return {documents: manifest.documents, lectures: manifest.lectures, denseAvailable: this.denseManifest !== null, coverage: this.discovery?.coverage,
       courses: meta.courses.map(course => ({id: course.id, title: course.title}))};
@@ -164,25 +178,46 @@ export class SearchRuntime {
     return (await promise)[id - shard.start];
   }
 
+  /** True while a hybrid search would still have to wait for semantic data or the model. */
+  get semanticPending(): boolean {
+    return this.denseManifest !== null && !this.semanticLoaded;
+  }
+
   private async dense() {
     if (!this.denseManifest) throw new Error("Semantic index unavailable");
     if (!this.densePromise) {
+      // The model, its runtime and every vector file download at the same time; none waits for another.
+      const embedder = this.embeddingFactory();
+      embedder.catch(() => {}); // Awaited below; this only keeps an early failure from going unhandled.
       this.densePromise = (async () => {
         const manifest = this.denseManifest!, dimensions = manifest.dimensions;
         this.status("Downloading semantic search data and the language model. This may take a moment…");
         const vectorRows = rowsIn(manifest.covered, manifest.documents), titleRows = rowsIn(manifest.coveredLectures, manifest.lectures);
-        const passages = new Int8Array(vectorRows * dimensions);
         let expectedStart = 0;
         for (const shard of manifest.shards) {
-          const packed = new Uint8Array(await this.bytes(shard));
-          if (shard.start !== expectedStart || packed.length !== shard.count * dimensions / 2) throw new Error("Semantic shard count integrity failed");
-          passages.set(unpackInt4(packed, dimensions, manifest.range), shard.start * dimensions);
+          if (shard.start !== expectedStart) throw new Error("Semantic shard count integrity failed");
           expectedStart += shard.count;
         }
-        const titles = new Int8Array(await this.bytes(manifest.titles));
-        if (expectedStart !== vectorRows || titles.length !== titleRows * dimensions) throw new Error("Semantic document count integrity failed");
-        return {passages, titles, questions: await this.questionVectors(), embedder: await this.embeddingFactory()};
-      })().catch(error => { this.densePromise = null; throw error; });
+        if (expectedStart !== vectorRows) throw new Error("Semantic document count integrity failed");
+        const passages = new Int8Array(vectorRows * dimensions);
+        const [, titleBytes, questions] = await Promise.all([
+          Promise.all(manifest.shards.map(async shard => {
+            const packed = new Uint8Array(await this.bytes(shard));
+            if (packed.length !== shard.count * dimensions / 2) throw new Error("Semantic shard count integrity failed");
+            passages.set(unpackInt4(packed, dimensions, manifest.range), shard.start * dimensions);
+          })),
+          this.bytes(manifest.titles),
+          this.questionVectors(),
+        ]);
+        const titles = new Int8Array(titleBytes);
+        if (titles.length !== titleRows * dimensions) throw new Error("Semantic document count integrity failed");
+        return {passages, titles, questions, embedder: await embedder};
+      })().catch(error => {
+        this.densePromise = null;
+        void embedder.then(model => model.dispose(), () => {});
+        throw error;
+      });
+      this.densePromise.then(() => { this.semanticLoaded = true; }, () => {});
     }
     return this.densePromise;
   }

@@ -53,7 +53,8 @@ async (page) => {
   check(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),"Mobile page overflows");
   await page.getByRole("radio",{name:"Hybrid (adds meaning)"}).check();
   await search("BST");
-  check((await page.locator(".result-meta").innerText()).includes("Hybrid"),"Hybrid fell back unexpectedly");
+  // Keyword results arrive first while hybrid data loads; the hybrid reply then replaces them.
+  await page.locator(".result-meta").filter({hasText:"Hybrid"}).waitFor({timeout:240000});
   const titles=await page.locator(".result-row h3").allTextContents();
   check(titles.slice(0,5).some(title=>title.includes("Binary Search Trees")),"Hybrid BST missed intended lecture");
   await weakLayout();
