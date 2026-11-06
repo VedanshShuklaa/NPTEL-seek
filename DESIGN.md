@@ -1,315 +1,382 @@
 ---
 name: NPTEL Seek
-description: Moment search for NPTEL lectures, typeset as the index at the back of a textbook.
+description: Moment search for NPTEL lectures, shown as lecture title slates you can play from the minute.
 colors:
-  page: "#ffffff"
-  ink: "#111111"
-  ink-quote: "#2a2d33"
-  soft: "#5b6068"
-  navy: "#23395b"
-  navy-hover: "#1a2c47"
-  on-navy: "#ffffff"
-  tint: "#e9edf3"
-  tint-strong: "#dce2eb"
-  edge: "#e3e7ee"
-  visited: "#6d6584"
-  error: "#a3261b"
-  page-dark: "#121316"
-  ink-dark: "#ecebe7"
-  ink-quote-dark: "#d9d8d3"
-  soft-dark: "#a3a7ae"
-  navy-dark: "#a9bdeb"
-  navy-hover-dark: "#c3d1f2"
-  on-navy-dark: "#121316"
-  tint-dark: "#1d2027"
-  tint-strong-dark: "#2a2e37"
-  edge-dark: "#262a31"
-  visited-dark: "#b4abc9"
-  error-dark: "#ff9b8f"
+  bg: "#000000"
+  surface: "#141414"
+  raised: "#222222"
+  raised-hover: "#333333"
+  quiet-fill: "#2c2c2c"
+  quiet-fill-hover: "#3a3a3a"
+  footer-bg: "#0b0b0b"
+  text: "#ffffff"
+  text-pressed: "#dcdcdc"
+  quote: "#e6e6e6"
+  muted: "#b8b8b8"
+  faint: "#959595"
+  notice: "#f2c94c"
+  notice-bg: "#2a2410"
+  error: "#ff8f80"
+  course-saffron: "#e8b10a"
+  course-brick: "#c43b30"
+  course-teal: "#157a69"
+  course-blue: "#2f6bc4"
+  course-rose: "#c2386b"
+  course-green: "#45b562"
+  course-orange: "#ef7d22"
+  course-ink-dark: "#141414"
+  course-ink-light: "#ffffff"
 typography:
   display:
-    fontFamily: "Martel, Georgia, 'Times New Roman', serif"
-    fontSize: "32px"
+    fontFamily: "'Anek Latin', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontSize: "clamp(56px, 6.6vw, 104px)"
     fontWeight: 800
-    lineHeight: 1.2
-    letterSpacing: "-0.015em"
-  headline:
-    fontFamily: "Martel, Georgia, 'Times New Roman', serif"
-    fontSize: "30px"
-    fontWeight: 800
-    lineHeight: 1.2
-    letterSpacing: "-0.012em"
-  section-title:
-    fontFamily: "Martel, Georgia, 'Times New Roman', serif"
-    fontSize: "22px"
-    fontWeight: 800
+    lineHeight: 0.9
     letterSpacing: "-0.01em"
-  title:
-    fontFamily: "Martel, Georgia, 'Times New Roman', serif"
-    fontSize: "20px"
-    fontWeight: 600
-    lineHeight: 1.3
-  quote:
-    fontFamily: "Martel, Georgia, 'Times New Roman', serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.6
-  tile:
-    fontFamily: "Martel, Georgia, 'Times New Roman', serif"
-    fontSize: "34px"
+    fontVariation: "'wdth' 75"
+  slate:
+    fontFamily: "'Anek Latin', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "max(13px, 11cqi)"
+    fontWeight: 800
+    lineHeight: 0.95
+    letterSpacing: "-0.005em"
+    fontVariation: "'wdth' 75"
+  poster:
+    fontFamily: "'Anek Latin', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "27px"
+    fontWeight: 800
+    lineHeight: 0.98
+    fontVariation: "'wdth' 75"
+  wordmark:
+    fontFamily: "'Anek Latin', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "28px"
     fontWeight: 800
     lineHeight: 1
-  body:
-    fontFamily: "'Martel Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "16px"
+    letterSpacing: "0.005em"
+    fontVariation: "'wdth' 75"
+  headline:
+    fontFamily: "'Anek Latin', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(34px, 3vw, 46px)"
+    fontWeight: 800
+    lineHeight: 1.02
+    letterSpacing: "-0.01em"
+  section-title:
+    fontFamily: "'Anek Latin', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 700
+    lineHeight: 1.2
+  title:
+    fontFamily: "'Anek Latin', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 700
+    lineHeight: 1.25
+  quote:
+    fontFamily: "'Anek Latin', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "19px"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.5
+  body:
+    fontFamily: "'Anek Latin', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.5
+    fontFeature: "'tnum'"
+  button:
+    fontFamily: "'Anek Latin', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 700
   label:
-    fontFamily: "'Martel Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+    fontFamily: "'Anek Latin', ui-sans-serif, system-ui, sans-serif"
     fontSize: "15px"
     fontWeight: 600
   meta:
-    fontFamily: "'Martel Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize: "14px"
+    fontFamily: "'Anek Latin', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "15px"
     fontWeight: 400
-    lineHeight: 1.45
+    lineHeight: 1.4
 rounded:
-  tile: "2px"
   control: "4px"
-  field: "6px"
+  card: "6px"
+  pill: "999px"
+  round: "50%"
 spacing:
-  xs: "6px"
-  sm: "10px"
-  md: "16px"
-  tile-gap: "24px"
-  row: "30px"
-  gutter: "32px"
-  section: "88px"
-  footer: "120px"
-  column: "760px"
+  chip-gap: "10px"
+  rail-gap: "14px"
+  episode-gap: "20px"
+  bar-gap: "28px"
+  feature-gap: "44px"
+  section: "56px"
+  footer: "88px"
+  side: "40px"
+  side-narrow: "16px"
+  max: "1680px"
 components:
   query-field:
-    backgroundColor: "{colors.tint}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.text}"
     typography: "{typography.body}"
-    rounded: "{rounded.field}"
-    padding: "0 6px 0 18px"
-    height: "58px"
+    rounded: "{rounded.card}"
+    height: "60px"
   search-button:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.on-navy}"
-    typography: "{typography.label}"
+    backgroundColor: "transparent"
+    textColor: "{colors.text}"
     rounded: "{rounded.control}"
     width: "104px"
-    height: "46px"
+    height: "48px"
   search-button-hover:
-    backgroundColor: "{colors.navy-hover}"
+    backgroundColor: "{colors.raised-hover}"
   search-button-disabled:
-    backgroundColor: "{colors.tint-strong}"
-    textColor: "{colors.soft}"
-  retry-button:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.on-navy}"
-    typography: "{typography.label}"
-    rounded: "{rounded.control}"
-    padding: "0 20px"
+    textColor: "{colors.faint}"
+  example-chip:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.card}"
+    padding: "2px 16px 0"
     height: "44px"
-  letter-tile:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.on-navy}"
-    typography: "{typography.tile}"
-    rounded: "{rounded.tile}"
-    size: "56px"
-  letter-tile-small:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.on-navy}"
-    rounded: "{rounded.tile}"
-    size: "32px"
-  thumb-index-link:
-    backgroundColor: "{colors.tint}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.tile}"
-    height: "34px"
-  thumb-index-link-hover:
-    backgroundColor: "{colors.tint-strong}"
-    textColor: "{colors.ink}"
+  example-chip-hover:
+    backgroundColor: "{colors.raised}"
+  button-play:
+    backgroundColor: "{colors.text}"
+    textColor: "{colors.bg}"
+    typography: "{typography.button}"
+    rounded: "{rounded.card}"
+    padding: "2px 24px 0"
+    height: "52px"
+  button-play-hover:
+    backgroundColor: "{colors.text-pressed}"
+  button-quiet:
+    backgroundColor: "{colors.quiet-fill}"
+    textColor: "{colors.text}"
+    typography: "{typography.button}"
+    rounded: "{rounded.card}"
+    padding: "2px 24px 0"
+    height: "52px"
+  button-quiet-hover:
+    backgroundColor: "{colors.quiet-fill-hover}"
+  time-pill:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.text}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "2px 12px 0"
+    height: "36px"
+  time-pill-hover:
+    backgroundColor: "{colors.raised-hover}"
+  time-pill-main:
+    backgroundColor: "{colors.text}"
+    textColor: "{colors.bg}"
   method-toggle:
-    backgroundColor: "{colors.tint}"
-    textColor: "{colors.soft}"
-    rounded: "{rounded.field}"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.muted}"
+    rounded: "{rounded.card}"
     padding: "3px"
   method-toggle-checked:
-    backgroundColor: "{colors.page}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.control}"
-    padding: "0 14px"
-    height: "38px"
-  text-button:
-    textColor: "{colors.navy}"
+    backgroundColor: "{colors.text}"
+    textColor: "{colors.bg}"
     typography: "{typography.label}"
-    height: "44px"
-  locator:
-    textColor: "{colors.navy}"
-    typography: "{typography.body}"
-  locator-visited:
-    textColor: "{colors.visited}"
-  quoted-excerpt:
-    textColor: "{colors.ink-quote}"
-    typography: "{typography.quote}"
-    width: "60ch"
-  kbd:
-    backgroundColor: "{colors.tint-strong}"
-    textColor: "{colors.ink}"
     rounded: "{rounded.control}"
-    height: "24px"
+    padding: "2px 14px 0"
+    height: "38px"
+  shelf-arrow:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.round}"
+    size: "44px"
+  slate:
+    backgroundColor: "{colors.course-teal}"
+    textColor: "{colors.course-ink-light}"
+    typography: "{typography.slate}"
+    rounded: "{rounded.card}"
+    padding: "7% 7% 6%"
+  slate-time-badge:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.control}"
+    padding: "3px 8px 1px"
+  poster:
+    backgroundColor: "{colors.course-saffron}"
+    textColor: "{colors.course-ink-dark}"
+    typography: "{typography.poster}"
+    rounded: "{rounded.card}"
+    padding: "16px 14px 14px"
+    width: "200px"
+  search-notice:
+    backgroundColor: "{colors.notice-bg}"
+    textColor: "{colors.notice}"
+    typography: "{typography.label}"
+    rounded: "{rounded.card}"
+    padding: "12px 16px 10px"
+  kbd:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.control}"
+    height: "26px"
 ---
 
 # Design System: NPTEL Seek
 
 ## Overview
 
-**Creative North Star: "The Back-of-Book Index"**
+**Creative North Star: "Lecture Slates"**
 
-Results are typeset as the index at the back of a textbook. The concept a student searched for is the headword, set large in a book serif under a navy letter tile; lectures are its sub-entries; timestamps sit where page numbers would, run in on one line in time order, with the principal moment bold and underlined. Acronym expansions and typo corrections read as "See also" and "Corrected from" cross-references, which the student already knows how to follow. The home screen uses the same grammar: the searchable courses are listed as an index under small letter tiles with an A to Z thumb index.
+Lectures are presented like episodes of a series. Every lecture becomes a title slate: its title set in condensed heavy type on a flat block of its course's colour, with the minute it opens at in a small black badge. No thumbnails are loaded; the slate is drawn from the lecture title alone. After a search the best moment leads as a feature (a large slate beside the concept, the lecture title, a quote and a white "Play from 11:19" button), the other lectures follow as a ranked episode list with their minutes as pills, and lectures without a transcript sit at the end as a rail of muted slates. The home page is a hero headline over the search field and example searches, then shelves of course posters grouped by NPTEL discipline.
 
-The page is white, the ink is black, and there is one spot colour, an index navy, used for the things a student acts on: times, letter tiles, cross-references and the main action. A pale navy tint carries the quiet surfaces (the field, the method toggle, thumb-index keys). Hierarchy comes from scale and weight in two faces from one family, Martel and Martel Sans, and from space rather than rules or boxes. Density is that of a well-set reference page: a single column, generous gaps between entries, and nothing on screen that is not part of an entry or a control. At night the same index is printed on dark stock: every role swaps to its dark counterpart, and nothing is restyled.
+The page is black and the interface itself is greyscale: white text, three grey steps for fields and quiet surfaces, and white fills for the one primary action in view. The only colour comes from the courses, seven hues assigned by hashing the course title, so a course looks the same on a home poster and in a result. There is one typeface, Anek Latin, used in two widths: condensed 75% at weight 800 for things that are names on a card (slates, posters, the home headline, the wordmark) and normal width for everything that is read. Layout is wide, up to 1680px with 40px margins, and denser than a document: rails scroll sideways, episodes sit 4px apart and are separated by a hover fill rather than rules.
 
-The world rejects the search-engine results page: no blue title links, no grey snippet slabs, no time chips, no result cards.
+The world is dark only. There is no light scheme and no theme toggle; it was removed on purpose, because the world is built for late-night revision and coloured slates on black.
 
 **Key Characteristics:**
-- One 760px column; the letter tile hangs in a left gutter beside the headword on wide screens.
-- One spot colour (index navy) on white; a pale navy tint for every quiet surface.
-- Martel for everything read as the index (headwords, entries, quotes, tiles); Martel Sans for controls, counts and course names.
-- Run-in tabular times with the principal locator bold and underlined.
-- Quoted passages with a hanging opening quote and matched words in semibold ink.
-- Flat: depth is never used, except the hairline edge of the pinned search bar.
-- Light and dark schemes follow the device until the student flips the masthead theme key; choosing the device's own scheme returns to following it.
+- Black page, greyscale interface; colour belongs only to course slates and posters.
+- One typeface (Anek Latin) in two widths: condensed 800 for slates and headlines, normal width for reading.
+- Slates are 16:9 title cards whose type scales with their own width (container query units), so one component serves the feature, episodes and the whole-lecture rail.
+- White fill marks the primary action: Play, the best time pill, the checked search method.
+- Flat surfaces; depth comes from grey steps, not shadows.
+- Motion is one rise when a new answer arrives, a short episode cascade, a 0.97 press, and a poster lift on fine pointers; reduced motion removes all of it.
 
 ## Colors
 
-A monochrome book page with a single deep navy spot colour and a navy-tinted grey for surfaces.
+A black stage with greyscale chrome and seven saturated course colours that are the only hue on screen.
 
 ### Primary
-- **Index Navy** (navy): the spot colour. Letter tiles, the Search and Retry buttons, every timestamp locator, cross-reference and example links, thumb-index letters, the checked search-method segment, the field caret, the checkbox accent and the focus ring. In dark mode it becomes a pale periwinkle (navy-dark) so it reads as the same ink on dark stock.
-- **Pressed Navy** (navy-hover): pointer hover on filled navy buttons only.
-- **On Navy** (on-navy): text and letters set on navy fills; it is the page colour.
+- **Slate White** (text): all primary text, and the fill of the primary action (Play, the best-moment time pill, the checked method segment, the skip link, text selection). Also the focus ring.
+- **Pressed White** (text-pressed): hover fill on white buttons and the best time pill.
+
+### Secondary (course hues)
+Seven flat colours, each paired with an ink that holds at least 4.5:1 on it. A course's colour is chosen by hashing its title, so it is stable but carries no meaning.
+- **Saffron** (course-saffron), **Leaf Green** (course-green) and **Signal Orange** (course-orange): set with the near-black course ink (course-ink-dark).
+- **Brick Red** (course-brick), **Deep Teal** (course-teal), **Lecture Blue** (course-blue) and **Rose** (course-rose): set with white ink (course-ink-light).
+
+### Tertiary (state)
+- **Notice Amber** (notice on notice-bg): the notice strip for keyword fallback, upgrading and closest-match states.
+- **Error Coral** (error): the error-state heading only.
 
 ### Neutral
-- **Page White** (page): the page; also the checked segment of the method toggle, which reads as paper showing through the tint.
-- **Index Ink** (ink): headwords, entry titles, body text, matched words.
-- **Quote Ink** (ink-quote): quoted transcript passages, one step softer than ink so the quotation reads as cited rather than authored.
-- **Soft Graphite** (soft): course names, counts, help lines, the "Try" label, placeholders, the typed form of a headword, disclosure summaries, the external-link arrow.
-- **Field Tint** (tint): the query field, the method toggle track, thumb-index keys.
-- **Strong Tint** (tint-strong): hover fills on quiet controls, the disabled Search button, keyboard keys, the scrollbar thumb.
-- **Edge** (edge): the hairline under the pinned search bar, and nowhere else.
-- **Visited Violet** (visited): visited timestamps, so a student can see which minutes they already opened.
-- **Error Red** (error): the error-state heading only.
+- **Black** (bg): the page and the sticky search band; also the slate time badge.
+- **Surface** (surface): example chips, the method toggle track, shelf arrows, the episode hover fill.
+- **Raised** (raised): the query field, time pills, keyboard keys, chip hover.
+- **Raised Hover** (raised-hover): hover on the clear and Search buttons and on secondary time pills.
+- **Quiet Fill** (quiet-fill, hover quiet-fill-hover): the secondary "All moments" button; the hover value also colours the scrollbar thumb.
+- **Footer Black** (footer-bg): the footer band, one step off the page.
+- **Quote Grey** (quote): quoted transcript passages in the episode list.
+- **Muted** (muted): course names, counts, intro text, site links, disclosure summaries.
+- **Faint** (faint): placeholder, rank numbers, section counts, help lines, shortcut hints, the footer.
 
 ### Named Rules
-**The One Spot Colour Rule.** Navy is the only hue on the page, and it marks what can be acted on (a time, a reference, the main action, a tile that opens a letter). Never use navy for decoration or for text that does nothing.
+**The Course Colour Is The Only Colour Rule.** Hue appears only on slates and posters, as each course's assigned colour with its paired ink. Interface controls stay black, grey and white; the amber notice and coral error are state colours, not accents.
 
-**The Same Index At Night Rule.** Dark mode is a role swap, not a second design. Every token has its dark counterpart (the `-dark` keys); no component gets dark-only styling.
+**The One Course, One Colour Rule.** A course's colour comes from hashing its title, so its posters and its lecture slates always match. Never colour a slate by rank, match quality or discipline.
+
+**The Dark Only Rule.** There is one scheme (`color-scheme: dark`, theme colour black). New colours need no light counterpart, and no theme toggle returns.
 
 ## Typography
 
-**Display Font:** Martel (with Georgia, "Times New Roman", serif)
-**Body Font:** Martel Sans (with ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif)
+**Display Font:** Anek Latin, condensed (wdth 75), with ui-sans-serif, system-ui
+**Body Font:** Anek Latin, normal width, with ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif
 
-**Character:** A book serif and its matching sans from one designer, so the index and its controls feel typeset together. Both have Devanagari, which keeps the planned Hindi search open; Martel Sans figures are tabular by default so times align.
-
-Weights loaded: Martel 400, 600, 800; Martel Sans 400, 600. Nothing else is available.
+**Character:** One variable family loaded through next/font with its width axis. Condensed 800 reads like a title card; normal width at 400 to 700 is plain and legible for quotes and controls. Its sibling Anek Devanagari keeps the planned Hindi search open. Figures are tabular across the page so times line up.
 
 ### Hierarchy
-- **Display** (Martel 800, 32px, 1.2, -0.015em; 27px under 720px): the home title only, balanced wrap.
-- **Headline** (Martel 800, 30px, 1.2, -0.012em; 25px under 720px): the results headword. The typed form follows in parentheses at weight 400 in soft graphite.
-- **Section title** (Martel 800, 22px; 20px under 720px): home section heads. Empty-state heads (21px) and title-match heads (18px) use the same 800 serif.
-- **Title** (Martel 600, 20px, 1.3; 18px under 720px): lecture sub-entries, with a hanging indent so wrapped lines sit under the first word. Title-match links use the same weight at 19px (17px on phones).
-- **Quote** (Martel 400, 16px, 1.6; 15px and 1.55 under 720px): quoted passages, max 60ch.
-- **Tile** (Martel 800, 34px, 1; 30px under 720px): the initial in the letter tile.
-- **Body** (Martel Sans 400, 16px, 1.55): base text; the intro is 17px (16px on phones) at max 72ch.
-- **Label** (Martel Sans 600, 15px): buttons and the checked toggle segment. Cross-reference and example links are set in Martel 600 at 16px (15px for cross-references on phones) because they are index words, not controls.
-- **Meta** (Martel Sans 400, 14 to 15px, soft): counts, course names, help lines, disclosure summaries, footer.
+- **Display** (800, condensed, clamp 56 to 104px, 0.9; clamp 44 to 72px under 960px): the home headline only, balanced wrap.
+- **Slate** (800, condensed, max(13px, 11cqi), 0.95, three-line clamp): lecture titles on slates. Course name on a slate is 600 at clamp(11px, 6px + 1.6cqi, 16px).
+- **Poster** (800, condensed, 27px, 0.98; 22px under 960px, six-line clamp): course titles on home posters.
+- **Wordmark** (800, condensed, 28px; 24px under 960px, 21px in the phone results bar).
+- **Headline** (800, normal width, clamp 34 to 46px, 1.02): the concept headword in results. The typed form follows in parentheses at 0.55em, weight 400, faint.
+- **Section title** (700, 24px, 1.2): shelf names, "More lectures", "Whole lectures", each followed by a faint 17px count or note.
+- **Title** (700, 20px, 1.25; 17px on phones): episode lecture titles. The best-moment title is 22px.
+- **Quote** (400, 19px, 1.5, max 52ch): the best-moment passage. Episode quotes are 16px (15px on phones), max 70ch, in quote grey.
+- **Body** (400, 17px, 1.5): base text; the home intro is 21px muted at max 36ch (18px under 960px); the query input is 19px (17px in the results bar and on phones).
+- **Button** (700, 18px): Play and quiet buttons. Search and links in the bar are 700 and 16px respectively.
+- **Label** (600 to 700, 15px): time pills, method segments, notice strips.
+- **Meta** (400, 15 to 16px, muted or faint): course names, counts, help lines, disclosures, footer.
 
 ### Named Rules
-**The Index Words Are Serif Rule.** Anything a student would read as part of the index (headword, entries, referenced terms, example queries, tiles, quotes) is Martel. Anything that is apparatus (buttons, counts, course names, help) is Martel Sans.
+**The Two Widths Rule.** Condensed 75% at 800 is for names shown as cards or titles (slates, posters, the home headline, the wordmark, the empty-state heading). Anything read in sentences, and every control, is normal width.
 
-**The Bold Is A Locator Rule.** Inside an entry, weight marks the principal: the bold underlined time is the best moment, and semibold ink inside a quote is a matched word. Do not use bold in entries for anything else.
+**The Slate Scales Itself Rule.** Slate type is sized in container query units against the slate's own width, never in fixed pixels, so the same slate works at 760px in the feature and 124px in a phone episode row.
 
-**The No Synthesized Italic Rule.** Martel has no italic, so nothing is set in italic; a printed index's italic "see also" is carried here by soft-graphite apparatus text followed by a navy serif link.
+**The Matched Word Rule.** Matched words in a quote are bold with a 3px white underline offset 4px; no highlight background.
 
 ## Layout
 
-A single centred column of 760px plus 32px gutters on each side (16px under 720px). On wide screens the entry head is a two-column grid: a 56px letter tile in a left gutter, a 24px gap, then the count and method row, the headword, the help line and the cross-references; the result list is indented by the tile plus gap so sub-entries align under the headword. Under 720px the tile shrinks to 48px with a 14px gap, the headword and references drop to full width below the tile row, the indent is removed and each sub-entry gets a 16px left indent instead.
+The content spans up to 1680px with equal outer margins of at least 40px (16px under 960px), honouring safe-area insets. On the home page the header band is a 7:5 grid with a 56px column gap: the bar, headline, field and example chips on the left; the intro and keyboard hint align to the bottom on the right. Under 960px it collapses to one column (bar, headline, intro, field, examples).
 
-After a search, the field row is pinned to the top of the viewport over a page-coloured band and shrinks slightly (52px field, 40px button; 50px field on phones); the masthead scrolls away. The edge of the band fades in over the first 48px of scroll where scroll timelines are supported.
+After a search the band becomes one sticky bar on black: wordmark and site links on the left, a 440px field on the right (field 48px tall, Search 44px). Under 960px the site links and search icon hide, the field takes the remaining width at 44px and Search narrows to 76px.
 
-Rhythm: entries are separated by space, never rules. Sub-entries sit 30px apart (26px on phones); the list starts 30px below the head; within an entry, course name, times and quote step down by 3 to 6px. The home index sets in two balanced columns (min 300px, 48px gap) with letter groups 22px apart; major sections are 88px apart (64px on phones) and the footer sits 120px below (88px). Touch targets are at least 44px tall throughout (the method toggle segments are 38px inside a 3px track, the exact-wording row 40px on phones). On phones the weak-state count stacks above the method toggle when they do not fit side by side.
+Results: the feature is a 7:6 grid with a 44px gap (slate left, headword and best moment right), stacking under 960px. Without a best result it is a single 760px column. "More lectures" starts 56px below (48px on phones). Each episode is a three-column row (28px rank, 232px slate, text) with the quote under the text; on phones it becomes a 124px slate beside the title and times, with the quote full width below, and the rank, slate course name and time badge hidden. Rows sit 4px apart with 16px vertical padding. "Whole lectures" sits 48px below as a horizontal rail, and on phones as a stacked list with 124px slates.
+
+Home shelves: 30px apart, each a head row (discipline name, course count, round arrow buttons) over a scroll-snapping rail of 200px posters with 14px gaps (150px and 10px under 960px). The arrows hide on coarse pointers, where the rail is swiped.
+
+Touch targets are at least 44px (method segments are 38px inside a 3px track; text buttons and disclosures are 40px). The footer sits 88px below the content (64px on phones).
 
 ## Elevation & Depth
 
-The system is flat. No surface is lifted; quiet surfaces are distinguished by the pale navy tint, and the checked toggle segment by showing the page colour through the tint. The only depth cue is a 1px hairline under the pinned search bar, which marks where results scroll beneath it.
-
-### Shadow Vocabulary
-- **Pinned edge** (`box-shadow: 0 1px 0 var(--edge)`): the bottom edge of the sticky search band in the results view, animated in from transparent over the first 48px of scroll.
+The system is flat and uses no shadows. Depth is tonal: black page, surface (#141414), raised (#222222) and raised hover (#333333) step upward in lightness for chips, fields and hovers. The sticky search band has a black background and no edge. On fine pointers a hovered poster or whole-lecture slate scales to 1.045 while its rail neighbours drop to 50% opacity; that is the only lift. Stale results fade to 45% while a new search runs. In forced-colors mode slates, posters, the field, pills and buttons gain a 1px CanvasText border.
 
 ### Named Rules
-**The Space Not Rules Rule.** Separation comes from space and type scale. No dividers between entries, no card borders, no drop shadows; the pinned bar's hairline is the single exception because something really does pass under it.
+**The Tone Not Shadow Rule.** A surface reads as higher by being lighter grey, never by a shadow or border.
 
 ## Shapes
 
-Small, near-square corners in three steps: printed-key corners on letter tiles and thumb-index keys (2px), slightly soft corners on buttons, toggle segments and keyboard keys (4px), and the softest corner on the query field and the toggle track (6px). The focus ring is a 2px navy outline offset 3px with a 3px radius. There are no pills, circles (except the spinner) or borders on components; in forced-colors mode tiles and the field gain a solid CanvasText border so they keep their edges. Disclosure markers are drawn as a small rotated chevron from two borders, and the clear and external-link icons are inline SVG strokes in currentColor.
+Gently rounded rectangles throughout: 6px on slates, posters, the field, example chips, buttons, the method track, notices and episode hover fills; 4px on smaller inner controls (Search, clear, method segments, keyboard keys, the slate time badge). Time pills are full pills (999px) and the shelf arrows are 44px circles. Slates are fixed 16:9, posters 3:4. Icons are inline SVG strokes or fills in currentColor (search, clear, play triangle, chevrons, external arrow); disclosure markers are a rotated two-border chevron. The focus ring is a 3px white outline offset 3px (2px on the field and method segments).
 
 ## Components
 
 ### Buttons
-Few and solid; there is one filled action per state.
-- **Shape:** slightly soft corners ({rounded.control}).
-- **Primary (Search):** navy fill, on-navy Martel Sans 600 15px, fixed 104 by 46px (92 by 42px on phones) inside the field. A spinner replaces nothing; it sits before the label while a search runs.
-- **Hover / Press:** pressed navy on pointer hover; every filled button and the clear button scale to 0.96 on press (140ms, ease-out `cubic-bezier(0.23, 1, 0.32, 1)`).
-- **Disabled:** strong tint fill with soft graphite text.
-- **Retry:** the same treatment at 44px tall with 20px side padding, in the error state.
-- **Text buttons:** navy serif words with a 1px underline at 40% navy that goes full navy on hover; used for cross-references and example queries.
+Solid, wide and few: one white action per feature.
+- **Shape:** 6px corners, 52px tall, 24px side padding, 700 18px.
+- **Play:** white fill, black text, a 16px play triangle before "Play from m:ss". Hover fills pressed white. On phones the action buttons share the row.
+- **Quiet:** quiet-fill grey with white text ("All 5 moments", "Full passage"); hover lightens one step.
+- **Press:** every pressable control scales to 0.97 (160ms, `cubic-bezier(0.23, 1, 0.32, 1)`).
+- **Search:** a text button inside the field's right end, transparent at rest, raised-hover on hover, faint when disabled; a spinner precedes the label while searching.
+- **Text buttons:** white 600 words with a 1.5px underline at 45% white that goes full white on hover ("try Hybrid", "Try ...", "Corrected from ...").
+- **Retry:** the Play treatment.
 
 ### Chips
-Not used. The method toggle and thumb-index keys are the only small filled controls.
+- **Example searches:** surface fill, 6px corners, 44px tall, 16px text, 10px gaps; hover raised.
+- **Time pills:** raised pills 36px tall, 700 15px; the best moment's pill is white with a play triangle. Times are listed in time order.
+
+### Cards / Containers
+- **Episode row:** no fill at rest; surface fill on hover with 6px corners. No borders.
+- **Notice strip:** amber 600 15px text on dark amber, 6px corners, max 64ch.
+- **Internal Padding:** episodes 16px 16px 18px 8px; notices 12px 16px 10px.
 
 ### Inputs / Fields
-- **Style:** a borderless 58px field (54px on phones) on the pale tint with 6px corners; the input is transparent inside it at 18px (17px on phones), with a navy caret and soft placeholder. The Search button and a 44px clear button sit inside the field's right end.
-- **Focus:** a 2px navy outline offset 2px around the whole field.
-- **Exact wording:** a native checkbox at 17px with navy accent and a soft 15px label.
+- **Style:** borderless raised field, 6px corners, 60px tall (56px under 960px, 48px in the results bar, 44px on phones), a muted 20px search icon, white caret, faint placeholder, a 44px clear button.
+- **Focus:** 3px white outline offset 2px around the whole field.
+- **Exact wording:** native 18px checkbox with white accent.
 
 ### Navigation
-- **Masthead:** the wordmark "NPTEL Seek" in Martel 800 20px on the left, the index size in soft Martel Sans 15px on the right, both 44px tall; soft items darken to ink on hover. At the far right, a 44px theme key styled like the clear button (soft stroke icon, strong-tint hover, 0.96 press) shows a moon on the light page and a sun on the dark one; the icons cross-fade through a 2px blur with a small rotation (200 to 260ms ease-out).
-- **Thumb index:** a wrapping row of 34px tinted keys (38px on phones) with navy serif letters, linking to letter groups in the home index; hover fills strong tint with ink.
-- **Keyboard:** `/` focuses search, arrow keys move through results; the shortcut line with tinted keys shows only on fine pointers.
+- **Bar:** condensed wordmark, then "Courses" and "About" in muted 16px that turn white on hover. In the results the bar is sticky and the links hide on phones.
+- **Shelf arrows:** 44px surface circles with chevrons, fine pointers only; they scroll a rail by 80% of its width.
+- **Keyboard:** `/` focuses search; arrow keys move between lecture links. The hint with keycaps shows only on fine pointers.
 
 ### Search Method Toggle
-A segmented control on a tinted 3px track with 6px corners. Unchecked segments are soft Martel Sans 15px (14px on phones); the checked segment shows the page colour with navy semibold text. It shares the entry's count row, right-aligned.
+A segmented control on a surface track (3px padding, 6px corners). Unchecked segments are muted 600 15px; the checked one is white with black text; disabled segments drop to 50%.
 
-### Letter Tile (signature)
-A navy square with a 2px corner and the headword's initial in Martel 800 on-navy. 56px beside a results headword (48px on phones), 32px with a 19px letter beside a home letter group. The favicon is the same tile with an S. The tile is the product's mark: it appears once per entry and never as decoration.
+### Lecture Slate (signature)
+A 16:9 block in the course colour with its paired ink: the title (lecture number prefixes stripped) in condensed 800 at top, the course name at the bottom, and "at m:ss" in a black badge at top right when it opens at a moment. Used as the feature art, the episode art and, desaturated (saturate 0.45, brightness 0.8), for whole lectures without a transcript. It is decorative (aria-hidden); the adjacent title link carries the meaning.
 
-### Index Entry and Sub-entries (signature)
-The head: tile, count and method row in meta, headword, help line, then cross-references ("See also", "Corrected from") as soft apparatus words followed by navy serif links. Each sub-entry: the lecture title in Martel 600 with a hanging indent and underline on hover, the course name in soft meta, then the run-in locators in navy tabular figures, the principal one semibold with a 1.5px underline, visited ones in violet. Below it, the quoted excerpt.
+### Course Poster (signature)
+A 3:4 block in the course colour with its title in condensed 800 and "Course 106106126" at the bottom in 600 13px. It opens the course on NPTEL. On fine pointers the poster under the pointer lifts to 1.045 and its rail neighbours dim to 50%.
 
-### Quoted Excerpt (signature)
-About 120 characters of transcript centred on the first match, in quote ink Martel at 16px, max 60ch, with the opening quotation mark hung into the margin and matched words in semibold ink (underlined in forced colors). A four-line clamp guards the narrowest screens. The full passage and up to two more moments sit behind a soft disclosure with a rotating chevron (180ms ease-out), each extra moment a navy time in a 52px column beside its passage. A stale result set fades to 45% while a new search runs.
+### Motion
+A new answer rises once (10px, 320ms ease-out; the feature text follows 40ms later); episodes cascade at 40ms steps from 80ms, capped at the seventh. Keyword-to-hybrid upgrades reuse elements and do not move. Disclosure chevrons rotate in 180ms. Hover effects run only under `(hover: hover) and (pointer: fine)`. `prefers-reduced-motion` removes all animation and transition.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** set the searched concept as the headword under a navy letter tile, and lectures as sub-entries beneath it.
-- **Do** run timestamps in on one line in time order, in tabular figures, with only the principal moment bold and underlined.
-- **Do** express acronym expansions and corrections as "See also" and "Corrected from" cross-references the student can follow or undo.
-- **Do** keep navy for actionable things only: times, references, tiles, the main action, focus.
-- **Do** separate entries with space (30px between sub-entries, 26px on phones), not lines.
-- **Do** give every touch target at least 44px of height and keep the 2px navy focus ring visible.
-- **Do** give every new colour a dark counterpart and let the device setting choose the scheme.
+- **Do** draw every lecture as a slate from its title and course colour; never load a thumbnail.
+- **Do** keep a course's colour identical everywhere by hashing its title into the seven-hue set, and pair each hue with an ink of 4.5:1 or more.
+- **Do** lead results with the best moment and one white "Play from m:ss" button that opens the video at that minute.
+- **Do** set slates, posters and the home headline in Anek Latin condensed 800, and everything read in normal width.
+- **Do** size slate type in container units so a slate works at any width.
+- **Do** keep touch targets at 44px and the 3px white focus ring visible.
+- **Do** restrict hover effects to fine pointers and remove all motion under reduced motion.
 
 ### Don't:
-- **Don't** style results as a search-engine page: no blue underlined title links, no grey snippet blocks, no time chips, no result cards.
-- **Don't** add a second accent hue; the visited violet and error red are state colours, not accents.
-- **Don't** add dividers, card borders or drop shadows; the pinned bar's 1px edge is the only one.
-- **Don't** set anything in italic or in weights that are not loaded (Martel 400/600/800, Martel Sans 400/600).
-- **Don't** imply where a moment sits within a whole lecture (no progress bars or timelines); the index has no lecture durations.
-- **Don't** use pill shapes or radii above 6px.
+- **Don't** add a light scheme or a theme toggle; the world is dark only.
+- **Don't** use colour on interface controls; hue belongs to course slates and posters.
+- **Don't** give course colours meaning (rank, relevance, discipline).
+- **Don't** add drop shadows or borders to lift surfaces; use the grey steps (forced-colors borders are the exception).
+- **Don't** set fixed pixel sizes on slate titles.
+- **Don't** load a second typeface; width and weight of Anek Latin carry the hierarchy.
