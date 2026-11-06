@@ -45,8 +45,8 @@ async (page) => {
     await scratch.goForward();
     await scratch.locator(".result-row").waitFor({state:"detached"});
     await scratch.getByRole("searchbox").fill("typed but not sent");
-    await scratch.getByRole("navigation",{name:"Jump to courses by letter"}).getByRole("link",{name:"C",exact:true}).click();
-    if(await scratch.getByRole("searchbox").inputValue()!=="typed but not sent")throw new Error("A letter jump cleared the unsent query");
+    await scratch.getByRole("navigation",{name:"Site"}).getByRole("link",{name:"Courses",exact:true}).click();
+    if(await scratch.getByRole("searchbox").inputValue()!=="typed but not sent")throw new Error("The Courses anchor cleared the unsent query");
     await scratch.getByRole("searchbox").fill("Keyboard request");
     await scratch.getByRole("button",{name:"Search",exact:true}).click();
     await scratch.locator(".results-section[aria-busy=false]").waitFor();
@@ -58,10 +58,9 @@ async (page) => {
     if(!await scratch.locator(".lecture-link").first().evaluate(link=>link===document.activeElement))throw new Error("Down from search does not reach the first lecture");
     await scratch.keyboard.press("ArrowUp");
     if(!await scratch.getByRole("searchbox").evaluate(input=>input===document.activeElement))throw new Error("Up from the first lecture does not return to search");
-    await scratch.emulateMedia({colorScheme:"dark"});
-    const dark=await scratch.evaluate(()=>getComputedStyle(document.body).backgroundColor);
+    // Lecture Slates has one dark scheme, whatever the device asks for.
     await scratch.emulateMedia({colorScheme:"light"});
-    if(dark==="rgb(255, 255, 255)")throw new Error("Dark mode does not follow the device setting");
+    if(await scratch.evaluate(()=>getComputedStyle(document.body).backgroundColor)!=="rgb(0, 0, 0)")throw new Error("Page is not dark on a light device");
     await scratch.getByRole("button",{name:"Clear search",exact:true}).click();
     await scratch.evaluate(()=>{window.__uxRequests=[];window.__uxReplies=0;});
     await scratch.getByRole("searchbox").fill("First request");
@@ -108,5 +107,5 @@ async (page) => {
     await scratch.locator(".results-section[aria-busy=false]").waitFor();
     if(await scratch.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw new Error("Long query or title breaks narrow layout");
   } finally {await scratch.close();}
-  return {passed:true,checks:["clear input","clear results","restore focus","shared link restores search","first-search mode switch","mode change updates URL","clear resets URL","Back restores search","Forward returns home","letter jump keeps unsent query","sticky search bar","/ focuses search","arrow keys through results","dark mode follows device","duplicate submission guard","mode rerun","stable loading width","keyword escape","late reply ignored","retry preserves query","320px layout","reduced motion","long query/title layout"]};
+  return {passed:true,checks:["clear input","clear results","restore focus","shared link restores search","first-search mode switch","mode change updates URL","clear resets URL","Back restores search","Forward returns home","Courses anchor keeps unsent query","sticky search bar","/ focuses search","arrow keys through results","dark on a light device","duplicate submission guard","mode rerun","stable loading width","keyword escape","late reply ignored","retry preserves query","320px layout","reduced motion","long query/title layout"]};
 }
